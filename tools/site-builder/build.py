@@ -383,6 +383,7 @@ def variant_view(t, v):
     tv["route"] = [by_label[l] for l in v["route"]]
     tv["loop"] = [[lat, lng] for lat, lng, _ in t["route"]]
     tv["dates"] = []
+    tv["head"] = v["label"].replace(" Days", "-Day") + " Trek "
     return tv
 
 
@@ -400,6 +401,7 @@ def departure_rows(v):
 def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     """Glance, route map, itinerary and included sections for a trip (or for one trek version)."""
     guided = t["type"] == "guided"
+    head = t.get("head", "")
     itin = "\n".join(f'''          <details>
             <summary><span class="day">Day {i}</span><span class="title">{e(title)}</span>{f'<span class="meta">{e(meta)}</span>' if meta else ""}</summary>
             <div class="content"><p>{e(text)}</p></div>
@@ -419,7 +421,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     contact = f'{root}contact.html?trip={t["value"] if t.get("value") else t["slug"]}#contact-form'
     return f'''    <section class="section" aria-labelledby="glance-h{sfx}">
       <div class="container">
-        <h2 id="glance-h{sfx}">At a <em>Glance</em></h2>
+        <h2 id="glance-h{sfx}">{head}At a <em>Glance</em></h2>
         <div class="glance">
           <div class="legend">
             <dl>
@@ -448,7 +450,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     <section class="section section-panel" aria-labelledby="map-h{sfx}">
       <div class="container">
         <span class="label">The Route</span>
-        <h2 id="map-h{sfx}">Route <em>Map</em></h2>
+        <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
         <div class="route-map" data-route="{route_json}"{loop} role="img" aria-label="Map of the {e(t["name"])} route"></div>
         <p class="map-note">Route shown is approximate and for illustration only.{" The faint line is the full circuit." if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
       </div>
@@ -457,7 +459,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     <section class="section"{itin_id} aria-labelledby="itin-h{sfx}">
       <div class="container">
         <span class="label">Day by Day</span>
-        <h2 id="itin-h{sfx}">Trip <em>Itinerary</em></h2>
+        <h2 id="itin-h{sfx}">{head if head else "Trip "}<em>Itinerary</em></h2>
         <div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
         <div class="accordion itinerary">
 {itin}
@@ -468,7 +470,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
 
     <section class="section section-panel" aria-labelledby="inc-h{sfx}">
       <div class="container">
-        <h2 id="inc-h{sfx}">What's <em>Included</em></h2>
+        <h2 id="inc-h{sfx}">{head + ": " if head else ""}What's <em>Included</em></h2>
         <div class="{"media-split media-split-reverse" if "included" in photos else ""}">{side_photo(t, root, "included") if "included" in photos else ""}
         <div class="grid grid-2">
           <div><h3>Included</h3><ul class="checklist">{inc}</ul></div>
@@ -481,6 +483,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
 
 def dates_block(t, root, sfx="", main_anchor=True, variant=None):
     guided = t["type"] == "guided"
+    head = t.get("head", "")
     status_label = {"available": "Available", "limited": "Limited", "waitlist": "Waitlist"}
     if variant:
         rows = "".join(f'''
@@ -511,7 +514,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
     anchor = ' id="dates-prices"' if main_anchor else ""
     return f'''    <section class="section section-wash"{anchor} aria-labelledby="dates-h{sfx}">
       <div class="container">
-        <h2 id="dates-h{sfx}">Dates &amp; <em>Prices</em>{' <span class="todo">Sample dates</span>' if sample else ""}</h2>
+        <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{' <span class="todo">Sample dates</span>' if sample else ""}</h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
         <div class="{"dates-layout" if calendar else ""}">
         <div>
