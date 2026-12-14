@@ -67,8 +67,25 @@
   var tripField = document.getElementById("trip-interest");
   if (tripField && params.get("trip")) {
     var wanted = params.get("trip");
-    var match = Array.prototype.find.call(tripField.options, function (o) { return o.value === wanted; });
-    if (match) tripField.value = wanted;
+    var match = Array.prototype.find.call(tripField.options, function (o) { return o.value === wanted; }) ||
+      // a trip with several versions (?trip=peru-huayhuash) opens on its first version
+      Array.prototype.find.call(tripField.options, function (o) { return o.value.indexOf(wanted + "-") === 0; });
+    if (match) tripField.value = match.value;
+  }
+
+  /* Optional add-on (reserve form): shown only for the treks that offer it */
+  var addon = document.querySelector(".addon-field");
+  if (addon && tripField) {
+    var addonBox = addon.querySelector("input");
+    var syncAddon = function () {
+      var show = addon.getAttribute("data-addon-for").split(" ").indexOf(tripField.value) !== -1;
+      addon.hidden = !show;
+      addonBox.disabled = !show;
+      if (!show) addonBox.checked = false;
+    };
+    tripField.addEventListener("change", syncAddon);
+    syncAddon();
+    if (params.get("addon") === "1" && !addonBox.disabled) addonBox.checked = true;
   }
 
   /* ---------- Forms ----------
@@ -246,6 +263,7 @@
       return counts.every(function (n) { return n === null || n >= size; }) ? "available" : "full";
     }
     var labels = { available: "Available", full: "Fully booked", closed: "Closed", past: "Past" };
+    function applyLabels() { if (data && data.closedLabel) labels.closed = data.closedLabel; }
 
     function showMonthOf(key) {
       var i = months.findIndex(function (m) { return iso(m).slice(0, 7) === key.slice(0, 7); });
@@ -289,8 +307,10 @@
       var start = parse(key), st = stateOf(key), counts = data.days[key];
       var rows = data.huts.map(function (hut, i) {
         var n = counts[i];
-        var status = n === null ? "booking opens soon" : n === -1 ? "closed" : n === 0 ? "full" : n + " bed" + (n === 1 ? "" : "s") + " free";
-        return "<li><strong>Night " + (i + 1) + " · " + fmt(addDays(start, i), { weekday: "short", day: "numeric", month: "short" }) +
+        var unit = data.unit || "bed";
+        var status = n === null ? "booking opens soon" : n === -1 ? "closed" : n === 0 ? "full" : n + " " + unit + (n === 1 ? "" : "s") + (data.unit ? " left" : " free");
+        var row = data.rowLabel ? data.rowLabel : "Night " + (i + 1);
+        return "<li><strong>" + row + " · " + fmt(addDays(start, i), { weekday: "short", day: "numeric", month: "short" }) +
           "</strong> " + hut.name + " — " + status + "</li>";
       }).join("");
       var href = base + "reserve?trip=" + encodeURIComponent(trip) + "&start=" + key + "&group=" + groupSize() + "#booking-form";
@@ -377,6 +397,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (json) {
         data = json;
+        applyLabels();
         var keys = Object.keys(data.days).filter(function (k) { return parse(k) >= today; }).sort();
         var seen = {};
         keys.forEach(function (k) {
@@ -397,8 +418,8 @@
       .catch(function () {
         cal.classList.add("hut-cal-error");
         summary.textContent = picker
-          ? "Hut availability couldn't be loaded right now. Tell us your preferred dates in the message below."
-          : "Hut availability couldn't be loaded right now. Contact us for dates.";
+          ? "Availability couldn't be loaded right now. Tell us your preferred dates in the message below."
+          : "Availability couldn't be loaded right now. Contact us for dates.";
       });
   });
 
@@ -408,6 +429,8 @@
     maps.forEach(function (el) {
       var points = JSON.parse(el.getAttribute("data-route"));
       var latlngs = points.map(function (p) { return [p[0], p[1]]; });
+      var loop = el.getAttribute("data-loop");
+      var loopLatLngs = loop ? JSON.parse(loop) : null;
 
       var map = L.map(el, { scrollWheelZoom: false });
       L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
@@ -418,6 +441,8 @@
           '<a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
       }).addTo(map);
 
+      // A trek version shows the whole circuit as a faint line behind its own stretch
+      if (loopLatLngs) L.polyline(loopLatLngs, { color: "#1f2326", weight: 3, opacity: 0.35 }).addTo(map);
       L.polyline(latlngs, { color: "#c8553d", weight: 4, opacity: 0.9, dashArray: "8 6" }).addTo(map);
 
       points.forEach(function (p, i) {
@@ -433,7 +458,47 @@
           .bindTooltip(p[2], { className: "route-label", direction: "top", offset: [0, -6] });
       });
 
-      map.fitBounds(L.latLngBounds(latlngs), { padding: [40, 40] });
+      var bounds = L.latLngBounds(loopLatLngs || latlngs);
+      map.fitBounds(bounds, { padding: [40, 40] });
+      // Maps inside a hidden trek version have no size until it is shown
+      el._refit = function () { map.invalidateSize(); map.fitBounds(bounds, { padding: [40, 40] }); };
     });
+  }
+
+  /* ---------- Trek picker (trips that come in several lengths) ---------- */
+  var picker = document.querySelector(".trek-picker");
+  if (picker) {
+    var options = Array.prototype.slice.call(picker.querySelectorAll(".trek-option"));
+    var panels = document.querySelectorAll(".variant");
+    var chooseTrek = function (key, fromUser) {
+      options.forEach(function (o) {
+        var on = o.getAttribute("data-variant") === key;
+        o.setAttribute("aria-checked", on ? "true" : "false");
+        o.classList.toggle("is-selected", on);
+      });
+      panels.forEach(function (p) { p.hidden = p.getAttribute("data-variant") !== key; });
+      document.querySelectorAll(".variant:not([hidden]) .route-map").forEach(function (m) { if (m._refit) m._refit(); });
+      if (fromUser && window.history && history.replaceState) history.replaceState(null, "", "#" + key);
+    };
+    var fromHash = function () {
+      var h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
+      var hit = options.filter(function (o) {
+        return o.getAttribute("data-variant") === h || (o.getAttribute("data-alias") || "").split(" ").indexOf(h) !== -1;
+      })[0];
+      return hit ? hit.getAttribute("data-variant") : null;
+    };
+    options.forEach(function (o, i) {
+      o.addEventListener("click", function () { chooseTrek(o.getAttribute("data-variant"), true); });
+      o.addEventListener("keydown", function (ev) {
+        var step = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 0;
+        if (!step) return;
+        ev.preventDefault();
+        var next = options[(i + step + options.length) % options.length];
+        next.focus();
+        chooseTrek(next.getAttribute("data-variant"), true);
+      });
+    });
+    chooseTrek(fromHash() || picker.getAttribute("data-default"), false);
+    window.addEventListener("hashchange", function () { var k = fromHash(); if (k) chooseTrek(k, false); });
   }
 })();

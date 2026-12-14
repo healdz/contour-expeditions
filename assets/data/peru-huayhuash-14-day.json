@@ -1,0 +1,24 @@
+{
+ "huts": [
+  {
+   "name": "Group departure"
+  }
+ ],
+ "rowLabel": "Departure",
+ "unit": "place",
+ "closedLabel": "No departure",
+ "days": {
+  "2027-06-12": [
+   9
+  ],
+  "2027-07-10": [
+   3
+  ],
+  "2027-08-07": [
+   10
+  ],
+  "2027-08-28": [
+   0
+  ]
+ }
+}
