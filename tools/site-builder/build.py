@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 24
+VER = 25
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -331,6 +331,7 @@ def hut_calendar(t, v=None):
           </div>
           <p class="hut-cal-note">{note}</p>{body}
           <div class="hut-cal-detail" aria-live="polite"></div>
+          <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact.html?trip={slug}#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
           <noscript><p>Turn on JavaScript to see availability.</p></noscript>
         </div>'''
 
@@ -355,6 +356,7 @@ def date_fields(t, v=None):
                   <input class="date-input" id="f-end-{slug}" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
               </div>
               <p class="date-fields-note">{note}</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message below and we may be able to help.</p>
               <dialog class="date-dialog" aria-labelledby="dd-title-{slug}">
                 <div class="hut-cal hut-cal-picker" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
                   <div class="hut-cal-head">
@@ -362,6 +364,7 @@ def date_fields(t, v=None):
                     <button type="button" class="date-dialog-close" aria-label="Close">×</button>
                   </div>{body}
                   <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
                   <div class="date-dialog-actions">
                     <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
                     <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
@@ -1090,7 +1093,7 @@ def build_contact(kind="contact"):
     if booking:
         intro = ("Reservations", "Book Your <em>Adventure</em>",
                  "Tell us which trip you'd like to book, how many people are coming, and your preferred dates. "
-                 "We'll confirm availability and send your booking and payment details.")
+                 "We'll confirm availability and send your booking and payment details. Don't see your dates? Tell us when you're looking to go and we may be able to help.")
         trip_field = f'''<div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
