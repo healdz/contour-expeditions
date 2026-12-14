@@ -18,8 +18,8 @@ PHONE = "+1 (970) 456-9659"  # also on WhatsApp
 PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
-FORM_TO = "f3d10a96e8d7729009c83224eed1bda3"  # FormSubmit alias for info@; works once the activation email has been confirmed
-VER = 19
+FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
+VER = 20
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -702,10 +702,11 @@ def build_listing(kind):
 
 
 def form_open(fid, subject, done_title, done_text):
-    return f'''<form class="form" id="{fid}" action="https://formsubmit.co/{FORM_TO}" method="POST" data-formsubmit data-email="{SUPPORT_EMAIL}" data-done-title="{done_title}" data-done-text="{done_text}">
-          <input type="hidden" name="_subject" value="{subject}">
-          <input type="hidden" name="_template" value="table">
-          <label class="hp" aria-hidden="true">Leave blank <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>'''
+    return f'''<form class="form" id="{fid}" action="https://api.web3forms.com/submit" method="POST" data-webform data-email="{SUPPORT_EMAIL}" data-done-title="{done_title}" data-done-text="{done_text}">
+          <input type="hidden" name="access_key" value="{FORM_KEY}">
+          <input type="hidden" name="subject" value="{subject}">
+          <input type="hidden" name="from_name" value="Contour Expeditions website">
+          <label class="hp" aria-hidden="true">Leave blank <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>'''
 
 
 def build_customize():

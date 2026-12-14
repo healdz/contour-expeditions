@@ -2,7 +2,7 @@
    - mobile nav toggle and dropdown menus
    - route maps (Leaflet + OpenTopoMap) on trip pages
    - placeholder booking links fall back to the contact form
-   - forms submit to FormSubmit (formsubmit.co)
+   - forms submit to Web3Forms (web3forms.com)
 */
 (function () {
   "use strict";
@@ -72,16 +72,16 @@
   }
 
   /* ---------- Forms ----------
-     All three forms (contact, reserve, customize) are emailed by FormSubmit (formsubmit.co),
-     sent in the background through its AJAX endpoint. */
-  document.querySelectorAll("form[data-formsubmit]").forEach(function (form) {
+     All three forms (contact, reserve, customize) are emailed to info@ by Web3Forms
+     (web3forms.com), sent in the background. */
+  document.querySelectorAll("form[data-webform]").forEach(function (form) {
     var status = form.querySelector(".form-status");
     var email = form.getAttribute("data-email");
     var failed = "Something went wrong sending your message. Please try again or email us at " + email + ".";
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.querySelector('[name="_honey"]').value) return; // spam bot
+      if (form.querySelector('[name="botcheck"]').checked) return; // spam bot
 
       // Readable email: trip names instead of slugs, and ticked checkboxes joined into one line
       var fd = new FormData();
@@ -97,13 +97,15 @@
       var when = new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       var ref = Math.random().toString(36).slice(2, 6).toUpperCase();
       var who = [fd.get("name"), fd.get("trip")].filter(Boolean).join(" – ");
-      fd.set("_subject", fd.get("_subject") + (who ? ": " + who : "") + " (" + when + " · #" + ref + ")");
+      fd.set("subject", fd.get("subject") + (who ? ": " + who : "") + " (" + when + " · #" + ref + ")");
+      if (fd.get("email")) fd.set("replyto", fd.get("email")); // "Reply" in your inbox goes to the visitor
+      fd.delete("botcheck");
 
-      // FormSubmit can take many seconds to answer, so confirm straight away. The answers stay in
-      // the (hidden) form, and if the send fails the confirmation is removed and the form comes back.
+      // Confirm straight away. The answers stay in the (hidden) form, and if the send
+      // fails the confirmation is removed and the form comes back with an error.
       status.hidden = true;
       var panel = done();
-      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+      fetch(form.action, {
         method: "POST",
         body: fd,
         headers: { Accept: "application/json" },
@@ -111,11 +113,11 @@
       })
         .then(function (res) { return res.json(); })
         .then(function (data) {
-          if (String(data.success) !== "true") throw new Error(data.message || "Request failed");
+          if (!data.success) throw new Error(data.message || "Request failed");
           form.reset();
         })
         .catch(function (err) {
-          console.error("FormSubmit:", err);
+          console.error("Form send failed:", err);
           panel.remove();
           form.hidden = false;
           show(failed);

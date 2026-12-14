@@ -78,10 +78,10 @@ Optional trip fields:
 - The "Sample dates" tag is hidden on any trip with `price_confirmed`, so it shows only on the placeholder trips.
 
 ### Forms
-- **All three forms (contact, reserve, customize) are delivered by FormSubmit (formsubmit.co)**, with no account. `main.js` posts them in the background to `https://formsubmit.co/ajax/<FORM_TO>`. `FORM_TO` in `build.py` is FormSubmit's random alias string for info@ (so the address is not exposed to bots).
-  - The hidden `_subject` field names the form ("Website enquiry", "Reservation request", "Custom expedition enquiry"). `_template=table`, and `_honey` is the honeypot.
-  - Before sending, the script swaps select values for their visible text (so trip names, not slugs) and joins ticked checkboxes into one line.
-  - The owner tried Formspree and Forminit first and chose FormSubmit. The Forminit account (form `g6m5mep91rb`) is unused.
+- **All three forms (contact, reserve, customize) are delivered by Web3Forms (web3forms.com)** to info@ (switched 2026-12-14). `main.js` posts them in the background to `https://api.web3forms.com/submit`. `FORM_KEY` in `build.py` is the Web3Forms access key for info@; it is public by design. Free plan: 250 submissions a month.
+  - The hidden `subject` field names the form ("Website enquiry", "Reservation request", "Custom expedition enquiry"); `main.js` adds the name, trip, time and a short reference so each email is its own thread. `replyto` is set to the visitor's email, and `botcheck` is the honeypot.
+  - Before sending, the script swaps select values for their visible text (so trip names, not slugs) and joins ticked checkboxes into one line. The thank-you shows immediately; if the send fails, the form comes back with an error.
+  - History: FormSubmit (alias `f3d10a96e8d7729009c83224eed1bda3`) was activated but took ~77 s to answer and delivered nothing, so it was dropped. Formspree and Forminit were tried before that.
 - **The reserve form** has a trip select, a group size, and (for the Swiss trip) start/end date fields that open an "Available Dates" pop-up. It also auto-writes "Hi, I'd like to reserve the Via Alpina for N people starting on DATE." The page accepts the URL parameters `?trip=&start=&group=`.
 
 ### SEO already done
@@ -142,7 +142,6 @@ Optional trip fields:
 - **Phone / WhatsApp:** `+1 (970) 456-9659` (`PHONE` in `build.py`) appears in the footer, the contact page (tel and wa.me links), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. It is the owner's personal number; they plan to switch it to a Google Voice number later.
 
 ## Waiting on the owner (open to-dos)
-- **FormSubmit activation:** the alias is in place; confirm the owner clicked "Activate Form" in the FormSubmit email, then test each form.
 - **Contact details:** base city and social media links. The footer icons are `data-todo` placeholders.
 - **Testimonials:** real ones to replace the placeholder on the home page.
 - **Content for the other six trips:** real prices, dates and photos.

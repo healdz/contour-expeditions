@@ -30,10 +30,7 @@ Search the project for `TODO`, `todo`, and `data-todo` to find everything that s
 
 - **Prices and dates.** These are in the "At a Glance" price box and the "Dates & Prices" table on each trip page. Delete the `<span class="todo">…</span>` badges once the real values are in.
 - **Booking links.** Each "Reserve" or "Waitlist" button has `href="#" data-todo="booking-link"`. Paste the booking URL (e.g. WeTravel) into the `href`. Until you do, the button sends visitors to the contact form with that trip pre-selected.
-- **Forms.** The Contact and Customize forms post to Formspree:
-  1. Create a free account at https://formspree.io and create a form.
-  2. Replace `YOUR_FORM_ID` in the `action` attribute in `contact.html` and `customize.html`.
-  3. Until you do, submitting a form shows a "not connected yet" notice.
+- **Forms.** The Contact, Reserve and Customize forms are emailed to info@ by Web3Forms. The access key is `FORM_KEY` in `tools/site-builder/build.py`.
 - **Photos.** Placeholders are in `assets/img/placeholders/`. Add real photos (e.g. `assets/img/photos/peru-huayhuash.jpg`, roughly 2000px wide, compressed) and update the matching `src` attributes. Each trip's photo appears in its hero, its trip cards, and the footer strip.
 - **Route maps.** Each trip page has a `data-route` attribute holding `[lat, lng, "Label"]` waypoints. The current waypoints are approximate, so replace them with real ones.
 - **Social links, phone, team bios, and testimonial.** These are marked `data-todo` or `Placeholder`.
