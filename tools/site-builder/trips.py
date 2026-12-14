@@ -1,5 +1,21 @@
 # Trip content for the one-off page generator. Prices/dates are SAMPLE placeholders.
 
+# Sample departures for the Huayhuash treks, patterned on a published 2026 group-departure schedule (start date: places left),
+# moved to 2027 as provisional dates until real 2027 departures are confirmed. Start dates only; end dates come from each trek's length.
+import datetime as _dt
+
+def _dep(rows, shift=0, year=2027):
+    out = []
+    for md, spots in rows:
+        m, d = md.split("-")
+        out.append(((_dt.date(year, int(m), int(d)) + _dt.timedelta(days=shift)).isoformat(), spots))
+    return out
+
+_D5 = _dep([x.split(":") and (x.split(":")[0], int(x.split(":")[1])) for x in "01-02:0 01-16:2 01-24:3 02-02:2 02-09:3 02-24:4 03-03:4 03-15:4 03-17:3 03-21:4 04-01:3 04-04:4 04-07:3 04-10:3 04-13:3 04-14:4 04-21:3 04-25:5 05-01:4 05-02:4 05-07:4 05-13:4 05-17:3 05-21:4 05-25:3 05-27:3 06-01:3 06-05:3 06-07:2 06-10:2 06-15:3 06-16:4 06-25:3 06-28:4 07-01:4 07-07:4 07-12:4 07-20:4 07-26:4 08-02:3 08-07:4 08-15:3 08-25:5 09-02:5 09-15:4 09-20:5 09-25:5".split()])
+_D8 = _dep([x.split(":") and (x.split(":")[0], int(x.split(":")[1])) for x in "01-03:5 01-17:4 02-02:5 02-09:3 02-21:4 03-03:4 03-15:4 03-17:5 03-21:4 04-01:5 04-04:5 04-06:4 04-10:5 04-13:5 04-21:5 04-23:4 05-01:5 05-07:5 05-13:4 05-17:5 05-23:5 05-28:4 06-01:5 06-05:4 06-07:3 06-10:5 06-15:3 06-16:5 06-29:4 07-01:4 07-07:4 07-12:4 07-20:2 07-28:4 08-02:5 08-07:4 08-15:4 08-23:5 09-02:6 09-15:6 09-23:6".split()])
+# The 14-day trek starts three days (the acclimatization days) before the 10-day trek on the trail.
+_D14 = _dep([x.split(":") and (x.split(":")[0], int(x.split(":")[1])) for x in "01-03:5 01-17:4 02-09:5 03-03:4 03-15:5 03-17:4 03-21:4 04-01:4 04-04:4 04-06:5 04-21:5 04-23:4 05-02:4 05-07:4 05-13:5 05-17:4 05-23:3 05-28:3 06-01:5 06-05:5 06-07:4 06-10:5 06-15:4 06-16:4 06-29:4 07-01:6 07-07:6 07-12:5 07-19:4 07-28:4 08-02:5 08-07:5 08-15:6 08-21:6 09-02:6 09-15:6 09-20:4".split()], shift=-3)
+
 TRIPS = [
   {
     "slug": "peru-huayhuash", "type": "guided",
@@ -57,7 +73,7 @@ TRIPS = [
           "Sleeping bag and personal gear (rentals available)",
           "Tips for guides and arrieros",
         ],
-        "departures": [("2027-06-05", 8), ("2027-06-19", 6), ("2027-07-03", 2), ("2027-07-17", 10), ("2027-07-31", 0), ("2027-08-14", 7), ("2027-08-28", 10)],
+        "departures": _D5,
         "fitness": "Be comfortable walking 6–9 hours a day at altitude with 700–1,000 m of ascent. Two passes top 5,000 m, and the days are long, so the shorter schedule is not an easier one.",
       },
       {
@@ -99,7 +115,7 @@ TRIPS = [
           "Sleeping bag and personal gear (rentals available)",
           "Tips for guides and arrieros",
         ],
-        "departures": [("2027-06-12", 9), ("2027-06-26", 4), ("2027-07-10", 10), ("2027-07-24", 1), ("2027-08-07", 0), ("2027-08-21", 8)],
+        "departures": _D8,
         "fitness": "Be comfortable hiking 6–8 hours a day for several days in a row with 600–1,000 m of ascent. Altitude is the real challenge, and the pace stays slow.",
       },
       {
@@ -147,7 +163,7 @@ TRIPS = [
           "Lunches and dinners in Huaraz",
           "Tips for guides and arrieros",
         ],
-        "departures": [("2027-06-12", 9), ("2027-07-10", 3), ("2027-08-07", 10), ("2027-08-28", 0)],
+        "departures": _D14,
         "fitness": "Be comfortable hiking 6–8 hours a day for ten days in a row with 600–1,000 m of ascent. No technical skills are needed. Altitude is the real challenge, so we build in two acclimatization days and a slow pace.",
       },
     ],

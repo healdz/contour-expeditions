@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 23
+VER = 24
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -505,8 +505,9 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
                 <td>{e(p)}</td>
                 <td><span class="status status-{s}">{status_label[s]}</span></td>
                 <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{root}{"contact.html?trip=" + variant["value"] + "#contact-form" if s == "waitlist" else "reserve.html?trip=" + variant["value"] + "&amp;start=" + iso + "#booking-form"}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
-              </tr>''' for d, p, s, iso in departure_rows(variant))
+              </tr>''' for d, p, s, iso in [r for r in departure_rows(variant) if r[3] >= _dt.date.today().isoformat()][:6])
         contact = f'{root}contact.html?trip={variant["value"]}#contact-form'
+        table_attrs = f' data-src="/assets/data/{variant["value"]}.json" data-trip="{variant["value"]}" data-price="{variant["price"]}" data-nights="{variant["nights"]}" data-max="6"'
         calendar = hut_calendar(t, variant)
         ad = t["addon_info"]
         addon = (f'<span>Optional add-on: {e(ad["name"])}, {ad["price"]} per person ({ad["days"]} days before the trek)</span>'
@@ -521,6 +522,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
                 <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="#" data-todo="booking-link" data-trip="{t["slug"]}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
               </tr>''' for d, p, s in t["dates"])
         contact = f'{root}contact.html?trip={t["slug"]}#contact-form'
+        table_attrs = ""
         calendar = hut_calendar(t) if t.get("availability") else ""
         addon = ""
         price, deposit, sample = t["price"], t["deposit"], not t.get("price_confirmed")
@@ -532,12 +534,13 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
         <div class="{"dates-layout" if calendar else ""}">
         <div>
         <div class="table-wrap">
-          <table class="dates-table">
+          <table class="dates-table"{table_attrs}>
             <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
             <tbody>{rows}
             </tbody>
           </table>
         </div>
+        {"<p class=\"map-note\">Showing the next departures. The calendar shows every start date.</p>" if variant else ""}
         <div class="dates-foot">
           <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
@@ -628,12 +631,12 @@ def picker_html(t):
         <p class="lead">{e(pk["intro"])}</p>
         <div class="trek-picker" role="radiogroup" aria-labelledby="pick-h" data-default="{pk["default"]}">{opts}
         </div>
-        <div class="addon-callout">
+        <a class="addon-callout addon-callout-link" href="#acclimatization">
           <span class="label">Optional Add-On</span>
           <h3>{e(t["addon"]["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
           <p>{e(t["addon"]["text"])} Available with the 5- and 8-day treks for {t["addon"]["price"]} per person ({t["addon"]["days"]} extra days). The 14-day trek already includes acclimatization.</p>
-          <a class="text-link" href="#acclimatization">See the full add-on details →</a>
-        </div>
+          <span class="text-link">See the full add-on details →</span>
+        </a>
         <p class="trek-hint">The page below updates to the trek you pick: route, itinerary, what's included, and dates.</p>
       </div>
     </section>'''
@@ -705,7 +708,6 @@ def build_trip(t):
         <h1>{e(t["name"])}</h1>
         <p class="subtitle">{e(t["subtitle"])}</p>
         <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
-        {'<p class="hero-note"><a href="#acclimatization">' + vspans(t, {True: "Optional acclimatization add-on: spend 3 days in Huaraz before your trek →", False: "Acclimatization days in Huaraz are included in this trek →"}) + '</a></p>' if variants and t.get("addon") else ""}
         <div class="hero-actions">
           <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{"Choose Your Trek" if variants else "Dates &amp; Prices"}</a>
           <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>

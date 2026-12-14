@@ -695,3 +695,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 h2 .variant, h3 .variant { font-weight: 400; color: var(--accent); }
 .addon-callout .addon-price { font-size: 1.8rem; color: var(--ink); max-width: none; }
 .addon-callout .addon-price small { display: block; font-size: 0.8rem; margin-top: 0.15rem; }
+a.addon-callout-link { display: block; color: inherit; text-decoration: none; transition: box-shadow 0.2s, transform 0.2s; }
+a.addon-callout-link:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+a.addon-callout-link h3, a.addon-callout-link p { color: var(--ink); }
+a.addon-callout-link .text-link { display: inline-block; }
