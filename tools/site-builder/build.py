@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 22
+VER = 23
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -413,8 +413,8 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
             <summary><span class="day">Day {i}</span><span class="title">{e(title)}</span>{f'<span class="meta">{e(meta)}</span>' if meta else ""}</summary>
             <div class="content"><p>{e(text)}</p></div>
           </details>''' for i, (title, meta, text) in enumerate(t["itinerary"], 1))
-    inc = "".join(f"<li>{e(x)}</li>" for x in t["included"])
-    exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"])
+    inc = "".join(f"<li>{e(x)}</li>" for x in t["included"]) + t.get("inc_extra", "")
+    exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"]) + t.get("exc_extra", "")
     route_json = e(json.dumps(t["route"], ensure_ascii=False))
     loop = f' data-loop="{e(json.dumps(t["loop"]))}"' if t.get("loop") else ""
     itin_id = ' id="itinerary"' if main_anchor else ""
@@ -483,7 +483,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
 
     <section class="section section-panel" aria-labelledby="inc-h{sfx}">
       <div class="container">
-        <h2 id="inc-h{sfx}">{head + ": " if head else ""}What's <em>Included</em></h2>
+        <h2 id="inc-h{sfx}">{head.rstrip() + ": " if head else ""}What's <em>Included</em></h2>
         <div class="{"media-split media-split-reverse" if "included" in photos else ""}">{side_photo(t, root, "included") if "included" in photos else ""}
         <div class="grid grid-2">
           <div><h3>Included</h3><ul class="checklist">{inc}</ul></div>
@@ -548,6 +548,64 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
     </section>'''
 
 
+def vspans(t, texts):
+    """Inline text that changes with the selected trek version: texts[True] for versions with the add-on, texts[False] for those that include it."""
+    default = t["picker"]["default"]
+    return "".join(f'<span class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{texts[bool(v.get("addon"))]}</span>' for v in t["variants"])
+
+
+def vblocks(t, texts):
+    """Block-level version of vspans: one div per trek version, only the selected one shown."""
+    default = t["picker"]["default"]
+    return "".join(f'<div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{texts[bool(v.get("addon"))]}</div>' for v in t["variants"])
+
+
+def addon_section(t, default):
+    ad = t["addon"]
+    days = "\n".join(f'''          <details>
+            <summary><span class="day">Day {i}</span><span class="title">{e(a)}</span><span class="meta">{e(b)}</span></summary>
+            <div class="content"><p>{e(c)}</p></div>
+          </details>''' for i, (a, b, c) in enumerate(ad["plan"], 1))
+    inc = "".join(f"<li>{e(x)}</li>" for x in ad["included"])
+    ctas = ""
+    for v in t["variants"]:
+        hid = "" if v["key"] == default else " hidden"
+        if v.get("addon"):
+            ctas += f'''
+            <div class="variant" data-variant="{v["key"]}"{hid}>
+              <p class="addon-price">{ad["price"]} <small>USD per person · {ad["days"]} days before your trek</small> <span class="todo">Sample</span></p>
+              <a class="btn" href="../reserve.html?trip={v["value"]}&amp;addon=1#booking-form">Add It When You Reserve →</a>
+            </div>'''
+        else:
+            ctas += f'''
+            <div class="variant" data-variant="{v["key"]}"{hid}>
+              <p class="addon-price">Included <small>in the 14-day trek. No need to add it.</small></p>
+              <a class="btn" href="../reserve.html?trip={v["value"]}#booking-form">Reserve the 14-Day Trek →</a>
+            </div>'''
+    return f'''    <section class="section section-panel" id="acclimatization" aria-labelledby="accl-h">
+      <div class="container">
+        <span class="label">Optional Add-On</span>
+        <h2 id="accl-h">{e(ad["name"]).replace("Acclimatization", "<em>Acclimatization</em>")}{vspans(t, {True: " – Optional", False: " – Included"})}</h2>
+        {vblocks(t, {True: f'<p class="lead">{e(ad["text"])}</p>', False: f'<p class="lead">{e(ad["text_included"])}</p>'})}
+        <div class="grid grid-2 addon-grid">
+          <div>
+            <h3>Why Acclimatize First</h3>
+            <p>{e(ad["why"])}</p>
+            <h3>The Three Days</h3>
+            <div class="accordion itinerary">
+{days}
+            </div>
+            {vblocks(t, {True: f'<p class="map-note">{e(ad["timing"])}</p>', False: ""})}
+          </div>
+          <aside class="addon-callout addon-box">
+            <h3>What the Add-On Includes</h3>
+            <ul class="checklist">{inc}</ul>{ctas}
+          </aside>
+        </div>
+      </div>
+    </section>'''
+
+
 def picker_html(t):
     pk = t["picker"]
     opts = ""
@@ -572,9 +630,9 @@ def picker_html(t):
         </div>
         <div class="addon-callout">
           <span class="label">Optional Add-On</span>
-          <h3>{e(t["addon"]["name"])}</h3>
+          <h3>{e(t["addon"]["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
           <p>{e(t["addon"]["text"])} Available with the 5- and 8-day treks for {t["addon"]["price"]} per person ({t["addon"]["days"]} extra days). The 14-day trek already includes acclimatization.</p>
-          <a class="text-link" href="{"../"}reserve.html?trip={t["variants"][0]["value"]}&amp;addon=1#booking-form">Add it when you reserve →</a>
+          <a class="text-link" href="#acclimatization">See the full add-on details →</a>
         </div>
         <p class="trek-hint">The page below updates to the trek you pick: route, itinerary, what's included, and dates.</p>
       </div>
@@ -620,6 +678,11 @@ def build_trip(t):
         for v in variants:
             tv = variant_view(t, v)
             tv["addon_info"] = t["addon"]
+            ad = t["addon"]
+            if v.get("addon"):
+                tv["exc_extra"] = f'<li class="addon-link"><a href="#acclimatization">Huaraz Arrival &amp; Acclimatization: optional add-on, {ad["price"]} per person. See details →</a></li>'
+            else:
+                tv["inc_extra"] = f'<li class="addon-link"><a href="#acclimatization">Huaraz Arrival &amp; Acclimatization ({ad["days"]} days) is included. See details →</a></li>'
             views.append((v, tv))
         mains = "\n".join(
             f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n'
@@ -630,6 +693,8 @@ def build_trip(t):
         main_html = (picker_html(t) + '\n\n    <hr class="route-divider">\n\n    <div id="itinerary"></div>\n' + mains
                      + '\n    <noscript><style>.variant[hidden]{display:block}</style></noscript>')
         dates_html = '    <div id="dates-prices"></div>\n' + datess
+        if t.get("addon"):
+            dates_html += "\n\n" + addon_section(t, default)
     else:
         main_html = '    <hr class="route-divider">\n\n' + trip_blocks(t, root, photos)
         dates_html = dates_block(t, root)
@@ -640,7 +705,7 @@ def build_trip(t):
         <h1>{e(t["name"])}</h1>
         <p class="subtitle">{e(t["subtitle"])}</p>
         <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
-        {'<p class="hero-note"><a href="#choose-trek">Optional acclimatization add-on available: spend 3 days in Huaraz before your trek →</a></p>' if variants and t.get("addon") else ""}
+        {'<p class="hero-note"><a href="#acclimatization">' + vspans(t, {True: "Optional acclimatization add-on: spend 3 days in Huaraz before your trek →", False: "Acclimatization days in Huaraz are included in this trek →"}) + '</a></p>' if variants and t.get("addon") else ""}
         <div class="hero-actions">
           <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{"Choose Your Trek" if variants else "Dates &amp; Prices"}</a>
           <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>

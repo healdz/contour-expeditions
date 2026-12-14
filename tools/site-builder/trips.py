@@ -52,7 +52,7 @@ TRIPS = [
         ],
         "excluded": [
           "International flights to Lima and transport to Huaraz",
-          "Hotel nights in Huaraz (see the optional add-on)",
+          "Other hotel nights and meals in Huaraz",
           "Travel insurance with evacuation cover (required)",
           "Sleeping bag and personal gear (rentals available)",
           "Tips for guides and arrieros",
@@ -94,7 +94,7 @@ TRIPS = [
         ],
         "excluded": [
           "International flights to Lima and transport to Huaraz",
-          "Hotel nights in Huaraz (see the optional add-on)",
+          "Other hotel nights and meals in Huaraz",
           "Travel insurance with evacuation cover (required)",
           "Sleeping bag and personal gear (rentals available)",
           "Tips for guides and arrieros",
@@ -155,6 +155,15 @@ TRIPS = [
       "name": "Huaraz Arrival & Acclimatization",
       "days": 3, "price": "+$650",
       "text": "Arrive in Huaraz three days before your trek starts. The package covers a welcome dinner and gear check, two acclimatization hikes (Laguna Wilcacocha and Laguna 69), and three hotel nights, so you start the trek rested and adapted to the altitude.",
+      "text_included": "Your 14-day trek begins with three days in Huaraz: a welcome dinner and gear check, two acclimatization hikes, and three hotel nights. It is already part of your itinerary and price, so there is nothing to add.",
+      "why": "Huaraz sits at 3,050 m, and the treks start above 4,000 m. Spending a few days getting used to the altitude first makes the high passes far more enjoyable, and gives your body a safer, gentler start. It is the single best way to improve your odds of finishing the trek feeling strong.",
+      "plan": [
+        ("Arrive in Huaraz", "3,050 m", "Travel from Lima to Huaraz, the mountain capital of the Cordillera Blanca. Welcome dinner and gear check with your guide."),
+        ("Acclimatization hike: Laguna Wilcacocha", "3,700 m", "An easy half-day hike with sweeping views across to Huascarán and the Cordillera Blanca."),
+        ("Acclimatization hike: Laguna 69", "4,600 m", "A classic day hike in Huascarán National Park to a startlingly blue lake beneath Chacraraju's glaciers."),
+      ],
+      "included": ["3 hotel nights in Huaraz", "Welcome dinner and gear check", "Two guided acclimatization hikes", "Breakfasts in Huaraz", "Transfers to the hike trailheads"],
+      "timing": "Your trek start date is the first trek day. The add-on adds three days before it, so for a trek starting on June 5 you would arrive in Huaraz on June 2.",
     },
     "why": [
       ("Choose Your Length", "Five days for the highlights, eight for the heart of the range, or fourteen for the whole loop. Same mountains, same crew."),
