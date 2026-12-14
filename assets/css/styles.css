@@ -672,3 +672,15 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .altitude-note strong, .addon-note strong { color: var(--ink); }
 .dates-foot { flex-wrap: wrap; gap: 0.4rem 1.5rem; }
 .addon-field[hidden] { display: none; }
+
+/* ---------- Per-person prices and the acclimatization add-on ---------- */
+.price-box .pp { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.78rem; opacity: 0.85; margin: -0.15rem 0 0.4rem; }
+.trip-card .price strong small { font-family: var(--font-body); font-weight: 400; font-size: 0.72em; color: var(--slate-light); }
+.hero-note { margin: 0.9rem 0 0; font-size: 0.95rem; }
+.hero-note a { color: #fff; background: rgba(200, 85, 61, 0.92); padding: 0.35rem 0.8rem; border-radius: var(--radius); text-decoration: none; display: inline-block; }
+.hero-note a:hover { background: var(--accent-dark); }
+.trek-addon { font-size: 0.82rem; color: var(--accent-dark); font-weight: 500; }
+.addon-callout { margin-top: 1.25rem; background: #fff; border: 1.5px solid var(--accent); border-left-width: 6px; border-radius: var(--radius); padding: 1.1rem 1.4rem 1.2rem; }
+.addon-callout h3 { margin: 0.2rem 0 0.3rem; }
+.addon-callout p { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--slate); max-width: 70ch; }
+.itin-addon { margin: 0 0 1.25rem; padding: 0.75rem 1rem; background: #fbeae6; border-radius: var(--radius); font-size: 0.92rem; }

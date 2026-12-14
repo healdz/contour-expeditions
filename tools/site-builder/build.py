@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 21
+VER = 22
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -247,8 +247,8 @@ def trip_card(t, root):
               <span class="coords">{t["coords"]} · {t["max_elev"]}</span>
               <h3>{e(t["name"])}</h3>
               <p>{e(t["card"])}</p>
-              <div class="facts"><span>{t["duration"]}</span><span>Difficulty {t["difficulty"]}/5</span></div>
-              <div class="price"><strong>From {t["price"]}</strong><span>View trip →</span></div>
+              <div class="facts"><span>{t["duration"]}</span><span>Difficulty {t["difficulty"]}/5</span>{"<span>Acclimatization add-on</span>" if t.get("addon") else ""}</div>
+              <div class="price"><strong>From {t["price"]} <small>per person</small></strong><span>View trip →</span></div>
             </div>
           </a>'''
 
@@ -387,6 +387,13 @@ def variant_view(t, v):
     return tv
 
 
+def pp(price):
+    """Make sure a price string says it is per person."""
+    if price.endswith(" pp"):
+        return price[:-3] + " per person"
+    return price if "per person" in price or not price.startswith("$") else price + " per person"
+
+
 def departure_rows(v):
     """(label, price, status, iso start) for each sample departure of a trek version."""
     out = []
@@ -394,7 +401,7 @@ def departure_rows(v):
         a = _dt.date.fromisoformat(iso)
         b = a + _dt.timedelta(days=v["nights"])
         label = f'{a:%b} {a.day} – {b:%b} {b.day}, {b.year}'
-        out.append((label, v["price"] + " USD", "waitlist" if spots == 0 else "limited" if spots <= 3 else "available", iso))
+        out.append((label, v["price"] + " USD per person", "waitlist" if spots == 0 else "limited" if spots <= 3 else "available", iso))
     return out
 
 
@@ -411,6 +418,11 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     route_json = e(json.dumps(t["route"], ensure_ascii=False))
     loop = f' data-loop="{e(json.dumps(t["loop"]))}"' if t.get("loop") else ""
     itin_id = ' id="itinerary"' if main_anchor else ""
+    itin_note = ""
+    if t.get("addon") and t.get("addon_info"):
+        ad = t["addon_info"]
+        itin_note = (f'<p class="itin-addon"><strong>Optional add-on:</strong> start with {ad["days"]} acclimatization days in Huaraz before Day 1 '
+                     f'({ad["price"]} per person). <a class="text-link" href="{root}reserve.html?trip={t["value"]}&amp;addon=1#booking-form">Add it when you reserve →</a></p>\n        ')
     extra = ""
     if t.get("altitude_note"):
         extra += f'\n            <p class="altitude-note"><strong>Altitude:</strong> {e(t["altitude_note"])}</p>'
@@ -439,7 +451,8 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
             <!-- TODO: confirm pricing -->
             <div class="from">From <span class="todo">Sample</span></div>
             <div class="amount">{t["price"]} <small style="font-size:.4em">USD</small></div>
-            <div class="terms">{t["deposit"]} deposit • Flexible payments{" • per person" if not guided else ""}</div>
+            <div class="pp">per person</div>
+            <div class="terms">{t["deposit"]} deposit • Flexible payments</div>
             <a class="btn" href="#dates-prices">Dates &amp; Prices</a>
             <a class="btn btn-light" href="{contact}">Ask a Question</a>
           </aside>
@@ -460,7 +473,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       <div class="container">
         <span class="label">Day by Day</span>
         <h2 id="itin-h{sfx}">{head if head else "Trip "}<em>Itinerary</em></h2>
-        <div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
+        {itin_note}<div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
         <div class="accordion itinerary">
 {itin}
         </div>{side_photo(t, root, "itinerary") if "itinerary" in photos else ""}
@@ -503,7 +516,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
         rows = "".join(f'''
               <tr>
                 <td>{e(d)}</td>
-                <td>{e(p)}</td>
+                <td>{e(pp(p))}</td>
                 <td><span class="status status-{s}">{status_label[s]}</span></td>
                 <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="#" data-todo="booking-link" data-trip="{t["slug"]}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
               </tr>''' for d, p, s in t["dates"])
@@ -526,7 +539,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
           </table>
         </div>
         <div class="dates-foot">
-          <span>From <strong>{price} USD</strong> · {deposit} deposit • Flexible payments</span>{addon}
+          <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
         </div>
         </div>{calendar}
@@ -547,7 +560,8 @@ def picker_html(t):
             <span class="trek-name">{e(v["name"])}</span>
             <span class="trek-blurb">{e(v["blurb"])}</span>
             <span class="trek-tags">{tags}</span>
-            <span class="trek-price">From {v["price"]} <small>USD</small> <span class="todo">Sample</span></span>
+            <span class="trek-addon">{"Optional acclimatization add-on: " + t["addon"]["price"] + " per person" if v.get("addon") else "Acclimatization days included"}</span>
+            <span class="trek-price">From {v["price"]} <small>USD per person</small> <span class="todo">Sample</span></span>
           </button>'''
     return f'''    <section class="section" id="choose-trek" aria-labelledby="pick-h">
       <div class="container">
@@ -555,6 +569,12 @@ def picker_html(t):
         <h2 id="pick-h">{e(pk["title"]).replace("Trek", "<em>Trek</em>")}</h2>
         <p class="lead">{e(pk["intro"])}</p>
         <div class="trek-picker" role="radiogroup" aria-labelledby="pick-h" data-default="{pk["default"]}">{opts}
+        </div>
+        <div class="addon-callout">
+          <span class="label">Optional Add-On</span>
+          <h3>{e(t["addon"]["name"])}</h3>
+          <p>{e(t["addon"]["text"])} Available with the 5- and 8-day treks for {t["addon"]["price"]} per person ({t["addon"]["days"]} extra days). The 14-day trek already includes acclimatization.</p>
+          <a class="text-link" href="{"../"}reserve.html?trip={t["variants"][0]["value"]}&amp;addon=1#booking-form">Add it when you reserve →</a>
         </div>
         <p class="trek-hint">The page below updates to the trek you pick: route, itinerary, what's included, and dates.</p>
       </div>
@@ -620,6 +640,7 @@ def build_trip(t):
         <h1>{e(t["name"])}</h1>
         <p class="subtitle">{e(t["subtitle"])}</p>
         <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
+        {'<p class="hero-note"><a href="#choose-trek">Optional acclimatization add-on available: spend 3 days in Huaraz before your trek →</a></p>' if variants and t.get("addon") else ""}
         <div class="hero-actions">
           <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{"Choose Your Trek" if variants else "Dates &amp; Prices"}</a>
           <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>
