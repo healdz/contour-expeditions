@@ -670,9 +670,13 @@ def build_listing(kind):
                   ("24/7 Support", "A real person on the end of the line if plans change or something goes wrong.")]
         other = ("guided-trips.html", "Want a guide by your side? See our guided trips →")
     cards = "".join(trip_card(t, "") for t in trips)
+    if kind == "guided":
+        hero_img = '<img style="object-position: 50% 40%" src="assets/img/photos/guided-trips-hero.jpg" alt="Two turquoise lakes below the glaciated peaks of the Cordillera Huayhuash in Peru" fetchpriority="high">'
+    else:
+        hero_img = '<img style="object-position: 50% 78%" src="assets/img/photos/unguided-trips-hero.jpg" alt="A rocky alpine valley below Swiss peaks in morning haze" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)
     body = f'''    <section class="hero hero-small">
-      <img src="assets/img/placeholders/{kind}.svg" alt="">
+      {hero_img}
       <div class="container">
         <span class="label">{"Expeditions" if kind == "guided" else "Self-Guided"}</span>
         <h1>{h1}</h1>
@@ -711,7 +715,7 @@ def form_open(fid, subject, done_title, done_text):
 
 def build_customize():
     body = f'''    <section class="hero hero-small">
-      <img src="assets/img/placeholders/customize.svg" alt="">
+      <img style="object-position: 50% 40%" src="assets/img/photos/customize-hero.jpg" alt="Hikers following a trail through a high Andean valley toward a glaciated peak" fetchpriority="high">
       <div class="container">
         <span class="label">Custom Expeditions</span>
         <h1>Customize Your <em>Adventure</em></h1>
@@ -728,7 +732,7 @@ def build_customize():
           <p class="lead">Dreaming of a ski traverse in Georgia's Caucasus, a first 6,000-metre peak in Bolivia, or a packrafting route through Patagonia? We help independent adventurers, clubs, and private groups plan expeditions anywhere in the world.</p>
           <p>We'll work with you on route planning, timing, permits, and logistics, then connect you with vetted international guiding organizations and local outfitters where you want them. You can have us plan every detail, or just the parts you'd rather not untangle yourself.</p>
         </div>
-        <img src="assets/img/placeholders/about.svg" alt="Map spread out with route planning notes">
+        <img style="object-position: 70% 50%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" loading="lazy">
       </div>
     </section>
 
@@ -798,7 +802,7 @@ def build_about():
             ("team-3", "Team Member", "Trip Designer", "Placeholder bio: regions of expertise and the routes they've scouted.")]
     cards = "".join(f'<div class="team-card"><img src="assets/img/placeholders/{img}.svg" alt="Portrait of {n}" loading="lazy"><h3>{n}</h3><div class="role">{r}</div><p>{b}</p></div>' for img, n, r, b in team)
     body = f'''    <section class="hero hero-small">
-      <img src="assets/img/placeholders/about.svg" alt="">
+      <img style="object-position: 50% 55%" src="assets/img/photos/about-hero.jpg" alt="A cow grazing in an alpine meadow beneath steep Swiss glacier cliffs" fetchpriority="high">
       <div class="container">
         <span class="label">About</span>
         <h1>Read the <em>Terrain</em></h1>
@@ -814,7 +818,7 @@ def build_about():
           <p class="lead">Contour lines show you the shape of the land before you ever set foot on it. That's how we approach every trip: understand the terrain, plan with care, then go and experience it fully.</p>
           <p>Contour Expeditions was founded by guides and lifelong adventurers who spent years planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans. Today we lead small guided expeditions, design self-guided adventures with full support, and help travellers build their own expeditions with trusted partners around the world.</p>
         </div>
-        <img src="assets/img/placeholders/home-hero.svg" alt="Team on a mountain ridge" loading="lazy">
+        <img style="object-position: 60% 60%" src="assets/img/photos/about-story.jpg" alt="Three hikers pause on a rocky ledge above a winding river canyon" loading="lazy">
       </div>
     </section>
 
