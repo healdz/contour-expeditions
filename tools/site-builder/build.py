@@ -577,14 +577,14 @@ def build_trip(t):
         faqs = [ex[0],
                 ("How fit do I need to be?", " ".join(f'{v["label"]}: {v["fitness"]}' for v in variants)),
                 faqs[1],
-                ("What's included in the trip?", "See the full list under What's Included above, which changes with the version you pick. In short: certified local guides, arrieros and burros to carry the load, all meals on trek, private transfers, and camping fees. Flights and travel insurance are not included."),
+                ("What's included in the trip?", "See the full list under What's Included above, which changes with the version you pick. In short: an experienced local partner guide and cook, arrieros and burros to carry the load, all meals on trek, private transfers, and camping fees. Flights and travel insurance are not included."),
                 ] + ex[1:]
     else:
         faqs.append(("What's included in the trip?", "See the full list under What's Included above. In short: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + ". Flights and travel insurance are not included."))
     if not guided:
         faqs.append(("What support do I get on the trip?", "You'll have a pre-trip video briefing, GPX tracks and route notes, and a 24/7 support line that connects to our team. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes."))
     faqs += [
-        ("What happens after I book?", "You'll receive a welcome pack with packing list, travel logistics, and recommended training within 48 hours, followed by a planning call with your trip lead about 8 weeks before departure."),
+        ("What happens after I book?", "You'll receive a welcome pack with packing list, travel logistics, and recommended training within 48 hours, followed by a planning call with our team about 8 weeks before departure."),
         ("What's your cancellation policy?", "Deposits are refundable up to 90 days before departure. Within 90 days, payments can be transferred to a future trip. Full terms are provided when you book."),
     ]
     faq_html = "\n".join(f'''          <details>
@@ -707,14 +707,14 @@ def build_home():
         <div class="section-head center">
           <span class="label">Choose Your Route</span>
           <h2 id="ways-h">Three Ways to <em>Explore</em></h2>
-          <p class="lead">Travel with our guides, go it alone with our planning behind you, or design an expedition from a blank map.</p>
+          <p class="lead">Travel with experienced local guides, go it alone with our planning behind you, or design an expedition from a blank map.</p>
         </div>
         <div class="grid grid-3">
           <a class="path-card" href="guided-trips.html">
             <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
             <span class="num">01 · GUIDED</span>
             <h3>Guided Expeditions</h3>
-            <p>Small groups led by certified mountain guides. Permits, logistics, and safety handled.</p>
+            <p>Small groups led by experienced local partner guides. Permits, logistics, and safety handled.</p>
             <span class="text-link">View guided trips →</span>
           </a>
           <a class="path-card" href="unguided-trips.html">
@@ -757,7 +757,7 @@ def build_home():
         </div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>Routes We Know</h3><p>Every trip is scouted and refined on the ground, with local partners who live in the mountains we visit.</p></div>
-          <div class="item"><h3>Safety Built In</h3><p>Certified guides, acclimatization schedules, satellite communication, and a 24/7 support line on every trip.</p></div>
+          <div class="item"><h3>Safety Built In</h3><p>Experienced local guides, acclimatization schedules, satellite communication, and a 24/7 support line on every trip.</p></div>
           <div class="item"><h3>Small Footprint</h3><p>Small groups, locally owned lodging, and fair wages for the arrieros, guides, and hosts who make it possible.</p></div>
         </div>
       </div>
@@ -803,8 +803,8 @@ def build_home():
 def build_listing(kind):
     trips = GUIDED if kind == "guided" else UNGUIDED
     if kind == "guided":
-        title, h1, intro = "Guided Trips", "Guided <em>Trips</em>", "Join a small group led by certified mountain guides and local experts. We handle permits, lodging, meals, transport, and safety, so you can focus on the mountains."
-        points = [("Certified Guides", "IFMGA / UIAGM and nationally certified mountain guides lead every technical day."),
+        title, h1, intro = "Guided Trips", "Guided <em>Trips</em>", "Join a small group led by experienced local guides from our partner organizations. We handle permits, lodging, meals, transport, and safety, so you can focus on the mountains."
+        points = [("Local Partner Guides", "Every trek and climb is led by experienced guides from the local partner organizations we work with."),
                   ("Small Groups", "Never more than 10 guests, and tighter ratios on summit days."),
                   ("All-Inclusive Logistics", "From the airport to the high camp, everything is arranged for you.")]
         other = ("unguided-trips.html", "Prefer to go independently? See our unguided trips →")
@@ -961,7 +961,7 @@ def build_about():
           <span class="label">Our Story</span> <span class="todo">Placeholder</span>
           <h2>Why <em>Contour</em></h2>
           <p class="lead">Contour lines show you the shape of the land before you ever set foot on it. That's how we approach every trip: understand the terrain, plan with care, then go and experience it fully.</p>
-          <p>Contour Expeditions was founded by guides and lifelong adventurers who spent years planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans. Today we lead small guided expeditions, design self-guided adventures with full support, and help travellers build their own expeditions with trusted partners around the world.</p>
+          <p>Contour Expeditions was founded by lifelong adventurers who spent years planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans. Today we organize small guided expeditions with experienced local partner guides, design self-guided adventures with full support, and help travellers build their own expeditions with trusted partners around the world.</p>
         </div>
         <img style="object-position: 60% 60%" src="assets/img/photos/about-story.jpg" alt="Three hikers pause on a rocky ledge above a winding river canyon" loading="lazy">
       </div>
@@ -971,7 +971,7 @@ def build_about():
       <div class="container">
         <div class="section-head"><span class="label">Values</span><h2>What We <em>Stand For</em></h2></div>
         <div class="grid grid-3 numbered">
-          <div class="item"><h3>Safety First</h3><p>Certified guides, conservative decisions, proper acclimatization, and emergency plans on every trip.</p></div>
+          <div class="item"><h3>Safety First</h3><p>Experienced local guides, conservative decisions, proper acclimatization, and emergency plans on every trip.</p></div>
           <div class="item"><h3>Local Partners</h3><p>We work with local guides, arrieros, hut keepers, and hosts, and pay fairly.</p></div>
           <div class="item"><h3>Low Impact</h3><p>Small groups, Leave No Trace practices, and locally owned lodging wherever possible.</p></div>
         </div>

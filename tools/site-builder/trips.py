@@ -42,7 +42,7 @@ TRIPS = [
           ("Drive back to Huaraz", "Long drive", "After a relaxed breakfast, drive back to Huaraz on mountain roads with scenery all the way. You arrive in the evening, and onward transfers to Lima can be arranged the next day."),
         ],
         "included": [
-          "Certified local mountain guide, camp cook and Contour trip leader",
+          "Experienced local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals from the first day's lunch to the last day's breakfast",
           "3 nights camping and 1 night in Huayllapa",
@@ -84,7 +84,7 @@ TRIPS = [
           ("Drive back to Huaraz", "Long drive", "After breakfast, drive back to Huaraz on mountain roads. You arrive in the evening, and onward transfers to Lima can be arranged the next day."),
         ],
         "included": [
-          "Certified local mountain guide, camp cook and Contour trip leader",
+          "Experienced local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals from the first day's lunch to the last day's breakfast",
           "6 nights camping and 1 night in Huayllapa",
@@ -115,7 +115,7 @@ TRIPS = [
         "addon": False,
         "route": ["Pocpa", "Cacanán Pass", "Mitucocha", "Carhuacocha", "Siula Pass", "Huayhuash Camp", "Trapecio Pass", "Cuyoc Camp", "Santa Rosa Pass", "Huayllapa", "Tapush Pass", "Yaucha Pass", "Jahuacocha", "Llamac"],
         "itinerary": [
-          ("Arrive in Huaraz", "3,050 m", "Travel from Lima to Huaraz, the mountain capital of the Cordillera Blanca. Welcome dinner and gear check with your guides."),
+          ("Arrive in Huaraz", "3,050 m", "Travel from Lima to Huaraz, the mountain capital of the Cordillera Blanca. Welcome dinner and gear check with your guide."),
           ("Acclimatization: Laguna Wilcacocha", "3,700 m", "An easy half-day hike with sweeping views across to Huascarán and the Cordillera Blanca."),
           ("Acclimatization: Laguna 69", "4,600 m", "A classic day hike in Huascarán National Park to a startlingly blue lake beneath Chacraraju's glaciers."),
           ("Drive to the trailhead", "Drive day · camp near Pocpa", "Leave Huaraz early for the scenic drive to Chiquián and on along a rough mountain road to the trailhead. Meet the arrieros, load the burros and settle into camp with the first views of the range's snowy summits."),
@@ -131,7 +131,7 @@ TRIPS = [
           ("Depart", "", "Transfer back toward Lima for onward flights."),
         ],
         "included": [
-          "Certified local mountain guide, camp cook and Contour trip leader",
+          "Experienced local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals on trek • breakfasts in Huaraz",
           "4 hotel nights in Huaraz • 9 nights full-service camping",
@@ -229,7 +229,7 @@ TRIPS = [
       ("Return to Quito and depart", "", "Drive back to Quito for onward flights."),
     ],
     "included": [
-      "IFMGA / ASEGUIM-certified mountain guides (2:1 ratio on summit days)",
+      "Experienced local partner mountain guides (2:1 ratio on summit days)",
       "Group technical gear: ropes, protection, and radios",
       "Glacier skills training day",
       "All lodging: Quito hotel, haciendas, and mountain refuges",
@@ -246,7 +246,7 @@ TRIPS = [
     ],
     "why": [
       ("A Real Progression", "Each objective builds on the last, so you arrive at Chimborazo acclimatized, skilled, and confident."),
-      ("2:1 Guide Ratio", "On every summit day you climb on a small rope team with a certified mountain guide."),
+      ("2:1 Guide Ratio", "On every summit day you climb on a small rope team with an experienced mountain guide."),
       ("Haciendas, Not Hostels", "Recover between climbs in centuries-old haciendas with hot showers and home cooking."),
     ],
     "dates": [("2027: Dec 4 – Dec 17", "$4,800 USD", "available"), ("2028: Jan 8 – Jan 21", "$4,800 USD", "available"), ("2028: Late November", "TBD", "waitlist")],
@@ -277,7 +277,7 @@ TRIPS = [
       ("Depart", "", "Private transfer to Venice."),
     ],
     "included": [
-      "Certified mountain guide for via ferrata and climbing days",
+      "Local partner mountain guide for via ferrata and climbing days",
       "Cycling guide and road or e-bike rental",
       "Via ferrata kit, harness, and helmet",
       "6 hotel nights • 1 rifugio night",
@@ -295,7 +295,7 @@ TRIPS = [
     "why": [
       ("Something New Every Day", "Hiking, ferrata, cycling, and climbing — a full tour of everything the Dolomites do best."),
       ("A Night Above the Clouds", "Sleep at Rifugio Lagazuoi, one of the highest huts in the range, for unforgettable sunset and sunrise."),
-      ("Guided Where It Counts", "Certified mountain guides on the technical days, so first-timers can try ferrata and rock safely."),
+      ("Guided Where It Counts", "Experienced local guides on the technical days, so first-timers can try ferrata and rock safely."),
     ],
     "dates": [("2027: Jul 3 – Jul 10", "$3,900 USD", "available"), ("2027: Sep 4 – Sep 11", "$3,900 USD", "available"), ("2028: Early July", "TBD", "waitlist")],
     "route": [[46.619,12.302,"Tre Cime"],[46.540,12.136,"Cortina"],[46.528,12.009,"Lagazuoi"],[46.488,11.812,"Passo Pordoi"],[46.508,11.758,"Passo Sella"],[46.552,11.807,"Passo Gardena"],[46.601,11.725,"Seceda"],[46.575,11.672,"Ortisei"]],

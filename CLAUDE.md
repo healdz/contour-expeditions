@@ -159,6 +159,9 @@ Optional trip fields:
 - **Google:** submit the sitemap and request indexing in Search Console, and set up a Google Business Profile.
 - **Trip sheets** for the other trips.
 
+## Guides and trip leaders
+- **Contour has no guides or trip leaders of its own.** All guiding is done by partner organizations. Never write "Contour trip leader", "our guides" or "founded by guides"; say "experienced local partner guides". Don't claim specific certifications (IFMGA etc.) unless the owner confirms them.
+
 ## Working preferences
 - Make changes, test locally with screenshots, then commit and push. The owner expects changes to be published unless they say otherwise; they once said "I don't want to publish yet" about logo experiments, and that applies only when said.
 - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
