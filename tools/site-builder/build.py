@@ -758,9 +758,8 @@ def build_customize():
 
     <section class="section" id="custom-form" aria-labelledby="form-h">
       <div class="container narrow">
-        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your <em>Expedition</em></h2>
-          <p>We reply to every enquiry within two business days.</p></div>
-        {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thanks for sharing your idea. We've received your custom expedition enquiry and will be in touch shortly, within two business days, to set up a planning call.")}
+        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your <em>Expedition</em></h2></div>
+        {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thanks for sharing your idea. We've received your custom expedition enquiry and will be in touch shortly to set up a planning call.")}
           <div class="form-row">
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
             <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
@@ -849,34 +848,33 @@ def build_contact(kind="contact"):
     if booking:
         intro = ("Reservations", "Book Your <em>Adventure</em>",
                  "Tell us which trip you'd like to book, how many people are coming, and your preferred dates. "
-                 "We'll confirm availability and send your booking and payment details within two business days.")
+                 "We'll confirm availability and send your booking and payment details.")
         trip_field = f'''<div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
               <select id="f-group" name="group size">{groups}<option value="9+">9 or more</option></select></div>
             {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}'''
         form_id, subject, submit = "booking-form", "Reservation request", "Request Reservation →"
-        done = ("Reservation request received", "We've received your reservation request and will confirm the details shortly, within two business days.")
+        done = ("Reservation request received", "We've received your reservation request and will confirm the details shortly.")
         side = f'''<h2>How Booking <em>Works</em></h2>
           <ol class="steps steps-compact">
             <li><span class="pin">1</span><div><h3>Send Your Request</h3><p>Choose your trip, group size, and dates.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Confirm</h3><p>We check availability and reply within two business days.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Confirm</h3><p>We check availability and get back to you.</p></div></li>
             <li><span class="pin">3</span><div><h3>Secure Your Spot</h3><p>Pay the deposit to lock in your dates.</p></div></li>
           </ol>
           <p>Have a question first? <a class="text-link" href="contact.html">Get in touch →</a></p>'''
     else:
         intro = ("Contact", "Get in <em>Touch</em>",
-                 "Questions about a trip, a custom expedition, or anything else? Send us a message and we'll get back to you within two business days.")
+                 "Questions about a trip, a custom expedition, or anything else? Send us a message and we'll get back to you.")
         trip_field = f'''<div class="field"><label for="trip-interest">Trip of interest</label>
               <select id="trip-interest" name="trip"><option value="">General enquiry</option>{opts}<option value="custom">Custom expedition</option></select></div>'''
         form_id, subject, submit = "contact-form", "Website enquiry", "Send Message →"
-        done = ("Message received", "Thanks for reaching out. We've received your message and will get back to you shortly, within two business days.")
+        done = ("Message received", "Thanks for reaching out. We've received your message and will get back to you shortly.")
         side = f'''<h2>Reach <em>Us</em></h2>
           <ul class="contact-list">
             <li><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
             <li><strong>Phone / WhatsApp</strong><span><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="https://wa.me/{PHONE_TEL[1:]}">WhatsApp</a></span></li>
             <li><strong>Based in</strong><span>City, State <span class="todo">Placeholder</span></span></li>
-            <li><strong>Response time</strong><span>Within two business days</span></li>
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''

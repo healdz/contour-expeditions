@@ -139,6 +139,7 @@ Optional trip fields:
 ## Contact details (set 2026-11-25)
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
+- **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours of booking" FAQ is a separate promise and was left in.)
 - **Phone / WhatsApp:** `+1 (970) 456-9659` (`PHONE` in `build.py`) appears in the footer, the contact page (tel and wa.me links), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. It is the owner's personal number; they plan to switch it to a Google Voice number later.
 
 ## Waiting on the owner (open to-dos)
