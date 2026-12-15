@@ -389,7 +389,7 @@ def variant_view(t, v):
     for lat, lng, label in t["route"]:
         by_label.setdefault(label, [lat, lng, label])
     tv["route"] = [by_label[l] for l in v["route"]]
-    tv["loop"] = [[lat, lng] for lat, lng, _ in t["route"]]
+    tv["loop"] = None if v.get("no_loop") else [[lat, lng] for lat, lng, _ in t["route"]]
     tv["dates"] = []
     tv["head"] = v.get("head") or (v["label"].replace(" Days", "-Day") + " Trek ")
     return tv

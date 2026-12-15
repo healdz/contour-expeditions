@@ -280,7 +280,7 @@ TRIPS = [
         "price": "$950", "deposit": "$250", "nights": 1, "short": "the Chimborazo climb",
         "addon": True,
         "altitude_note": "The climb starts at 4,800 m and high camp is at approx. 5,300 m. We strongly recommend spending a few days in Ecuador first, or adding our acclimatization days.",
-        "route": ["Quito", "Carrel Refuge", "High Camp", "Chimborazo Summit"],
+        "route": ["Carrel Refuge", "High Camp", "Chimborazo Summit"], "no_loop": True,
         "itinerary": [
           ("Drive to Chimborazo and hike to high camp", "Hike approx. 2–3 hours · high camp approx. 5,300 m", "Your guides pick you up in the morning for the drive south along the Avenue of the Volcanoes to Chimborazo National Park. After registering at the park gate, drive up to the Carrel refuge area (approx. 4,800 m), then hike for two to three hours across the moraine to high camp at approx. 5,300 m. Pitch camp, eat an early dinner and rest."),
           ("Summit night and return to Quito", "Start approx. 11 pm · summit window approx. 6–7:30 am · 6,263 m", "Wake for a late-evening start. Climb roped in small teams of two with a guide for six to seven hours, crossing glaciers by headlamp to reach the summit around sunrise. Parties larger than two split into separate teams, each with its own guide. Descend to high camp, collect your gear and continue to the vehicles for the drive back to Quito, arriving in the evening."),
@@ -315,7 +315,7 @@ TRIPS = [
         "price": "$750", "deposit": "$200", "nights": 1, "short": "the Cotopaxi climb",
         "addon": True,
         "altitude_note": "The refuge sits at about 4,860 m. We strongly recommend spending a few days in Ecuador first, or adding our acclimatization days.",
-        "route": ["Quito", "José Rivas Refuge", "Cotopaxi Summit"],
+        "route": ["Parking Area", "José Rivas Refuge", "Cotopaxi Summit"], "no_loop": True,
         "itinerary": [
           ("Drive to Cotopaxi and hike to the refuge", "Hike approx. 1 hour · refuge approx. 4,860 m", "Your guides pick you up in Quito for the drive to Cotopaxi National Park. Drive to the parking area at approx. 4,600 m, then walk up to the José Rivas refuge. Check your gear, practise with crampons and ice axe, eat an early dinner and rest."),
           ("Summit night and return to Quito", "Start around midnight · summit approx. 5,897 m", "Start in the early hours, roped in small teams of two with a guide, and climb the glacier by headlamp for six to seven hours to reach the crater rim around sunrise. Parties larger than two split into separate teams, each with its own guide. Descend to the refuge for a hot drink, then continue to the vehicles and drive back to Quito. Access to the summit depends on current volcano and glacier conditions."),
@@ -394,7 +394,7 @@ TRIPS = [
     "fitness": "Fitness requirements vary by climb. All reach summits above 5,800 m on long overnight pushes. No technical skills are needed, but altitude and cold are the real challenge. See each version's details above.",
     "dates": [],
     "loop_note": "The faint line shows both volcanoes.",
-    "route": [[-0.180,-78.467,"Quito"],[-0.6365,-78.4358,"José Rivas Refuge"],[-0.683,-78.436,"Cotopaxi Summit"],[-1.4812,-78.8330,"Carrel Refuge"],[-1.4760,-78.8230,"High Camp"],[-1.4692,-78.8175,"Chimborazo Summit"]],
+    "route": [[-0.180,-78.467,"Quito"],[-0.6322,-78.4400,"Parking Area"],[-0.6365,-78.4358,"José Rivas Refuge"],[-0.683,-78.436,"Cotopaxi Summit"],[-1.4812,-78.8330,"Carrel Refuge"],[-1.4760,-78.8230,"High Camp"],[-1.4692,-78.8175,"Chimborazo Summit"]],
   },
   {
     "slug": "dolomites-multisport", "type": "guided",
