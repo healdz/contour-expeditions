@@ -74,18 +74,23 @@
   }
 
   /* Optional add-on (reserve form): shown only for the treks that offer it */
-  var addon = document.querySelector(".addon-field");
-  if (addon && tripField) {
-    var addonBox = addon.querySelector("input");
+  var addons = document.querySelectorAll(".addon-field");
+  if (addons.length && tripField) {
     var syncAddon = function () {
-      var show = addon.getAttribute("data-addon-for").split(" ").indexOf(tripField.value) !== -1;
-      addon.hidden = !show;
-      addonBox.disabled = !show;
-      if (!show) addonBox.checked = false;
+      addons.forEach(function (addon) {
+        var addonBox = addon.querySelector("input");
+        var show = addon.getAttribute("data-addon-for").split(" ").indexOf(tripField.value) !== -1;
+        addon.hidden = !show;
+        addonBox.disabled = !show;
+        if (!show) addonBox.checked = false;
+      });
     };
     tripField.addEventListener("change", syncAddon);
     syncAddon();
-    if (params.get("addon") === "1" && !addonBox.disabled) addonBox.checked = true;
+    if (params.get("addon") === "1") addons.forEach(function (addon) {
+      var box = addon.querySelector("input");
+      if (!box.disabled) box.checked = true;
+    });
   }
 
   /* ---------- Forms ----------
