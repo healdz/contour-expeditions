@@ -428,38 +428,6 @@
       });
   });
 
-  /* ---------- Upcoming departures table (trek versions): next dates from the same data file as the calendar ---------- */
-  document.querySelectorAll(".dates-table[data-src]").forEach(function (table) {
-    var tbody = table.querySelector("tbody");
-    var trip = table.getAttribute("data-trip");
-    var price = table.getAttribute("data-price");
-    var nights = parseInt(table.getAttribute("data-nights"), 10) || 1;
-    var max = parseInt(table.getAttribute("data-max"), 10) || 6;
-    var base = document.body.getAttribute("data-root") || "";
-    var todayD = new Date(); todayD.setHours(0, 0, 0, 0);
-    function plus(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
-    function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-    function short(d, year) { return d.toLocaleDateString("en-US", year ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", day: "numeric" }); }
-    fetch(table.getAttribute("data-src"), { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var rows = Object.keys(data.days).sort().filter(function (k) { return new Date(k + "T00:00:00") >= todayD; }).slice(0, max);
-        if (!rows.length) return;
-        tbody.innerHTML = rows.map(function (k) {
-          var spots = data.days[k][0], a = new Date(k + "T00:00:00"), b = plus(a, nights);
-          var st = spots === 0 ? "waitlist" : spots <= 3 ? "limited" : "available";
-          var label = { available: "Available", limited: "Limited", waitlist: "Waitlist" }[st];
-          var href = st === "waitlist"
-            ? base + "contact?trip=" + trip + "#contact-form"
-            : base + "reserve?trip=" + trip + "&start=" + k + "#booking-form";
-          return "<tr><td>" + short(a, false) + " – " + short(b, true) + "</td><td>" + price + " USD per person</td>" +
-            '<td><span class="status status-' + st + '">' + label + "</span></td>" +
-            '<td><a class="btn btn-small' + (st === "waitlist" ? " btn-outline" : "") + '" href="' + href + '">' + (st === "waitlist" ? "Waitlist" : "Reserve") + " →</a></td></tr>";
-        }).join("");
-      })
-      .catch(function () { /* keep the rows built into the page */ });
-  });
-
   /* ---------- Route maps ---------- */
   var maps = document.querySelectorAll(".route-map[data-route]");
   if (maps.length && window.L) {

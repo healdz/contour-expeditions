@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 26
+VER = 27
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -414,6 +414,35 @@ def departure_rows(v):
     return out
 
 
+def _usd(x):
+    return int(x.replace("$", "").replace(",", "").replace("+", ""))
+
+
+def booking_options(t, v, root):
+    """Booking options for a trek version, like the Via Alpina table: the season, the add-on, and next season."""
+    today = _dt.date.today().isoformat()
+    starts = sorted(_dt.date.fromisoformat(d) for d, _ in v["departures"] if d >= today)
+    out = []
+    if starts:
+        a, b = starts[0], starts[-1]
+        season = f"{a:%b} – {b:%b} {b.year}" if a.year == b.year else f"{a:%b} {a.year} – {b:%b} {b.year}"
+        noun = (t.get("picker") or {}).get("noun", "trek").lower()
+        out.append((f"{e(season)}: any scheduled departure",
+                    f'{v["price"]} USD per person', "available",
+                    f'{root}reserve.html?trip={v["value"]}#booking-form'))
+        ad = t.get("addon_info")
+        if ad and v.get("addon"):
+            total = _usd(v["price"]) + _usd(ad["price"])
+            out.append((f'{e(season)}: {noun} plus {e(ad["name"])} ({ad["days"]} extra days)',
+                        f"${total:,} USD per person", "available",
+                        f'{root}reserve.html?trip={v["value"]}&amp;addon=1#booking-form'))
+        nxt = b.year + 1
+    else:
+        nxt = _dt.date.today().year + 1
+    out.append((f"{nxt} season", "TBD", "waitlist", f'{root}contact.html?trip={v["value"]}#contact-form'))
+    return out
+
+
 def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     """Glance, route map, itinerary and included sections for a trip (or for one trek version)."""
     guided = t["type"] == "guided"
@@ -510,17 +539,16 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
     if variant:
         rows = "".join(f'''
               <tr>
-                <td>{e(d)}</td>
+                <td>{label}</td>
                 <td>{e(p)}</td>
                 <td><span class="status status-{s}">{status_label[s]}</span></td>
-                <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{root}{"contact.html?trip=" + variant["value"] + "#contact-form" if s == "waitlist" else "reserve.html?trip=" + variant["value"] + "&amp;start=" + iso + "#booking-form"}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
-              </tr>''' for d, p, s, iso in [r for r in departure_rows(variant) if r[3] >= _dt.date.today().isoformat()][:6])
+                <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{href}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
+              </tr>''' for label, p, s, href in booking_options(t, variant, root))
         contact = f'{root}contact.html?trip={variant["value"]}#contact-form'
-        table_attrs = f' data-src="/assets/data/{variant["value"]}.json" data-trip="{variant["value"]}" data-price="{variant["price"]}" data-nights="{variant["nights"]}" data-max="6"'
+        table_attrs = f' data-trip="{variant["value"]}"'
         calendar = hut_calendar(t, variant)
         ad = t["addon_info"]
-        addon = (f'<span>Optional add-on: {e(ad["name"])}, {ad["price"]} per person ({ad["days"]} days before the {noun(t)})</span>'
-                 if variant.get("addon") else "")
+        addon = ""
         price, deposit, sample = variant["price"], variant["deposit"], True
     else:
         rows = "".join(f'''
@@ -549,7 +577,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
             </tbody>
           </table>
         </div>
-        {"<p class=\"map-note\">Showing the next departures. The calendar shows every start date.</p>" if variant else ""}
+        {"<p class=\"map-note\">Pick a start date in the calendar to see how many places are left.</p>" if variant else ""}
         <div class="dates-foot">
           <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
