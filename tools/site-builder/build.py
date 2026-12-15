@@ -44,8 +44,9 @@ PROVIDER = {"@type": "TravelAgency", "@id": SITE_URL + "#organization", "name": 
             "logo": SITE_URL + "assets/img/favicon-512.png"}
 
 def img(t, root, size="full"):
-    if t.get("image"):
-        return f'{root}assets/img/photos/{t["image"] if size == "full" else t["thumb"]}'
+    name = t.get("image") if size == "full" else t.get("thumb")
+    if name:
+        return f'{root}assets/img/photos/{name}'
     return f'{root}assets/img/placeholders/{t["slug"]}.svg'
 e = html.escape
 
@@ -710,7 +711,7 @@ def build_trip(t):
         main_html = '    <hr class="route-divider">\n\n' + trip_blocks(t, root, photos)
         dates_html = dates_block(t, root)
     body = f'''    <section class="hero">
-      <img src="{img(t, root)}" alt="{e(t.get("alt", t["name"] + " landscape"))}">
+      <img{f' style="object-position: {t["hero_pos"]}"' if t.get("hero_pos") else ""} src="{img(t, root)}" alt="{e(t.get("alt", t["name"] + " landscape"))}">
       <div class="container">
         <span class="label">{kind}</span>
         <h1>{e(t["name"])}</h1>
