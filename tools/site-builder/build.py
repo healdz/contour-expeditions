@@ -263,6 +263,33 @@ def trip_card(t, root):
             </div>
           </a>'''
 
+def variant_card(t, key, root, heading, image=None):
+    """A home-page card for one version of a multi-version trip, linking to its #key."""
+    v = next(x for x in t["variants"] if x["key"] == key)
+    return f'''<a class="trip-card" href="{root}trips/{t["slug"]}.html#{key}">
+            <div class="media"><img src="{root + "assets/img/photos/" + image if image else img(t, root, "thumb")}" alt="{e(heading)}" loading="lazy">{badge(t)}</div>
+            <div class="body">
+              <span class="coords">{t["coords"]} · {v["max_elev"]}</span>
+              <h3>{e(heading)}</h3>
+              <p>{e(v["blurb"])}</p>
+              <div class="facts"><span>{v["duration"]}</span><span>Difficulty {v["difficulty"]}/5</span>{"<span>Acclimatization add-on</span>" if v.get("addon") else ""}</div>
+              <div class="price"><strong>{v["price"]} <small>per person</small></strong><span>View trip →</span></div>
+            </div>
+          </a>'''
+
+
+# Home page "Signature Routes" (owner, 2026-12-16): two Huayhuash versions, Chimborazo,
+# Via Alpina, Morocco and Dolomites Hut to Hut. (slug, version key or None, card heading, card photo)
+FEATURED = [
+    ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
+    ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
+    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", None),
+    ("swiss-via-alpina", None, None, None),
+    ("morocco-surf-safari", None, None, None),
+    ("dolomites-hut-to-hut", None, None, None),
+]
+
+
 def cta(title_html, text, btn_href, btn_label):
     return f'''    <section class="section cta-band">
       <div class="container">
@@ -823,7 +850,8 @@ def build_trip(t):
 
 def build_home():
     root = ""
-    featured = "".join(trip_card(t, root) for t in TRIPS)
+    by_slug = {t["slug"]: t for t in TRIPS}
+    featured = "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in FEATURED)
     body = f'''    <section class="hero">
       <img style="object-position: 50% 15%" src="assets/img/photos/home-hero.jpg?v=2" alt="Frosted scree slopes below a sheer, snow-capped Andean peak" fetchpriority="high">
       <div class="container">
@@ -878,7 +906,7 @@ def build_home():
           <span class="label">Upcoming Expeditions</span>
           <h2 id="feat-h">Signature <em>Routes</em></h2>
         </div>
-        <div class="grid grid-4">
+        <div class="grid grid-3">
           {featured}
         </div>
       </div>
