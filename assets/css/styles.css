@@ -700,3 +700,9 @@ a.addon-callout-link:hover { box-shadow: var(--shadow); transform: translateY(-2
 a.addon-callout-link h3, a.addon-callout-link p { color: var(--ink); }
 a.addon-callout-link .text-link { display: inline-block; }
 .cal-help { margin: 0.8rem 0 0; font-size: 0.82rem; color: var(--slate); line-height: 1.5; }
+
+/* About: founder block, footer base line */
+.founder { align-items: center; }
+.founder img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); max-width: 420px; width: 100%; }
+.footer-base { color: var(--slate); margin-top: 0.5rem; font-size: 0.9rem; }
+.contact-list .socials { margin-top: 0.5rem; }

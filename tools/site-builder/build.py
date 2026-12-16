@@ -19,7 +19,7 @@ PHONE_TEL = "+19704569659"
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 27
+VER = 28
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -41,7 +41,8 @@ def jsonld(data):
 
 
 PROVIDER = {"@type": "TravelAgency", "@id": SITE_URL + "#organization", "name": "Contour Expeditions", "url": SITE_URL,
-            "logo": SITE_URL + "assets/img/favicon-512.png"}
+            "logo": SITE_URL + "assets/img/favicon-512.png",
+            "address": {"@type": "PostalAddress", "addressLocality": "Carbondale", "addressRegion": "CO", "addressCountry": "US"}}
 
 def img(t, root, size="full"):
     name = t.get("image") if size == "full" else t.get("thumb")
@@ -137,6 +138,18 @@ def nav(root, active):
     </div>
   </header>'''
 
+BASE_CITY = "Carbondale, Colorado"
+
+
+def socials():
+    # Placeholder links until the accounts exist (data-todo="social-link").
+    return f'''<div class="socials">
+            <a href="#" data-todo="social-link" aria-label="Instagram">{ICON_IG}</a>
+            <a href="#" data-todo="social-link" aria-label="Facebook">{ICON_FB}</a>
+            <a href="#" data-todo="social-link" aria-label="Strava">{ICON_STRAVA}</a>
+          </div>'''
+
+
 def footer(root):
     tiles = "".join(f'<a href="{root}trips/{t["slug"]}.html"><img src="{img(t, root, "thumb")}" alt="" loading="lazy"><span>{e(t["name"])}</span></a>' for t in TRIPS)
     g = "".join(f'<li><a href="{root}trips/{t["slug"]}.html">{e(t["name"])}</a></li>' for t in GUIDED)
@@ -148,11 +161,8 @@ def footer(root):
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<span class="brand-name">Contour<small>Expeditions</small></span></a>
           <p class="footer-tagline">Guided expeditions, self-guided adventures, and custom trips for people who read maps for fun.</p>
-          <div class="socials">
-            <a href="#" data-todo="social-link" aria-label="Instagram">{ICON_IG}</a>
-            <a href="#" data-todo="social-link" aria-label="Facebook">{ICON_FB}</a>
-            <a href="#" data-todo="social-link" aria-label="Strava">{ICON_STRAVA}</a>
-          </div>
+          <p class="footer-base">Based in {BASE_CITY}</p>
+          {socials()}
         </div>
         <div>
           <h4>Guided</h4>
@@ -914,6 +924,7 @@ def build_home():
         "image": SITE_URL + DEFAULT_OG,
         "email": EMAIL,
         "telephone": PHONE_TEL,
+        "address": {"@type": "PostalAddress", "addressLocality": "Carbondale", "addressRegion": "CO", "addressCountry": "US"},
         "description": "Guided expeditions, self-guided adventures, and custom trips in Peru, Ecuador, the Alps, Morocco, and the Balkans.",
         "areaServed": ["Peru", "Ecuador", "Italy", "Switzerland", "Morocco", "Bosnia and Herzegovina", "Montenegro"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": t["name"], "url": abs_url(f"trips/{t['slug']}.html")}} for t in TRIPS],
@@ -1067,10 +1078,6 @@ def build_customize():
 
 
 def build_about():
-    team = [("team-1", "Your Name", "Founder", "Placeholder bio: background, favourite mountains, and why you started Contour Expeditions."),
-            ("team-2", "Team Member", "Expedition Lead", "Placeholder bio: certifications, expeditions led, and specialities."),
-            ("team-3", "Team Member", "Trip Designer", "Placeholder bio: regions of expertise and the routes they've scouted.")]
-    cards = "".join(f'<div class="team-card"><img src="assets/img/placeholders/{img}.svg" alt="Portrait of {n}" loading="lazy"><h3>{n}</h3><div class="role">{r}</div><p>{b}</p></div>' for img, n, r, b in team)
     body = f'''    <section class="hero hero-small">
       <img style="object-position: 50% 55%" src="assets/img/photos/about-hero.jpg" alt="A cow grazing in an alpine meadow beneath steep Swiss glacier cliffs" fetchpriority="high">
       <div class="container">
@@ -1083,10 +1090,11 @@ def build_about():
     <section class="section section-panel">
       <div class="container split">
         <div>
-          <span class="label">Our Story</span> <span class="todo">Placeholder</span>
+          <span class="label">Our Story</span>
           <h2>Why <em>Contour</em></h2>
           <p class="lead">Contour lines show you the shape of the land before you ever set foot on it. That's how we approach every trip: understand the terrain, plan with care, then go and experience it fully.</p>
-          <p>Contour Expeditions was founded by lifelong adventurers who spent years planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans. Today we organize small guided expeditions with experienced local partner guides, design self-guided adventures with full support, and help travellers build their own expeditions with trusted partners around the world.</p>
+          <p>Contour Expeditions is a small company based in {BASE_CITY}. It grew out of years of planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans.</p>
+          <p>Guided trips are led by experienced local partner guides who know their mountains best. Self-guided adventures are planned and supported by Contour, and custom trips are built around your own line on the map.</p>
         </div>
         <img style="object-position: 60% 60%" src="assets/img/photos/about-story.jpg" alt="Three hikers pause on a rocky ledge above a winding river canyon" loading="lazy">
       </div>
@@ -1105,13 +1113,21 @@ def build_about():
 
     <section class="section section-panel">
       <div class="container">
-        <div class="section-head"><span class="label">The Team</span> <span class="todo">Placeholder</span><h2>Who You'll <em>Travel With</em></h2></div>
-        <div class="grid grid-3">{cards}</div>
+        <div class="split founder">
+          <img src="assets/img/placeholders/team-1.svg" alt="Portrait of Zane, founder of Contour Expeditions" loading="lazy">
+          <div>
+            <span class="label">The Founder</span> <span class="todo">Placeholder</span>
+            <h2>Meet <em>Zane</em></h2>
+            <p class="lead">Placeholder bio: background, favourite mountains, and why you started Contour Expeditions.</p>
+            <p>Zane plans every route, answers every enquiry, and works directly with the local partner guides on each guided trip.</p>
+            {socials()}
+          </div>
+        </div>
       </div>
     </section>
 
 {cta("Let's Plan Something <em>Big</em>", "Join a guided expedition, head out on your own, or build something new.", "contact.html", "Get in Touch")}'''
-    page("about.html", "About", "About Contour Expeditions: guides and planners for adventure travel in the mountains and beyond.", "about", body)
+    page("about.html", "About", "About Contour Expeditions: a Carbondale, Colorado company planning guided and self-guided adventure travel in the mountains and beyond.", "about", body)
 
 
 def build_contact(kind="contact"):
@@ -1156,7 +1172,8 @@ def build_contact(kind="contact"):
           <ul class="contact-list">
             <li><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
             <li><strong>Phone / WhatsApp</strong><span><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="https://wa.me/{PHONE_TEL[1:]}">WhatsApp</a></span></li>
-            <li><strong>Based in</strong><span>City, State <span class="todo">Placeholder</span></span></li>
+            <li><strong>Based in</strong><span>{BASE_CITY}</span></li>
+            <li><strong>Follow along</strong>{socials()}</li>
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''

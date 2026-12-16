@@ -121,7 +121,7 @@ Optional trip fields:
   4. Rebuild and check a screenshot.
 - **Cropping:** card crops are adjusted with an inline `object-position` style.
 - **Photo source folder:** the owner keeps full-size photos in `~/Desktop/Contour Expeditions Trip Sheets/` on their Mac (connect it with "Add folder"). Non-trip pages use: `guided-trips-hero`, `unguided-trips-hero`, `customize-hero`, `customize-planning` (ski gondola), `about-hero`, `about-story` (three hikers over a canyon), all in `assets/img/photos/`. Still unused from that folder (good candidates for trip pages): Peru Huayhuash shots `_DSD7003`, `_DSD7539`-style lakes and peaks, a rafting shot (`47a8ce25...`), `DSC_0025` (lit camp tent at night), `DSC_0561` (black-and-white coast), `DSC_0966` (sea arch, portrait), `IMG_6562` (night sky over clouds).
-- **Still placeholders on non-trip pages:** the three team portraits on About (need photos of people), and the trip thumbnails for the six unfinished trips.
+- **Still placeholders on non-trip pages:** Zane's founder portrait on About, and the trip thumbnails for the six unfinished trips.
 
 ## Client trip sheets (`tools/trip-sheets/`)
 - **Output:** the Via Alpina trip sheet is a Word file (for Google Docs) and a PDF, saved in `~/Desktop/Contour Expeditions Trip Sheets/`.
@@ -148,13 +148,15 @@ Optional trip fields:
   - Liner rental is €10 per night. The owner gave euros, but CHF may be correct; still to confirm.
 
 ## Contact details (set 2026-11-25)
+- **Base:** Carbondale, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Set 2026-12-16.
+- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; bio and portrait are still placeholders.
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
 - **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours of booking" FAQ is a separate promise and was left in.)
 - **Phone / WhatsApp:** `+1 (970) 456-9659` (`PHONE` in `build.py`) appears in the footer, the contact page (tel and wa.me links), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. It is the owner's personal number; they plan to switch it to a Google Voice number later.
 
 ## Waiting on the owner (open to-dos)
-- **Contact details:** base city and social media links. The footer icons are `data-todo` placeholders.
+- **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
 - **Testimonials:** real ones to replace the placeholder on the home page.
 - **Content for the other six trips:** real prices, dates and photos.
 - **Google:** submit the sitemap and request indexing in Search Console, and set up a Google Business Profile.
