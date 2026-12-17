@@ -1,5 +1,5 @@
-import sys
-sys.path.insert(0, "/tmp/ce-doc")
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import *
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
@@ -78,25 +78,64 @@ def header_footer(section):
 
 header_footer(sec)
 
-# ---------- Cover ----------
+_bm = [0]
+def bookmark(paragraph, name):
+    _bm[0] += 1
+    st = OxmlElement("w:bookmarkStart"); st.set(qn("w:id"), str(_bm[0])); st.set(qn("w:name"), name)
+    en = OxmlElement("w:bookmarkEnd"); en.set(qn("w:id"), str(_bm[0]))
+    paragraph._p.insert(0, st); paragraph._p.append(en)
+
+def link(paragraph, text, anchor, size=None, color=None, font=None, caps=False):
+    h = OxmlElement("w:hyperlink"); h.set(qn("w:anchor"), anchor); h.set(qn("w:history"), "1")
+    r = paragraph.add_run(text); r.font.all_caps = caps
+    if size: r.font.size = Pt(size)
+    if color: r.font.color.rgb = color
+    if font: r.font.name = font
+    h.append(r._r); paragraph._p.append(h)
+
+def section_head(key, label_text=None):
+    label(label_text or f"Section {num(key)}")
+    h = doc.add_heading(heading(key), level=1); bookmark(h, key.replace("-", "_")); return h
+
+def portrait(new_section):
+    s2 = doc.add_section(WD_SECTION.NEW_PAGE) if new_section else doc.sections[0]
+    s2.orientation = WD_ORIENT.PORTRAIT; s2.page_width, s2.page_height = Inches(8.5), Inches(11)
+    for side in ("left_margin", "right_margin"): setattr(s2, side, Inches(0.75))
+    s2.top_margin, s2.bottom_margin = Inches(0.7), Inches(0.7); header_footer(s2)
+
+def kv(rows):
+    tb = doc.add_table(rows=0, cols=2); borders(tb); tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for k, v in rows:
+        row = tb.add_row().cells; cell_text(row[0], k, color=SLATE, size=8.5, font=HEAD, caps=True); shade(row[0], WASH); cell_text(row[1], v, size=10)
+    for row in tb.rows: row.cells[0].width, row.cells[1].width = Inches(1.9), Inches(5.1)
+
+# ---------- Cover + contents ----------
 label("Self-Guided Trip Sheet")
 t = doc.add_paragraph(); r = t.add_run("Swiss Alps: Via Alpina"); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
 t.paragraph_format.space_after = Pt(0)
 para("Hut to Hut Beneath the Jungfrau  ·  Lauterbrunnen → Kandersteg", SLATE, 12, italic=True, after=10)
-doc.add_picture(COVER, width=Inches(7))
-doc.add_heading("At a Glance", level=2)
-tb = doc.add_table(rows=0, cols=2); borders(tb); tb.alignment = WD_TABLE_ALIGNMENT.CENTER
-for k, v in GLANCE:
-    row = tb.add_row().cells; cell_text(row[0], k, color=SLATE, size=8.5, font=HEAD, caps=True); shade(row[0], WASH); cell_text(row[1], v, size=10)
-for row in tb.rows: row.cells[0].width, row.cells[1].width = Inches(1.9), Inches(5.1)
-para("This trip sheet covers everything you need for the trek: the route, each day in detail, how to get to the start and home from the finish, what to pack, and ideas for before and after. Your GPX route file and booking confirmations are sent separately.", SLATE, 9.5, after=0).paragraph_format.space_before = Pt(8)
+doc.add_picture(COVER, width=Inches(5.6))
+doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+doc.add_heading("Contents", level=2)
+for i, (k, title) in enumerate(SECTIONS, 1):
+    p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(3)
+    r = p.add_run(f"{i}    "); r.font.name = HEAD; r.font.color.rgb = ACCENT; r.font.size = Pt(11)
+    link(p, title, k.replace("-", "_"), size=11, color=INK, font=HEAD, caps=True)
+    if k == "days":
+        for d in DAYS:
+            sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(1); sp.paragraph_format.left_indent = Inches(0.35)
+            link(sp, f"Day {d['n']}: {d['title']}", f"day_{d['n']}", size=9.5, color=SLATE)
+para(f"Click a section to jump to it. Your GPX route file and hut booking confirmations are sent separately. General support: {SUPPORT_PHONE}  ·  24/7 emergency line: {EMERGENCY_PHONE}.", MUTED, 9, after=0).paragraph_format.space_before = Pt(8)
 
-# ---------- High-level itinerary ----------
+# ---------- 1. Trip summary ----------
 doc.add_page_break()
-label("Overview")
-doc.add_heading("High-Level Itinerary", level=1)
+section_head("summary")
+doc.add_heading("At a Glance", level=2)
+kv(GLANCE)
+doc.add_page_break()
+doc.add_heading("High-Level Itinerary", level=2).paragraph_format.space_before = Pt(0)
 para("Four days crossing two high passes through the Bernese Oberland, with each night in a staffed Swiss mountain hut.", SLATE)
-tb = doc.add_table(rows=1, cols=6); borders(tb)
+tb = doc.add_table(rows=1, cols=6); borders(tb); tb.autofit = False
 for c, h in zip(tb.rows[0].cells, ("Day", "Route", "Distance", "Ascent / descent", "Walking time", "Overnight")):
     cell_text(c, h, color=RGBColor(0xFF, 0xFF, 0xFF), size=8.5, font=HEAD, caps=True); shade(c, "1F2326")
 for i, rowdata in enumerate(OVERVIEW_ROWS):
@@ -107,33 +146,66 @@ for i, rowdata in enumerate(OVERVIEW_ROWS):
 widths = (0.45, 2.2, 0.75, 1.2, 1.15, 1.25)
 for row in tb.rows:
     for c, w in zip(row.cells, widths): c.width = Inches(w)
+for gc, w in zip(tb._tbl.tblGrid.findall(qn("w:gridCol")), widths): gc.set(qn("w:w"), str(int(w * 1440)))
 doc.add_heading("Route Summary", level=2)
 for d in DAYS:
     p = doc.add_paragraph(style="List Bullet"); r = p.add_run(f"Day {d['n']}: {d['title']}. "); r.bold = True
     p.add_run(d["sections"][0][1][0].split(". ")[0] + ".")
 p = para(DISCLAIMER, MUTED, 8.5, italic=True); p.paragraph_format.space_before = Pt(10)
 
-# ---------- Map (landscape page) ----------
+# ---------- 2. Full route map (landscape page) ----------
 ms = doc.add_section(WD_SECTION.NEW_PAGE); ms.orientation = WD_ORIENT.LANDSCAPE
 ms.page_width, ms.page_height = Inches(11), Inches(8.5)
 for side in ("left_margin", "right_margin"): setattr(ms, side, Inches(0.5))
 ms.top_margin, ms.bottom_margin = Inches(0.55), Inches(0.5)
 header_footer(ms)
-h = doc.add_heading("Route Map", level=2); h.paragraph_format.space_before = Pt(0)
-doc.add_picture(f"{DOC}/map.jpg", width=Inches(10))
+label(f"Section {num('map')}")
+h = doc.add_heading(heading("map"), level=2); h.paragraph_format.space_before = Pt(0); bookmark(h, "map")
+doc.add_picture(f"{DOC}/map.jpg", height=Inches(6.0))
 para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. "
      "Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA). Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
 
-# ---------- Days ----------
-ds = doc.add_section(WD_SECTION.NEW_PAGE); ds.orientation = WD_ORIENT.PORTRAIT
-ds.page_width, ds.page_height = Inches(8.5), Inches(11)
-for side in ("left_margin", "right_margin"): setattr(ds, side, Inches(0.75))
-ds.top_margin, ds.bottom_margin = Inches(0.7), Inches(0.7)
-header_footer(ds)
+# ---------- 3. Before and after ----------
+portrait(True)
+section_head("before-after")
+doc.add_heading("Before: Lauterbrunnen and Interlaken", level=2)
+for k, v in BEFORE:
+    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
+doc.add_heading("After: Kandersteg and Beyond", level=2)
+for k, v in AFTER:
+    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
+
+# ---------- 4. Getting there ----------
+doc.add_page_break(); section_head("getting")
+for h3, paras in GETTING:
+    doc.add_heading(h3, level=3)
+    for t in paras: para(t)
+
+# ---------- 5. Packing ----------
+doc.add_page_break(); section_head("packing")
+para("Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.", SLATE)
+for h3, items in PACKING:
+    doc.add_heading(h3, level=3)
+    for it in items:
+        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(1); p.paragraph_format.left_indent = Inches(0.1)
+        r = p.add_run("☐  "); r.font.color.rgb = ACCENT; p.add_run(it)
+
+# ---------- 6. Safety ----------
+doc.add_page_break(); section_head("safety")
+for k, v in SAFETY:
+    doc.add_heading(k, level=3); para(v)
+doc.add_heading("Contact Contour Expeditions", level=2)
+kv(CONTACT)
+p = para(DISCLAIMER, MUTED, 8.5, italic=True); p.paragraph_format.space_before = Pt(12)
+
+# ---------- 7. Day by day ----------
 for i, d in enumerate(DAYS):
-    if i: doc.add_page_break()
+    doc.add_page_break()
+    if i == 0:
+        label(f"Section {num('days')}"); h = doc.add_heading(heading("days"), level=1); bookmark(h, "days")
+        para("Each day has its own map, elevation profile and route notes.", SLATE)
     label(f"Day {d['n']}")
-    doc.add_heading(d["title"], level=1)
+    h = doc.add_heading(d["title"], level=2); bookmark(h, f"day_{d['n']}")
     tb = doc.add_table(rows=2, cols=len(d["stats"])); borders(tb)
     for j, (k, v) in enumerate(d["stats"]):
         cell_text(tb.rows[0].cells[j], k, color=SLATE, size=8, font=HEAD, caps=True); shade(tb.rows[0].cells[j], WASH)
@@ -143,44 +215,9 @@ for i, d in enumerate(DAYS):
     para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA).", MUTED, 8, after=6)
     doc.add_picture(f"{DOC}/profile-{d['n']}.png", width=Inches(7))
     para("Elevation profile. All four days use the same scale.", MUTED, 8, after=4)
-    for heading, paras in d["sections"]:
-        doc.add_heading(heading, level=3)
+    for h3, paras in d["sections"]:
+        doc.add_heading(h3, level=3)
         for t in paras: para(t)
-
-# ---------- Getting there ----------
-doc.add_page_break(); label("Travel"); doc.add_heading("Getting There and Back", level=1)
-for heading, paras in GETTING:
-    doc.add_heading(heading, level=3)
-    for t in paras: para(t)
-
-# ---------- Packing ----------
-doc.add_page_break(); label("Gear"); doc.add_heading("Packing List", level=1)
-para("Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.", SLATE)
-for heading, items in PACKING:
-    doc.add_heading(heading, level=3)
-    for it in items:
-        p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(1); p.paragraph_format.left_indent = Inches(0.1)
-        r = p.add_run("☐  "); r.font.color.rgb = ACCENT; p.add_run(it)
-
-# ---------- Before & after ----------
-doc.add_page_break(); label("Make the Most of It"); doc.add_heading("Before and After Your Trek", level=1)
-doc.add_heading("Before: Lauterbrunnen and Interlaken", level=2)
-for k, v in BEFORE:
-    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
-doc.add_heading("After: Kandersteg and Beyond", level=2)
-for k, v in AFTER:
-    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
-
-# ---------- Safety ----------
-doc.add_page_break(); label("On the Trail"); doc.add_heading("Safety and Hut Life", level=1)
-for k, v in SAFETY:
-    doc.add_heading(k, level=3); para(v)
-doc.add_heading("Contact Contour Expeditions", level=2)
-tb = doc.add_table(rows=0, cols=2); borders(tb)
-for k, v in CONTACT:
-    row = tb.add_row().cells; cell_text(row[0], k, color=SLATE, size=8.5, font=HEAD, caps=True); shade(row[0], WASH); cell_text(row[1], v, size=10)
-for row in tb.rows: row.cells[0].width, row.cells[1].width = Inches(1.9), Inches(5.1)
-p = para(DISCLAIMER, MUTED, 8.5, italic=True); p.paragraph_format.space_before = Pt(12)
 
 out = sys.argv[1]
 doc.save(out); print("saved", out)

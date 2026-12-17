@@ -1,7 +1,25 @@
 """Via Alpina trip sheet content. Rendered to .docx and to PDF from the same blocks."""
+import os
 PLACEHOLDER = "[PLACEHOLDER]"
-DOC = "/tmp/ce-doc"
-COVER = "/Users/zheald/contour-expeditions/assets/img/photos/swiss-via-alpina.jpg"
+DOC = os.environ.get("CE_DOC", "/tmp/ce-doc")  # working folder with map.jpg, daymap-N.jpg, profile-N.png
+COVER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "img", "photos", "swiss-via-alpina.jpg")
+
+SUPPORT_PHONE = "+1 (970) 279-3439"    # general support (Google Voice), same as the website
+EMERGENCY_PHONE = "+1 (970) 456-9659"  # owner's personal number: trip sheet emergency line only, never on the website
+SUPPORT_EMAIL = "support@contour-expeditions.com"
+
+# Section order and numbering (owner, 2026-12-17). Used for the contents list and the headings.
+SECTIONS = [
+    ("summary", "Trip Summary"),
+    ("map", "Full Route Map"),
+    ("before-after", "Before and After Your Trek"),
+    ("getting", "Getting There and Back"),
+    ("packing", "Packing List"),
+    ("safety", "Safety and Hut Life"),
+    ("days", "Day-by-Day Itinerary"),
+]
+def num(key): return next(i for i, (k, _) in enumerate(SECTIONS, 1) if k == key)
+def heading(key): return f"{num(key)}. " + dict(SECTIONS)[key]
 
 GLANCE = [
     ("Trip style", "Self-guided hut-to-hut trek"),
@@ -14,6 +32,8 @@ GLANCE = [
     ("Season", "The huts are open June through September; best conditions from early July"),
     ("Accommodation", "3 Swiss mountain huts in shared dormitories, half board (dinner and breakfast)"),
     ("Group size", "2–6 people recommended"),
+    ("Hut bookings", "All three huts are booked for you by Contour Expeditions; confirmations are sent before you travel"),
+    ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
 ]
 
 OVERVIEW_ROWS = [
@@ -155,12 +175,17 @@ AFTER = [
 ]
 
 SAFETY = [
-  ("Emergency numbers", "Rega air rescue 1414 · European emergency 112 · Ambulance 144 · Police 117. Contour Expeditions 24/7 support line: +1 (970) 279-3439."),
+  ("Emergency numbers", "In a mountain emergency, call Rega air rescue on 1414 or the European emergency number 112 first. Ambulance 144 · Police 117. Then call the Contour Expeditions 24/7 emergency line on " + EMERGENCY_PHONE + " (call or WhatsApp)."),
+  ("Contacting Contour Expeditions", "For questions before or during your trip (bookings, changes, travel), call general support on " + SUPPORT_PHONE + " or email " + SUPPORT_EMAIL + ". Keep the emergency line for urgent problems on the trek, such as an injury, a missed hut or a route closure."),
   ("Weather", "Check the MeteoSwiss forecast each morning. Summer thunderstorms often build in the afternoon, so start early and aim to be over each pass by early afternoon."),
   ("Snow", "Snow can linger on the Sefinenfurgge and Hohtürli into July. We check conditions before you depart and will tell you whether microspikes are needed."),
   ("Hut etiquette", "Arrive by approx. 5 pm. Boots off at the door; change into your own hut shoes (slippers aren't provided). Sleeping is in shared dormitories, so keep noise and headlamp use to a minimum after lights out. Dinner is usually served around 6–6:30 pm, quiet hours are 10 pm–6 am, and breakfast is early. Carry out all your rubbish, and let the warden know where you're heading next."),
   ("Trail markings", "The whole route follows white-red-white mountain trail markings. Stay on the marked path, especially on scree and near the passes."),
 ]
 
-CONTACT = [("Email", "support@contour-expeditions.com"), ("Phone", "+1 (970) 279-3439"), ("Website", "contour-expeditions.com")]
+CONTACT = [
+    ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL),
+    ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trek only."),
+    ("Website", "contour-expeditions.com"),
+]
 DISCLAIMER = "Distances, heights and walking times are approximate and assume fit hikers without long breaks. Conditions in the mountains change; always check the weather and trail conditions and follow local signage."

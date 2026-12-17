@@ -140,7 +140,9 @@ Optional trip fields:
   - `map_gen.py` and `day_maps.py` build the map pages, which are rendered with headless Chrome over OpenTopoMap tiles.
   - `profiles.py` builds the elevation profiles.
   - `make_docx.py` (needs `python-docx`) and `make_pdf.py` (HTML printed to PDF by Chrome) build the outputs.
-- **Paths:** the scripts use a working folder `/tmp/ce-doc`. Copy them there, or update the paths.
+- **Order (owner, 2026-12-17):** cover with a contents list, then 1 Trip Summary (At a Glance + high-level itinerary), 2 Full Route Map, 3 Before and After, 4 Getting There and Back, 5 Packing List, 6 Safety and Hut Life, 7 Day-by-Day Itinerary. `SECTIONS` in `content.py` sets the order and numbering. The PDF contents list has page numbers (two-pass render, `make_pdf.py`); the Word contents list has clickable links to bookmarks.
+- **Phones on the trip sheet:** general support `SUPPORT_PHONE` (Google Voice, same as the site) and a 24/7 emergency line `EMERGENCY_PHONE` (the owner's personal number, call or WhatsApp). The personal number is allowed on the trip sheet only, never on the website.
+- **Running it:** scripts import `content.py` from their own folder. Images (`map.jpg`, `daymap-N.jpg`, `profile-N.png`) live in the working folder `CE_DOC` (default `/tmp/ce-doc`); if the maps can't be re-rendered, extract them from the last .docx (`word/media`: image2 = map, 3/5/7/9 = day maps, 4/6/8/10 = profiles). `python3 make_docx.py OUT.docx` and `CHROME=<chrome path> python3 make_pdf.py OUT.pdf`.
 - **Installing the libraries:** create a venv and `pip install python-docx pypdfium2 pillow`.
 - **Owner's edits (keep these):**
   - Use "approx." rather than "about".
@@ -153,7 +155,7 @@ Optional trip fields:
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
 - **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours of booking" FAQ is a separate promise and was left in.)
-- **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere. The trip sheet files on the Desktop still need regenerating with the new number.
+- **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere on the website. The trip sheet shows it as the 24/7 emergency line (owner, 2026-12-17).
 
 ## Waiting on the owner (open to-dos)
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
