@@ -983,7 +983,7 @@ def build_listing(kind):
     if kind == "guided":
         hero_img = '<img style="object-position: 50% 55%" src="assets/img/photos/guided-expeditions-hero.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" fetchpriority="high">'
     else:
-        hero_img = '<img style="object-position: 50% 78%" src="assets/img/photos/unguided-trips-hero.jpg" alt="A rocky alpine valley below Swiss peaks in morning haze" fetchpriority="high">'
+        hero_img = '<img style="object-position: 50% 35%" src="assets/img/photos/swiss-via-alpina-ridges.jpg" alt="Green ridges and a small alpine lake below the Eiger, Mönch and Jungfrau on the Via Alpina" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)
     body = f'''    <section class="hero hero-small">
       {hero_img}
