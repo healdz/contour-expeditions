@@ -2,7 +2,8 @@ import Feather from "@expo/vector-icons/Feather";
 import { Camera, type CameraRef, GeoJSONSource, Layer, Map, type MapRef, Marker, UserLocation } from "@maplibre/maplibre-react-native";
 import * as Location from "expo-location";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
@@ -44,6 +45,9 @@ function TripMap({ trip }: { trip: TripContent }) {
     camera.current?.zoomTo(Math.max(8, Math.min(17, z + dz)), { duration: 250 });
   };
   const [focus, setFocus] = useState("all");
+  const [profileDay, setProfileDay] = useState<number | null>(null);
+  const [scrubAt, setScrubAt] = useState<[number, number] | null>(null);
+  const { height: screenH } = useWindowDimensions();
   const [follow, setFollow] = useState(false);
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
   const [locMsg, setLocMsg] = useState("");
@@ -92,14 +96,30 @@ function TripMap({ trip }: { trip: TripContent }) {
     [trip],
   );
 
+  const fit = (k: string) =>
+    camera.current?.fitBounds(boundsOfDays(trip, k === "all" ? null : [Number(k)]), {
+      padding: { top: 50, bottom: 50, left: 40, right: 70 },
+      duration: 600,
+    });
+
+  // Picking a day (a chip, or tapping its line on the map) zooms to it and opens its elevation profile.
   const pick = (k: string) => {
     setFollow(false);
     setFocus(k);
-    camera.current?.fitBounds(boundsOfDays(trip, k === "all" ? null : [Number(k)]), {
-      padding: { top: 50, bottom: 50, left: 40, right: 40 },
-      duration: 600,
-    });
+    setScrubAt(null);
+    setProfileDay(k === "all" ? null : Number(k));
+    setTimeout(() => fit(k), 80); // after the map has resized for the profile panel
   };
+
+  const scrubData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: scrubAt ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [scrubAt[1], scrubAt[0]] } }] : [],
+    }),
+    [scrubAt],
+  );
+  const profile = profileDay ? trip.days.find((d) => d.n === profileDay) : undefined;
+  const profileColor = dayColors[Math.max(0, trip.days.findIndex((d) => d.n === profileDay)) % dayColors.length];
 
   // Which day's route is the guest nearest to, and how much is left of it.
   let status: string | null = null;
@@ -150,7 +170,15 @@ function TripMap({ trip }: { trip: TripContent }) {
             trackUserLocation={follow ? "heading" : undefined}
             onTrackUserLocationChange={(ev) => !ev.nativeEvent.trackUserLocation && setFollow(false)}
           />
-          <GeoJSONSource id="route" data={routeData}>
+          <GeoJSONSource
+            id="route"
+            data={routeData}
+            hitbox={{ top: 22, bottom: 22, left: 22, right: 22 }}
+            onPress={(e) => {
+              const day = e.nativeEvent.features?.[0]?.properties?.day;
+              if (day) pick(`${day}`);
+            }}
+          >
             <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9 }} layout={{ "line-join": "round", "line-cap": "round" }} />
             <Layer
               id="route-line"
@@ -176,6 +204,13 @@ function TripMap({ trip }: { trip: TripContent }) {
             );
           })}
           <UserLocation accuracy heading />
+          <GeoJSONSource id="scrub" data={scrubData}>
+            <Layer
+              id="scrub-dot"
+              type="circle"
+              paint={{ "circle-radius": 11, "circle-color": profileColor, "circle-stroke-color": "#ffffff", "circle-stroke-width": 4 }}
+            />
+          </GeoJSONSource>
         </Map>
 
         <OfflineBanner offline={offline} onSave={save} />
@@ -202,6 +237,18 @@ function TripMap({ trip }: { trip: TripContent }) {
           </Pressable>
         </View>
       </View>
+
+      {profile ? (
+        <View style={{ height: Math.round(screenH * 0.3) }}>
+          <ElevationProfile
+            day={profile}
+            color={profileColor}
+            points={trip.points}
+            onScrub={setScrubAt}
+            onClose={() => pick("all")}
+          />
+        </View>
+      ) : null}
 
       <View style={st.status}>
         <Text style={st.statusText}>{status ?? (locMsg || "Finding your location…")}</Text>

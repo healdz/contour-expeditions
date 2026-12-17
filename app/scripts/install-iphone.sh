@@ -11,6 +11,8 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 # Regenerate the native iOS project (not committed; Expo makes it from app.json).
 npx expo prebuild --platform ios --no-install
 (cd ios && pod install)
+# Use Node through its stable Homebrew link, so a Node update doesn't break the build (prebuild writes the versioned path).
+echo "export NODE_BINARY=$(command -v node)" > ios/.xcode.env.local
 
 # Xcode's script sandbox blocks React Native's bundling step, so it is turned off here.
 xcodebuild -workspace ios/ContourExpeditions.xcworkspace -scheme ContourExpeditions \
