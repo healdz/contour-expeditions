@@ -646,6 +646,7 @@ TRIPS = [
     },
     "gallery": [
       ("", "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps"),
+      ("cow", "A cow grazing in an alpine meadow beneath steep Swiss glacier cliffs"),
       ("ridges", "Green ridges and an alpine tarn below the snow-capped Bernese Alps"),
       ("hut", "Stone mountain hut with red-and-white shutters beneath a snowy peak"),
       ("lake", "A lone figure wading at the edge of a turquoise glacial lake"),

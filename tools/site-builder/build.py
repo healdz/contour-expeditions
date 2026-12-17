@@ -23,7 +23,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 33
+VER = 34
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -1128,7 +1128,7 @@ def build_customize():
 
 def build_about():
     body = f'''    <section class="hero hero-small">
-      <img style="object-position: 50% 55%" src="assets/img/photos/about-hero.jpg" alt="A cow grazing in an alpine meadow beneath steep Swiss glacier cliffs" fetchpriority="high">
+      <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
         <span class="label">About</span>
         <h1>Read the <em>Terrain</em></h1>
@@ -1145,7 +1145,7 @@ def build_about():
           <p>Contour Expeditions is a small company based in {BASE_CITY}. It grew out of years of planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans.</p>
           <p>Guided trips are led by experienced local partner guides who know their mountains best. Self-guided adventures are planned and supported by Contour, and custom trips are built around your own line on the map.</p>
         </div>
-        <img style="object-position: 60% 60%" src="assets/img/photos/about-story.jpg" alt="Three hikers pause on a rocky ledge above a winding river canyon" loading="lazy">
+        <img style="aspect-ratio: 4 / 5; object-position: 50% 62%" src="assets/img/photos/about-story-ridge.jpg" alt="Three climbers on a rocky ridge look out over glaciers and jagged peaks in early morning light" loading="lazy">
       </div>
     </section>
 
