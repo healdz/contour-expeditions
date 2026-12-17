@@ -6,7 +6,7 @@ Builds our own topo map for a trip area, with no map company involved:
 - **Fonts** Oswald and Inter (from the app's node_modules), turned into MapLibre glyph files.
 - **Style** in the website's palette (`style.py`).
 
-Output goes to `assets/map/<area>/` (vector tiles, elevation tiles, style.json) and `assets/map/glyphs/`, served by GitHub Pages and saved to phones by the app for offline use. Approx. 35 MB for the Via Alpina area.
+Output goes inside the app, to `app/assets/map/ContourMap.bundle/<area>/` (vector tiles, elevation tiles, style.json) and `.../glyphs/`. The app ships the folder in the iPhone app itself (config plugin `app/plugins/withMapBundle.js`), so the map works offline from the first launch. It is not published on the website (owner, 2026-12-17: keep the map app-only). Approx. 40 MB for the Via Alpina area.
 
 ## Set up once (Mac)
 ```
@@ -20,7 +20,7 @@ brew install osmium-tool gdal tippecanoe
 ```
 GDAL_PAM_ENABLED=NO ~/contour-maps-data/.venv/bin/python tools/map-builder/build_map.py swiss-via-alpina
 ```
-Add `--base-url http://127.0.0.1:8765` to test locally (the style then points at a local server). Downloads and working files go to `~/contour-maps-data`.
+Add `--base-url http://127.0.0.1:8765/app/assets/map/ContourMap.bundle` to preview it in a browser (the style then points at a local server; rebuild without it before installing the app). Downloads and working files go to `~/contour-maps-data`.
 
 To add a trip area, add it to `AREAS` in `build_map.py` (bbox and the Geofabrik extract that covers it).
 

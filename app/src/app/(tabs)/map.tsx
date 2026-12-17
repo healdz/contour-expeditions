@@ -9,7 +9,7 @@ import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
 import { tripContent } from "../../lib/content";
 import { km, progressOn } from "../../lib/geo";
-import { MAP_STYLES, downloadPack, isSaved, tripBounds } from "../../lib/offlineMap";
+import { downloadPack, hasMap, isBuiltIn, isSaved, mapStyle, tripBounds } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
 import type { TripContent } from "../../lib/types";
@@ -21,7 +21,7 @@ export default function MapScreen() {
   const { activeBooking } = useStore();
   const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
   if (!activeBooking) return <NoTrip what="route map" />;
-  if (!trip || !MAP_STYLES[trip.slug]) return <NoContent name={activeBooking.tripName} />;
+  if (!trip || !hasMap(trip.slug)) return <NoContent name={activeBooking.tripName} />;
   return <TripMap trip={trip} />;
 }
 
@@ -69,7 +69,10 @@ function TripMap({ trip }: { trip: TripContent }) {
     return () => sub?.remove();
   }, []);
 
+  const builtIn = isBuiltIn(trip.slug);
+  const style = useMemo(() => mapStyle(trip.slug), [trip.slug]);
   useEffect(() => {
+    if (builtIn) return; // the map is part of the app: always offline, nothing to save
     isSaved(trip.slug, trip)
       .then((ok) => setOffline({ state: ok ? "saved" : "none" }))
       .catch(() => setOffline({ state: "none" }));
@@ -152,7 +155,7 @@ function TripMap({ trip }: { trip: TripContent }) {
         <Map
           ref={map}
           style={{ flex: 1 }}
-          mapStyle={MAP_STYLES[trip.slug]}
+          mapStyle={style}
           logo={false}
           attribution
           attributionPosition={{ bottom: 8, left: 8 }}

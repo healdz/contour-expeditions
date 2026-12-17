@@ -2,11 +2,14 @@
 """Build Contour Expeditions' own topo map for a trip area: vector tiles from OpenStreetMap, contour lines and
 hill shading from the free Copernicus 30 m elevation model, our own fonts, and a style in the website's colours.
 
-Output (served by GitHub Pages, saved to phones for offline use by the app):
-  assets/map/glyphs/<font>/<range>.pbf
-  assets/map/<area>/tiles/{z}/{x}/{y}.pbf   vector tiles, zoom 8-14 (the phone draws them sharp beyond 14)
-  assets/map/<area>/dem/{z}/{x}/{y}.png     elevation for hill shading, zoom 8-12
-  assets/map/<area>/style.json
+Output goes inside the app (shipped in the app itself, so the map works offline from the first launch;
+it is NOT published on the website: app/ is excluded by _config.yml, and the owner wants the map app-only):
+  app/assets/map/ContourMap.bundle/glyphs/<font>/<range>.pbf
+  app/assets/map/ContourMap.bundle/<area>/tiles/{z}/{x}/{y}.pbf   vector tiles, zoom 8-14 (drawn sharp beyond 14)
+  app/assets/map/ContourMap.bundle/<area>/dem/{z}/{x}/{y}.png     elevation for hill shading, zoom 8-12
+  app/assets/map/ContourMap.bundle/<area>/style.json
+The style's URLs start with {MAP}; the app swaps that for the folder's location on the phone
+(app/src/lib/offlineMap.ts). For a browser preview pass --base-url http://127.0.0.1:8765/app/assets/map/ContourMap.bundle
 
 Needs (Homebrew): osmium-tool, gdal, tippecanoe; Python packages: freetype-py, scipy, numpy, GDAL bindings.
 Set-up and usage: see README.md in this folder.
@@ -28,7 +31,8 @@ import osm_layers  # noqa: E402
 import style  # noqa: E402
 import terrain  # noqa: E402
 
-SITE = "https://contour-expeditions.com"
+MAP_DIR = os.path.join(ROOT, "app", "assets", "map", "ContourMap.bundle")
+PLACEHOLDER = "{MAP}"
 
 # Trip areas: bbox is west, south, east, north. osm is the Geofabrik extract that covers it.
 AREAS = {
@@ -63,7 +67,7 @@ def build(area_id, data_dir, base_url, skip_download=False):
     src = os.path.join(data_dir, "src")
     work = os.path.join(data_dir, area_id)
     layers_dir = os.path.join(work, "layers")
-    out = os.path.join(ROOT, "assets", "map", area_id)
+    out = os.path.join(MAP_DIR, area_id)
     os.makedirs(src, exist_ok=True)
     os.makedirs(layers_dir, exist_ok=True)
 
@@ -97,13 +101,13 @@ def build(area_id, data_dir, base_url, skip_download=False):
     os.remove(os.path.join(tiles, "metadata.json"))
 
     # 4. Fonts (shared by every area).
-    gl = os.path.join(ROOT, "assets", "map", "glyphs")
+    gl = os.path.join(MAP_DIR, "glyphs")
     for stack, rel in FONTS.items():
         glyphs.build(os.path.join(APP_FONTS, rel), stack, gl, GLYPH_RANGES)
 
     # 5. Style.
     with open(os.path.join(out, "style.json"), "w", encoding="utf-8") as f:
-        json.dump(style.style(f"{base_url}/assets/map/{area_id}", f"{base_url}/assets/map/glyphs/{{fontstack}}/{{range}}.pbf",
+        json.dump(style.style(f"{base_url}/{area_id}", f"{base_url}/glyphs/{{fontstack}}/{{range}}.pbf",
                               bbox, f"Contour Expeditions: {area['name']}"), f, ensure_ascii=False, indent=1)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs)
     print(f"done: {out} ({size / 1e6:.1f} MB)")
@@ -113,6 +117,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("area", choices=sorted(AREAS))
     ap.add_argument("--data", default=os.path.expanduser("~/contour-maps-data"), help="downloads and working files")
-    ap.add_argument("--base-url", default=SITE, help="where the map files are served (use http://127.0.0.1:8765 to test locally)")
+    ap.add_argument("--base-url", default=PLACEHOLDER, help="where the map folder is served; default {MAP} (filled in by the app)")
     a = ap.parse_args()
     build(a.area, a.data, a.base_url.rstrip("/"))

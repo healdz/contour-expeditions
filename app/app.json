@@ -35,7 +35,8 @@
           "locationWhenInUsePermission": "Shows where you are on your route map, even without phone signal."
         }
       ],
-      "@maplibre/maplibre-react-native"
+      "@maplibre/maplibre-react-native",
+      "./plugins/withMapBundle"
     ],
     "experiments": {
       "typedRoutes": false
