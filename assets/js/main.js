@@ -34,10 +34,33 @@
     var menu = document.getElementById(btn.getAttribute("aria-controls"));
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      var open = btn.getAttribute("aria-expanded") === "true";
+      // With hover the menu is already open, so a click keeps it open instead of closing it.
+      var open = btn.getAttribute("aria-expanded") === "true" && !(window.matchMedia("(hover: hover) and (min-width: 1024px)").matches);
       closeDropdowns(btn);
       btn.setAttribute("aria-expanded", String(!open));
       menu.classList.toggle("open", !open);
+    });
+  });
+
+  // Desktop: open on hover as well as click (owner, 2026-12-17). Not used in the mobile menu.
+  var hoverNav = window.matchMedia("(hover: hover) and (min-width: 1024px)");
+  dropdownToggles.forEach(function (btn) {
+    var item = btn.closest(".has-dropdown");
+    var menu = document.getElementById(btn.getAttribute("aria-controls"));
+    var timer;
+    item.addEventListener("mouseenter", function () {
+      if (!hoverNav.matches) return;
+      clearTimeout(timer);
+      closeDropdowns(btn);
+      btn.setAttribute("aria-expanded", "true");
+      menu.classList.add("open");
+    });
+    item.addEventListener("mouseleave", function () {
+      if (!hoverNav.matches) return;
+      timer = setTimeout(function () {
+        btn.setAttribute("aria-expanded", "false");
+        menu.classList.remove("open");
+      }, 200);
     });
   });
 
