@@ -1,11 +1,10 @@
-import Feather from "@expo/vector-icons/Feather";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Feather from "@expo/vector-icons/Feather";
 import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
-import { dateRange, formatDate, localISO, tripStatus } from "../../lib/bookings";
-import { catalog, tripContent } from "../../lib/content";
-import { downloadMap, useMapStatus } from "../../lib/offlineMap";
+import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
+import { catalog, tripContent, tripPhoto } from "../../lib/content";
 import { useStore } from "../../lib/store";
 import { colors, fonts } from "../../lib/theme";
 import type { Booking } from "../../lib/types";
@@ -14,11 +13,11 @@ const STATUS_LABEL = { current: "On trip now", upcoming: "Upcoming", past: "Past
 
 function TripCard({ b, active, onOpen }: { b: Booking; active: boolean; onOpen: () => void }) {
   const status = tripStatus(b);
-  const photo = catalog.find((c) => c.slug === b.trip)?.image;
+  const photo = tripPhoto(b.trip);
   return (
     <Pressable onPress={onOpen}>
       <Card style={[st.trip, active && st.tripActive]}>
-        {photo ? <Image source={{ uri: photo }} style={st.photo} /> : null}
+        {photo ? <Image source={photo} style={st.photo} /> : null}
         <View style={{ padding: 14 }}>
           <Tag color={status === "past" ? colors.muted : colors.red}>{STATUS_LABEL[status]}</Tag>
           <H3 style={{ fontSize: 18 }}>{b.tripName}</H3>
@@ -64,17 +63,17 @@ export default function MyTrips() {
         </View>
       ) : null}
 
-      {activeBooking ? <Overview b={activeBooking} onDetails={() => setOpen(open === activeBooking.code ? null : activeBooking.code)} /> : null}
+      {activeBooking && !detail ? <Overview b={activeBooking} onDetails={() => setOpen(activeBooking.code)} /> : null}
 
       {detail ? <TripDetail b={detail} onClose={() => setOpen(null)} onRemove={() => { removeCode(detail.code); setOpen(null); }} /> : null}
 
-      {bookings.length ? <H2 style={{ marginTop: 18 }}>All your trips</H2> : null}
-      {current.map((b) => (
+      {bookings.length > 1 ? <H2>All your trips</H2> : null}
+      {bookings.length > 1 && current.map((b) => (
         <TripCard key={b.code} b={b} active={b.code === activeBooking?.code} onOpen={() => { setActive(b.code); setOpen(b.code); }} />
       ))}
 
-      {past.length ? <H3 style={{ marginTop: 6, color: colors.muted }}>Past trips</H3> : null}
-      {past.map((b) => (
+      {bookings.length > 1 && past.length ? <H3 style={{ marginTop: 6, color: colors.muted }}>Past trips</H3> : null}
+      {bookings.length > 1 && past.map((b) => (
         <TripCard key={b.code} b={b} active={b.code === activeBooking?.code} onOpen={() => { setActive(b.code); setOpen(b.code); }} />
       ))}
 
@@ -98,182 +97,75 @@ export default function MyTrips() {
   );
 }
 
-const DAY = 86400000;
-const isoDay = (iso: string) => {
+function daysUntil(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d);
-};
-const addDays = (iso: string, n: number) => {
-  const d = isoDay(iso);
-  d.setDate(d.getDate() + n);
-  return localISO(d);
-};
-const shortDay = (iso: string) => formatDate(iso, { weekday: "short", day: "numeric", month: "short" });
+  const start = new Date(y, m - 1, d).getTime();
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((start - today) / 86400000);
+}
 
-// The friendly summary at the top of My Trips: what the guest booked, in plain words.
+// The friendly summary at the top of My Trips: what they booked, when, and where to go next.
 function Overview({ b, onDetails }: { b: Booking; onDetails: () => void }) {
-  const { checked, custom } = useStore();
-  const trip = tripContent(b.trip);
-  const photo = catalog.find((c) => c.slug === b.trip)?.hero ?? catalog.find((c) => c.slug === b.trip)?.image;
+  const { checked } = useStore();
   const status = tripStatus(b);
-  const offline = useMapStatus(trip?.map);
-
-  // Save the offline map as soon as the trip is added, while the guest still has signal.
-  useEffect(() => {
-    if (trip?.map && offline?.state === "idle") downloadMap(trip.map);
-  }, [trip?.map, offline?.state]);
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const nDays = Math.round((isoDay(b.end).getTime() - isoDay(b.start).getTime()) / DAY) + 1;
-  const toGo = Math.round((isoDay(b.start).getTime() - today.getTime()) / DAY);
-  const dayNow = Math.round((today.getTime() - isoDay(b.start).getTime()) / DAY) + 1;
-  const headline =
-    status === "upcoming" ? (toGo === 1 ? "Tomorrow!" : `${toGo} days to go`) : status === "current" ? `Day ${dayNow} of ${nDays}` : "Welcome back";
-  const sub =
-    status === "upcoming"
-      ? "Everything for your trip is below, and it all works offline."
-      : status === "current"
-        ? "Have a great day on the trail. Your map works without signal."
-        : "We hope you had an amazing trip. Where to next?";
-
-  const halfBoard = /half board/i.test(trip?.glance.find(([k]) => k === "Accommodation")?.[1] ?? "");
-  const ticks = checked[b.code] ?? {};
-  const packTotal = (trip?.packing.reduce((n, g) => n + g.items.length, 0) ?? 0) + (custom[b.code]?.length ?? 0);
-  const packDone = Object.values(ticks).filter(Boolean).length;
-
-  const booked: string[] = [
-    b.huts.length ? `${b.huts.length} nights in mountain huts, beds booked for ${b.groupSize} ${b.groupSize === 1 ? "person" : "people"}` : "",
-    halfBoard ? "Dinner and breakfast at every hut" : "",
-    trip ? "Route map, day-by-day trip sheet and packing list" : "",
-    "24/7 support line while you're on the trail",
-  ].filter(Boolean);
+  const info = catalog.find((c) => c.slug === b.trip);
+  const trip = tripContent(b.trip);
+  const glance = Object.fromEntries(trip?.glance ?? []);
+  const nights = b.huts.length;
+  const total = trip ? trip.packing.reduce((n, g) => n + g.items.length, 0) : 0;
+  const packed = Object.values(checked[b.code] ?? {}).filter(Boolean).length;
+  const n = daysUntil(b.start);
+  const heading =
+    status === "current" ? "You're on your trip" : status === "past" ? "Your last adventure" : n === 1 ? "Your adventure starts tomorrow" : `Your adventure starts in ${n} days`;
 
   return (
-    <View style={{ marginBottom: 6 }}>
-      <View style={ov.hero}>
-        {photo ? <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} /> : null}
-        <View style={ov.shade} />
-        <View style={ov.heroText}>
-          <Tag color="#fff">{STATUS_LABEL[status]}</Tag>
-          <Text style={ov.title}>{b.tripName}</Text>
-          <Text style={ov.dates}>
-            {formatDate(b.start, { weekday: "short", day: "numeric", month: "short" })} – {formatDate(b.end, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}
-          </Text>
-        </View>
+    <View style={st.hero}>
+      {tripPhoto(b.trip) ? <Image source={tripPhoto(b.trip)} style={st.heroImg} /> : null}
+      <View style={st.heroShade} />
+      <View style={st.heroText}>
+        <Text style={st.heroKicker}>[ {heading.toUpperCase()} ]</Text>
+        <Text style={st.heroTitle}>{b.tripName}</Text>
+        {info?.subtitle ? <Text style={st.heroSub}>{info.subtitle}</Text> : null}
       </View>
-
-      <Card style={ov.card}>
-        <Text style={ov.headline}>{headline}</Text>
-        <Text style={ov.sub}>{sub}</Text>
-        <View style={ov.facts}>
-          <Fact icon="calendar" text={`${nDays} days · ${nDays - 1} nights`} />
-          <Fact icon="users" text={`${b.groupSize} ${b.groupSize === 1 ? "person" : "people"}`} />
-          {halfBoard ? <Fact icon="coffee" text="Half board" /> : null}
+      <View style={st.heroBody}>
+        <View style={st.facts}>
+          <Fact label="Dates" value={dateRange(b)} />
+          <Fact label="Travellers" value={`${b.groupSize} ${b.groupSize === 1 ? "person" : "people"}`} />
+          {glance["Duration"] ? <Fact label="Length" value={glance["Duration"]} /> : null}
+          {nights ? <Fact label="Huts booked" value={`${nights} of ${nights} nights, half board`} /> : null}
         </View>
-
-        <H3 style={{ marginTop: 14 }}>What's booked for you</H3>
-        {booked.map((x) => (
-          <View key={x} style={ov.bookedRow}>
-            <Feather name="check-circle" size={16} color={colors.green} style={{ marginTop: 2 }} />
-            <Text style={ov.bookedText}>{x}</Text>
-          </View>
-        ))}
-        {trip?.map ? (
-          <View style={ov.bookedRow}>
-            <Feather name={offline?.state === "ready" ? "check-circle" : "download"} size={16} color={offline?.state === "ready" ? colors.green : colors.muted} style={{ marginTop: 2 }} />
-            <Text style={ov.bookedText}>
-              {offline?.state === "ready"
-                ? "Offline map saved on this phone"
-                : offline?.state === "downloading"
-                  ? `Saving the offline map… ${Math.round(((offline?.done ?? 0) / Math.max(1, offline?.total ?? 1)) * 100)}%`
-                  : "Offline map not saved yet: connect to Wi-Fi and open the Map tab"}
-            </Text>
-          </View>
+        {trip?.days.length ? (
+          <Text style={st.route}>{[trip.days[0].stops[0], ...trip.days.map((d) => d.stops[d.stops.length - 1])].join("  →  ")}</Text>
         ) : null}
-      </Card>
-
-      {trip ? (
-        <Card>
-          <H3>Your trip, day by day</H3>
-          {trip.days.map((d, i) => {
-            const hut = b.huts[i]?.hut ?? (i < trip.days.length - 1 ? d.stops[d.stops.length - 1] : null);
-            const stats = d.stats.filter(([k]) => k === "Distance" || k === "Ascent").map(([, v]) => v).join(" · ");
-            return (
-              <View key={d.n} style={[ov.day, i > 0 && ov.dayLine]}>
-                <View style={ov.dayBadge}>
-                  <Text style={ov.dayBadgeSmall}>DAY</Text>
-                  <Text style={ov.dayBadgeNum}>{d.n}</Text>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={ov.dayDate}>{shortDay(addDays(b.start, i))}</Text>
-                  <Text style={ov.dayTitle}>{d.title}</Text>
-                  {stats ? <Text style={ov.dayStats}>{stats}</Text> : null}
-                  <Text style={ov.dayNight}>
-                    <Feather name={hut ? "moon" : "flag"} size={12} color={colors.green} /> {hut ? `Night at ${hut}` : "Trip ends: train home"}
-                  </Text>
-                </View>
-              </View>
-            );
-          })}
-        </Card>
-      ) : null}
-
-      <View style={ov.actions}>
-        <Action icon="map" label="Map" onPress={() => router.navigate("/map")} />
-        <Action icon="book-open" label="Trip sheet" onPress={() => router.navigate("/sheet")} />
-        <Action icon="check-square" label={packTotal ? `Packing ${packDone}/${packTotal}` : "Packing"} onPress={() => router.navigate("/packing")} />
+        <View style={st.quick}>
+          <Quick icon="map" label="Route map" onPress={() => router.navigate("/map")} />
+          <Quick icon="book-open" label="Trip sheet" onPress={() => router.navigate("/sheet")} />
+          <Quick icon="check-square" label={total ? `Packing ${packed}/${total}` : "Packing"} onPress={() => router.navigate("/packing")} />
+        </View>
+        <Button title="Booking details & hut codes" variant="outline" onPress={onDetails} />
       </View>
-      <Button title="Booking details and hut codes" variant="outline" onPress={onDetails} />
     </View>
   );
 }
 
-function Fact({ icon, text }: { icon: keyof typeof Feather.glyphMap; text: string }) {
+function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <View style={ov.fact}>
-      <Feather name={icon} size={14} color={colors.ink} />
-      <Text style={ov.factText}>{text}</Text>
+    <View style={st.fact}>
+      <Text style={st.factLabel}>{label}</Text>
+      <Text style={st.factValue}>{value}</Text>
     </View>
   );
 }
 
-function Action({ icon, label, onPress }: { icon: keyof typeof Feather.glyphMap; label: string; onPress: () => void }) {
+function Quick({ icon, label, onPress }: { icon: keyof typeof Feather.glyphMap; label: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [ov.action, pressed && { opacity: 0.7 }]}>
+    <Pressable onPress={onPress} style={({ pressed }) => [st.quickBtn, pressed && { opacity: 0.7 }]}>
       <Feather name={icon} size={22} color={colors.red} />
-      <Text style={ov.actionText}>{label}</Text>
+      <Text style={st.quickText}>{label}</Text>
     </Pressable>
   );
 }
-
-const ov = StyleSheet.create({
-  hero: { height: 190, borderRadius: 4, overflow: "hidden", backgroundColor: colors.ink, justifyContent: "flex-end" },
-  shade: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(20,22,24,0.38)" },
-  heroText: { padding: 16 },
-  title: { fontFamily: fonts.headingBold, fontSize: 26, color: "#fff", textTransform: "uppercase", letterSpacing: 0.5 },
-  dates: { fontFamily: fonts.bodyMedium, fontSize: 15, color: "#fff", marginTop: 2 },
-  card: { marginTop: -1, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
-  headline: { fontFamily: fonts.headingBold, fontSize: 24, color: colors.red, textTransform: "uppercase" },
-  sub: { fontFamily: fonts.body, fontSize: 15, color: colors.ink, marginTop: 2, lineHeight: 21 },
-  facts: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  fact: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.mist, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 14 },
-  factText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
-  bookedRow: { flexDirection: "row", gap: 10, paddingVertical: 4 },
-  bookedText: { fontFamily: fonts.body, fontSize: 15, color: colors.ink, flex: 1, lineHeight: 21 },
-  day: { flexDirection: "row", gap: 12, paddingVertical: 10 },
-  dayLine: { borderTopWidth: 1, borderTopColor: colors.line },
-  dayBadge: { width: 46, height: 46, borderRadius: 4, backgroundColor: colors.ink, alignItems: "center", justifyContent: "center" },
-  dayBadgeSmall: { fontFamily: fonts.heading, fontSize: 9, color: "#fff", letterSpacing: 1 },
-  dayBadgeNum: { fontFamily: fonts.headingBold, fontSize: 20, color: "#fff", lineHeight: 22 },
-  dayDate: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.muted, textTransform: "uppercase", letterSpacing: 0.5 },
-  dayTitle: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
-  dayStats: { fontFamily: fonts.body, fontSize: 13, color: colors.red, marginTop: 1 },
-  dayNight: { fontFamily: fonts.body, fontSize: 13, color: colors.green, marginTop: 3 },
-  actions: { flexDirection: "row", gap: 10, marginBottom: 12 },
-  action: { flex: 1, alignItems: "center", gap: 6, paddingVertical: 14, backgroundColor: colors.paper, borderWidth: 1, borderColor: colors.line, borderRadius: 4 },
-  actionText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
-});
 
 function TripDetail({ b, onClose, onRemove }: { b: Booking; onClose: () => void; onRemove: () => void }) {
   return (
@@ -307,6 +199,22 @@ function TripDetail({ b, onClose, onRemove }: { b: Booking; onClose: () => void;
 
 const st = StyleSheet.create({
   page: { padding: 16, paddingBottom: 40 },
+  hero: { backgroundColor: colors.paper, borderRadius: 6, overflow: "hidden", marginBottom: 18, borderWidth: 1, borderColor: colors.line },
+  heroImg: { width: "100%", height: 200, position: "absolute", top: 0, left: 0 },
+  heroShade: { position: "absolute", top: 0, left: 0, right: 0, height: 200, backgroundColor: "rgba(20,22,24,0.38)" },
+  heroText: { height: 200, justifyContent: "flex-end", padding: 16 },
+  heroKicker: { fontFamily: fonts.heading, color: "#fff", fontSize: 12, letterSpacing: 1.5, marginBottom: 4 },
+  heroTitle: { fontFamily: fonts.headingBold, color: "#fff", fontSize: 26, textTransform: "uppercase", letterSpacing: 0.5 },
+  heroSub: { fontFamily: fonts.bodyMedium, color: "#fff", fontSize: 14 },
+  heroBody: { padding: 16 },
+  facts: { flexDirection: "row", flexWrap: "wrap", marginBottom: 6 },
+  fact: { width: "50%", paddingVertical: 6, paddingRight: 8 },
+  factLabel: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.muted, textTransform: "uppercase", letterSpacing: 0.8 },
+  factValue: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink, marginTop: 2 },
+  route: { fontFamily: fonts.body, fontSize: 13, color: colors.ink, lineHeight: 19, marginBottom: 12 },
+  quick: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  quickBtn: { flex: 1, alignItems: "center", gap: 6, paddingVertical: 12, borderRadius: 4, backgroundColor: colors.mist },
+  quickText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.ink },
   trip: { padding: 0, overflow: "hidden" },
   tripActive: { borderColor: colors.red, borderWidth: 1.5 },
   photo: { width: "100%", height: 130, backgroundColor: colors.line },

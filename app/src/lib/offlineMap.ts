@@ -1,86 +1,80 @@
-import { Directory, File, Paths } from "expo-file-system";
-import { useEffect, useState } from "react";
-import type { TripMap } from "./types";
+import { OfflineManager, type LngLatBounds } from "@maplibre/maplibre-react-native";
+import type { TripContent } from "./types";
 
-// Offline topo map. The tiles for a trip (listed in its JSON by tools/app-data/export.py) are downloaded
-// to the phone once, as soon as the guest adds their trip, so the map works with no signal on the trail.
-// They are stored the way react-native-maps' UrlTile cache reads them: <folder>/{z}/{x}/{y}, no extension.
+// The topo map style is hosted on the website so the phone can save it, with its map tiles, for offline use.
+// Swiss trips use swisstopo's national map (free open data, "© swisstopo").
+export const MAP_STYLES: Record<string, string> = {
+  "swiss-via-alpina": "https://contour-expeditions.com/assets/data/map/swisstopo.json",
+};
 
-export type MapStatus = { state: "idle" | "downloading" | "ready" | "error"; done: number; total: number };
+type Part = { part: string; bounds: LngLatBounds; minZoom: number; maxZoom: number };
 
-const status: Record<string, MapStatus> = {};
-const listeners = new Set<() => void>();
-const running = new Set<string>();
-const emit = () => listeners.forEach((l) => l());
-
-const folder = (m: TripMap) => new Directory(Paths.document, "maps", m.id);
-const marker = (m: TripMap) => new File(folder(m), "complete.json");
-
-// The cache folder as react-native-maps wants it: a file:// URL without the trailing slash.
-export const tileCachePath = (m: TripMap) => folder(m).uri.replace(/\/$/, "");
-
-export function mapStatus(m: TripMap): MapStatus {
-  if (!status[m.id]) {
-    let ready = false;
-    try {
-      ready = marker(m).exists;
-    } catch {}
-    status[m.id] = { state: ready ? "ready" : "idle", done: ready ? m.tiles.length : 0, total: m.tiles.length };
+function bbox(points: [number, number][], padDeg: number): LngLatBounds {
+  let w = 180, s = 90, e = -180, n = -90;
+  for (const [lat, lon] of points) {
+    w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
   }
-  return status[m.id];
+  return [w - padDeg * 1.45, s - padDeg, e + padDeg * 1.45, n + padDeg];
 }
 
-export async function downloadMap(m: TripMap) {
-  if (running.has(m.id) || mapStatus(m).state === "ready") return;
-  running.add(m.id);
-  const set = (s: Partial<MapStatus>) => {
-    status[m.id] = { ...mapStatus(m), ...s };
-    emit();
-  };
-  set({ state: "downloading", done: 0 });
-  let failed = 0;
-  let done = 0;
-  const queue = [...m.tiles];
-  const worker = async () => {
-    for (let t = queue.shift(); t; t = queue.shift()) {
-      const [z, x, y] = t;
-      try {
-        const dir = new Directory(folder(m), `${z}`, `${x}`);
-        const file = new File(dir, `${y}`);
-        if (!file.exists) {
-          dir.create({ intermediates: true, idempotent: true });
-          const url = m.template.replace("{z}", `${z}`).replace("{x}", `${x}`).replace("{y}", `${y}`);
-          await File.downloadFileAsync(url, file, { idempotent: true });
-        }
-      } catch {
-        failed++;
-      }
-      done++;
-      if (done % 10 === 0 || done === m.tiles.length) set({ done });
-    }
-  };
-  try {
-    await Promise.all(Array.from({ length: 6 }, worker));
-    // A few missing tiles (a server hiccup) don't stop the map working; many mean no connection.
-    if (failed <= m.tiles.length * 0.02) {
-      await marker(m).write(JSON.stringify({ tiles: m.tiles.length, failed, at: new Date().toISOString() }));
-      set({ state: "ready", done: m.tiles.length });
-    } else set({ state: "error" });
-  } catch {
-    set({ state: "error" });
-  } finally {
-    running.delete(m.id);
-  }
+const allPoints = (trip: TripContent) => trip.days.flatMap((d) => d.route.map(([lat, lon]) => [lat, lon] as [number, number]));
+
+// The area the map lets you move around in.
+export function tripBounds(trip: TripContent, padDeg = 0.025): LngLatBounds {
+  return bbox(allPoints(trip), padDeg);
 }
 
-export function useMapStatus(m?: TripMap): MapStatus | undefined {
-  const [, tick] = useState(0);
-  useEffect(() => {
-    const l = () => tick((n) => n + 1);
-    listeners.add(l);
-    return () => {
-      listeners.delete(l);
-    };
-  }, []);
-  return m ? mapStatus(m) : undefined;
+// What gets saved: an overview of the whole area (zoom 9–14), plus close-up detail (zoom 15–16)
+// in a corridor of approx. 1 km around each day's route. Approx. 1,750 map tiles for the Via Alpina.
+export function offlineParts(trip: TripContent): Part[] {
+  return [
+    { part: "overview", bounds: tripBounds(trip), minZoom: 9, maxZoom: 14 },
+    ...trip.days.map((d) => ({
+      part: `day-${d.n}`,
+      bounds: bbox(d.route.map(([lat, lon]) => [lat, lon] as [number, number]), 0.012),
+      minZoom: 15,
+      maxZoom: 16,
+    })),
+  ];
+}
+
+// True when every part of the trip's map is saved on the phone.
+export async function isSaved(slug: string, trip: TripContent) {
+  const packs = (await OfflineManager.getPacks()).filter((p) => p.metadata?.trip === slug);
+  const parts = offlineParts(trip).map((p) => p.part);
+  for (const part of parts) {
+    const pack = packs.find((p) => p.metadata?.part === part);
+    if (!pack || (await pack.status()).state !== "complete") return false;
+  }
+  return true;
+}
+
+export async function downloadPack(
+  trip: TripContent,
+  onProgress: (percent: number, done: boolean) => void,
+  onError: (message: string) => void,
+) {
+  for (const p of await OfflineManager.getPacks()) if (p.metadata?.trip === trip.slug) await OfflineManager.deletePack(p.id);
+  const parts = offlineParts(trip);
+  const progress: Record<string, number> = {};
+  const report = () => {
+    const pct = parts.reduce((sum, p) => sum + (progress[p.part] ?? 0), 0) / parts.length;
+    onProgress(pct, parts.every((p) => (progress[p.part] ?? 0) >= 100));
+  };
+  for (const p of parts) {
+    await OfflineManager.createPack(
+      {
+        mapStyle: MAP_STYLES[trip.slug],
+        bounds: p.bounds,
+        minZoom: p.minZoom,
+        maxZoom: p.maxZoom,
+        metadata: { trip: trip.slug, part: p.part, savedAt: new Date().toISOString() },
+      },
+      (_pack, status) => {
+        progress[p.part] = status.state === "complete" ? 100 : status.percentage;
+        report();
+      },
+      (_pack, err) => onError(err.message),
+    );
+  }
 }

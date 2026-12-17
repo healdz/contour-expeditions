@@ -5,13 +5,13 @@ import { catalog } from "../../lib/content";
 import { colors, fonts } from "../../lib/theme";
 import type { CatalogTrip } from "../../lib/types";
 
-// Other trips to book. Each opens its trip page in the app; booking opens the website (needs signal).
+// Other trips to book. Each opens an in-app trip page; booking itself opens the website.
 export default function Explore() {
   const unguided = catalog.filter((t) => t.type === "unguided");
   const guided = catalog.filter((t) => t.type === "guided");
   return (
     <ScrollView contentContainerStyle={st.page}>
-      <P>Your next adventure. Tap a trip for the details, itinerary and prices.</P>
+      <P>Your next adventure. Tap a trip for the full details; booking opens on our website.</P>
       <H2>Unguided adventures</H2>
       {unguided.map((t) => <TripCard key={t.slug} t={t} />)}
       <H2>Guided expeditions</H2>
@@ -27,7 +27,7 @@ export default function Explore() {
 
 function TripCard({ t }: { t: CatalogTrip }) {
   return (
-    <Pressable onPress={() => router.push({ pathname: "/trip/[slug]", params: { slug: t.slug } })}>
+    <Pressable onPress={() => router.push(`/trip/${t.slug}`)}>
       <Card style={st.card}>
         {t.image ? <Image source={{ uri: t.image }} style={st.photo} /> : <View style={[st.photo, st.noPhoto]} />}
         <View style={{ padding: 14 }}>
@@ -37,7 +37,7 @@ function TripCard({ t }: { t: CatalogTrip }) {
           <Text style={st.meta}>
             {t.duration ? `${t.duration} · ` : ""}From {t.price} pp
           </Text>
-          <Text style={st.link}>View trip →</Text>
+          <Text style={st.link}>See the trip →</Text>
         </View>
       </Card>
     </Pressable>

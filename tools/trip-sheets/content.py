@@ -120,6 +120,14 @@ GETTING = [
 ]
 
 PACKING = [
+  # Half board covers dinner and breakfast only, so lunches come first (owner, 2026-12-17).
+  ("Lunch and snacks for each day", [
+    "Day 1 lunch — buy it in Lauterbrunnen or Mürren (your last shops), or stop at the Spielbodenalp farm restaurant when it's open",
+    "Day 2 lunch — packed lunch from the Rotstockhütte; order it the evening before",
+    "Day 3 lunch — packed lunch from the Gspaltenhornhütte; order it the evening before",
+    "Day 4 lunch — packed lunch from the Blüemlisalphütte (order the evening before), or eat at a lakeside restaurant at the Oeschinensee",
+    "Trail snacks for 4 days — bars, nuts, chocolate; half board covers dinner and breakfast only",
+  ]),
   ("Hut essentials", [
     "Sleeping bag liner (silk or cotton) — required in the huts; blankets and pillows are provided. If you'd rather not bring one, liners can be rented at each hut for €10 per night",
     "Earplugs and eye mask — the huts have shared dormitories, so expect snoring and early risers",
@@ -145,10 +153,6 @@ PACKING = [
   ("Health and safety", [
     "First aid kit: blister care, painkillers, personal medication", "Emergency blanket and whistle", "Fully charged phone and a power bank",
     "Travel insurance details, including mountain rescue cover",
-  ]),
-  ("Food", [
-    "Trail snacks for 4 days (bars, nuts, chocolate)",
-    "Packed lunches can be ordered at each hut the evening before",
   ]),
   ("Documents and money", [
     "Passport or ID", "Booking confirmations (we'll send these)", "Train tickets or travel pass", "Credit card and Swiss francs",

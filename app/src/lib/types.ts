@@ -32,29 +32,23 @@ export type TripContent = {
   map?: TripMap;
 };
 
-// Offline topo map: tiles downloaded to the phone when the trip is added (see lib/offlineMap.ts).
-export type TripMap = { id: string; template: string; attribution: string; tiles: [number, number, number][] };
+export type ItineraryDay = { title: string; meta: string; text: string };
 
-export type DateRow = [string, string, string]; // label, price, status (available / limited / waitlist...)
-
-export type TripInfo = {
-  duration?: string;
+export type CatalogVariant = {
+  key: string;
+  label: string;
+  name: string;
+  blurb: string;
+  duration: string;
+  price: string;
   difficulty?: number;
-  max_elev?: string;
-  start_end?: string;
-  accommodation?: string;
-  activities?: string;
-  group?: string;
-  price?: string;
-  deposit?: string;
-  itinerary?: [string, string, string][]; // title, stats, description
-  included?: string[];
-  excluded?: string[];
-  fitness?: string;
-  dates?: DateRow[];
+  max_elev: string;
+  accommodation: string;
+  itinerary: ItineraryDay[];
+  included: string[];
+  excluded: string[];
+  book: string;
 };
-
-export type TripVariant = TripInfo & { key: string; value: string; label: string; name: string; blurb: string };
 
 export type CatalogTrip = {
   slug: string;
@@ -62,17 +56,23 @@ export type CatalogTrip = {
   name: string;
   subtitle: string;
   price: string;
+  price_confirmed: boolean;
   duration: string;
   difficulty?: number;
   summary: string;
-  image: string | null;
-  url: string;
   overview: string;
-  why: [string, string][];
+  why: Pair[];
+  facts: Pair[];
+  fitness: string;
+  itinerary: ItineraryDay[];
+  included: string[];
+  excluded: string[];
+  variants: CatalogVariant[];
+  faqs: Pair[];
+  image: string | null;
   hero: string | null;
   gallery: { url: string; alt: string }[];
-  info: TripInfo;
-  variants: TripVariant[];
+  url: string;
   book: string;
 };
 

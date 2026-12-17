@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+import tempfile
 import sys
 import tempfile
 
@@ -55,63 +56,61 @@ def simplify(coords, tol_m=8):
     return [[round(c[0], 6), round(c[1], 6), round(c[2])] for c, k in zip(coords, keep) if k]
 
 
-DETAIL_KEYS = ["duration", "difficulty", "max_elev", "start_end", "accommodation", "activities", "group", "price",
-               "deposit", "itinerary", "included", "excluded", "fitness", "dates"]
+def _itinerary(rows):
+    return [{"title": strip_html(r[0]), "meta": strip_html(r[1]) if len(r) > 2 else "", "text": strip_html(r[-1])} for r in rows or []]
 
 
-def clean(v):
-    """Strip HTML tags from every string in a value (lists and tuples included)."""
-    if isinstance(v, str):
-        return strip_html(v).replace("⟶", "→")
-    if isinstance(v, (list, tuple)):
-        return [clean(x) for x in v]
-    return v
-
-
-def photo_url(t, key, size="full"):
-    """Same file naming as photo() in tools/site-builder/build.py."""
+def _photo_url(t, key, size="sm"):
     if not key:
         return f"{SITE}/assets/img/photos/{t['image']}"
     return f"{SITE}/assets/img/photos/{t['slug']}-{key}{'-sm' if size == 'sm' else ''}.jpg"
 
 
-def details(t):
-    """What the trip page on the website shows, for the in-app trip pages on the Explore tab."""
-    d = {k: clean(t[k]) for k in DETAIL_KEYS if t.get(k) not in (None, "", [])}
-    variants = [
-        {"key": v["key"], "value": v.get("value", t["slug"]), "label": clean(v.get("label", v["key"])),
-         "name": clean(v.get("name", "")), "blurb": clean(v.get("blurb", "")),
-         **{k: clean(v[k]) for k in DETAIL_KEYS if v.get(k) not in (None, "", [])}}
-        for v in t.get("variants", [])
-    ]
-    return {
-        "overview": clean(t.get("overview", "")),
-        "why": clean(t.get("why", [])),
-        "hero": photo_url(t, "") if t.get("image") else None,
-        "gallery": [{"url": photo_url(t, k, "sm") if k else photo_url(t, ""), "alt": clean(alt)} for k, alt in t.get("gallery", [])],
-        "info": d,
-        "variants": variants,
-        "book": f"{SITE}/reserve?trip={t['slug']}",
-    }
-
-
 def catalog():
+    """Every trip on the website, with enough detail for the in-app trip pages (Explore tab)."""
     trips = load("tools/site-builder", "trips").TRIPS
     out = []
     for t in trips:
         photo = t.get("thumb") or t.get("image")
+        facts = [(k, strip_html(str(t[f]))) for k, f in [
+            ("Duration", "duration"), ("Group size", "group"), ("Start / finish", "start_end"),
+            ("Accommodation", "accommodation"), ("Activities", "activities"), ("Highest point", "max_elev"),
+        ] if t.get(f)]
+        variants = []
+        for v in t.get("variants", []):
+            variants.append({
+                "key": v["key"], "label": v.get("label", ""), "name": strip_html(v.get("name", "")),
+                "blurb": strip_html(v.get("blurb", "")), "duration": v.get("duration", ""), "price": v.get("price", ""),
+                "difficulty": v.get("difficulty"), "max_elev": v.get("max_elev", ""),
+                "accommodation": strip_html(v.get("accommodation", "")),
+                "itinerary": _itinerary(v.get("itinerary")), "included": [strip_html(x) for x in v.get("included", [])],
+                "excluded": [strip_html(x) for x in v.get("excluded", [])],
+                "book": f"{SITE}/reserve?trip={v.get('value', t['slug'])}",
+            })
         out.append({
             "slug": t["slug"],
             "type": t["type"],
             "name": t["name"],
             "subtitle": t.get("subtitle", ""),
             "price": t.get("price", ""),
+            "price_confirmed": bool(t.get("price_confirmed")),
             "duration": t.get("duration", ""),
             "difficulty": t.get("difficulty"),
             "summary": strip_html(t.get("card", "")),
+            "overview": strip_html(t.get("overview", "")),
+            "why": [[strip_html(a), strip_html(b)] for a, b in t.get("why", [])],
+            "facts": facts,
+            "fitness": strip_html(t.get("fitness", "")),
+            "itinerary": _itinerary(t.get("itinerary")),
+            "included": [strip_html(x) for x in t.get("included", [])],
+            "excluded": [strip_html(x) for x in t.get("excluded", [])],
+            "variants": variants,
+            "faqs": [[strip_html(q), strip_html(a)] for q, a in t.get("extra_faqs", [])],
             "image": f"{SITE}/assets/img/photos/{photo}" if photo else None,
+            "hero": f"{SITE}/assets/img/photos/{t['image']}" if t.get("image") else None,
+            "gallery": [{"url": _photo_url(t, k), "alt": alt} for k, alt in t.get("gallery", [])],
             "url": f"{SITE}/trips/{t['slug']}",
-            **details(t),
+            "book": f"{SITE}/reserve?trip={t['slug']}",
         })
     # Same order as the website listing pages: Swiss first, then Dolomites hut to hut.
     first = ["swiss-via-alpina", "dolomites-hut-to-hut"]
@@ -182,7 +181,7 @@ def via_alpina():
     # Waypoints shared with the GPX file.
     gpx = load("tools/trip-sheets", "make_gpx")
     gpx.pts_data.clear()
-    with tempfile.TemporaryDirectory() as tmp:  # make_gpx writes a .gpx and a .kml; only the points are needed
+    with tempfile.TemporaryDirectory() as tmp:
         gpx.main(os.path.join(tmp, "route.gpx"))
     points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data]
     return {

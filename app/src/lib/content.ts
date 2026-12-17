@@ -4,7 +4,7 @@ import type { CatalogTrip, TripContent } from "./types";
 
 // Trip content is generated from the website and trip sheet by tools/app-data/export.py,
 // and bundled in the app so it works with no signal.
-export const catalog = catalogJson as CatalogTrip[];
+export const catalog = catalogJson as unknown as CatalogTrip[];
 
 const contents: Record<string, TripContent> = {
   "swiss-via-alpina": viaAlpina as unknown as TripContent,
@@ -12,4 +12,15 @@ const contents: Record<string, TripContent> = {
 
 export function tripContent(slug: string): TripContent | undefined {
   return contents[slug];
+}
+
+// Trip photos bundled in the app, so a booked trip's photo shows with no signal.
+const localPhotos: Record<string, number> = {
+  "swiss-via-alpina": require("../../assets/trips/swiss-via-alpina.jpg"),
+};
+
+export function tripPhoto(slug: string): { uri: string } | number | undefined {
+  if (localPhotos[slug]) return localPhotos[slug];
+  const img = catalog.find((c) => c.slug === slug)?.image;
+  return img ? { uri: img } : undefined;
 }
