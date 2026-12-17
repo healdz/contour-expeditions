@@ -4,6 +4,8 @@ import * as Location from "expo-location";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { DayOverview } from "../../components/DayOverview";
+import { JunctionCard } from "../../components/JunctionCard";
+import { type Junction, junctionsFor } from "../../lib/junctions";
 import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
@@ -49,6 +51,8 @@ function TripMap({ trip }: { trip: TripContent }) {
   const [profileDay, setProfileDay] = useState<number | null>(null);
   const [scrubAt, setScrubAt] = useState<[number, number] | null>(null);
   const [overview, setOverview] = useState(false);
+  const [junction, setJunction] = useState<Junction | null>(null);
+  const junctions = useMemo(() => junctionsFor(trip.slug), [trip.slug]);
   const { height: screenH } = useWindowDimensions();
   const [follow, setFollow] = useState(false);
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
@@ -113,6 +117,7 @@ function TripMap({ trip }: { trip: TripContent }) {
     setFocus(k);
     setScrubAt(null);
     setOverview(false);
+    setJunction(null);
     setProfileDay(k === "all" ? null : Number(k));
     setTimeout(() => fit(k), 80); // after the map has resized for the profile panel
   };
@@ -124,6 +129,18 @@ function TripMap({ trip }: { trip: TripContent }) {
     }),
     [scrubAt],
   );
+  const junctionData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: junctions.map((j) => ({
+        type: "Feature",
+        properties: { day: j.day, n: j.n, color: dayColors[Math.max(0, trip.days.findIndex((d) => d.n === j.day)) % dayColors.length] },
+        geometry: { type: "Point", coordinates: [j.lon, j.lat] },
+      })),
+    }),
+    [junctions, trip],
+  );
+  const junctionColor = junction ? dayColors[Math.max(0, trip.days.findIndex((d) => d.n === junction.day)) % dayColors.length] : colors.ink;
   const profile = profileDay ? trip.days.find((d) => d.n === profileDay) : undefined;
   const profileColor = dayColors[Math.max(0, trip.days.findIndex((d) => d.n === profileDay)) % dayColors.length];
 
@@ -210,6 +227,47 @@ function TripMap({ trip }: { trip: TripContent }) {
             );
           })}
           <UserLocation accuracy heading />
+          <GeoJSONSource
+            id="junctions"
+            data={junctionData}
+            hitbox={{ top: 14, bottom: 14, left: 14, right: 14 }}
+            onPress={(e) => {
+              e.stopPropagation?.();
+              const p = e.nativeEvent.features?.[0]?.properties;
+              const j = p ? junctions.find((x) => x.day === p.day && x.n === p.n) : undefined;
+              if (j) {
+                setOverview(false);
+                setJunction(j);
+              }
+            }}
+          >
+            <Layer
+              id="junction-dot"
+              type="circle"
+              minzoom={focus === "all" ? 12 : 10}
+              filter={focus === "all" ? ["literal", true] : ["==", ["get", "day"], Number(focus)]}
+              paint={{
+                "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 7, 15, 11],
+                "circle-color": ["get", "color"],
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 2.5,
+              }}
+            />
+            <Layer
+              id="junction-num"
+              type="symbol"
+              minzoom={focus === "all" ? 12 : 10}
+              filter={focus === "all" ? ["literal", true] : ["==", ["get", "day"], Number(focus)]}
+              layout={{
+                "text-field": ["to-string", ["get", "n"]],
+                "text-font": ["Inter SemiBold"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 15, 12],
+                "text-allow-overlap": true,
+                "text-ignore-placement": true,
+              }}
+              paint={{ "text-color": "#ffffff" }}
+            />
+          </GeoJSONSource>
           <GeoJSONSource id="scrub" data={scrubData}>
             <Layer
               id="scrub-dot"
@@ -242,6 +300,7 @@ function TripMap({ trip }: { trip: TripContent }) {
             <Text style={st.sosText}>SOS</Text>
           </Pressable>
         </View>
+        {junction ? <JunctionCard j={junction} color={junctionColor} onClose={() => setJunction(null)} /> : null}
         {profile && overview ? <DayOverview day={profile} color={profileColor} onClose={() => setOverview(false)} /> : null}
       </View>
 
