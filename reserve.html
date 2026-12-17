@@ -49,7 +49,7 @@
           <button class="dropdown-toggle" aria-expanded="false" aria-controls="dd-unguided">Unguided Adventures <svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <ul class="dropdown" id="dd-unguided">
             <li class="dropdown-all"><a href="unguided-trips">All unguided trips →</a></li>
-            <li><a href="trips/swiss-via-alpina">Switzerland | Via Alpina<span>4 days · Hut-to-hut backpacking</span></a></li><li><a href="trips/dolomites-hut-to-hut">Italy | Dolomites Hut to Hut<span>9 days · Self-guided trekking</span></a></li><li><a href="trips/morocco-surf-safari">Morocco | Surf Safari<span>10 days · Self-drive surf trip</span></a></li><li><a href="trips/balkans-bikepacking">Balkans | Bike Backpacking<span>14 days · Self-guided gravel</span></a></li>
+            <li><a href="trips/swiss-via-alpina">Switzerland | Via Alpina<span>4 days · Hut-to-hut backpacking</span></a></li><li><a href="trips/dolomites-hut-to-hut">Italy | Dolomites Hut to Hut<span>3 to 13 days · Self-guided trekking</span></a></li><li><a href="trips/morocco-surf-safari">Morocco | Surf Safari<span>10 days · Self-drive surf trip</span></a></li><li><a href="trips/balkans-bikepacking">Balkans | Bike Backpacking<span>14 days · Self-guided gravel</span></a></li>
           </ul>
         </li>
           <li><a href="customize">Customize Your Adventure</a></li>
@@ -82,7 +82,7 @@
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
-              <select id="trip-interest" name="trip" required><option value="">Select a trip</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut">Dolomites Hut to Hut (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Unguided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina (Unguided)</option></select></div>
+              <select id="trip-interest" name="trip" required><option value="">Select a trip</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut-vajolet">Dolomites Hut to Hut: Vajolet Towers · 3 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-1">Dolomites Hut to Hut: Alta Via 1 · 9 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-2">Dolomites Hut to Hut: Alta Via 2 · 13 Days (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Unguided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina (Unguided)</option></select></div>
             <div class="field"><label for="f-group">Group size</label>
               <select id="f-group" name="group size"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9+">9 or more</option></select></div>
             
@@ -328,6 +328,42 @@
             <li><i class="available"></i>Available</li>
             <li><i class="full"></i>Fully booked</li>
             <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="dolomites-hut-to-hut-vajolet" data-trip-short="the Vajolet Towers trek" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-dolomites-hut-to-hut-vajolet">Start date</label>
+                  <input class="date-input" id="f-start-dolomites-hut-to-hut-vajolet" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-dolomites-hut-to-hut-vajolet">End date</label>
+                  <input class="date-input" id="f-end-dolomites-hut-to-hut-vajolet" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open late June through late September. This trip is 3 days / 2 nights, so the end date is set from your start date.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message below and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-dolomites-hut-to-hut-vajolet">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/dolomites-hut-to-hut-vajolet.json" data-trip="dolomites-hut-to-hut-vajolet" data-nights="2">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-dolomites-hut-to-hut-vajolet">Available <em>Dates</em></h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
           </ul>
                   <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
                   <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>

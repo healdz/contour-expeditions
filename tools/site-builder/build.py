@@ -303,7 +303,7 @@ FEATURED = [
     ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", None),
     ("swiss-via-alpina", None, None, None),
     ("morocco-surf-safari", None, None, None),
-    ("dolomites-hut-to-hut", None, None, None),
+    ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
 ]
 
 
@@ -362,22 +362,30 @@ def cal_body(closed="Closed", full="Fully booked"):
 
 
 def departure_av(v):
-    """Calendar settings for one guided-trek version (sample departures until real dates arrive)."""
+    """Calendar settings for one trip version: hut beds if it has them, else scheduled (sample) departures."""
+    if v.get("availability"):
+        return v["availability"]
     return {"data": f"/assets/data/{v['value']}.json", "nights": v["nights"], "short": v["short"]}
+
+
+def has_calendar(v):
+    """Whether a trip version has dates to show in a calendar."""
+    return bool(v.get("departures") or v.get("availability"))
 
 
 def hut_calendar(t, v=None):
     """Browsable availability calendar for a trip page (hut beds, or scheduled departures for a trek version)."""
     av = departure_av(v) if v else t["availability"]
     slug = v["value"] if v else t["slug"]
-    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, (t.get("max_group", 10) if v else 8) + 1))
-    if v:
+    huts = not v or v.get("availability")
+    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, (8 if huts else t.get("max_group", 10)) + 1))
+    if not huts:
         head = 'Check <em>Departures</em>'
         note = "Scheduled group departures. Choose your group size, then pick a highlighted date to see how many places are left."
         body = cal_body("No departure", "Fully booked")
     else:
         head = 'Check Hut <em>Availability</em>'
-        note = "The huts on this route are open from <strong>June through September</strong>. A start date is available when each hut has beds for your group on consecutive nights."
+        note = f"The huts on this route are open from <strong>{av.get('season', 'June through September')}</strong>. A start date is available when each hut has beds for your group on consecutive nights."
         body = cal_body()
     return f'''
         <div class="hut-cal" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
@@ -396,11 +404,11 @@ def date_fields(t, v=None):
     av = departure_av(v) if v else t["availability"]
     slug = v["value"] if v else t["slug"]
     days = av["nights"] + 1
-    if v:
+    if v and not v.get("availability"):
         note = f'Choose one of the scheduled departures. This {noun(t)} is {days} days, so the end date is set from your start date.'
         body = cal_body("No departure", "Fully booked")
     else:
-        note = f'Huts are open June through September. This trip is {days} days / {av["nights"]} nights, so the end date is set from your start date.'
+        note = f'Huts are open {av.get("season", "June through September")}. This trip is {days} days / {av["nights"]} nights, so the end date is set from your start date.'
         body = cal_body()
     return f'''
             <div class="date-fields" data-trip="{slug}" data-trip-short="{e(av["short"])}" hidden>
@@ -474,6 +482,9 @@ def _usd(x):
 
 def booking_options(t, v, root):
     """Booking options for a trek version, like the Via Alpina table: the season, the add-on, and next season."""
+    if v.get("dates") is not None:
+        return [(e(d), e(pp(p)), st, f'{root}contact.html?trip={v["value"]}#contact-form' if st == "waitlist" else f'{root}reserve.html?trip={v["value"]}#booking-form')
+                for d, p, st in v["dates"]]
     today = _dt.date.today().isoformat()
     starts = sorted(_dt.date.fromisoformat(d) for d, _ in v["departures"] if d >= today)
     out = []
@@ -600,8 +611,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
               </tr>''' for label, p, s, href in booking_options(t, variant, root))
         contact = f'{root}contact.html?trip={variant["value"]}#contact-form'
         table_attrs = f' data-trip="{variant["value"]}"'
-        calendar = hut_calendar(t, variant)
-        ad = t["addon_info"]
+        calendar = hut_calendar(t, variant) if has_calendar(variant) else ""
         addon = ""
         price, deposit, sample = variant["price"], variant["deposit"], True
     else:
@@ -631,7 +641,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
             </tbody>
           </table>
         </div>
-        {"<p class=\"map-note\">Pick a start date in the calendar to see how many places are left.</p>" if variant else ""}
+        {"<p class=\"map-note\">Pick a start date in the calendar to see how many places are left.</p>" if variant and variant.get("departures") else ""}
         <div class="dates-foot">
           <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
@@ -700,6 +710,15 @@ def addon_section(t, default):
     </section>'''
 
 
+def addon_callout(t):
+    return f'''<a class="addon-callout addon-callout-link" href="#acclimatization">
+          <span class="label">Optional Add-On</span>
+          <h3>{e(t["addon"]["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
+          <p>{e(t["addon"]["text"])} {t["addon"].get("callout_extra") or "Available with the 5- and 8-day treks for " + t["addon"]["price"] + " per person (" + str(t["addon"]["days"]) + " extra days). The 14-day trek already includes acclimatization."}</p>
+          <span class="text-link">See the full add-on details →</span>
+        </a>'''
+
+
 def picker_html(t):
     pk = t["picker"]
     opts = ""
@@ -712,7 +731,7 @@ def picker_html(t):
             <span class="trek-name">{e(v["name"])}</span>
             <span class="trek-blurb">{e(v["blurb"])}</span>
             <span class="trek-tags">{tags}</span>
-            <span class="trek-addon">{"Optional acclimatization add-on: " + t["addon"]["price"] + " per person" if v.get("addon") else "Acclimatization days included"}</span>
+            {"" if not t.get("addon") else '<span class="trek-addon">' + ("Optional acclimatization add-on: " + t["addon"]["price"] + " per person" if v.get("addon") else "Acclimatization days included") + "</span>"}
             <span class="trek-price">From {v["price"]} <small>USD per person</small> <span class="todo">Sample</span></span>
           </button>'''
     return f'''    <section class="section" id="choose-trek" aria-labelledby="pick-h">
@@ -722,12 +741,7 @@ def picker_html(t):
         <p class="lead">{e(pk["intro"])}</p>
         <div class="trek-picker" role="radiogroup" aria-labelledby="pick-h" data-default="{pk["default"]}">{opts}
         </div>
-        <a class="addon-callout addon-callout-link" href="#acclimatization">
-          <span class="label">Optional Add-On</span>
-          <h3>{e(t["addon"]["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
-          <p>{e(t["addon"]["text"])} {t["addon"].get("callout_extra") or "Available with the 5- and 8-day treks for " + t["addon"]["price"] + " per person (" + str(t["addon"]["days"]) + " extra days). The 14-day trek already includes acclimatization."}</p>
-          <span class="text-link">See the full add-on details →</span>
-        </a>
+        {addon_callout(t) if t.get("addon") else ""}
         <p class="trek-hint">The page below updates to the {noun(t)} you pick: route, itinerary, what's included, and dates.</p>
       </div>
     </section>'''
@@ -771,9 +785,11 @@ def build_trip(t):
         views = []
         for v in variants:
             tv = variant_view(t, v)
-            tv["addon_info"] = t["addon"]
-            ad = t["addon"]
-            if v.get("addon"):
+            tv["addon_info"] = t.get("addon")
+            ad = t.get("addon")
+            if not ad:
+                pass
+            elif v.get("addon"):
                 tv["exc_extra"] = f'<li class="addon-link"><a href="#acclimatization">{e(ad["name"])}: optional add-on, {ad["price"]} per person. See details →</a></li>'
             else:
                 tv["inc_extra"] = f'<li class="addon-link"><a href="#acclimatization">{e(ad["name"])} ({ad["days"]} days) is included. See details →</a></li>'
@@ -1199,7 +1215,7 @@ def build_contact(kind="contact"):
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
               <select id="f-group" name="group size">{groups}<option value="9+">9 or more</option></select></div>
-            {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}{"".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []))}
+            {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}{"".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))}
             {addon_fields}'''
         form_id, subject, submit = "booking-form", "Reservation request", "Request Reservation →"
         done = ("Reservation request received", "We've received your reservation request and will confirm the details shortly.")
@@ -1283,6 +1299,21 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "assets/data"), exist_ok=True)
     for t in TRIPS:
         for v in t.get("variants", []):
+            if v.get("season_window") and v["availability"]["data"].startswith("/assets/"):
+                # Hut-to-hut version without live hut data yet: every in-season start date counts as
+                # "booking opens soon" (null beds), like unpublished seasons on the Via Alpina calendar.
+                a, b = (_dt.date.fromisoformat(x) for x in v["season_window"])
+                n = v["availability"]["nights"]
+                days = {}
+                d = a
+                while d + _dt.timedelta(days=n - 1) <= b:
+                    days[d.isoformat()] = [None] * n
+                    d += _dt.timedelta(days=1)
+                huts = v.get("huts") or [{"name": f"Night {i + 1}"} for i in range(n)]
+                with open(os.path.join(SITE, v["availability"]["data"].lstrip("/")), "w") as f:
+                    json.dump({"trip": v["value"], "huts": huts, "season": v["availability"]["season"], "days": days}, f, ensure_ascii=False, indent=1)
+            if not v.get("departures"):
+                continue
             # Sample departures until real dates arrive: one "place" count per start date.
             days = {iso: [spots] for iso, spots in v["departures"]}
             with open(os.path.join(SITE, "assets/data", v["value"] + ".json"), "w") as f:
