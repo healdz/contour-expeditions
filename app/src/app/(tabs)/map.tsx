@@ -1,26 +1,54 @@
 import Feather from "@expo/vector-icons/Feather";
+import { Camera, type CameraRef, GeoJSONSource, Layer, Map, type MapRef, Marker, UserLocation } from "@maplibre/maplibre-react-native";
 import * as Location from "expo-location";
-import { useEffect, useMemo, useState } from "react";
-import { Linking, LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import Svg, { Circle, G, Path, Text as SvgText } from "react-native-svg";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
 import { tripContent } from "../../lib/content";
-import { boundsOf, km, progressOn, projector } from "../../lib/geo";
+import { km, progressOn } from "../../lib/geo";
+import { MAP_STYLES, downloadPack, isSaved, tripBounds } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
+import type { TripContent } from "../../lib/types";
 
-// Offline route map. Everything drawn here is bundled in the app, and the phone's GPS works with no signal,
-// so the route and the blue "you are here" dot show in airplane mode too.
+// The route map: swisstopo's topo map with the route on top, pinch to zoom and drag to move.
+// "Save map for offline" stores the map tiles for the whole route on the phone, and GPS works with no signal,
+// so the map, route and blue location dot all work in airplane mode.
 export default function MapScreen() {
   const { activeBooking } = useStore();
   const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  if (!activeBooking) return <NoTrip what="route map" />;
+  if (!trip || !MAP_STYLES[trip.slug]) return <NoContent name={activeBooking.tripName} />;
+  return <TripMap trip={trip} />;
+}
+
+function boundsOfDays(trip: TripContent, days: number[] | null): [number, number, number, number] {
+  let w = 180, s = 90, e = -180, n = -90;
+  for (const d of trip.days) {
+    if (days && !days.includes(d.n)) continue;
+    for (const [lat, lon] of d.route) {
+      w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
+    }
+  }
+  return [w, s, e, n];
+}
+
+function TripMap({ trip }: { trip: TripContent }) {
+  const camera = useRef<CameraRef>(null);
+  const map = useRef<MapRef>(null);
+  const zoomBy = async (dz: number) => {
+    const z = (await map.current?.getZoom()) ?? 12;
+    setFollow(false);
+    camera.current?.zoomTo(Math.max(8, Math.min(17, z + dz)), { duration: 250 });
+  };
   const [focus, setFocus] = useState("all");
+  const [follow, setFollow] = useState(false);
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
   const [locMsg, setLocMsg] = useState("");
   const [sos, setSos] = useState(false);
-  const [follow, setFollow] = useState(false);
+  const [offline, setOffline] = useState<{ state: "unknown" | "none" | "saving" | "saved" | "error"; pct?: number; msg?: string }>({ state: "unknown" });
 
   useEffect(() => {
     let sub: Location.LocationSubscription | undefined;
@@ -37,22 +65,41 @@ export default function MapScreen() {
     return () => sub?.remove();
   }, []);
 
-  const view = useMemo(() => {
-    if (!trip || !size.w) return null;
-    const days = focus === "all" ? trip.days : trip.days.filter((d) => `${d.n}` === focus);
-    let pts: [number, number][] = days.flatMap((d) => d.route.map((p) => [p[0], p[1]] as [number, number]));
-    if (follow && here) {
-      // Zoom to about 3 km around the guest.
-      const d = 0.014;
-      pts = [[here.lat - d, here.lon - d * 1.5], [here.lat + d, here.lon + d * 1.5]];
-    }
-    return projector(boundsOf(pts), size.w, size.h);
-  }, [trip, size, focus, follow, here]);
+  useEffect(() => {
+    isSaved(trip.slug, trip)
+      .then((ok) => setOffline({ state: ok ? "saved" : "none" }))
+      .catch(() => setOffline({ state: "none" }));
+  }, [trip.slug]);
 
-  if (!activeBooking) return <NoTrip what="route map" />;
-  if (!trip) return <NoContent name={activeBooking.tripName} />;
+  const save = () => {
+    setOffline({ state: "saving", pct: 0 });
+    downloadPack(
+      trip,
+      (pct, done) => setOffline(done ? { state: "saved" } : { state: "saving", pct }),
+      (msg) => setOffline({ state: "error", msg }),
+    ).catch((e) => setOffline({ state: "error", msg: String(e?.message ?? e) }));
+  };
 
-  const onLayout = (e: LayoutChangeEvent) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
+  const routeData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: trip.days.map((d, i) => ({
+        type: "Feature",
+        properties: { day: d.n, color: dayColors[i % dayColors.length] },
+        geometry: { type: "LineString", coordinates: d.route.map(([lat, lon]) => [lon, lat]) },
+      })),
+    }),
+    [trip],
+  );
+
+  const pick = (k: string) => {
+    setFollow(false);
+    setFocus(k);
+    camera.current?.fitBounds(boundsOfDays(trip, k === "all" ? null : [Number(k)]), {
+      padding: { top: 50, bottom: 50, left: 40, right: 40 },
+      duration: 600,
+    });
+  };
 
   // Which day's route is the guest nearest to, and how much is left of it.
   let status: string | null = null;
@@ -67,7 +114,7 @@ export default function MapScreen() {
         (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
   }
 
-  const scaleBar = view ? niceScale(view.metresPerPx * 90) : null;
+  const [w, s, e, n] = tripBounds(trip, 0.08);
 
   return (
     <View style={{ flex: 1 }}>
@@ -75,85 +122,82 @@ export default function MapScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           <Chips
             value={follow ? "" : focus}
-            onChange={(k) => { setFollow(false); setFocus(k); }}
+            onChange={pick}
             options={[{ key: "all", label: "Whole route" }, ...trip.days.map((d) => ({ key: `${d.n}`, label: `Day ${d.n}` }))]}
           />
         </ScrollView>
       </View>
 
-      <View style={st.mapBox} onLayout={onLayout}>
-        {view ? (
-          <Svg width={size.w} height={size.h}>
-            {/* Faint contour-style backdrop, like the website. */}
-            <G opacity={0.35}>
-              {Array.from({ length: 14 }, (_, i) => (
-                <Path
-                  key={i}
-                  d={`M0 ${(i + 1) * (size.h / 14)} q ${size.w / 4} -18 ${size.w / 2} 0 t ${size.w / 2} 0`}
-                  stroke={colors.line}
-                  strokeWidth={1}
-                  fill="none"
-                />
-              ))}
-            </G>
-            {trip.days.map((d, i) => {
-              const dim = focus !== "all" && !follow && `${d.n}` !== focus;
-              const path = d.route.map((p, j) => `${j ? "L" : "M"}${view.toXY(p[0], p[1]).join(" ")}`).join(" ");
-              return (
-                <G key={d.n} opacity={dim ? 0.25 : 1}>
-                  <Path d={path} stroke="#fff" strokeWidth={8} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-                  <Path d={path} stroke={dayColors[i % dayColors.length]} strokeWidth={4} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-                </G>
-              );
-            })}
-            {trip.points.map((p) => {
-              const [x, y] = view.toXY(p.lat, p.lon);
-              if (x < -20 || y < -20 || x > size.w + 20 || y > size.h + 20) return null;
-              const hut = p.name.startsWith("Night") || p.name.startsWith("Start") || p.name.startsWith("Finish");
-              const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, "");
-              return (
-                <G key={p.name}>
-                  <Circle cx={x} cy={y} r={hut ? 6 : 4} fill={hut ? colors.ink : "#fff"} stroke={colors.ink} strokeWidth={2} />
-                  <SvgText
-                    x={x > size.w - 110 ? x - 9 : x + 9}
-                    y={y + 4}
-                    textAnchor={x > size.w - 110 ? "end" : "start"}
-                    fontSize={12}
-                    fontFamily={fonts.bodyBold}
-                    fill={colors.ink}
-                    stroke="#fff"
-                    strokeWidth={0.5}
-                  >
-                    {label}
-                  </SvgText>
-                </G>
-              );
-            })}
-            {here ? (() => {
-              const [x, y] = view.toXY(here.lat, here.lon);
-              const r = Math.max(10, here.acc / view.metresPerPx);
-              return (
-                <G>
-                  <Circle cx={x} cy={y} r={r} fill="#2f6db5" opacity={0.15} />
-                  <Circle cx={x} cy={y} r={8} fill="#2f6db5" stroke="#fff" strokeWidth={3} />
-                </G>
-              );
-            })() : null}
-          </Svg>
-        ) : null}
+      <View style={{ flex: 1 }}>
+        <Map
+          ref={map}
+          style={{ flex: 1 }}
+          mapStyle={MAP_STYLES[trip.slug]}
+          logo={false}
+          attribution
+          attributionPosition={{ bottom: 8, left: 8 }}
+          compass
+          compassPosition={{ top: 12, right: 12 }}
+          scaleBar
+          scaleBarPosition={{ top: 12, left: 12 }}
+        >
+          <Camera
+            ref={camera}
+            initialViewState={{ bounds: boundsOfDays(trip, null), padding: { top: 50, bottom: 50, left: 40, right: 40 } }}
+            minZoom={8}
+            maxZoom={17}
+            maxBounds={[w, s, e, n]}
+            trackUserLocation={follow ? "heading" : undefined}
+            onTrackUserLocationChange={(ev) => !ev.nativeEvent.trackUserLocation && setFollow(false)}
+          />
+          <GeoJSONSource id="route" data={routeData}>
+            <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9 }} layout={{ "line-join": "round", "line-cap": "round" }} />
+            <Layer
+              id="route-line"
+              type="line"
+              paint={{
+                "line-color": ["get", "color"],
+                "line-width": 4.5,
+                "line-opacity": focus === "all" || follow ? 1 : ["case", ["==", ["get", "day"], Number(focus)], 1, 0.3],
+              }}
+              layout={{ "line-join": "round", "line-cap": "round" }}
+            />
+          </GeoJSONSource>
+          {trip.points.map((p) => {
+            const hut = /^(Night|Start|Finish)/.test(p.name);
+            const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, "");
+            return (
+              <Marker key={p.name} id={p.name} lngLat={[p.lon, p.lat]} anchor="left" offset={[-7, 0]}>
+                <View style={st.pin}>
+                  <View style={[st.dot, hut ? st.dotHut : st.dotPass]} />
+                  <Text style={st.pinText}>{label}</Text>
+                </View>
+              </Marker>
+            );
+          })}
+          <UserLocation accuracy heading />
+        </Map>
 
-        {scaleBar ? (
-          <View style={st.scale}>
-            <View style={{ width: scaleBar.m / (view?.metresPerPx || 1), height: 4, backgroundColor: colors.ink }} />
-            <Text style={st.scaleText}>{scaleBar.label}</Text>
-          </View>
-        ) : null}
+        <OfflineBanner offline={offline} onSave={save} />
 
         <View style={st.fabs}>
-          <Pressable style={[st.fab, follow && { backgroundColor: "#2f6db5" }]} onPress={() => here && setFollow(!follow)}>
+          <View style={st.zoom}>
+            <Pressable style={st.zoomBtn} onPress={() => zoomBy(1)} accessibilityLabel="Zoom in">
+              <Feather name="plus" size={20} color={colors.ink} />
+            </Pressable>
+            <View style={{ height: 1, backgroundColor: colors.line }} />
+            <Pressable style={st.zoomBtn} onPress={() => zoomBy(-1)} accessibilityLabel="Zoom out">
+              <Feather name="minus" size={20} color={colors.ink} />
+            </Pressable>
+          </View>
+          <Pressable
+            style={[st.fab, follow && { backgroundColor: "#2f6db5" }]}
+            onPress={() => setFollow(!follow)}
+            accessibilityLabel="Follow my location"
+          >
             <Feather name="navigation" size={20} color={follow ? "#fff" : colors.ink} />
           </Pressable>
-          <Pressable style={[st.fab, { backgroundColor: colors.red }]} onPress={() => setSos(true)}>
+          <Pressable style={[st.fab, { backgroundColor: colors.red }]} onPress={() => setSos(true)} accessibilityLabel="Emergency numbers">
             <Text style={st.sosText}>SOS</Text>
           </Pressable>
         </View>
@@ -168,69 +212,65 @@ export default function MapScreen() {
   );
 }
 
-function Emergency({ trip, onClose, here }: { trip: { rescue: string; europe: string; support: string; line24: string }; onClose: () => void; here: { lat: number; lon: number } | null }) {
-  const call = (n: string) => Linking.openURL(`tel:${n.replace(/[^\d+]/g, "")}`);
-  const rows: [string, string, string][] = [
-    ["Rega air rescue (Switzerland)", trip.rescue, "Mountain emergencies: call first"],
-    ["European emergency number", trip.europe, "Works on any phone network"],
-    ["Contour 24/7 emergency line", trip.line24, "After calling rescue, or for urgent problems"],
-    ["Contour support", trip.support, "Questions that aren't urgent"],
-  ];
-  return (
-    <View style={st.sheetWrap}>
-      <View style={st.sheet}>
-        <Text style={st.sheetTitle}>EMERGENCY</Text>
-        {here ? (
-          <Text style={st.coords}>
-            Your position: {here.lat.toFixed(5)}, {here.lon.toFixed(5)}
-          </Text>
-        ) : null}
-        {rows.map(([name, num, note]) => (
-          <Pressable key={name} style={st.callRow} onPress={() => call(num)}>
-            <View style={{ flex: 1 }}>
-              <Text style={st.callName}>{name}</Text>
-              <Text style={st.callNote}>{note}</Text>
-            </View>
-            <Text style={st.callNum}>{num}</Text>
-            <Feather name="phone" size={18} color={colors.red} />
-          </Pressable>
-        ))}
-        <Pressable onPress={onClose} style={st.close}>
-          <Text style={st.closeText}>CLOSE</Text>
-        </Pressable>
+function OfflineBanner({
+  offline,
+  onSave,
+}: {
+  offline: { state: string; pct?: number; msg?: string };
+  onSave: () => void;
+}) {
+  if (offline.state === "unknown") return null;
+  if (offline.state === "saved")
+    return (
+      <View style={[st.banner, st.bannerOk]} pointerEvents="none">
+        <Feather name="check-circle" size={14} color="#fff" />
+        <Text style={st.bannerText}>Map saved for offline use</Text>
       </View>
-    </View>
+    );
+  if (offline.state === "saving")
+    return (
+      <View style={st.banner} pointerEvents="none">
+        <Text style={st.bannerText}>Saving map for offline… {Math.round(offline.pct ?? 0)}%</Text>
+      </View>
+    );
+  return (
+    <Pressable style={[st.banner, st.bannerAction]} onPress={onSave}>
+      <Feather name="download" size={14} color="#fff" />
+      <Text style={st.bannerText}>
+        {offline.state === "error" ? "Saving failed. Tap to try again on wifi" : "Save map for offline use (on wifi, approx. 40 MB)"}
+      </Text>
+    </Pressable>
   );
 }
 
-function niceScale(m: number) {
-  const steps = [100, 200, 500, 1000, 2000, 5000, 10000];
-  const v = steps.reduce((a, b) => (Math.abs(b - m) < Math.abs(a - m) ? b : a));
-  return { m: v, label: v >= 1000 ? `${v / 1000} km` : `${v} m` };
-}
-
-
 const st = StyleSheet.create({
   controls: { paddingHorizontal: 12, paddingTop: 10, backgroundColor: colors.paper },
-  mapBox: { flex: 1, backgroundColor: "#fbfaf7" },
-  scale: { position: "absolute", left: 12, bottom: 12, alignItems: "flex-start" },
-  scaleText: { fontFamily: fonts.bodyMedium, fontSize: 11, color: colors.ink, marginTop: 2 },
-  fabs: { position: "absolute", right: 12, bottom: 12, gap: 10 },
+  pin: { flexDirection: "row", alignItems: "center", gap: 4 },
+  dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2.5, borderColor: colors.ink },
+  dotHut: { backgroundColor: colors.ink, borderColor: "#fff" },
+  dotPass: { backgroundColor: "#fff" },
+  pinText: {
+    fontFamily: fonts.bodyBold, fontSize: 12, color: colors.ink, backgroundColor: "rgba(255,255,255,0.85)",
+    paddingHorizontal: 4, paddingVertical: 1, borderRadius: 3, overflow: "hidden",
+  },
+  fabs: { position: "absolute", right: 12, bottom: 34, gap: 10 },
   fab: {
     width: 48, height: 48, borderRadius: 24, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center",
     shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3,
   },
+  zoom: {
+    width: 48, borderRadius: 24, backgroundColor: colors.paper, overflow: "hidden",
+    shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3,
+  },
+  zoomBtn: { height: 46, alignItems: "center", justifyContent: "center" },
   sosText: { fontFamily: fonts.headingBold, color: "#fff", fontSize: 14, letterSpacing: 1 },
+  banner: {
+    position: "absolute", top: 12, alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6,
+    backgroundColor: "rgba(31,35,38,0.88)", paddingVertical: 7, paddingHorizontal: 12, borderRadius: 16, maxWidth: "80%",
+  },
+  bannerOk: { backgroundColor: "rgba(62,92,77,0.92)" },
+  bannerAction: { backgroundColor: colors.red },
+  bannerText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: "#fff" },
   status: { padding: 12, backgroundColor: colors.ink },
   statusText: { fontFamily: fonts.bodyMedium, color: "#fff", fontSize: 13 },
-  sheetWrap: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: colors.paper, padding: 18, borderTopLeftRadius: 10, borderTopRightRadius: 10 },
-  sheetTitle: { fontFamily: fonts.headingBold, fontSize: 22, color: colors.red, letterSpacing: 1, marginBottom: 6 },
-  coords: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink, marginBottom: 8 },
-  callRow: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, borderTopWidth: 1, borderTopColor: colors.line },
-  callName: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.ink },
-  callNote: { fontFamily: fonts.body, fontSize: 12, color: colors.muted },
-  callNum: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.ink },
-  close: { marginTop: 10, padding: 12, alignItems: "center", borderWidth: 1.5, borderColor: colors.ink, borderRadius: 3 },
-  closeText: { fontFamily: fonts.heading, fontSize: 14, letterSpacing: 1.2, color: colors.ink },
 });

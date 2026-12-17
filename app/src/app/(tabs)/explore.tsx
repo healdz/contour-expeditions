@@ -1,16 +1,17 @@
+import { router } from "expo-router";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button, Card, H2, H3, P, Tag } from "../../components/ui";
 import { catalog } from "../../lib/content";
 import { colors, fonts } from "../../lib/theme";
 import type { CatalogTrip } from "../../lib/types";
 
-// Other trips to book. Each opens its page on contour-expeditions.com (needs signal).
+// Other trips to book. Each opens an in-app trip page; booking itself opens the website.
 export default function Explore() {
   const unguided = catalog.filter((t) => t.type === "unguided");
   const guided = catalog.filter((t) => t.type === "guided");
   return (
     <ScrollView contentContainerStyle={st.page}>
-      <P>Your next adventure. Trips open on our website, where you can see dates and book.</P>
+      <P>Your next adventure. Tap a trip for the full details; booking opens on our website.</P>
       <H2>Unguided adventures</H2>
       {unguided.map((t) => <TripCard key={t.slug} t={t} />)}
       <H2>Guided expeditions</H2>
@@ -26,7 +27,7 @@ export default function Explore() {
 
 function TripCard({ t }: { t: CatalogTrip }) {
   return (
-    <Pressable onPress={() => Linking.openURL(t.url)}>
+    <Pressable onPress={() => router.push(`/trip/${t.slug}`)}>
       <Card style={st.card}>
         {t.image ? <Image source={{ uri: t.image }} style={st.photo} /> : <View style={[st.photo, st.noPhoto]} />}
         <View style={{ padding: 14 }}>
@@ -36,7 +37,7 @@ function TripCard({ t }: { t: CatalogTrip }) {
           <Text style={st.meta}>
             {t.duration ? `${t.duration} · ` : ""}From {t.price} pp
           </Text>
-          <Text style={st.link}>View trip & book →</Text>
+          <Text style={st.link}>See the trip →</Text>
         </View>
       </Card>
     </Pressable>

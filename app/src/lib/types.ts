@@ -31,17 +31,48 @@ export type TripContent = {
   emergency: { rescue: string; europe: string; support: string; line24: string };
 };
 
+export type ItineraryDay = { title: string; meta: string; text: string };
+
+export type CatalogVariant = {
+  key: string;
+  label: string;
+  name: string;
+  blurb: string;
+  duration: string;
+  price: string;
+  difficulty?: number;
+  max_elev: string;
+  accommodation: string;
+  itinerary: ItineraryDay[];
+  included: string[];
+  excluded: string[];
+  book: string;
+};
+
 export type CatalogTrip = {
   slug: string;
   type: "guided" | "unguided";
   name: string;
   subtitle: string;
   price: string;
+  price_confirmed: boolean;
   duration: string;
   difficulty?: number;
   summary: string;
+  overview: string;
+  why: Pair[];
+  facts: Pair[];
+  fitness: string;
+  itinerary: ItineraryDay[];
+  included: string[];
+  excluded: string[];
+  variants: CatalogVariant[];
+  faqs: Pair[];
   image: string | null;
+  hero: string | null;
+  gallery: { url: string; alt: string }[];
   url: string;
+  book: string;
 };
 
 export type HutBooking = {

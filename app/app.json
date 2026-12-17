@@ -17,14 +17,28 @@
     },
     "android": {
       "package": "com.contourexpeditions.app",
-      "adaptiveIcon": { "backgroundColor": "#FFFFFF", "foregroundImage": "./assets/splash-icon.png" }
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/splash-icon.png"
+      }
     },
-    "web": { "favicon": "./assets/favicon.png", "output": "single" },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-location", { "locationWhenInUsePermission": "Shows where you are on your route map, even without phone signal." }]
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Shows where you are on your route map, even without phone signal."
+        }
+      ],
+      "@maplibre/maplibre-react-native"
     ],
-    "experiments": { "typedRoutes": false }
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }

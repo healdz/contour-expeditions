@@ -1,0 +1,18 @@
+{
+  "version": 8,
+  "name": "Contour Expeditions: Swiss topo (swisstopo national map)",
+  "sources": {
+    "swisstopo": {
+      "type": "raster",
+      "tiles": ["https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"],
+      "tileSize": 256,
+      "minzoom": 6,
+      "maxzoom": 18,
+      "attribution": "© swisstopo"
+    }
+  },
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "#f4f3ef" } },
+    { "id": "swisstopo", "type": "raster", "source": "swisstopo" }
+  ]
+}

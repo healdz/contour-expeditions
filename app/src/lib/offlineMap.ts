@@ -1,0 +1,80 @@
+import { OfflineManager, type LngLatBounds } from "@maplibre/maplibre-react-native";
+import type { TripContent } from "./types";
+
+// The topo map style is hosted on the website so the phone can save it, with its map tiles, for offline use.
+// Swiss trips use swisstopo's national map (free open data, "© swisstopo").
+export const MAP_STYLES: Record<string, string> = {
+  "swiss-via-alpina": "https://contour-expeditions.com/assets/data/map/swisstopo.json",
+};
+
+type Part = { part: string; bounds: LngLatBounds; minZoom: number; maxZoom: number };
+
+function bbox(points: [number, number][], padDeg: number): LngLatBounds {
+  let w = 180, s = 90, e = -180, n = -90;
+  for (const [lat, lon] of points) {
+    w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
+  }
+  return [w - padDeg * 1.45, s - padDeg, e + padDeg * 1.45, n + padDeg];
+}
+
+const allPoints = (trip: TripContent) => trip.days.flatMap((d) => d.route.map(([lat, lon]) => [lat, lon] as [number, number]));
+
+// The area the map lets you move around in.
+export function tripBounds(trip: TripContent, padDeg = 0.025): LngLatBounds {
+  return bbox(allPoints(trip), padDeg);
+}
+
+// What gets saved: an overview of the whole area (zoom 9–14), plus close-up detail (zoom 15–16)
+// in a corridor of approx. 1 km around each day's route. Approx. 1,750 map tiles for the Via Alpina.
+export function offlineParts(trip: TripContent): Part[] {
+  return [
+    { part: "overview", bounds: tripBounds(trip), minZoom: 9, maxZoom: 14 },
+    ...trip.days.map((d) => ({
+      part: `day-${d.n}`,
+      bounds: bbox(d.route.map(([lat, lon]) => [lat, lon] as [number, number]), 0.012),
+      minZoom: 15,
+      maxZoom: 16,
+    })),
+  ];
+}
+
+// True when every part of the trip's map is saved on the phone.
+export async function isSaved(slug: string, trip: TripContent) {
+  const packs = (await OfflineManager.getPacks()).filter((p) => p.metadata?.trip === slug);
+  const parts = offlineParts(trip).map((p) => p.part);
+  for (const part of parts) {
+    const pack = packs.find((p) => p.metadata?.part === part);
+    if (!pack || (await pack.status()).state !== "complete") return false;
+  }
+  return true;
+}
+
+export async function downloadPack(
+  trip: TripContent,
+  onProgress: (percent: number, done: boolean) => void,
+  onError: (message: string) => void,
+) {
+  for (const p of await OfflineManager.getPacks()) if (p.metadata?.trip === trip.slug) await OfflineManager.deletePack(p.id);
+  const parts = offlineParts(trip);
+  const progress: Record<string, number> = {};
+  const report = () => {
+    const pct = parts.reduce((sum, p) => sum + (progress[p.part] ?? 0), 0) / parts.length;
+    onProgress(pct, parts.every((p) => (progress[p.part] ?? 0) >= 100));
+  };
+  for (const p of parts) {
+    await OfflineManager.createPack(
+      {
+        mapStyle: MAP_STYLES[trip.slug],
+        bounds: p.bounds,
+        minZoom: p.minZoom,
+        maxZoom: p.maxZoom,
+        metadata: { trip: trip.slug, part: p.part, savedAt: new Date().toISOString() },
+      },
+      (_pack, status) => {
+        progress[p.part] = status.state === "complete" ? 100 : status.percentage;
+        report();
+      },
+      (_pack, err) => onError(err.message),
+    );
+  }
+}
