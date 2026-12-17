@@ -464,7 +464,7 @@ TRIPS = [
     "photos": {
       "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "100% 50%"),
       "itinerary": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
-      "included": ("lake", "A turquoise mountain lake beneath pale limestone walls and patches of snow"),
+      "included": ("meadow-rest", "Two hikers resting in an alpine meadow, looking out at Dolomite peaks", "40% 50%"),
     },
     "gallery": [
       ("vista", "Green ridges rolling toward distant Dolomite massifs under a blue sky"),
