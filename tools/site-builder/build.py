@@ -20,7 +20,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 30
+VER = 31
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -252,18 +252,6 @@ def difficulty(n):
 
 def badge(t):
     return f'<span class="badge badge-{t["type"]}">{"Guided" if t["type"] == "guided" else "Self-guided"}</span>'
-
-def custom_card(root):
-    """Last box on the guided and unguided listings (owner, 2026-12-17)."""
-    return f'''<a class="trip-card custom-card" href="{root}customize.html">
-            <div class="media"><img src="{root}assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy"><span class="badge badge-custom">Custom</span></div>
-            <div class="body">
-              <span class="coords">Anywhere on the map</span>
-              <h3>Don't See Your Dream Trip?</h3>
-              <p>Work with us to create your own customized adventure: your route, your dates, your pace.</p>
-              <div class="price"><strong>Any destination</strong><span>Start planning →</span></div>
-            </div>
-          </a>'''
 
 def trip_card(t, root):
     return f'''<a class="trip-card" href="{root}trips/{t["slug"]}.html">
@@ -992,7 +980,7 @@ def build_listing(kind):
                   ("Bookings Handled", "Huts, guesthouses, rentals, and transfers are booked before you leave home."),
                   ("24/7 Support", "A real person on the end of the line if plans change or something goes wrong.")]
         other = ("guided-trips.html", "Want a guide by your side? See our guided trips →")
-    cards = "".join(trip_card(t, "") for t in trips) + custom_card("")
+    cards = "".join(trip_card(t, "") for t in trips)
     if kind == "guided":
         hero_img = '<img style="object-position: 50% 55%" src="assets/img/photos/guided-expeditions-hero.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" fetchpriority="high">'
     else:
@@ -1010,7 +998,7 @@ def build_listing(kind):
     <section class="section section-panel">
       <div class="container">
         <div class="section-head"><p class="lead">{intro}</p></div>
-        <div class="grid {"grid-4" if len(trips) + 1 == 4 else "grid-3"}">
+        <div class="grid {"grid-4" if len(trips) == 4 else "grid-3"}">
           {cards}
         </div>
       </div>
@@ -1021,10 +1009,14 @@ def build_listing(kind):
         <div class="section-head"><span class="label">How It Works</span><h2>What to <em>Expect</em></h2></div>
         <div class="grid grid-3 numbered">{pts}</div>
         <p style="margin-top:2rem"><a class="text-link" href="{other[0]}">{other[1]}</a></p>
+        <a class="question-box" href="contact.html">
+          <div><h3>Have a Question?</h3><p>Not sure which trip is right for you? Ask us anything.</p></div>
+          <span class="text-link">Get in touch →</span>
+        </a>
       </div>
     </section>
 
-{cta("Have a <em>Question</em>?", "Not sure which trip is right for you? Ask us anything.", "contact.html", "Get in Touch")}'''
+{cta("Don't See Your Dream <em>Trip</em>?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
     page(f"{kind}-trips.html", title, intro, kind, body)
 
 

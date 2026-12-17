@@ -709,5 +709,10 @@ a.addon-callout-link .text-link { display: inline-block; }
 .footer-base { color: var(--slate); margin-top: 0.5rem; font-size: 0.9rem; }
 .contact-list .socials { margin-top: 0.5rem; }
 
-/* "Don't see your dream trip?" box on the listings, and the custom badge */
-.badge-custom { background: var(--ink); color: #fff; }
+/* "Have a question?" box under What to Expect on the listings */
+.question-box { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+  margin-top: 2rem; padding: 1.4rem 1.6rem; background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+  border-radius: var(--radius); text-decoration: none; color: inherit; box-shadow: var(--shadow); }
+.question-box h3 { margin: 0 0 0.25rem; }
+.question-box p { margin: 0; color: var(--slate); }
+.question-box:hover .text-link { color: var(--ink); }
