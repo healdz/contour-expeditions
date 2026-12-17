@@ -498,12 +498,10 @@ TRIPS = [
         "accommodation": "Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
         "activities": "Hut-to-hut trekking • Mountain passes • Alpine lake",
         "price": "$595", "deposit": "$150", "nights": 2, "short": "the Vajolet Towers trek",
-        "availability": {"data": "/assets/data/dolomites-hut-to-hut-vajolet.json", "nights": 2, "short": "the Vajolet Towers trek",
-                         "season": "late June through late September"},
-        # Provisional season until live hut data is connected: every start date shows as "booking opens soon".
-        "season_window": ("2027-06-20", "2027-09-20"),
-        "huts": [{"name": "Rifugio Vajolet"}, {"name": "Rifugio Antermoia"}],
-        "dates": [("Jun 20 – Sep 20, 2027: flexible start on any day both huts have beds", "$595 USD per person", "available"),
+        # Live hut beds, refreshed every 6 hours by tools/dolomites_availability.py (.github/workflows/hut-availability.yml).
+        "availability": {"data": "https://raw.githubusercontent.com/healdz/contour-expeditions/availability-data/dolomites-hut-to-hut-vajolet.json",
+                         "nights": 2, "short": "the Vajolet Towers trek", "season": "June through early October"},
+        "dates": [("Jun – early Oct 2027: flexible start on any day both huts have beds", "$595 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Vigo di Fassa", "Ciampedie", "Gardeccia", "Rif. Vajolet", "Passo Principe", "Passo d'Antermoia", "Rif. Antermoia", "Passo Dona", "Mazzin"],
         "no_loop": True,

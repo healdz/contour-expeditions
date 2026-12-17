@@ -1,5 +1,5 @@
-# Refreshes hut availability for the Swiss Via Alpina calendar.
-# Writes swiss-via-alpina.json to the availability-data branch (one commit,
+# Refreshes hut availability for the Swiss Via Alpina and Dolomites (Vajolet Towers) calendars.
+# Writes the JSON files to the availability-data branch (one commit,
 # replaced each run) so the main branch history stays clean.
 name: Hut availability
 
@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - tools/hut_availability.py
+      - tools/dolomites_availability.py
       - .github/workflows/hut-availability.yml
 
 permissions:
@@ -34,6 +35,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           python3 tools/hut_availability.py "$RUNNER_TEMP/out/swiss-via-alpina.json"
+          # Dolomites (Vajolet Towers): if the huts' pages can't be read, keep the last good file.
+          python3 tools/dolomites_availability.py "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
+            || curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/availability-data/dolomites-hut-to-hut-vajolet.json" -o "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
+            || echo "No Dolomites availability this run"
 
       - name: Publish to availability-data branch
         env:
@@ -43,6 +48,6 @@ jobs:
           git init -q -b availability-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add swiss-via-alpina.json
+          git add *.json
           git commit -q -m "Hut availability $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" availability-data
