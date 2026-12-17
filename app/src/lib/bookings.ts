@@ -71,8 +71,12 @@ export function findBooking(code: string): Booking | undefined {
 
 export type TripStatus = "current" | "upcoming" | "past";
 
+// YYYY-MM-DD in the phone's own time zone (toISOString would give the UTC date, a day off in Europe after midnight).
+export const localISO = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 export function tripStatus(b: Booking, today = new Date()): TripStatus {
-  const d = today.toISOString().slice(0, 10);
+  const d = localISO(today);
   if (d > b.end) return "past";
   if (d >= b.start) return "current";
   return "upcoming";

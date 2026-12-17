@@ -9,7 +9,115 @@
   "difficulty": 4,
   "summary": "A demanding four-day hut-to-hut traverse through the Bernese Oberland, from Lauterbrunnen over two high passes to Kandersteg.",
   "image": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-card.jpg",
-  "url": "https://contour-expeditions.com/trips/swiss-via-alpina"
+  "url": "https://contour-expeditions.com/trips/swiss-via-alpina",
+  "overview": "The Via Alpina crosses Switzerland from east to west, and its Bernese Oberland stages are some of the finest — and toughest — days of walking in the Alps. Starting a short train ride from Interlaken, this self-guided route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch, and Jungfrau on the horizon. All three nights are spent in Swiss Alpine Club huts — the Rotstockhütte, the Gspaltenhornhütte, and the Blüemlisalphütte — before a final descent past the turquoise Oeschinensee to Kandersteg. It's a big objective packed into a long weekend; we book the huts and hand you the route.",
+  "why": [
+   [
+    "Big Mountains, Short Trip",
+    "Two high passes and the Bernese Oberland's biggest views, all in four days."
+   ],
+   [
+    "Huts Booked for You",
+    "SAC huts fill up early in summer. We secure your beds before you leave home."
+   ],
+   [
+    "A Real Challenge",
+    "Approx. 3,500 m of climbing over 39 km, two high passes, and steep, exposed descents — a serious test for strong hikers."
+   ]
+  ],
+  "hero": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina.jpg",
+    "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-cow-sm.jpg",
+    "alt": "A cow grazing in an alpine meadow beneath steep Swiss glacier cliffs"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-ridges-sm.jpg",
+    "alt": "Green ridges and an alpine tarn below the snow-capped Bernese Alps"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-hut-sm.jpg",
+    "alt": "Stone mountain hut with red-and-white shutters beneath a snowy peak"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-lake-sm.jpg",
+    "alt": "A lone figure wading at the edge of a turquoise glacial lake"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-snowfield-sm.jpg",
+    "alt": "Two hikers crossing a wide snowfield between bands of rock"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-glacier-sm.jpg",
+    "alt": "Close-up of crevassed glacier ice and seracs"
+   }
+  ],
+  "info": {
+   "duration": "4 Days / 3 Nights",
+   "difficulty": 4,
+   "max_elev": "2,840 m",
+   "start_end": "Interlaken → Interlaken (by train)",
+   "accommodation": "Three SAC mountain huts (half board)",
+   "activities": "Hut-to-hut backpacking • High alpine passes",
+   "group": "Your Group (2–6 recommended)",
+   "price": "$850",
+   "deposit": "$200",
+   "itinerary": [
+    [
+     "Lauterbrunnen to Rotstockhütte",
+     "~13 km · +1,500 m / −250 m",
+     "Take the train from Interlaken to Lauterbrunnen, then climb past waterfalls to the car-free village of Mürren and on to the Rotstockhütte (2,039 m) beneath the Schilthorn."
+    ],
+    [
+     "Rotstockhütte to Gspaltenhornhütte",
+     "~6.5 km · +850 m / −450 m",
+     "Climb steeply to the Sefinenfurgge (2,612 m), with views back to the Jungfrau massif, descend into the Kiental, then climb again to the Gspaltenhornhütte (2,455 m), tucked beneath the north face of the Gspaltenhorn."
+    ],
+    [
+     "Gspaltenhornhütte to Blüemlisalphütte",
+     "~7.5 km · +1,000 m / −600 m",
+     "The crux of the route: descend to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m), perched above the Blüemlisalp glacier."
+    ],
+    [
+     "Blüemlisalphütte to Kandersteg via Oeschinensee",
+     "~12 km · +150 m / −1,800 m",
+     "Descend to the turquoise Oeschinensee for a swim or a long lunch by the water, then continue down to Kandersteg and take the train back to Interlaken."
+    ]
+   ],
+   "included": [
+    "3 nights pre-booked: Rotstockhütte, Gspaltenhornhütte, and Blüemlisalphütte",
+    "Half board at every stop (dinner and breakfast)",
+    "Detailed route notes and GPX files for every stage",
+    "Pre-trip video briefing and conditions check",
+    "Packing list and SAC hut etiquette guide",
+    "24/7 emergency support line while you're on trail"
+   ],
+   "excluded": [
+    "A guide (contact us to add one)",
+    "Train tickets to Lauterbrunnen and from Kandersteg",
+    "Lunches, snacks, and drinks",
+    "Travel insurance with mountain rescue cover"
+   ],
+   "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
+   "dates": [
+    [
+     "June – September 2027: any available start date",
+     "$850 USD pp",
+     "available"
+    ],
+    [
+     "2028 season",
+     "TBD",
+     "waitlist"
+    ]
+   ]
+  },
+  "variants": [],
+  "book": "https://contour-expeditions.com/reserve?trip=swiss-via-alpina"
  },
  {
   "slug": "dolomites-hut-to-hut",
@@ -21,7 +129,328 @@
   "difficulty": 2,
   "summary": "Three self-guided hut-to-hut routes: a short, easy loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
   "image": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-card.jpg",
-  "url": "https://contour-expeditions.com/trips/dolomites-hut-to-hut"
+  "url": "https://contour-expeditions.com/trips/dolomites-hut-to-hut",
+  "overview": "The Dolomites are made for walking from hut to hut. Waymarked trails link a chain of mountain rifugi, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. Choose a short adventure among the Vajolet Towers in the Catinaccio (Rosengarten) group, or one of the two great Alta Via traverses. We book every rifugio for you, provide route notes and GPX tracks, and stay on call while you walk it independently.",
+  "why": [
+   [
+    "The Hard Part, Done",
+    "Rifugio beds in the Dolomites book out months ahead. We secure every night before you set off."
+   ],
+   [
+    "Freedom of the Trail",
+    "Walk at your own pace with your own crew, with no group schedule to keep."
+   ],
+   [
+    "Never Truly Alone",
+    "GPX tracks, route notes, and a 24/7 support line mean help is always one call away."
+   ]
+  ],
+  "hero": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-vista-sm.jpg",
+    "alt": "Green ridges rolling toward distant Dolomite massifs under a blue sky"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-towers-sm.jpg",
+    "alt": "Slender rock towers rising above a small rifugio perched on a ledge"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-evening-hut-sm.jpg",
+    "alt": "A rifugio on a grassy shoulder below jagged peaks at dusk"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-lake-walk-sm.jpg",
+    "alt": "Hikers crossing a stony basin toward a turquoise lake and snowy peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-signpost-sm.jpg",
+    "alt": "Red-and-white trail signposts pointing to rifugi and passes"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-sunset-pair-sm.jpg",
+    "alt": "Two hikers smiling on a rocky viewpoint at sunset"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-gentian-sm.jpg",
+    "alt": "A deep blue alpine gentian flower in the grass"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-sunset-peaks-sm.jpg",
+    "alt": "Distant peaks glowing pink under evening clouds"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-summit-break-sm.jpg",
+    "alt": "A group of hikers taking a break on a grassy summit"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-cirque-sm.jpg",
+    "alt": "A rifugio dwarfed by a vast rock cirque and scree slopes"
+   }
+  ],
+  "info": {
+   "duration": "3 to 13 Days",
+   "difficulty": 2,
+   "max_elev": "2,770 m",
+   "start_end": "Val di Fassa, Lago di Braies or Bressanone",
+   "accommodation": "Mountain rifugi, half board (breakfast and dinner)",
+   "activities": "Hut-to-hut trekking",
+   "group": "Your Group (2–8 recommended)",
+   "price": "$595",
+   "deposit": "$150",
+   "fitness": "Fitness requirements vary by route. See each route's details above."
+  },
+  "variants": [
+   {
+    "key": "vajolet",
+    "value": "dolomites-hut-to-hut-vajolet",
+    "label": "Vajolet Towers · 3 Days",
+    "name": "Catinaccio Loop",
+    "blurb": "A relatively easy three-day loop beneath the famous Vajolet Towers, with nights at Rifugio Vajolet and Rifugio Antermoia.",
+    "duration": "3 Days / 2 Nights",
+    "difficulty": 2,
+    "max_elev": "2,770 m",
+    "start_end": "Vigo di Fassa → Mazzin (Val di Fassa)",
+    "accommodation": "Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
+    "activities": "Hut-to-hut trekking • Mountain passes • Alpine lake",
+    "price": "$595",
+    "deposit": "$150",
+    "itinerary": [
+     [
+      "Val di Fassa to Rifugio Vajolet",
+      "Rifugio Vajolet approx. 2,243 m · approx. 2–3 hours",
+      "Take the cable car from Vigo di Fassa up to Ciampedie and follow the balcony path through the larch woods to Gardeccia, under the walls of the Catinaccio. A steady climb brings you to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
+     ],
+     [
+      "Over the passes to Rifugio Antermoia",
+      "High point Passo d'Antermoia approx. 2,770 m · approx. 3–4 hours",
+      "Climb a rocky valley to Passo Principe, then on to Passo d'Antermoia, the high point of the trip. Descend through a wild stony basin to the turquoise Lago d'Antermoia and the rifugio on its shore. Half board: dinner tonight and breakfast tomorrow."
+     ],
+     [
+      "Passo Dona and down to the valley",
+      "Descent to approx. 1,400 m · approx. 4–5 hours",
+      "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa."
+     ]
+    ],
+    "included": [
+     "Both rifugi booked for you, 2 nights with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and transport to the Val di Fassa",
+     "Cable car ticket and local bus",
+     "Lunches, snacks and drinks",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "fitness": "A relatively easy adventure for regular hikers. Expect 2–5 hours of walking a day on rocky mountain trails, with up to approx. 600 m of ascent, carrying a light pack.",
+    "dates": [
+     [
+      "Jun – early Oct 2027: flexible start on any day both huts have beds",
+      "$595 USD per person",
+      "available"
+     ],
+     [
+      "2028 season",
+      "TBD",
+      "waitlist"
+     ]
+    ]
+   },
+   {
+    "key": "alta-via-1",
+    "value": "dolomites-hut-to-hut-alta-via-1",
+    "label": "Alta Via 1 · 9 Days",
+    "name": "Braies to Belluno",
+    "blurb": "The classic Dolomites traverse, from the emerald waters of Lago di Braies south to Belluno.",
+    "duration": "9 Days / 8 Nights",
+    "difficulty": 3,
+    "max_elev": "2,752 m",
+    "start_end": "Lago di Braies → Belluno",
+    "accommodation": "Mountain rifugi, half board (breakfast and dinner) • 1 hotel night",
+    "activities": "Hut-to-hut trekking",
+    "price": "$1,650",
+    "deposit": "$300",
+    "itinerary": [
+     [
+      "Arrive at Lago di Braies",
+      "1,496 m",
+      "Make your way to the lakeside hotel. Evening video check-in with our team."
+     ],
+     [
+      "Braies to Rifugio Sennes",
+      "2,116 m",
+      "Climb past Lago di Braies to the Sennes plateau. Half board: dinner and breakfast at the rifugio."
+     ],
+     [
+      "Sennes to Rifugio Lagazuoi",
+      "2,752 m",
+      "Cross the Fanes plateau and climb to the highest hut on the route."
+     ],
+     [
+      "Lagazuoi to Rifugio Nuvolau",
+      "2,575 m",
+      "Pass the Cinque Torri open-air WWI museum to a summit hut with 360° views."
+     ],
+     [
+      "Nuvolau to Rifugio Coldai",
+      "2,135 m",
+      "Descend to Passo Giau and continue below Monte Pelmo."
+     ],
+     [
+      "Coldai to Rifugio Vazzoler",
+      "1,714 m",
+      "One of the great days of the route, walking beneath the 1,200 m north-west wall of the Civetta."
+     ],
+     [
+      "Vazzoler to Passo Duran",
+      "1,601 m",
+      "Wooded trails and quiet valleys to a family-run pass hut."
+     ],
+     [
+      "Passo Duran to Rifugio Pramperet",
+      "1,857 m",
+      "Enter the wilder Dolomiti Bellunesi National Park."
+     ],
+     [
+      "Descend to Belluno",
+      "",
+      "Final descent to La Pissa and bus to Belluno, with trains to Venice."
+     ]
+    ],
+    "included": [
+     "All rifugi booked for you, with half board (breakfast and dinner)",
+     "First-night hotel at Lago di Braies",
+     "Detailed route notes and GPX files for every stage",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and transport to Braies and from Belluno",
+     "Lunches, snacks and drinks",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "fitness": "Expect 5–7 hours of walking a day with 700–1,100 m of ascent, carrying a 7–9 kg pack. Trails are well marked, with a few short sections protected by cables.",
+    "dates": [
+     [
+      "2027 season (Jun – Sep): route details coming soon",
+      "$1,650 USD per person",
+      "waitlist"
+     ]
+    ]
+   },
+   {
+    "key": "alta-via-2",
+    "value": "dolomites-hut-to-hut-alta-via-2",
+    "label": "Alta Via 2 · 13 Days",
+    "name": "Bressanone to Feltre",
+    "blurb": "The wilder, higher high route, from Bressanone over Piz Boè and the Pale di San Martino to Feltre.",
+    "duration": "13 Days / 12 Nights",
+    "difficulty": 4,
+    "max_elev": "3,152 m",
+    "start_end": "Bressanone → Feltre",
+    "accommodation": "Mountain rifugi, half board (breakfast and dinner) • 1 hotel night",
+    "activities": "Hut-to-hut trekking • Via ferrata sections",
+    "price": "$2,350",
+    "deposit": "$400",
+    "itinerary": [
+     [
+      "Arrive in Bressanone",
+      "560 m",
+      "Make your way to the old town of Bressanone (Brixen). Evening video check-in with our team."
+     ],
+     [
+      "Plose to Rifugio Genova",
+      "2,297 m",
+      "Ride the lift up the Plose and walk across high pastures below the Odle peaks. Half board: dinner and breakfast at the rifugio."
+     ],
+     [
+      "Genova to Rifugio Puez",
+      "2,475 m",
+      "Cross into the Puez-Odle Nature Park and its stark, high plateau."
+     ],
+     [
+      "Puez to Rifugio Pisciadù",
+      "2,585 m",
+      "Descend to Passo Gardena, then climb into the Sella group to a hut beside a small lake."
+     ],
+     [
+      "Over Piz Boè to Passo Fedaia",
+      "Piz Boè 3,152 m",
+      "Cross the Sella plateau over Piz Boè, the high point of the route, then follow the Viel dal Pan path facing the Marmolada glacier."
+     ],
+     [
+      "Fedaia to Passo San Pellegrino",
+      "1,918 m",
+      "Pass below the Marmolada and over Forca Rossa to the meadows of San Pellegrino."
+     ],
+     [
+      "San Pellegrino to Rifugio Mulaz",
+      "2,571 m",
+      "Climb into the Pale di San Martino, one of the wildest corners of the range."
+     ],
+     [
+      "Mulaz to Rifugio Rosetta",
+      "2,581 m",
+      "A demanding day across rocky passes, with cable-protected sections, to the great Pale plateau."
+     ],
+     [
+      "Rosetta to Rifugio Pradidali",
+      "2,278 m",
+      "Cross the lunar Pale plateau and descend to a hut tucked beneath towering walls."
+     ],
+     [
+      "Pradidali to Passo Cereda",
+      "1,369 m",
+      "Leave the high peaks for greener valleys on the way to Passo Cereda."
+     ],
+     [
+      "Cereda to Rifugio Boz",
+      "1,718 m",
+      "Enter the quiet Vette Feltrine, far from the busier trails of the north."
+     ],
+     [
+      "Boz to Rifugio Dal Piaz",
+      "1,993 m",
+      "A final high traverse with views south toward the plains."
+     ],
+     [
+      "Descend to Feltre",
+      "",
+      "Walk down to Passo Croce d'Aune and travel on to Feltre, with trains to Venice."
+     ]
+    ],
+    "included": [
+     "All rifugi booked for you, with half board (breakfast and dinner)",
+     "First-night hotel in Bressanone",
+     "Detailed route notes and GPX files for every stage",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and transport to Bressanone and from Feltre",
+     "Via ferrata kit (harness, lanyard and helmet), available to rent",
+     "Lunches, snacks and drinks",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "fitness": "The hardest of the three. Expect 6–8 hours of walking a day with up to 1,200 m of ascent, several via ferrata sections and exposed ground. Previous mountain experience and a head for heights are needed.",
+    "dates": [
+     [
+      "2027 season (Jul – Sep): route details coming soon",
+      "$2,350 USD per person",
+      "waitlist"
+     ]
+    ]
+   }
+  ],
+  "book": "https://contour-expeditions.com/reserve?trip=dolomites-hut-to-hut"
  },
  {
   "slug": "morocco-surf-safari",
@@ -33,7 +462,117 @@
   "difficulty": 2,
   "summary": "Point breaks, desert light, and mint tea: a self-drive surf road trip from Essaouira to Sidi Ifni.",
   "image": null,
-  "url": "https://contour-expeditions.com/trips/morocco-surf-safari"
+  "url": "https://contour-expeditions.com/trips/morocco-surf-safari",
+  "overview": "Morocco's Atlantic coast is lined with long right-hand point breaks, quiet beach breaks, and fishing villages where the surf culture runs deep. Pick up your van and boards in Agadir, then follow our spot guide north to Imsouane and Essaouira and south to the red-cliff beaches of Mirleft and Sidi Ifni. We pre-book surf guesthouses and riads, send daily forecast notes, and set you up with a local surf guide on day two so you know which spots work on which swell.",
+  "why": [
+   [
+    "Chase the Swell",
+    "There's no fixed group schedule, so you can stay an extra day when the points are firing."
+   ],
+   [
+    "Insider Spot Guide",
+    "Know which break works on which tide and swell, and where to eat afterwards."
+   ],
+   [
+    "Winter Sun, Warm Water",
+    "Peak season runs October to March, while the North Atlantic is cold and dark."
+   ]
+  ],
+  "hero": null,
+  "gallery": [],
+  "info": {
+   "duration": "10 Days",
+   "difficulty": 2,
+   "max_elev": "Sea level",
+   "start_end": "Agadir (AGA) → Agadir (AGA)",
+   "accommodation": "Surf guesthouses • Riads",
+   "activities": "Surfing • Yoga • Hammam • Medina wandering",
+   "group": "Your Crew (2–6)",
+   "price": "$1,450",
+   "deposit": "$300",
+   "itinerary": [
+    [
+     "Arrive in Agadir and Taghazout",
+     "",
+     "Collect your vehicle and boards, then drive 30 minutes to Taghazout."
+    ],
+    [
+     "Taghazout: local guide session",
+     "",
+     "A half-day session with a local surf guide covering the lineups, tides, and etiquette."
+    ],
+    [
+     "Taghazout and Paradise Valley",
+     "",
+     "Surf the dawn session, then visit the palm-lined pools of Paradise Valley."
+    ],
+    [
+     "Drive to Imsouane",
+     "~90 km",
+     "Head north to the bay that holds one of Africa's longest right-hand waves."
+    ],
+    [
+     "Imsouane",
+     "",
+     "Long rides on the bay, with sunset tagine in the village."
+    ],
+    [
+     "Essaouira and Sidi Kaouki",
+     "~110 km",
+     "Wander the UNESCO-listed medina and surf Sidi Kaouki's beach breaks."
+    ],
+    [
+     "Back south to Tamraght",
+     "~170 km",
+     "Devil's Rock and Banana Point for mellower waves. Hammam evening."
+    ],
+    [
+     "Drive to Mirleft",
+     "~160 km",
+     "Quiet beaches and dramatic cliffs. Visit the Legzira arches."
+    ],
+    [
+     "Sidi Ifni",
+     "~35 km",
+     "Art-deco town with uncrowded lefts and rights."
+    ],
+    [
+     "Return to Agadir and depart",
+     "~160 km",
+     "Drop off the vehicle and boards at the airport."
+    ]
+   ],
+   "included": [
+    "9 nights in surf guesthouses and riads with breakfast",
+    "Rental van with roof racks (2 drivers)",
+    "Two boards and a wetsuit per surfer for the whole trip",
+    "Half-day local surf guide session in Taghazout",
+    "Spot guide, GPX route, and daily surf forecast notes via WhatsApp",
+    "24/7 support line"
+   ],
+   "excluded": [
+    "International flights",
+    "Fuel, tolls, and parking",
+    "Lunches and dinners",
+    "Surf lessons beyond the guide session (bookable)",
+    "Travel insurance"
+   ],
+   "fitness": "You should be able to paddle out and catch unbroken waves on your own; this trip suits intermediate surfers. Beginners can add lessons in Taghazout, so get in touch and we'll tailor the plan.",
+   "dates": [
+    [
+     "Flexible start: Oct 1, 2027 – Mar 31, 2028",
+     "$1,450 USD pp",
+     "available"
+    ],
+    [
+     "Holiday weeks: Dec 18 – Jan 4",
+     "$1,650 USD pp",
+     "limited"
+    ]
+   ]
+  },
+  "variants": [],
+  "book": "https://contour-expeditions.com/reserve?trip=morocco-surf-safari"
  },
  {
   "slug": "balkans-bikepacking",
@@ -45,7 +584,136 @@
   "difficulty": 4,
   "summary": "A ~700 km gravel loop through Bosnia & Herzegovina and Montenegro, from Mostar's old bridge to Durmitor's high plateau.",
   "image": null,
-  "url": "https://contour-expeditions.com/trips/balkans-bikepacking"
+  "url": "https://contour-expeditions.com/trips/balkans-bikepacking",
+  "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide tested GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
+  "why": [
+   [
+    "Europe's Last Wild Corner",
+    "Empty gravel roads, canyon tunnels, and mountain villages that tour buses never reach."
+   ],
+   [
+    "Two Countries, Endless Variety",
+    "Ottoman bridges, Adriatic fjords, and alpine plateaus in a single loop."
+   ],
+   [
+    "Tested Routes",
+    "Every track has been ridden and refined. No guessing which goat path is the real road."
+   ]
+  ],
+  "hero": null,
+  "gallery": [],
+  "info": {
+   "duration": "14 Days",
+   "difficulty": 4,
+   "max_elev": "1,907 m",
+   "start_end": "Sarajevo (SJJ) → Sarajevo (SJJ)",
+   "accommodation": "Family guesthouses • Optional wild camping",
+   "activities": "Gravel & road bikepacking • Canyons • Old towns",
+   "group": "Solo or Group (1–6)",
+   "price": "$1,750",
+   "deposit": "$300",
+   "itinerary": [
+    [
+     "Arrive in Sarajevo",
+     "",
+     "Airport transfer, bike build or rental fitting, and an evening briefing in the old town."
+    ],
+    [
+     "Sarajevo to Konjic",
+     "65 km · +1,100 m",
+     "Climb over the foothills of Bjelašnica and descend to the Neretva."
+    ],
+    [
+     "Konjic to Mostar",
+     "55 km · +600 m",
+     "Follow the turquoise Neretva through its canyon to Mostar's Old Bridge."
+    ],
+    [
+     "Rest day in Mostar",
+     "",
+     "Visit the Blagaj tekke and swim in the Buna river."
+    ],
+    [
+     "Mostar to Stolac",
+     "50 km · +700 m",
+     "Quiet karst roads past the Radimlja stećci tombstones."
+    ],
+    [
+     "Stolac to Trebinje",
+     "70 km · +900 m",
+     "Remote Herzegovinian plateau to the plane-tree squares of Trebinje."
+    ],
+    [
+     "Trebinje to Kotor",
+     "75 km · +800 m",
+     "Descend to the Adriatic and ferry across the Bay of Kotor."
+    ],
+    [
+     "Kotor serpentine to Cetinje",
+     "45 km · +1,500 m",
+     "Climb 25 hairpins above the bay through Lovćen National Park."
+    ],
+    [
+     "Cetinje to Nikšić",
+     "60 km · +700 m",
+     "Rolling gravel through Montenegro's karst interior."
+    ],
+    [
+     "Nikšić to Plužine",
+     "60 km · +600 m",
+     "Ride the rock-hewn tunnels above the Piva lake."
+    ],
+    [
+     "Plužine to Žabljak",
+     "50 km · +1,400 m",
+     "The queen stage: over Sedlo pass (1,907 m) on the Durmitor Ring."
+    ],
+    [
+     "Žabljak to Foča",
+     "90 km · +800 m",
+     "Descend toward the Tara canyon and cross back into Bosnia at Šćepan Polje."
+    ],
+    [
+     "Foča to Sarajevo",
+     "75 km · +1,000 m",
+     "Final climb and descent back to Sarajevo."
+    ],
+    [
+     "Depart",
+     "",
+     "Bike packing service and airport transfer."
+    ]
+   ],
+   "included": [
+    "13 nights in pre-booked guesthouses with breakfast",
+    "Tested GPX tracks and daily route notes",
+    "Arrival and departure airport transfers in Sarajevo",
+    "Bike box storage and build and pack service",
+    "Border, ferry, and resupply notes",
+    "24/7 support line and local mechanic network"
+   ],
+   "excluded": [
+    "International flights",
+    "Bike rental (gravel bike and bags available as an add-on)",
+    "Lunches and dinners",
+    "Travel insurance covering cycling"
+   ],
+   "fitness": "Expect 50–90 km a day with up to 1,500 m of climbing on a loaded bike. You should be comfortable on gravel and fixing a flat. A rest day in Mostar breaks up the first week.",
+   "dates": [
+    [
+     "Flexible start: May 15 – Jun 30, 2027",
+     "$1,750 USD pp",
+     "available"
+    ],
+    [
+     "Flexible start: Sep 1 – Oct 10, 2027",
+     "$1,750 USD pp",
+     "available"
+    ]
+   ]
+  },
+  "variants": [],
+  "book": "https://contour-expeditions.com/reserve?trip=balkans-bikepacking"
  },
  {
   "slug": "peru-huayhuash",
@@ -57,7 +725,350 @@
   "difficulty": 4,
   "summary": "Trek the Cordillera Huayhuash in 5, 8 or 14 days: passes above 5,000 m, turquoise glacial lakes, and camps beneath 6,000-metre peaks.",
   "image": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-card.jpg",
-  "url": "https://contour-expeditions.com/trips/peru-huayhuash"
+  "url": "https://contour-expeditions.com/trips/peru-huayhuash",
+  "overview": "The Huayhuash is a compact, jagged range of 6,000-metre peaks in Peru's Andes, ringed by a trail that crosses passes above 5,000 m, passes turquoise glacial lakes and camps with the summits right overhead. Every trek is fully supported. An experienced local guide leads the way, a camp cook prepares hot meals, and arrieros and burros carry the tents, food and your overnight gear, so you only bring what you need on the trail: a daypack with water, layers and snacks.",
+  "why": [
+   [
+    "Choose Your Length",
+    "Five days for the highlights, eight for the heart of the range, or fourteen for the whole loop. Same mountains, same crew."
+   ],
+   [
+    "Passes Above 5,000 m",
+    "Every version crosses Trapecio and Santa Rosa passes, with lakes and 6,000-metre summits around every corner."
+   ],
+   [
+    "Burros Carry the Load",
+    "Local arrieros move camp each day. You carry only a daypack."
+   ]
+  ],
+  "hero": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-ridge-hiker-sm.jpg",
+    "alt": "A trekker on a ridge trail beneath a glaciated peak"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-glacial-lake-sm.jpg",
+    "alt": "A turquoise lake cradled by glaciated peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-valley-lake-sm.jpg",
+    "alt": "A turquoise lake far below a rugged valley and snowy summits"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-peaks-lake-sm.jpg",
+    "alt": "Snow-capped peaks above a glacial lake"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-alpenglow-sm.jpg",
+    "alt": "Sunrise alpenglow on three snowy summits above camp"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-lakeside-camp-sm.jpg",
+    "alt": "Tents spread along the shore of a mountain lake"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-lagoon-sm.jpg",
+    "alt": "A mountain lagoon beneath a row of snowy peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-tents-peaks-sm.jpg",
+    "alt": "Tents at camp with a jagged skyline of snowy peaks behind"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-glacier-face-sm.jpg",
+    "alt": "A trekker pausing below a hanging glacier"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-twin-lakes-sm.jpg",
+    "alt": "Two glacial lakes in different shades of blue below a rocky ridge"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-pack-train-sm.jpg",
+    "alt": "Pack animals and their handler climbing a rocky slope"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-high-trail-sm.jpg",
+    "alt": "Two trekkers and a dog descending a high-altitude trail"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-huaraz-sm.jpg",
+    "alt": "Evening view over Huaraz and the valley below the Cordillera Blanca"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-crags-sm.jpg",
+    "alt": "Dark rock buttresses above a long grassy valley"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-glacier-hikers-sm.jpg",
+    "alt": "Small figures on a green slope facing a glacier"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-range-sm.jpg",
+    "alt": "A turquoise lake below sharp, snow-streaked peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-tent-view-sm.jpg",
+    "alt": "A snowy peak framed by the door of a yellow tent"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-meadow-trail-sm.jpg",
+    "alt": "A hiker on a grassy trail with a snowy peak on the horizon"
+   }
+  ],
+  "info": {
+   "duration": "5, 8 or 14 Days",
+   "difficulty": 4,
+   "max_elev": "5,050 m",
+   "start_end": "Huaraz → Huaraz",
+   "accommodation": "Full-service camping",
+   "activities": "Trekking • High passes • Glacial lakes",
+   "group": "Max 10 Guests",
+   "price": "$1,350",
+   "deposit": "$300",
+   "fitness": "Fitness requirements vary by version. All three cross passes above 5,000 m on long walking days. No technical skills are needed, but altitude is the real challenge. See each version's details above."
+  },
+  "variants": [
+   {
+    "key": "5-day",
+    "value": "peru-huayhuash-5-day",
+    "label": "5 Days",
+    "name": "Highlights Trek",
+    "blurb": "The classic core of the range in four nights on trail: Carhuacocha, the Huayhuash camp and the two highest passes.",
+    "duration": "5 Days / 4 Nights",
+    "difficulty": 4,
+    "max_elev": "5,050 m",
+    "start_end": "Huaraz → Huaraz (by private vehicle)",
+    "accommodation": "Full-service camping • Village night in Huayllapa",
+    "activities": "Trekking • High passes • Glacial lakes",
+    "price": "$1,350",
+    "deposit": "$300",
+    "itinerary": [
+     [
+      "Drive to the trailhead and walk to Carhuacocha",
+      "Early start · approx. 8 km walk",
+      "A long, early-morning drive from Huaraz crosses a high pass and drops to the trailhead. Walk in to Laguna Carhuacocha (approx. 4,140 m), one of the most photographed campsites in the Andes, and camp with Yerupajá and Siula Grande rising straight out of the water."
+     ],
+     [
+      "Siula Pass to Huayhuash camp",
+      "Pass approx. 4,830 m · approx. 15 km",
+      "Climb past glacial lakes to the Siula viewpoint, with the huge faces of the range ahead, then follow the high flank of the valley to camp at Huayhuash (approx. 4,350 m)."
+     ],
+     [
+      "Trapecio Pass to Cuyoc",
+      "Pass approx. 5,020 m",
+      "A big day. Climb to Trapecio Pass, with a chain of glacial lakes below, then continue to camp on the Cuyoc plain (approx. 4,450 m). Strong trekkers can add the optional side climb to San Antonio Pass (approx. 5,100 m) for the widest views of the trek."
+     ],
+     [
+      "Santa Rosa Pass to Huayllapa",
+      "Pass approx. 5,050 m · approx. 1,500 m descent",
+      "Cross Santa Rosa Pass, the highest point of the trek, then descend steeply to the farming village of Huayllapa (approx. 3,500 m). The thicker air feels wonderful after days up high."
+     ],
+     [
+      "Drive back to Huaraz",
+      "Long drive",
+      "After a relaxed breakfast, drive back to Huaraz on mountain roads with scenery all the way. You arrive in the evening, and onward transfers to Lima can be arranged the next day."
+     ]
+    ],
+    "included": [
+     "Experienced local partner guide and camp cook",
+     "Arrieros and burros to carry group and personal gear",
+     "All meals from the first day's lunch to the last day's breakfast",
+     "3 nights camping and 1 night in Huayllapa",
+     "Private vehicle from Huaraz to the trailhead and back",
+     "Community camping fees and national park entry",
+     "Satellite communicator, first-aid kit, and emergency oxygen"
+    ],
+    "excluded": [
+     "International flights to Lima and transport to Huaraz",
+     "Other hotel nights and meals in Huaraz",
+     "Travel insurance with evacuation cover (required)",
+     "Sleeping bag and personal gear (rentals available)",
+     "Tips for guides and arrieros"
+    ],
+    "fitness": "Be comfortable walking 6–9 hours a day at altitude with 700–1,000 m of ascent. Two passes top 5,000 m, and the days are long, so the shorter schedule is not an easier one."
+   },
+   {
+    "key": "8-day",
+    "value": "peru-huayhuash-8-day",
+    "label": "8 Days",
+    "name": "Heart of the Range",
+    "blurb": "Start at the northern end, walk the range's best scenery at a gentler pace with a rest day at Carhuacocha, and finish at Huayllapa.",
+    "duration": "8 Days / 7 Nights",
+    "difficulty": 4,
+    "max_elev": "5,050 m",
+    "start_end": "Huaraz → Huaraz (by private vehicle)",
+    "accommodation": "Full-service camping • Village night in Huayllapa",
+    "activities": "Trekking • High passes • Glacial lakes",
+    "price": "$2,150",
+    "deposit": "$400",
+    "itinerary": [
+     [
+      "Drive to the trailhead",
+      "Drive day · camp near Pocpa",
+      "Leave Huaraz early for the scenic drive to Chiquián and on along a rough mountain road to the trailhead. Meet the arrieros, load the burros and settle into camp with the first views of the range's snowy summits."
+     ],
+     [
+      "Cacanán Pass to Mitucocha",
+      "Pass approx. 4,700 m",
+      "Climb steadily to the first pass of the circuit, then descend to the turquoise lake at Mitucocha and camp beside the water."
+     ],
+     [
+      "Carhuac Pass to Carhuacocha",
+      "Pass approx. 4,650 m",
+      "Cross a second pass and drop to Laguna Carhuacocha (approx. 4,140 m), where Yerupajá, Siula Grande and Rasac rise directly above the lake."
+     ],
+     [
+      "Rest day at Carhuacocha",
+      "Optional short walk",
+      "A slower day beside the lake, with time to rest, wash clothes and enjoy the view of the peaks. An optional short walk to a viewpoint above the water helps your body adapt before the high passes ahead."
+     ],
+     [
+      "Siula Pass to Huayhuash camp",
+      "Pass approx. 4,830 m",
+      "Climb past glacial lakes to the Siula viewpoint, then follow the high flank of the valley to camp at Huayhuash (approx. 4,350 m)."
+     ],
+     [
+      "Trapecio Pass to Cuyoc",
+      "Pass approx. 5,020 m",
+      "Climb to Trapecio Pass and its chain of glacial lakes, then continue to camp on the Cuyoc plain (approx. 4,450 m). The optional side climb to San Antonio Pass (approx. 5,100 m) is open to strong trekkers."
+     ],
+     [
+      "Santa Rosa Pass to Huayllapa",
+      "Pass approx. 5,050 m · approx. 1,500 m descent",
+      "Cross Santa Rosa Pass, the highest point of the trek, then descend to the farming village of Huayllapa (approx. 3,500 m) for the night."
+     ],
+     [
+      "Drive back to Huaraz",
+      "Long drive",
+      "After breakfast, drive back to Huaraz on mountain roads. You arrive in the evening, and onward transfers to Lima can be arranged the next day."
+     ]
+    ],
+    "included": [
+     "Experienced local partner guide and camp cook",
+     "Arrieros and burros to carry group and personal gear",
+     "All meals from the first day's lunch to the last day's breakfast",
+     "6 nights camping and 1 night in Huayllapa",
+     "Private vehicle from Huaraz to the trailhead and back",
+     "Community camping fees and national park entry",
+     "Satellite communicator, first-aid kit, and emergency oxygen"
+    ],
+    "excluded": [
+     "International flights to Lima and transport to Huaraz",
+     "Other hotel nights and meals in Huaraz",
+     "Travel insurance with evacuation cover (required)",
+     "Sleeping bag and personal gear (rentals available)",
+     "Tips for guides and arrieros"
+    ],
+    "fitness": "Be comfortable hiking 6–8 hours a day for several days in a row with 600–1,000 m of ascent. Altitude is the real challenge, and the pace stays slow."
+   },
+   {
+    "key": "14-day",
+    "value": "peru-huayhuash-14-day",
+    "label": "14 Days",
+    "name": "Full Circuit",
+    "blurb": "The complete loop, with three days in Huaraz to acclimatize first and a rest day by the lake near the end.",
+    "duration": "14 Days / 13 Nights",
+    "difficulty": 4,
+    "max_elev": "5,050 m",
+    "start_end": "Huaraz → Huaraz",
+    "accommodation": "Hotel in Huaraz • Full-service camping",
+    "activities": "Trekking • High passes • Glacial lakes",
+    "price": "$3,450",
+    "deposit": "$500",
+    "itinerary": [
+     [
+      "Arrive in Huaraz",
+      "3,050 m",
+      "Travel from Lima to Huaraz, the mountain capital of the Cordillera Blanca. Welcome dinner and gear check with your guide."
+     ],
+     [
+      "Acclimatization: Laguna Wilcacocha",
+      "3,700 m",
+      "An easy half-day hike with sweeping views across to Huascarán and the Cordillera Blanca."
+     ],
+     [
+      "Acclimatization: Laguna 69",
+      "4,600 m",
+      "A classic day hike in Huascarán National Park to a startlingly blue lake beneath Chacraraju's glaciers."
+     ],
+     [
+      "Drive to the trailhead",
+      "Drive day · camp near Pocpa",
+      "Leave Huaraz early for the scenic drive to Chiquián and on along a rough mountain road to the trailhead. Meet the arrieros, load the burros and settle into camp with the first views of the range's snowy summits."
+     ],
+     [
+      "Cacanán Pass to Mitucocha",
+      "Pass approx. 4,700 m",
+      "Climb steadily to the first pass of the circuit, then descend to the turquoise lake at Mitucocha and camp beside the water."
+     ],
+     [
+      "Carhuac Pass to Carhuacocha",
+      "Pass approx. 4,650 m",
+      "Cross a second pass and drop to Laguna Carhuacocha (approx. 4,140 m), one of the most photographed campsites in the Andes, with Yerupajá, Siula Grande and Rasac rising directly above the lake."
+     ],
+     [
+      "Siula Pass to Huayhuash camp",
+      "Pass approx. 4,830 m",
+      "Climb past glacial lakes to the Siula viewpoint, then follow the high flank of the valley to camp at Huayhuash (approx. 4,350 m)."
+     ],
+     [
+      "Trapecio Pass to Cuyoc",
+      "Pass approx. 5,020 m",
+      "Climb to Trapecio Pass and its chain of glacial lakes, then continue to camp on the Cuyoc plain (approx. 4,450 m). The optional side climb to San Antonio Pass (approx. 5,100 m) is open to strong trekkers."
+     ],
+     [
+      "Santa Rosa Pass to Huayllapa",
+      "Pass approx. 5,050 m · approx. 1,500 m descent",
+      "Cross Santa Rosa Pass, the highest point of the trek, then descend to the farming village of Huayllapa (approx. 3,500 m)."
+     ],
+     [
+      "Tapush Pass to high camp",
+      "Pass approx. 4,770 m",
+      "Climb out of the Huayllapa valley to Tapush Pass and drop to a wild camp beneath the glaciers (approx. 4,400 m)."
+     ],
+     [
+      "Yaucha Pass to Jahuacocha",
+      "Pass approx. 4,800 m",
+      "Cross Yaucha Pass for a last big panorama of the range, then descend to the lakeside camp at Jahuacocha (approx. 4,070 m)."
+     ],
+     [
+      "Rest day at Jahuacocha",
+      "Short walk · optional viewpoint",
+      "A short morning walk to a viewpoint above the lakes, then a free afternoon to rest, read and enjoy the last night in camp."
+     ],
+     [
+      "Walk out to Llamac and return to Huaraz",
+      "Approx. 16 km · mostly downhill",
+      "Descend mostly downhill to Llamac, then drive about four hours back to Huaraz for a hot shower and a celebration dinner."
+     ],
+     [
+      "Depart",
+      "",
+      "Transfer back toward Lima for onward flights."
+     ]
+    ],
+    "included": [
+     "Experienced local partner guide and camp cook",
+     "Arrieros and burros to carry group and personal gear",
+     "All meals on trek • breakfasts in Huaraz",
+     "4 hotel nights in Huaraz • 9 nights full-service camping",
+     "Private transfers between Huaraz and the trailheads",
+     "Community camping fees and national park entry",
+     "Satellite communicator, first-aid kit, and emergency oxygen"
+    ],
+    "excluded": [
+     "International flights to Lima",
+     "Transport between Lima and Huaraz",
+     "Travel insurance with evacuation cover (required)",
+     "Sleeping bag and personal gear (rentals available)",
+     "Lunches and dinners in Huaraz",
+     "Tips for guides and arrieros"
+    ],
+    "fitness": "Be comfortable hiking 6–8 hours a day for ten days in a row with 600–1,000 m of ascent. No technical skills are needed. Altitude is the real challenge, so we build in two acclimatization days and a slow pace."
+   }
+  ],
+  "book": "https://contour-expeditions.com/reserve?trip=peru-huayhuash"
  },
  {
   "slug": "ecuador-mountaineering",
@@ -69,7 +1080,189 @@
   "difficulty": 5,
   "summary": "Climb Chimborazo, Cotopaxi or both: glaciated summits above 5,800 m, with a night at high camp on Chimborazo.",
   "image": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering.jpg",
-  "url": "https://contour-expeditions.com/trips/ecuador-mountaineering"
+  "url": "https://contour-expeditions.com/trips/ecuador-mountaineering",
+  "overview": "Ecuador's Avenue of the Volcanoes holds two of the world's great beginner-friendly high peaks. Cotopaxi (5,897 m) is a perfect cone of ice and one of the highest active volcanoes on Earth. Chimborazo (6,263 m) is the summit farthest from the centre of the Earth. Every climb is fully supported by experienced local partner guides, with equipment, permits, meals on the mountain and transport from Quito all arranged. No technical experience is needed, just good fitness and a willingness to start in the dark: you climb through the night to reach the summit at sunrise.",
+  "why": [
+   [
+    "High Camp on Chimborazo",
+    "Sleep at approx. 5,300 m so your summit push starts well above the crowds and the long approach."
+   ],
+   [
+    "1 Guide for 2 Climbers",
+    "On summit day every rope team is two climbers and a guide. Larger parties split into separate teams."
+   ],
+   [
+    "Add Acclimatization Days",
+    "Pair any climb with two optional days at 3,000 m and 4,000 m to arrive stronger."
+   ]
+  ],
+  "hero": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering.jpg",
+  "gallery": [],
+  "info": {
+   "duration": "2 or 6 Days",
+   "difficulty": 5,
+   "max_elev": "6,263 m",
+   "start_end": "Quito → Quito",
+   "accommodation": "High camp & mountain refuge",
+   "activities": "Glacier travel • Summit climbs • High camp",
+   "group": "Small groups · max 2 climbers per guide",
+   "price": "$750",
+   "deposit": "$200",
+   "fitness": "Fitness requirements vary by climb. All reach summits above 5,800 m on long overnight pushes. No technical skills are needed, but altitude and cold are the real challenge. See each version's details above."
+  },
+  "variants": [
+   {
+    "key": "chimborazo",
+    "value": "ecuador-mountaineering-chimborazo",
+    "label": "Chimborazo · 2 Days",
+    "name": "Chimborazo Climb",
+    "blurb": "Sleep at high camp (approx. 5,300 m) and climb Ecuador's highest peak at sunrise, 6,263 m.",
+    "duration": "2 Days / 1 Night",
+    "difficulty": 5,
+    "max_elev": "6,263 m",
+    "start_end": "Quito → Quito (by private vehicle)",
+    "accommodation": "High camp on the mountain",
+    "activities": "Glacier travel • Summit climb • High camp",
+    "price": "$950",
+    "deposit": "$250",
+    "itinerary": [
+     [
+      "Drive to Chimborazo and hike to high camp",
+      "Hike approx. 2–3 hours · high camp approx. 5,300 m",
+      "Your guides pick you up in the morning for the drive south along the Avenue of the Volcanoes to Chimborazo National Park. After registering at the park gate, drive up to the Carrel refuge area (approx. 4,800 m), then hike for two to three hours across the moraine to high camp at approx. 5,300 m. Pitch camp, eat an early dinner and rest."
+     ],
+     [
+      "Summit night and return to Quito",
+      "Start approx. 11 pm · summit window approx. 6–7:30 am · 6,263 m",
+      "Wake for a late-evening start. Climb roped in small teams of two with a guide for six to seven hours, crossing glaciers by headlamp to reach the summit around sunrise. Parties larger than two split into separate teams, each with its own guide. Descend to high camp, collect your gear and continue to the vehicles for the drive back to Quito, arriving in the evening."
+     ]
+    ],
+    "included": [
+     "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+     "Transport from Quito and back",
+     "Night at high camp with meals and water on the mountain",
+     "Climbing equipment: boots, crampons, ice axe and warm layers",
+     "National park entry and climbing permits",
+     "Snacks and drinks during the climb"
+    ],
+    "excluded": [
+     "International flights to Quito",
+     "Hotel nights and meals in Quito",
+     "Travel insurance with high-altitude rescue cover (required)",
+     "Your own daypack (20–30 L), sunglasses, goggles and liner gloves",
+     "Tips for guides and staff"
+    ],
+    "fitness": "Be comfortable hiking 4–6 hours at altitude and moving for 6–7 hours on summit night. No technical skills are needed, as your guides teach crampon and ice-axe use. Chimborazo is the most demanding of the climbs."
+   },
+   {
+    "key": "cotopaxi",
+    "value": "ecuador-mountaineering-cotopaxi",
+    "label": "Cotopaxi · 2 Days",
+    "name": "Cotopaxi Climb",
+    "blurb": "Climb one of the highest active volcanoes on Earth, 5,897 m, from the José Rivas refuge.",
+    "duration": "2 Days / 1 Night",
+    "difficulty": 4,
+    "max_elev": "5,897 m",
+    "start_end": "Quito → Quito (by private vehicle)",
+    "accommodation": "José Rivas mountain refuge",
+    "activities": "Glacier travel • Summit climb",
+    "price": "$750",
+    "deposit": "$200",
+    "itinerary": [
+     [
+      "Drive to Cotopaxi and hike to the refuge",
+      "Hike approx. 1 hour · refuge approx. 4,860 m",
+      "Your guides pick you up in Quito for the drive to Cotopaxi National Park. Drive to the parking area at approx. 4,600 m, then walk up to the José Rivas refuge. Check your gear, practise with crampons and ice axe, eat an early dinner and rest."
+     ],
+     [
+      "Summit night and return to Quito",
+      "Start around midnight · summit approx. 5,897 m",
+      "Start in the early hours, roped in small teams of two with a guide, and climb the glacier by headlamp for six to seven hours to reach the crater rim around sunrise. Parties larger than two split into separate teams, each with its own guide. Descend to the refuge for a hot drink, then continue to the vehicles and drive back to Quito. Access to the summit depends on current volcano and glacier conditions."
+     ]
+    ],
+    "included": [
+     "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+     "Transport from Quito and back",
+     "Night at the José Rivas refuge with meals",
+     "Climbing equipment: boots, crampons, ice axe and warm layers",
+     "National park entry and climbing permits",
+     "Snacks and drinks during the climb"
+    ],
+    "excluded": [
+     "International flights to Quito",
+     "Hotel nights and meals in Quito",
+     "Travel insurance with high-altitude rescue cover (required)",
+     "Your own daypack (20–30 L), sunglasses, goggles and liner gloves",
+     "Tips for guides and staff"
+    ],
+    "fitness": "Be comfortable hiking 3–4 hours at altitude and moving for 6–7 hours on summit night. No technical skills are needed, as your guides teach crampon and ice-axe use."
+   },
+   {
+    "key": "combined",
+    "value": "ecuador-mountaineering-combined",
+    "label": "Cotopaxi & Chimborazo · 6 Days",
+    "name": "Two Volcanoes",
+    "blurb": "Cotopaxi first, then Chimborazo from high camp, with a rest day at a mountain lodge to adapt between them.",
+    "duration": "6 Days / 5 Nights",
+    "difficulty": 5,
+    "max_elev": "6,263 m",
+    "start_end": "Quito → Quito (by private vehicle)",
+    "accommodation": "Hotel in Quito • Refuge • Mountain lodge • High camp",
+    "activities": "Glacier travel • Two summit climbs • High camp",
+    "price": "$1,950",
+    "deposit": "$450",
+    "itinerary": [
+     [
+      "Arrive in Quito",
+      "2,850 m",
+      "Meet your guide at your hotel in Quito. Briefing, equipment check and an early night."
+     ],
+     [
+      "Drive to Cotopaxi and hike to the refuge",
+      "Hike approx. 1 hour · refuge approx. 4,860 m",
+      "Drive to Cotopaxi National Park and walk up from the parking area (approx. 4,600 m) to the José Rivas refuge. Practise with crampons and ice axe, eat an early dinner and rest."
+     ],
+     [
+      "Cotopaxi summit, then drive south",
+      "Summit 5,897 m · long day",
+      "Climb the glacier in the early hours with your guide team, reaching the crater rim around sunrise. Descend to the vehicles, then drive south to a mountain lodge near Chimborazo at approx. 4,000 m. Access to the Cotopaxi summit depends on current volcano and glacier conditions."
+     ],
+     [
+      "Rest and acclimatize at the lodge",
+      "Lodge approx. 4,000 m",
+      "A slower day at the lodge, with an optional walk on the trails above it toward 5,000 m to help your body adapt for Chimborazo."
+     ],
+     [
+      "Drive to Chimborazo and hike to high camp",
+      "Hike approx. 2–3 hours · high camp approx. 5,300 m",
+      "Register at the park gate, drive up to the Carrel refuge area (approx. 4,800 m) and hike across the moraine to high camp at approx. 5,300 m. Pitch camp, eat an early dinner and rest."
+     ],
+     [
+      "Chimborazo summit and return to Quito",
+      "Start approx. 11 pm · summit 6,263 m",
+      "A late-evening start, then six to seven hours of roped glacier climbing by headlamp to reach the summit around sunrise. Parties larger than two split into separate teams, each with its own guide. Descend to high camp and continue to the vehicles for the drive back to Quito, arriving in the evening."
+     ]
+    ],
+    "included": [
+     "Experienced local partner mountain guides (1 guide per 2 climbers on summit days)",
+     "Transport throughout, from Quito and back",
+     "Night at the José Rivas refuge, a mountain lodge and high camp, with meals",
+     "1 night in a Quito hotel (breakfast)",
+     "Climbing equipment: boots, crampons, ice axe and warm layers",
+     "National park entry and climbing permits",
+     "Snacks and drinks during the climbs"
+    ],
+    "excluded": [
+     "International flights to Quito",
+     "Other hotel nights and meals in Quito",
+     "Travel insurance with high-altitude rescue cover (required)",
+     "Your own daypack (20–30 L), sunglasses, goggles and liner gloves",
+     "Tips for guides and staff"
+    ],
+    "fitness": "Be comfortable hiking 3–6 hours at altitude and moving for 6–7 hours on two summit nights. No technical skills are needed, as your guides teach crampon and ice-axe use. The rest day helps, but this is a demanding week."
+   }
+  ],
+  "book": "https://contour-expeditions.com/reserve?trip=ecuador-mountaineering"
  },
  {
   "slug": "dolomites-multisport",
@@ -81,6 +1274,112 @@
   "difficulty": 3,
   "summary": "A week of variety in the Dolomites: hiking, WWI via ferratas, the Sella Ronda by bike, and an intro to alpine rock.",
   "image": null,
-  "url": "https://contour-expeditions.com/trips/dolomites-multisport"
+  "url": "https://contour-expeditions.com/trips/dolomites-multisport",
+  "overview": "The Dolomites are made for mixing it up. Based in Cortina d'Ampezzo and Val Gardena, this trip pairs the classic hike around Tre Cime di Lavaredo with via ferratas through First World War tunnels, a night in a mountain rifugio at 2,752 m, a bike loop over the four passes of the Sella Ronda, and a guided introduction to Dolomite limestone. Evenings are spent eating South Tyrolean and Ladin food in boutique alpine hotels.",
+  "why": [
+   [
+    "Something New Every Day",
+    "Hiking, ferrata, cycling, and climbing — a full tour of everything the Dolomites do best."
+   ],
+   [
+    "A Night Above the Clouds",
+    "Sleep at Rifugio Lagazuoi, one of the highest huts in the range, for unforgettable sunset and sunrise."
+   ],
+   [
+    "Guided Where It Counts",
+    "Experienced local guides on the technical days, so first-timers can try ferrata and rock safely."
+   ]
+  ],
+  "hero": null,
+  "gallery": [],
+  "info": {
+   "duration": "8 Days",
+   "difficulty": 3,
+   "max_elev": "2,778 m",
+   "start_end": "Venice (VCE) → Venice (VCE)",
+   "accommodation": "Boutique alpine hotels • One night in a mountain rifugio",
+   "activities": "Hiking • Via ferrata • Road & e-bike • Rock climbing",
+   "group": "Max 10 Guests",
+   "price": "$3,900",
+   "deposit": "$500",
+   "itinerary": [
+    [
+     "Arrive in Cortina d'Ampezzo",
+     "1,224 m",
+     "Private transfer from Venice. Welcome dinner in town."
+    ],
+    [
+     "Tre Cime di Lavaredo circuit",
+     "2,454 m",
+     "Hike the iconic loop around the three towers, with lunch at Rifugio Locatelli."
+    ],
+    [
+     "Lagazuoi via ferrata",
+     "2,778 m",
+     "Climb through restored WWI tunnels to the summit. Overnight at Rifugio Lagazuoi for sunset and sunrise."
+    ],
+    [
+     "Rock climbing at Passo Sella",
+     "2,240 m",
+     "Descend, then transfer to Val Gardena. Afternoon guided climbing session — beginners welcome."
+    ],
+    [
+     "Sella Ronda by bike",
+     "~55 km",
+     "Ride the four-pass loop around the Sella massif on road or e-bikes, with plenty of coffee stops."
+    ],
+    [
+     "Seceda ridge and Puez-Odle",
+     "2,519 m",
+     "Ride the lift to Seceda and hike the dramatic ridgeline above Val Gardena."
+    ],
+    [
+     "Via ferrata choice day",
+     "",
+     "Choose between a classic via ferrata on the Sella group or a relaxed hike. Farewell dinner."
+    ],
+    [
+     "Depart",
+     "",
+     "Private transfer to Venice."
+    ]
+   ],
+   "included": [
+    "Local partner mountain guide for via ferrata and climbing days",
+    "Cycling guide and road or e-bike rental",
+    "Via ferrata kit, harness, and helmet",
+    "6 hotel nights • 1 rifugio night",
+    "7 breakfasts • 5 dinners",
+    "All lift tickets on the itinerary",
+    "Private Venice transfers and all ground transport"
+   ],
+   "excluded": [
+    "International flights",
+    "Travel insurance",
+    "Lunches and drinks",
+    "Personal gear and hiking footwear",
+    "Tips for guides"
+   ],
+   "fitness": "You should be comfortable hiking 5–6 hours with up to 900 m of ascent. No climbing or via ferrata experience is needed; guides cover technique. E-bikes make the Sella Ronda accessible to most riders.",
+   "dates": [
+    [
+     "2027: Jul 3 – Jul 10",
+     "$3,900 USD",
+     "available"
+    ],
+    [
+     "2027: Sep 4 – Sep 11",
+     "$3,900 USD",
+     "available"
+    ],
+    [
+     "2028: Early July",
+     "TBD",
+     "waitlist"
+    ]
+   ]
+  },
+  "variants": [],
+  "book": "https://contour-expeditions.com/reserve?trip=dolomites-multisport"
  }
 ]

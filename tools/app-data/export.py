@@ -11,6 +11,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "app", "src", "data")
@@ -54,6 +55,46 @@ def simplify(coords, tol_m=8):
     return [[round(c[0], 6), round(c[1], 6), round(c[2])] for c, k in zip(coords, keep) if k]
 
 
+DETAIL_KEYS = ["duration", "difficulty", "max_elev", "start_end", "accommodation", "activities", "group", "price",
+               "deposit", "itinerary", "included", "excluded", "fitness", "dates"]
+
+
+def clean(v):
+    """Strip HTML tags from every string in a value (lists and tuples included)."""
+    if isinstance(v, str):
+        return strip_html(v).replace("⟶", "→")
+    if isinstance(v, (list, tuple)):
+        return [clean(x) for x in v]
+    return v
+
+
+def photo_url(t, key, size="full"):
+    """Same file naming as photo() in tools/site-builder/build.py."""
+    if not key:
+        return f"{SITE}/assets/img/photos/{t['image']}"
+    return f"{SITE}/assets/img/photos/{t['slug']}-{key}{'-sm' if size == 'sm' else ''}.jpg"
+
+
+def details(t):
+    """What the trip page on the website shows, for the in-app trip pages on the Explore tab."""
+    d = {k: clean(t[k]) for k in DETAIL_KEYS if t.get(k) not in (None, "", [])}
+    variants = [
+        {"key": v["key"], "value": v.get("value", t["slug"]), "label": clean(v.get("label", v["key"])),
+         "name": clean(v.get("name", "")), "blurb": clean(v.get("blurb", "")),
+         **{k: clean(v[k]) for k in DETAIL_KEYS if v.get(k) not in (None, "", [])}}
+        for v in t.get("variants", [])
+    ]
+    return {
+        "overview": clean(t.get("overview", "")),
+        "why": clean(t.get("why", [])),
+        "hero": photo_url(t, "") if t.get("image") else None,
+        "gallery": [{"url": photo_url(t, k, "sm") if k else photo_url(t, ""), "alt": clean(alt)} for k, alt in t.get("gallery", [])],
+        "info": d,
+        "variants": variants,
+        "book": f"{SITE}/reserve?trip={t['slug']}",
+    }
+
+
 def catalog():
     trips = load("tools/site-builder", "trips").TRIPS
     out = []
@@ -70,11 +111,61 @@ def catalog():
             "summary": strip_html(t.get("card", "")),
             "image": f"{SITE}/assets/img/photos/{photo}" if photo else None,
             "url": f"{SITE}/trips/{t['slug']}",
+            **details(t),
         })
     # Same order as the website listing pages: Swiss first, then Dolomites hut to hut.
     first = ["swiss-via-alpina", "dolomites-hut-to-hut"]
     out.sort(key=lambda x: (x["type"] != "unguided", first.index(x["slug"]) if x["slug"] in first else 9))
     return out
+
+
+# The huts are half board (dinner and breakfast), so lunches and snacks come first on the app's packing list.
+LUNCH = {
+    "heading": "Lunch and snacks",
+    "note": "Your huts include dinner and breakfast (half board). Lunch and snacks each day are up to you.",
+    "items": [
+        "Day 1 lunch — Buy it in Lauterbrunnen or Mürren (your last shops and cash machines), or eat at the Spielbodenalp farm restaurant when it's open",
+        "Day 1 snacks — Bars, nuts or chocolate for the long climb (+1,500 m)",
+        "Day 2 lunch — Order a packed lunch at the Rotstockhütte the evening before",
+        "Day 2 snacks — There are no shops and no reliable water between the huts: carry 1.5–2 litres",
+        "Day 3 lunch — Order a packed lunch at the Gspaltenhornhütte the evening before",
+        "Day 3 snacks — Extra energy for the long climb over the Hohtürli",
+        "Day 4 lunch — Lakeside restaurants at the Oeschinensee, or a packed lunch from the Blüemlisalphütte",
+        "Day 4 snacks — For the long descent to Kandersteg",
+    ],
+}
+
+
+# Offline topo map for the app: swisstopo's national map (free to use with credit), downloaded to the phone
+# when the guest adds their trip. Zooms 11-14 cover the whole area; 15-16 a corridor along the route.
+SWISSTOPO = "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"
+
+
+def tile_xy(lat, lon, z):
+    n = 2 ** z
+    x = int((lon + 180) / 360 * n)
+    y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
+    return x, y
+
+
+def map_tiles(coords, pad_km=3.0, corridor_m=900):
+    lats = [c[0] for c in coords]
+    lons = [c[1] for c in coords]
+    dlat = pad_km / 110.54
+    dlon = pad_km / (111.32 * math.cos(math.radians(sum(lats) / len(lats))))
+    tiles = set()
+    for z in range(11, 15):
+        x0, y0 = tile_xy(max(lats) + dlat, min(lons) - dlon, z)
+        x1, y1 = tile_xy(min(lats) - dlat, max(lons) + dlon, z)
+        tiles |= {(z, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+    clat = corridor_m / 110540
+    clon = corridor_m / (111320 * math.cos(math.radians(lats[0])))
+    for z in (15, 16):
+        for la, lo, *_ in coords:
+            x0, y0 = tile_xy(la + clat, lo - clon, z)
+            x1, y1 = tile_xy(la - clat, lo + clon, z)
+            tiles |= {(z, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
+    return sorted(tiles)
 
 
 def via_alpina():
@@ -91,7 +182,8 @@ def via_alpina():
     # Waypoints shared with the GPX file.
     gpx = load("tools/trip-sheets", "make_gpx")
     gpx.pts_data.clear()
-    gpx.main(os.devnull)
+    with tempfile.TemporaryDirectory() as tmp:  # make_gpx writes a .gpx and a .kml; only the points are needed
+        gpx.main(os.path.join(tmp, "route.gpx"))
     points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data]
     return {
         "slug": "swiss-via-alpina",
@@ -104,7 +196,13 @@ def via_alpina():
         "before": c.BEFORE,
         "after": c.AFTER,
         "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
-        "packing": [{"heading": h, "items": items} for h, items in c.PACKING],
+        "packing": [LUNCH] + [{"heading": h, "items": items} for h, items in c.PACKING if h != "Food"],
+        "map": {
+            "id": "swisstopo-va1",
+            "template": SWISSTOPO,
+            "attribution": "Map © swisstopo",
+            "tiles": map_tiles([p for r in route for p in r["coords"]]),
+        },
         "safety": c.SAFETY,
         "contact": c.CONTACT,
         "disclaimer": c.DISCLAIMER,
@@ -119,7 +217,8 @@ def main():
     va = via_alpina()
     with open(os.path.join(OUT, "trips", "swiss-via-alpina.json"), "w", encoding="utf-8") as f:
         json.dump(va, f, ensure_ascii=False)
-    print("route points:", [len(d["route"]) for d in va["days"]], "packing groups:", len(va["packing"]))
+    print("route points:", [len(d["route"]) for d in va["days"]], "packing groups:", len(va["packing"]),
+          "map tiles:", len(va["map"]["tiles"]))
 
 
 if __name__ == "__main__":
