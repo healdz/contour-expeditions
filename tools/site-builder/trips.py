@@ -462,7 +462,7 @@ TRIPS = [
     "image": "dolomites-hut-to-hut.jpg", "thumb": "dolomites-hut-to-hut-card.jpg", "hero_pos": "50% 45%",
     "alt": "Jagged Dolomite towers catching evening light above a rifugio and its approach trail",
     "photos": {
-      "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "85% 50%"),
+      "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "100% 50%"),
       "itinerary": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
       "included": ("lake", "A turquoise mountain lake beneath pale limestone walls and patches of snow"),
     },
