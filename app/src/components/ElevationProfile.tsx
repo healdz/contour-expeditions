@@ -54,8 +54,11 @@ export function ElevationProfile({
           });
           return { name: p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, ""), i: best, d: bestD };
         })
-        .filter((m) => m.d < 300),
-    [day, points],
+        .filter((m) => m.d < 300)
+        .sort((a, b) => a.i - b.i)
+        // Two places almost at the same spot (e.g. a hut on a pass) would print over each other: keep the first.
+        .filter((m, k, all) => k === 0 || Math.abs(dist[m.i] - dist[all[k - 1].i]) > total * 0.08),
+    [day, points, dist, total],
   );
 
   const plotW = Math.max(1, size.w - PAD.left - PAD.right);
