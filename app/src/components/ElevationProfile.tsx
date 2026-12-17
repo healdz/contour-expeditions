@@ -16,12 +16,16 @@ export function ElevationProfile({
   points,
   onScrub,
   onClose,
+  onTitlePress,
+  overviewOpen,
 }: {
   day: TripDay;
   color: string;
   points: TripPoint[];
   onScrub: (p: [number, number] | null) => void;
   onClose: () => void;
+  onTitlePress: () => void;
+  overviewOpen: boolean;
 }) {
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [at, setAt] = useState<number | null>(null);
@@ -82,14 +86,18 @@ export function ElevationProfile({
   return (
     <View style={st.wrap}>
       <View style={st.head}>
-        <View style={{ flex: 1 }}>
-          <Text style={st.title} numberOfLines={1}>Day {day.n}: {day.title}</Text>
+        <Pressable style={{ flex: 1 }} onPress={onTitlePress} accessibilityRole="button"
+          accessibilityLabel={overviewOpen ? "Hide the day's overview" : "Show the day's overview"}>
+          <View style={st.titleRow}>
+            <Text style={st.title} numberOfLines={1}>Day {day.n}: {day.title}</Text>
+            <Feather name={overviewOpen ? "chevron-down" : "chevron-up"} size={18} color={colors.red} />
+          </View>
           <Text style={st.read}>
             {at === null
               ? `${(total / 1000).toFixed(1)} km · drag along the profile to see where you'd be`
               : `${(dist[at] / 1000).toFixed(1)} km · ${Math.round(day.route[at][2]).toLocaleString("en-US")} m · +${Math.round(climbed / 10) * 10} m climbed so far`}
           </Text>
-        </View>
+        </Pressable>
         <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close elevation profile">
           <Feather name="x" size={22} color={colors.ink} />
         </Pressable>
@@ -146,6 +154,7 @@ export function ElevationProfile({
 const st = StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.paper, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 10 },
   head: { flexDirection: "row", alignItems: "flex-start", gap: 10, paddingHorizontal: 14 },
-  title: { fontFamily: fonts.heading, fontSize: 15, color: colors.ink, textTransform: "uppercase" },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 4 },
+  title: { fontFamily: fonts.heading, fontSize: 15, color: colors.ink, textTransform: "uppercase", flexShrink: 1 },
   read: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.red, marginTop: 1 },
 });

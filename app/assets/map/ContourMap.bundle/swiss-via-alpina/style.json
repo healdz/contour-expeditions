@@ -82,7 +82,7 @@
     false
    ],
    "paint": {
-    "fill-color": "#edf1e1"
+    "fill-color": "#e6eed5"
    }
   },
   {
@@ -166,8 +166,20 @@
     false
    ],
    "paint": {
-    "fill-color": "#cfdfc4",
-    "fill-opacity": 0.9
+    "fill-color": "#a8c796",
+    "fill-opacity": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     9,
+     0.8,
+     13,
+     0.95
+    ]
    }
   },
   {
@@ -175,8 +187,8 @@
    "type": "hillshade",
    "source": "dem",
    "paint": {
-    "hillshade-shadow-color": "#6a6259",
-    "hillshade-highlight-color": "rgba(255,255,255,0.6)",
+    "hillshade-shadow-color": "#5b544c",
+    "hillshade-highlight-color": "rgba(255,255,255,0.55)",
     "hillshade-accent-color": "rgba(0,0,0,0)",
     "hillshade-exaggeration": [
      "interpolate",
@@ -187,11 +199,12 @@
       "zoom"
      ],
      8,
-     0.3,
+     0.45,
      14,
-     0.2
+     0.3
     ],
-    "hillshade-illumination-direction": 315
+    "hillshade-illumination-direction": 0,
+    "hillshade-illumination-anchor": "map"
    }
   },
   {

@@ -3,6 +3,7 @@ import { Camera, type CameraRef, GeoJSONSource, Layer, Map, type MapRef, Marker,
 import * as Location from "expo-location";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { DayOverview } from "../../components/DayOverview";
 import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
@@ -47,6 +48,7 @@ function TripMap({ trip }: { trip: TripContent }) {
   const [focus, setFocus] = useState("all");
   const [profileDay, setProfileDay] = useState<number | null>(null);
   const [scrubAt, setScrubAt] = useState<[number, number] | null>(null);
+  const [overview, setOverview] = useState(false);
   const { height: screenH } = useWindowDimensions();
   const [follow, setFollow] = useState(false);
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
@@ -110,6 +112,7 @@ function TripMap({ trip }: { trip: TripContent }) {
     setFollow(false);
     setFocus(k);
     setScrubAt(null);
+    setOverview(false);
     setProfileDay(k === "all" ? null : Number(k));
     setTimeout(() => fit(k), 80); // after the map has resized for the profile panel
   };
@@ -216,7 +219,7 @@ function TripMap({ trip }: { trip: TripContent }) {
           </GeoJSONSource>
         </Map>
 
-        <OfflineBanner offline={offline} onSave={save} />
+        {builtIn ? null : <OfflineBanner offline={offline} onSave={save} />}
 
         <View style={st.fabs}>
           <View style={st.zoom}>
@@ -239,6 +242,7 @@ function TripMap({ trip }: { trip: TripContent }) {
             <Text style={st.sosText}>SOS</Text>
           </Pressable>
         </View>
+        {profile && overview ? <DayOverview day={profile} color={profileColor} onClose={() => setOverview(false)} /> : null}
       </View>
 
       {profile ? (
@@ -249,6 +253,8 @@ function TripMap({ trip }: { trip: TripContent }) {
             points={trip.points}
             onScrub={setScrubAt}
             onClose={() => pick("all")}
+            onTitlePress={() => setOverview(!overview)}
+            overviewOpen={overview}
           />
         </View>
       ) : null}
