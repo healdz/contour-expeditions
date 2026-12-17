@@ -1,0 +1,65 @@
+export type Pair = [string, string];
+export type Section = { heading: string; paragraphs: string[] };
+export type RoutePoint = [number, number, number]; // lat, lon, elevation (m)
+
+export type TripDay = {
+  n: number;
+  title: string;
+  stats: Pair[];
+  sections: Section[];
+  stops: string[];
+  route: RoutePoint[];
+};
+
+export type TripPoint = { lat: number; lon: number; ele: number; name: string; desc: string };
+
+export type TripContent = {
+  slug: string;
+  name: string;
+  subtitle: string;
+  glance: Pair[];
+  overview: string[][];
+  days: TripDay[];
+  points: TripPoint[];
+  before: Pair[];
+  after: Pair[];
+  getting: Section[];
+  packing: { heading: string; items: string[] }[];
+  safety: Pair[];
+  contact: Pair[];
+  disclaimer: string;
+  emergency: { rescue: string; europe: string; support: string; line24: string };
+};
+
+export type CatalogTrip = {
+  slug: string;
+  type: "guided" | "unguided";
+  name: string;
+  subtitle: string;
+  price: string;
+  duration: string;
+  difficulty?: number;
+  summary: string;
+  image: string | null;
+  url: string;
+};
+
+export type HutBooking = {
+  hut: string;
+  night: string; // ISO date of the night
+  code: string; // reservation code
+  details: Pair[]; // check-in, dinner, payment at the hut, notes...
+};
+
+export type Booking = {
+  code: string; // the trip code the guest enters
+  trip: string; // content slug
+  tripName: string;
+  guest: string;
+  groupSize: number;
+  start: string; // ISO date
+  end: string;
+  huts: HutBooking[];
+  notes?: string;
+  sample?: boolean;
+};

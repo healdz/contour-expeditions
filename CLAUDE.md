@@ -9,12 +9,12 @@ Read this whole file before making changes. Last updated 2026-11-25.
 | What | Where |
 |---|---|
 | Live site | https://contour-expeditions.com (HTTPS, valid certificate) |
-| GitHub repo | https://github.com/healdz/contour-expeditions (private since 2026-12-17, branch `main`) |
+| GitHub repo | https://github.com/healdz/contour-expeditions (public, branch `main`; a private repo turns GitHub Pages off on this plan, tried 2026-12-17) |
 | Local copy | `~/contour-expeditions` |
 | Hosting | GitHub Pages, deployed from `main` at the repo root. Every push deploys in about 1 minute. |
 | Domain and DNS | Registered and managed at **Wix** (nameservers `ns2/ns3.wixdns.net`) |
 | Google Search Console | Domain verified with a DNS TXT record in Wix. `sitemap.xml` is ready to submit. |
-| Hut availability data | https://contour-expeditions.com/assets/data/huts/swiss-via-alpina.json (served by the site; the repo is private since 2026-12-17) |
+| Hut availability data | https://contour-expeditions.com/assets/data/huts/swiss-via-alpina.json (served by the site) |
 
 **DNS records in Wix (do not change):**
 - A records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
@@ -79,7 +79,7 @@ Optional trip fields:
 - **Route:** Lauterbrunnen → Rotstockhütte (night 1) → Sefinenfurgge → Gspaltenhornhütte (night 2) → Hohtürli → Blüemlisalphütte (night 3) → Oeschinensee → Kandersteg. The huts are open June through September.
 - **Hut calendar:**
   - `tools/hut_availability.py` fetches availability for huts 69 (Rotstock), 44 (Gspaltenhorn) and 1 (Blüemlisalp) from hut-reservation.org.
-  - `.github/workflows/hut-availability.yml` runs it every 6 hours and commits the JSON to `assets/data/huts/` on main when availability changes (the repo is private, so raw GitHub links no longer work).
+  - `.github/workflows/hut-availability.yml` runs it every 6 hours and commits the JSON to `assets/data/huts/` on main when availability changes.
   - A start date is available only when every hut has enough beds for the group on consecutive nights.
   - Dates are unavailable only when a hut is full or closed. Seasons not yet published count as available ("booking opens soon").
   - GitHub pauses scheduled workflows after 60 days with no repo activity. Re-enable it from the Actions tab.
@@ -191,4 +191,12 @@ Optional trip fields:
 
 ## Backups (owner, 2026-12-17)
 - Everything we build or update must be committed and pushed to GitHub as well as saved in the project folder, so the owner can pick up from any device.
-- Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`; the repo is private). Re-copy them whenever they're rebuilt.
+- Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`; the repo is public). Re-copy them whenever they're rebuilt.
+
+## Branded iPhone app (`app/`, started 2026-12-17)
+- Expo / React Native, see `app/README.md` for structure, data and how to install on the owner's iPhone (free Apple ID via Xcode, 7-day installs; Apple Developer account later).
+- Tabs agreed with the owner: My Trips (current/upcoming/past, trip codes), Map (offline, live location), Trip Sheet (sections), Packing (interactive checklist), Explore (other trips to book). Branding must match the website.
+- Trip codes for now; real sign-in later. The owner sends each guest's name, trip, dates and group size, and Claude adds the booking (with each hut's reservation code and details) to `app/src/lib/bookings.ts`. Automating this is on the to-do list ("Automating bookings").
+- Hut details live only inside the app; never link hut sites on the website.
+- Next: topo background map that works offline (licensed tiles or our own), then installing on the owner's iPhone.
+- `app/` is excluded from the website by `_config.yml`.

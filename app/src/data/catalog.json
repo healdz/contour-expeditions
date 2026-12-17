@@ -1,0 +1,86 @@
+[
+ {
+  "slug": "swiss-via-alpina",
+  "type": "unguided",
+  "name": "Swiss Alps: Via Alpina",
+  "subtitle": "Hut to Hut Beneath the Jungfrau",
+  "price": "$850",
+  "duration": "4 Days / 3 Nights",
+  "difficulty": 4,
+  "summary": "A demanding four-day hut-to-hut traverse through the Bernese Oberland, from Lauterbrunnen over two high passes to Kandersteg.",
+  "image": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-card.jpg",
+  "url": "https://contour-expeditions.com/trips/swiss-via-alpina"
+ },
+ {
+  "slug": "dolomites-hut-to-hut",
+  "type": "unguided",
+  "name": "Dolomites Hut to Hut",
+  "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
+  "price": "$595",
+  "duration": "3 to 13 Days",
+  "difficulty": 2,
+  "summary": "Three self-guided hut-to-hut routes: a short, easy loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
+  "image": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-card.jpg",
+  "url": "https://contour-expeditions.com/trips/dolomites-hut-to-hut"
+ },
+ {
+  "slug": "morocco-surf-safari",
+  "type": "unguided",
+  "name": "Moroccan Surf Safari",
+  "subtitle": "Self-drive the Atlantic Coast",
+  "price": "$1,450",
+  "duration": "10 Days",
+  "difficulty": 2,
+  "summary": "Point breaks, desert light, and mint tea: a self-drive surf road trip from Essaouira to Sidi Ifni.",
+  "image": null,
+  "url": "https://contour-expeditions.com/trips/morocco-surf-safari"
+ },
+ {
+  "slug": "balkans-bikepacking",
+  "type": "unguided",
+  "name": "Balkans Bike Backpacking",
+  "subtitle": "Sarajevo · Kotor · Durmitor",
+  "price": "$1,750",
+  "duration": "14 Days",
+  "difficulty": 4,
+  "summary": "A ~700 km gravel loop through Bosnia & Herzegovina and Montenegro, from Mostar's old bridge to Durmitor's high plateau.",
+  "image": null,
+  "url": "https://contour-expeditions.com/trips/balkans-bikepacking"
+ },
+ {
+  "slug": "peru-huayhuash",
+  "type": "guided",
+  "name": "Peruvian Trekking",
+  "subtitle": "The Huayhuash Circuit",
+  "price": "$1,350",
+  "duration": "5, 8 or 14 Days",
+  "difficulty": 4,
+  "summary": "Trek the Cordillera Huayhuash in 5, 8 or 14 days: passes above 5,000 m, turquoise glacial lakes, and camps beneath 6,000-metre peaks.",
+  "image": "https://contour-expeditions.com/assets/img/photos/peru-huayhuash-card.jpg",
+  "url": "https://contour-expeditions.com/trips/peru-huayhuash"
+ },
+ {
+  "slug": "ecuador-mountaineering",
+  "type": "guided",
+  "name": "Mountaineering Ecuador",
+  "subtitle": "The Avenue of the Volcanoes",
+  "price": "$750",
+  "duration": "2 or 6 Days",
+  "difficulty": 5,
+  "summary": "Climb Chimborazo, Cotopaxi or both: glaciated summits above 5,800 m, with a night at high camp on Chimborazo.",
+  "image": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering.jpg",
+  "url": "https://contour-expeditions.com/trips/ecuador-mountaineering"
+ },
+ {
+  "slug": "dolomites-multisport",
+  "type": "guided",
+  "name": "Dolomites Multisport",
+  "subtitle": "Hike · Ferrata · Ride · Climb",
+  "price": "$3,900",
+  "duration": "8 Days",
+  "difficulty": 3,
+  "summary": "A week of variety in the Dolomites: hiking, WWI via ferratas, the Sella Ronda by bike, and an intro to alpine rock.",
+  "image": null,
+  "url": "https://contour-expeditions.com/trips/dolomites-multisport"
+ }
+]
