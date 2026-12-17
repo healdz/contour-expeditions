@@ -188,3 +188,7 @@ Optional trip fields:
 - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Explain things in plain language and give exact click paths for GitHub, Wix and Google steps.
 - The owner can't see the live site from their work network. Use their phone, or the reader proxy above, to confirm changes are live.
+
+## Backups (owner, 2026-12-17)
+- Everything we build or update must be committed and pushed to GitHub as well as saved in the project folder, so the owner can pick up from any device.
+- Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`, but the repo is public). Re-copy them whenever they're rebuilt.
