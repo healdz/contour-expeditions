@@ -12,7 +12,8 @@
       "supportsTablet": false,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Shows where you are on your route map, even without phone signal."
-      }
+      },
+      "appleTeamId": "D7744CDTM9"
     },
     "android": {
       "package": "com.contourexpeditions.app",

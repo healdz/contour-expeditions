@@ -20,9 +20,10 @@ Branding matches the website: colours and fonts in `src/lib/theme.ts`, the logo 
 - Web preview for screenshots: `EXPO_OFFLINE=1 npx expo export --platform web --output-dir /tmp/app-web` and serve that folder.
 
 ## Install on Zane's iPhone (free, no Apple Developer account)
-On the Mac, once Xcode is installed (Mac App Store) and opened once:
-1. `cd app && npm install`
-2. Plug the iPhone in with a cable, unlock it and tap "Trust this computer".
-3. `npx expo run:ios --device --configuration Release` and pick the iPhone. The first time, Xcode asks to sign in with an Apple ID (Xcode → Settings → Accounts) and to pick a "Personal Team" for signing.
-4. On the iPhone: Settings → General → VPN & Device Management → trust the developer app. Also turn on Developer Mode (Settings → Privacy & Security → Developer Mode) when asked.
-5. Free installs stop opening after 7 days; run step 3 again to refresh.
+Set up once on 2026-12-17 (Xcode 27, free "Personal Team" D7744CDTM9, saved as `ios.appleTeamId` in `app.json`; Developer Mode is on and the developer app is trusted on the iPhone).
+
+To install or refresh: plug the iPhone in, unlock it, then from `app/` run `./scripts/install-iphone.sh`. It regenerates `ios/`, builds Release with `xcodebuild` and installs with `devicectl`.
+- Free installs stop opening after **7 days**; run the script again to refresh (the app's saved data is kept).
+- The script sets `DEVELOPER_DIR` to Xcode, because `xcode-select` on this Mac still points at the Command Line Tools (fixing that needs `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`).
+- It passes `ENABLE_USER_SCRIPT_SANDBOXING=NO`: with Xcode's script sandbox on, the "Bundle React Native code" step fails with `Sandbox: node deny file-read-data`.
+- A new Mac or Apple ID: add the Apple ID in Xcode → Settings → Accounts, and change `appleTeamId` in `app.json` to that account's team.
