@@ -26,7 +26,11 @@ def nearest(coords, lat, lon):
     return min(coords, key=lambda c: (c[0] - lat) ** 2 + ((c[1] - lon) * math.cos(math.radians(lat))) ** 2)
 
 
+pts_data = []
+
+
 def wpt(lat, lon, ele, name, desc, sym):
+    pts_data.append((lat, lon, ele, name, desc))
     return (f'  <wpt lat="{lat:.6f}" lon="{lon:.6f}"><ele>{ele:.0f}</ele><name>{escape(name)}</name>'
             f'<desc>{escape(desc)}</desc><sym>{sym}</sym></wpt>\n')
 
@@ -53,20 +57,21 @@ def main(out):
                        f"End of Day {n}. {stats}", "Flag, Red" if last else "Lodge"))
 
     trks = ""
+    lines = []
     for i, d in enumerate(days):
         n = d["day"]
         seg = "".join(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}"><ele>{el:.0f}</ele></trkpt>' for la, lo, el in d["coords"])
         stats = "; ".join(f"{k}: {v}" for k, v in info[n]["stats"])
-        trks += (f'  <trk><name>Day {n}: {escape(info[n]["title"])}</name><desc>{escape(stats)}</desc>\n'
-                 f'    <extensions><gpx_style:line><gpx_style:color>{COLORS[i % len(COLORS)]}</gpx_style:color>'
-                 f'<gpx_style:width>4</gpx_style:width></gpx_style:line></extensions>\n'
-                 f'    <trkseg>{seg}</trkseg>\n  </trk>\n')
+        # Plain tracks with no style extensions: Organic Maps showed only the first track of the styled version.
+        trks += (f'  <trk><name>Day {n}: {escape(info[n]["title"])}</name><desc>{escape(stats)}</desc>'
+                 f'<number>{n}</number>\n    <trkseg>{seg}</trkseg>\n  </trk>\n')
+        lines.append((n, info[n]["title"], stats, COLORS[i % len(COLORS)], d["coords"]))
 
     desc = (f"Contour Expeditions, Swiss Alps: Via Alpina (4 days / 3 nights). Support: {content.SUPPORT_PHONE}. "
             "Emergency: call Rega 1414 or 112 first. Route is a planning guide: always follow the marked trail and local conditions.")
     gpx = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<gpx version="1.1" creator="Contour Expeditions" xmlns="http://www.topografix.com/GPX/1/1" '
-           'xmlns:gpx_style="http://www.topografix.com/GPX/gpx_style/0/2">\n'
+           '>\n'
            f'  <metadata><name>Via Alpina: Lauterbrunnen to Kandersteg</name><desc>{escape(desc)}</desc>'
            '<author><name>Contour Expeditions</name></author>'
            '<link href="https://contour-expeditions.com"><text>contour-expeditions.com</text></link></metadata>\n'
@@ -74,6 +79,32 @@ def main(out):
     with open(out, "w", encoding="utf-8") as f:
         f.write(gpx)
     print(f"wrote {out}: {len(pts)} waypoints, {sum(len(d['coords']) for d in days)} track points")
+    kml_out = os.path.splitext(out)[0] + ".kml"
+    write_kml(kml_out, pts_data, lines, desc)
+    print(f"wrote {kml_out}")
+
+
+def write_kml(out, points, lines, desc):
+    """Same route as KML (Organic Maps' own format): one coloured line per day plus the points."""
+    def abgr(hexrgb):
+        return "ff" + hexrgb[4:6] + hexrgb[2:4] + hexrgb[0:2]
+    styles = "".join(f'<Style id="day{n}"><LineStyle><color>{abgr(c)}</color><width>5</width></LineStyle></Style>\n'
+                     for n, _, _, c, _ in lines)
+    marks = "".join(
+        f'<Placemark><name>{escape(name)}</name><description>{escape(d)}</description>'
+        f'<Point><coordinates>{lon:.6f},{lat:.6f},{ele:.0f}</coordinates></Point></Placemark>\n'
+        for lat, lon, ele, name, d in points)
+    marks += "".join(
+        f'<Placemark><name>Day {n}: {escape(title)}</name><description>{escape(stats)}</description>'
+        f'<styleUrl>#day{n}</styleUrl><LineString><coordinates>'
+        + " ".join(f"{lo:.6f},{la:.6f},{el:.0f}" for la, lo, el in coords)
+        + '</coordinates></LineString></Placemark>\n'
+        for n, title, stats, _, coords in lines)
+    kml = ('<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>\n'
+           f'<name>Via Alpina: Lauterbrunnen to Kandersteg</name><description>{escape(desc)}</description>\n'
+           + styles + marks + '</Document></kml>\n')
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(kml)
 
 
 if __name__ == "__main__":
