@@ -9,12 +9,12 @@ Read this whole file before making changes. Last updated 2026-11-25.
 | What | Where |
 |---|---|
 | Live site | https://contour-expeditions.com (HTTPS, valid certificate) |
-| GitHub repo | https://github.com/healdz/contour-expeditions (public, branch `main`) |
+| GitHub repo | https://github.com/healdz/contour-expeditions (private since 2026-12-17, branch `main`) |
 | Local copy | `~/contour-expeditions` |
 | Hosting | GitHub Pages, deployed from `main` at the repo root. Every push deploys in about 1 minute. |
 | Domain and DNS | Registered and managed at **Wix** (nameservers `ns2/ns3.wixdns.net`) |
 | Google Search Console | Domain verified with a DNS TXT record in Wix. `sitemap.xml` is ready to submit. |
-| Hut availability data | https://raw.githubusercontent.com/healdz/contour-expeditions/availability-data/swiss-via-alpina.json |
+| Hut availability data | https://contour-expeditions.com/assets/data/huts/swiss-via-alpina.json (served by the site; the repo is private since 2026-12-17) |
 
 **DNS records in Wix (do not change):**
 - A records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
@@ -79,7 +79,7 @@ Optional trip fields:
 - **Route:** Lauterbrunnen → Rotstockhütte (night 1) → Sefinenfurgge → Gspaltenhornhütte (night 2) → Hohtürli → Blüemlisalphütte (night 3) → Oeschinensee → Kandersteg. The huts are open June through September.
 - **Hut calendar:**
   - `tools/hut_availability.py` fetches availability for huts 69 (Rotstock), 44 (Gspaltenhorn) and 1 (Blüemlisalp) from hut-reservation.org.
-  - `.github/workflows/hut-availability.yml` runs it every 6 hours and force-pushes the JSON to the `availability-data` branch.
+  - `.github/workflows/hut-availability.yml` runs it every 6 hours and commits the JSON to `assets/data/huts/` on main when availability changes (the repo is private, so raw GitHub links no longer work).
   - A start date is available only when every hut has enough beds for the group on consecutive nights.
   - Dates are unavailable only when a hut is full or closed. Seasons not yet published count as available ("booking opens soon").
   - GitHub pauses scheduled workflows after 60 days with no repo activity. Re-enable it from the Actions tab.
@@ -168,7 +168,7 @@ Optional trip fields:
 ### Dolomites versions (`variants` in `trips.py`)
 - Same picker system as Peru/Ecuador, without an add-on (the build now treats `addon` as optional). Keys: `vajolet` (default), `alta-via-1`, `alta-via-2`; select values `dolomites-hut-to-hut-<key>`. Featured on the home page as "Vajolet Towers Hut to Hut".
 - Vajolet Towers: Vigo di Fassa (cable car to Ciampedie) → Gardeccia → Rifugio Vajolet (night 1) → Passo Principe → Passo d'Antermoia → Rifugio Antermoia (night 2) → Passo Dona → Mazzin. Relatively easy (owner). The owner books both huts.
-- Its calendar is a live hut calendar (`availability` on the version), like Via Alpina: `tools/dolomites_availability.py` reads the month tables on the two huts' own booking pages (booking.rifugiovajolet.com and rifugioantermoia.com, same care4uhotel system: `?prm=<this month>&chm=<months ahead>`, cells `libero`/`chiuso`, pop-ups list free dorm beds and room types). Free beds are a minimum estimate. The same workflow (`hut-availability.yml`) writes `dolomites-hut-to-hut-vajolet.json` to the availability-data branch; if the huts can't be read it keeps the last file. Never link to the hut sites on the website.
+- Its calendar is a live hut calendar (`availability` on the version), like Via Alpina: `tools/dolomites_availability.py` reads the month tables on the two huts' own booking pages (booking.rifugiovajolet.com and rifugioantermoia.com, same care4uhotel system: `?prm=<this month>&chm=<months ahead>`, cells `libero`/`chiuso`, pop-ups list free dorm beds and room types). Free beds are a minimum estimate. The same workflow (`hut-availability.yml`) writes `assets/data/huts/dolomites-hut-to-hut-vajolet.json`; if the huts can't be read it keeps the last file. Never link to the hut sites on the website.
 - Alta Via 1 and 2 versions have no calendar: `dates` rows with a waitlist link instead (route details coming soon).
 - Owner (2026-12-17): make clear that half board means breakfast and dinner (in accommodation, included lists and an FAQ).
 
@@ -191,4 +191,4 @@ Optional trip fields:
 
 ## Backups (owner, 2026-12-17)
 - Everything we build or update must be committed and pushed to GitHub as well as saved in the project folder, so the owner can pick up from any device.
-- Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`, but the repo is public). Re-copy them whenever they're rebuilt.
+- Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`; the repo is private). Re-copy them whenever they're rebuilt.

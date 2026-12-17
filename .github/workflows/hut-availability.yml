@@ -1,6 +1,6 @@
 # Refreshes hut availability for the Swiss Via Alpina and Dolomites (Vajolet Towers) calendars.
-# Writes the JSON files to the availability-data branch (one commit,
-# replaced each run) so the main branch history stays clean.
+# Writes the JSON files to assets/data/huts/ on main (only when availability changed),
+# so the site serves them itself. The repo is private, so raw.githubusercontent.com no longer works.
 name: Hut availability
 
 on:
@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: hut-availability
@@ -34,20 +35,32 @@ jobs:
       - name: Fetch availability
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          python3 tools/hut_availability.py "$RUNNER_TEMP/out/swiss-via-alpina.json"
+          python3 tools/hut_availability.py "$RUNNER_TEMP/out/swiss-via-alpina.json" \
+            || cp assets/data/huts/swiss-via-alpina.json "$RUNNER_TEMP/out/"
           # Dolomites (Vajolet Towers): if the huts' pages can't be read, keep the last good file.
           python3 tools/dolomites_availability.py "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
-            || curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/availability-data/dolomites-hut-to-hut-vajolet.json" -o "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
-            || echo "No Dolomites availability this run"
+            || cp assets/data/huts/dolomites-hut-to-hut-vajolet.json "$RUNNER_TEMP/out/"
 
-      - name: Publish to availability-data branch
+      # The repo is private, so the site serves the files itself (assets/data/huts/).
+      # Commit to main only when the availability changed (ignoring the "updated" time),
+      # then ask GitHub Pages to rebuild.
+      - name: Commit changed availability
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd "$RUNNER_TEMP/out"
-          git init -q -b availability-data
+          changed=0
+          for f in "$RUNNER_TEMP"/out/*.json; do
+            dest="assets/data/huts/$(basename "$f")"
+            if [ ! -f "$dest" ] || [ "$(jq -S 'del(.updated)' "$f")" != "$(jq -S 'del(.updated)' "$dest")" ]; then
+              cp "$f" "$dest"; changed=1
+            fi
+          done
+          if [ "$changed" = 0 ]; then echo "No availability changes"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.json
+          git add assets/data/huts
           git commit -q -m "Hut availability $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" availability-data
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          curl -fsS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages rebuild request failed; the next push will publish it"

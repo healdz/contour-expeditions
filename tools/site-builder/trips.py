@@ -499,7 +499,7 @@ TRIPS = [
         "activities": "Hut-to-hut trekking • Mountain passes • Alpine lake",
         "price": "$595", "deposit": "$150", "nights": 2, "short": "the Vajolet Towers trek",
         # Live hut beds, refreshed every 6 hours by tools/dolomites_availability.py (.github/workflows/hut-availability.yml).
-        "availability": {"data": "https://raw.githubusercontent.com/healdz/contour-expeditions/availability-data/dolomites-hut-to-hut-vajolet.json",
+        "availability": {"data": "/assets/data/huts/dolomites-hut-to-hut-vajolet.json",
                          "nights": 2, "short": "the Vajolet Towers trek", "season": "June through early October"},
         "dates": [("Jun – early Oct 2027: flexible start on any day both huts have beds", "$595 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
@@ -772,7 +772,7 @@ TRIPS = [
     ],
     "dates": [("June – September 2027: any available start date", "$850 USD pp", "available"), ("2028 season", "TBD", "waitlist")],
     "route": [[46.593,7.909,"Lauterbrunnen"],[46.559,7.892,"Mürren"],[46.545,7.838,"Rotstockhütte"],[46.528,7.820,"Sefinenfurgge"],[46.504,7.818,"Gspaltenhornhütte"],[46.509,7.767,"Hohtürli"],[46.510,7.771,"Blüemlisalphütte"],[46.499,7.727,"Oeschinensee"],[46.495,7.674,"Kandersteg"]],
-    "availability": {"data": "https://raw.githubusercontent.com/healdz/contour-expeditions/availability-data/swiss-via-alpina.json", "nights": 3, "short": "the Via Alpina"},
+    "availability": {"data": "/assets/data/huts/swiss-via-alpina.json", "nights": 3, "short": "the Via Alpina"},
     "photos": {
       "overview": ("ridges", "Green ridges and an alpine tarn below the snow-capped Bernese Alps"),
       "itinerary": ("snowfield", "Two hikers crossing a wide snowfield between bands of rock"),
