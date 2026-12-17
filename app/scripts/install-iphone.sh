@@ -20,7 +20,7 @@ xcodebuild -workspace ios/ContourExpeditions.xcworkspace -scheme ContourExpediti
   -allowProvisioningUpdates ENABLE_USER_SCRIPT_SANDBOXING=NO build | grep -E "error:|\*\* BUILD"
 
 APP=ios/build/Build/Products/Release-iphoneos/ContourExpeditions.app
-DEVICE=$(xcrun devicectl list devices 2>/dev/null | awk '/connected/ && /iPhone/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) print $i; exit}')
+DEVICE=$(xcrun devicectl list devices 2>/dev/null | awk '/connected/ && /physical/ && /iPhone/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/) print $i; exit}')
 if [ -z "$DEVICE" ]; then echo "No iPhone found: plug it in, unlock it and try again."; exit 1; fi
 xcrun devicectl device install app --device "$DEVICE" "$APP"
 echo "Installed on the iPhone."
