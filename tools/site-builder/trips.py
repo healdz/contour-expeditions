@@ -462,7 +462,7 @@ TRIPS = [
     "image": "dolomites-hut-to-hut.jpg", "thumb": "dolomites-hut-to-hut-card.jpg", "hero_pos": "50% 45%",
     "alt": "Jagged Dolomite towers catching evening light above a rifugio and its approach trail",
     "photos": {
-      "overview": ("rifugio", "A large mountain rifugio with blue shutters at the foot of steep Dolomite rock walls"),
+      "overview": ("rifugio", "A large mountain rifugio with blue shutters at the foot of steep Dolomite rock walls", "50% 85%"),
       "itinerary": ("valley", "Trekkers walking a wide scree valley between towering Dolomite cliffs"),
       "included": ("lake", "A turquoise mountain lake beneath pale limestone walls and patches of snow"),
     },

@@ -325,8 +325,9 @@ def photo(t, root, key, size="sm"):
 
 
 def side_photo(t, root, section):
-    key, alt = t["photos"][section]
-    return f'<figure class="side-photo"><img src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></figure>'
+    key, alt, *pos = t["photos"][section]  # optional third item: CSS object-position for the crop
+    style = f' style="object-position: {pos[0]}"' if pos else ""
+    return f'<figure class="side-photo"><img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></figure>'
 
 
 def gallery(t, root):
