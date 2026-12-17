@@ -16,6 +16,7 @@ EMAIL = "info@contour-expeditions.com"
 SUPPORT_EMAIL = "support@contour-expeditions.com"  # shown to visitors after a form is sent
 PHONE = "+1 (970) 279-3439"  # Google Voice (calls and texts), set 2026-12-17
 PHONE_TEL = "+19702793439"
+WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (owner, 2026-12-17)
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
@@ -1199,7 +1200,8 @@ def build_contact(kind="contact"):
         side = f'''<h2>Reach <em>Us</em></h2>
           <ul class="contact-list">
             <li><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-            <li><strong>Phone / Text</strong><span><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="sms:{PHONE_TEL}">Text us</a></span></li>
+            <li><strong>Phone</strong><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
+            <li><strong>WhatsApp</strong><a href="https://wa.me/{WHATSAPP_TEL}">Message us on WhatsApp</a></li>
             <li><strong>Based in</strong><span>{BASE_CITY}</span></li>
             <li><strong>Follow along</strong>{socials()}</li>
           </ul>
