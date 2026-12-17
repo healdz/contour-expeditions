@@ -460,7 +460,7 @@
       var loop = el.getAttribute("data-loop");
       var loopLatLngs = loop ? JSON.parse(loop) : null;
 
-      var map = L.map(el, { scrollWheelZoom: false });
+      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") ? 0.5 : 1 });
       L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
         maxZoom: 17,
         attribution:
@@ -487,6 +487,12 @@
       });
 
       var bounds = L.latLngBounds(loopLatLngs || latlngs);
+      // data-focus="[lat, lng, r]": frame a whole mountain (r degrees around it) instead of only the route
+      var focus = el.getAttribute("data-focus");
+      if (focus) {
+        var f = JSON.parse(focus);
+        bounds = L.latLngBounds([f[0] - f[2], f[1] - f[2]], [f[0] + f[2], f[1] + f[2]]).extend(bounds);
+      }
       map.fitBounds(bounds, { padding: [40, 40] });
       // Maps inside a hidden trek version have no size until it is shown
       el._refit = function () { map.invalidateSize(); map.fitBounds(bounds, { padding: [40, 40] }); };

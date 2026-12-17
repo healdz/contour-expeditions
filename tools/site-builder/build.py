@@ -23,7 +23,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 32
+VER = 33
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -556,7 +556,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       <div class="container">
         <span class="label">The Route</span>
         <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
-        <div class="route-map" data-route="{route_json}"{loop} role="img" aria-label="Map of the {e(t["name"])} route"></div>
+        <div class="route-map" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
         <p class="map-note">Route shown is approximate and for illustration only.{(" " + t.get("loop_note", "The faint line is the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
       </div>
     </section>
