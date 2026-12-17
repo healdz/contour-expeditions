@@ -968,7 +968,7 @@ def build_home():
 def build_listing(kind):
     trips = GUIDED if kind == "guided" else UNGUIDED
     if kind == "guided":
-        title, h1, intro = "Guided Trips", "Guided <em>Trips</em>", "Join a small group led by experienced local guides from our partner organizations. We handle permits, lodging, meals, transport, and safety, so you can focus on the mountains."
+        title, h1, intro = "Guided Expeditions", "Guided <em>Expeditions</em>", "Join a small group led by experienced local guides from our partner organizations. We handle permits, lodging, meals, transport, and safety, so you can focus on the mountains."
         points = [("Local Partner Guides", "Every trek and climb is led by experienced guides from the local partner organizations we work with."),
                   ("Small Groups", "Never more than 10 guests, and tighter ratios on summit days."),
                   ("All-Inclusive Logistics", "From the airport to the high camp, everything is arranged for you.")]
@@ -981,7 +981,7 @@ def build_listing(kind):
         other = ("guided-trips.html", "Want a guide by your side? See our guided trips →")
     cards = "".join(trip_card(t, "") for t in trips)
     if kind == "guided":
-        hero_img = '<img style="object-position: 50% 40%" src="assets/img/photos/guided-trips-hero.jpg" alt="Two turquoise lakes below the glaciated peaks of the Cordillera Huayhuash in Peru" fetchpriority="high">'
+        hero_img = '<img style="object-position: 50% 55%" src="assets/img/photos/guided-expeditions-hero.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" fetchpriority="high">'
     else:
         hero_img = '<img style="object-position: 50% 78%" src="assets/img/photos/unguided-trips-hero.jpg" alt="A rocky alpine valley below Swiss peaks in morning haze" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)

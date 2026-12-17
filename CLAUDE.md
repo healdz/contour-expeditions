@@ -110,7 +110,7 @@ Optional trip fields:
   - forest green `#3e5c4d`
 - **Fonts:** Oswald (headings, uppercase), Inter (body). Bracketed labels like `[ GUIDED ]` are part of the style.
 - **Logo:** a hexagon framing stacked contour ridgelines with a red summit dot, used inline in the header and footer and as the favicon. Two alternative logo concepts exist but were not adopted: a plan-view hexagon of contour rings, and a "Contour C". They were saved in `/tmp/ce-logos`, which may be gone.
-- **Home cards and top nav:** "Guided Expeditions" and "Unguided Adventures" (nav matches since 2026-11-23). The listing page headings still say "Guided Trips" / "Unguided Trips". Because the nav labels are longer, it switches to the mobile menu below 1024px (`styles.css`); below that width the labels would wrap.
+- **Home cards and top nav:** "Guided Expeditions" and "Unguided Adventures" (nav matches since 2026-11-23). The guided listing page heading is "Guided Expeditions" (2026-12-17), with the red-gondola ski photo (`guided-expeditions-hero.jpg`, from `DSC_0406`; the same photo is `customize-planning` on Customize). The unguided page still says "Unguided Trips". Because the nav labels are longer, it switches to the mobile menu below 1024px (`styles.css`); below that width the labels would wrap.
 
 ## Photos
 - **Where photos go:** real photos live in `assets/img/photos/`. Placeholder SVGs live in `assets/img/placeholders/`.
