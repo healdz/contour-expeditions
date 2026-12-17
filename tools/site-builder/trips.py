@@ -463,8 +463,8 @@ TRIPS = [
     "alt": "Jagged Dolomite towers catching evening light above a rifugio and its approach trail",
     "photos": {
       "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "100% 50%"),
-      "itinerary": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
-      "included": ("meadow-rest", "Two hikers resting in an alpine meadow, looking out at Dolomite peaks", "40% 50%"),
+      "itinerary": ("meadow-rest", "Two hikers resting in an alpine meadow, looking out at Dolomite peaks", "40% 50%"),
+      "included": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
     },
     "gallery": [
       ("vista", "Green ridges rolling toward distant Dolomite massifs under a blue sky"),
