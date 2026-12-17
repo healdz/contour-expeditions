@@ -459,11 +459,11 @@ TRIPS = [
     "activities": "Hut-to-hut trekking",
     "price": "$595", "deposit": "$150",
     "colors": ("#7c8c96", "#e6ebee", "#323b42"),
-    "image": "dolomites-hut-to-hut.jpg", "thumb": "dolomites-hut-to-hut-card.jpg", "hero_pos": "82% 60%",
-    "alt": "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters and a wooden hut on the meadow",
+    "image": "dolomites-hut-to-hut.jpg", "thumb": "dolomites-hut-to-hut-card.jpg", "hero_pos": "50% 45%",
+    "alt": "Jagged Dolomite towers catching evening light above a rifugio and its approach trail",
     "photos": {
-      "overview": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
-      "itinerary": ("valley", "Trekkers walking a wide scree valley between towering Dolomite cliffs"),
+      "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "85% 50%"),
+      "itinerary": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
       "included": ("lake", "A turquoise mountain lake beneath pale limestone walls and patches of snow"),
     },
     "gallery": [
