@@ -6,8 +6,8 @@ PAPER = "#f6f3ec"
 WATER = "#a9cfe4"
 WATER_LINE = "#6fa6c8"
 WATER_TEXT = "#2f6a94"
-CONTOUR = "#bba98f"
-CONTOUR_IDX = "#9f8b6f"
+CONTOUR = "#cdbfa8"
+CONTOUR_IDX = "#b3a184"
 HALO = "rgba(255,255,255,0.9)"
 
 SANS = ["Inter Regular"]
@@ -55,7 +55,7 @@ def style(base, glyphs, bounds, name):
          "paint": {"fill-color": "#cfdfc4", "fill-opacity": 0.9}},
         {"id": "hillshade", "type": "hillshade", "source": "dem",
          "paint": {"hillshade-shadow-color": "#6a6259", "hillshade-highlight-color": "rgba(255,255,255,0.6)",
-                   "hillshade-accent-color": "rgba(0,0,0,0)", "hillshade-exaggeration": z(8, 0.35, 14, 0.22),
+                   "hillshade-accent-color": "rgba(0,0,0,0)", "hillshade-exaggeration": z(8, 0.3, 14, 0.2),
                    "hillshade-illumination-direction": 315}},
         {"id": "glacier", "type": "fill", "source": v, "source-layer": "landcover", "filter": kind("glacier"),
          "paint": {"fill-color": "#f3f9fc", "fill-opacity": 0.82}},
@@ -72,9 +72,12 @@ def style(base, glyphs, bounds, name):
          "filter": ["all", kind("stream"), ["has", "seasonal"]],
          "paint": {"line-color": WATER_LINE, "line-width": z(12, 0.5, 16, 1.2), "line-dasharray": [3, 2]}},
         {"id": "contour", "type": "line", "source": v, "source-layer": "contour", "filter": ["!", ["has", "idx"]],
-         "paint": {"line-color": CONTOUR, "line-width": z(12, 0.4, 16, 0.8), "line-opacity": z(12, 0.6, 14, 1)}},
+         "minzoom": 13,
+         "paint": {"line-color": CONTOUR, "line-width": z(13, 0.5, 16, 0.9), "line-opacity": z(13, 0.55, 14.5, 0.95)}},
         {"id": "contour-index", "type": "line", "source": v, "source-layer": "contour", "filter": ["has", "idx"],
-         "paint": {"line-color": CONTOUR_IDX, "line-width": z(10, 0.6, 16, 1.4)}},
+         # Faint when zoomed out (like the OpenStreetMap cycle map), firmer close up.
+         "paint": {"line-color": CONTOUR_IDX, "line-width": z(10, 0.35, 12, 0.55, 14, 0.9, 16, 1.3),
+                   "line-opacity": z(10, 0.25, 11.5, 0.4, 13, 0.8, 14, 1)}},
         {"id": "ridge", "type": "line", "source": v, "source-layer": "ridge",
          "paint": {"line-color": "#8a7d6c", "line-width": 0.8, "line-opacity": 0.7}},
         {"id": "building", "type": "fill", "source": v, "source-layer": "building",
