@@ -24,12 +24,11 @@ export type TripContent = {
   before: Pair[];
   after: Pair[];
   getting: Section[];
-  packing: { heading: string; note?: string; items: string[] }[];
+  packing: { heading: string; items: string[] }[];
   safety: Pair[];
   contact: Pair[];
   disclaimer: string;
   emergency: { rescue: string; europe: string; support: string; line24: string };
-  map?: TripMap;
 };
 
 export type ItineraryDay = { title: string; meta: string; text: string };

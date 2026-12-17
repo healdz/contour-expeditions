@@ -41,7 +41,6 @@ export default function Packing() {
       {groups.map((g) => (
         <Card key={g.heading}>
           <H3>{g.heading}</H3>
-          {"note" in g && g.note ? <P style={st.note}>{g.note}</P> : null}
           {g.items.map((item) => {
             const key = `${g.heading}|${item}`;
             const on = !!ticks[key];
@@ -94,6 +93,5 @@ const st = StyleSheet.create({
   itemName: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink },
   itemDone: { color: colors.muted, textDecorationLine: "line-through" },
   itemNote: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, marginTop: 2, lineHeight: 18 },
-  note: { fontSize: 14, color: colors.muted, marginBottom: 4 },
   input: { borderWidth: 1, borderColor: colors.line, borderRadius: 3, padding: 12, marginBottom: 10, fontFamily: fonts.body, fontSize: 16, color: colors.ink },
 });

@@ -12,7 +12,6 @@ import os
 import re
 import tempfile
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "app", "src", "data")
@@ -118,55 +117,6 @@ def catalog():
     return out
 
 
-# The huts are half board (dinner and breakfast), so lunches and snacks come first on the app's packing list.
-LUNCH = {
-    "heading": "Lunch and snacks",
-    "note": "Your huts include dinner and breakfast (half board). Lunch and snacks each day are up to you.",
-    "items": [
-        "Day 1 lunch — Buy it in Lauterbrunnen or Mürren (your last shops and cash machines), or eat at the Spielbodenalp farm restaurant when it's open",
-        "Day 1 snacks — Bars, nuts or chocolate for the long climb (+1,500 m)",
-        "Day 2 lunch — Order a packed lunch at the Rotstockhütte the evening before",
-        "Day 2 snacks — There are no shops and no reliable water between the huts: carry 1.5–2 litres",
-        "Day 3 lunch — Order a packed lunch at the Gspaltenhornhütte the evening before",
-        "Day 3 snacks — Extra energy for the long climb over the Hohtürli",
-        "Day 4 lunch — Lakeside restaurants at the Oeschinensee, or a packed lunch from the Blüemlisalphütte",
-        "Day 4 snacks — For the long descent to Kandersteg",
-    ],
-}
-
-
-# Offline topo map for the app: swisstopo's national map (free to use with credit), downloaded to the phone
-# when the guest adds their trip. Zooms 11-14 cover the whole area; 15-16 a corridor along the route.
-SWISSTOPO = "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg"
-
-
-def tile_xy(lat, lon, z):
-    n = 2 ** z
-    x = int((lon + 180) / 360 * n)
-    y = int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
-    return x, y
-
-
-def map_tiles(coords, pad_km=3.0, corridor_m=900):
-    lats = [c[0] for c in coords]
-    lons = [c[1] for c in coords]
-    dlat = pad_km / 110.54
-    dlon = pad_km / (111.32 * math.cos(math.radians(sum(lats) / len(lats))))
-    tiles = set()
-    for z in range(11, 15):
-        x0, y0 = tile_xy(max(lats) + dlat, min(lons) - dlon, z)
-        x1, y1 = tile_xy(min(lats) - dlat, max(lons) + dlon, z)
-        tiles |= {(z, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-    clat = corridor_m / 110540
-    clon = corridor_m / (111320 * math.cos(math.radians(lats[0])))
-    for z in (15, 16):
-        for la, lo, *_ in coords:
-            x0, y0 = tile_xy(la + clat, lo - clon, z)
-            x1, y1 = tile_xy(la - clat, lo + clon, z)
-            tiles |= {(z, x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
-    return sorted(tiles)
-
-
 def via_alpina():
     c = load("tools/trip-sheets", "content")
     route = json.load(open(os.path.join(ROOT, "tools", "trip-sheets", "route.json")))
@@ -195,13 +145,7 @@ def via_alpina():
         "before": c.BEFORE,
         "after": c.AFTER,
         "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
-        "packing": [LUNCH] + [{"heading": h, "items": items} for h, items in c.PACKING if h != "Food"],
-        "map": {
-            "id": "swisstopo-va1",
-            "template": SWISSTOPO,
-            "attribution": "Map © swisstopo",
-            "tiles": map_tiles([p for r in route for p in r["coords"]]),
-        },
+        "packing": [{"heading": h, "items": items} for h, items in c.PACKING],
         "safety": c.SAFETY,
         "contact": c.CONTACT,
         "disclaimer": c.DISCLAIMER,
@@ -216,8 +160,7 @@ def main():
     va = via_alpina()
     with open(os.path.join(OUT, "trips", "swiss-via-alpina.json"), "w", encoding="utf-8") as f:
         json.dump(va, f, ensure_ascii=False)
-    print("route points:", [len(d["route"]) for d in va["days"]], "packing groups:", len(va["packing"]),
-          "map tiles:", len(va["map"]["tiles"]))
+    print("route points:", [len(d["route"]) for d in va["days"]], "packing groups:", len(va["packing"]))
 
 
 if __name__ == "__main__":
