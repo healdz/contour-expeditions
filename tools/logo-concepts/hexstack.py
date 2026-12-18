@@ -1,4 +1,5 @@
 import math, json, os, sys
+HEX_R={"rise":1.76}; SHAPE=None
 HEX="M20 3.2 34.6 11.6v16.8L20 36.8 5.4 28.4V11.6z"; RED="#c8553d"
 def hexpath(cx,cy,r,rot,round_):
     pts=[(cx+r*math.sin(math.radians(60*k+rot)),cy-r*math.cos(math.radians(60*k+rot))) for k in range(6)]
@@ -21,7 +22,7 @@ def dotpath(dot,r=2.2):
     # upright summit triangle centred on the summit
     cx,cy,rot,marker=dot
     if marker=='hex':
-        r=1.6; pts=[(cx+r*math.sin(math.radians(60*k+rot)),cy-r*math.cos(math.radians(60*k+rot))) for k in range(6)]
+        r=HEX_R.get(SHAPE,1.6); pts=[(cx+r*math.sin(math.radians(60*k+rot)),cy-r*math.cos(math.radians(60*k+rot))) for k in range(6)]
     else:
         pts=[(cx+r*math.sin(math.radians(120*k)),cy+0.15-r*math.cos(math.radians(120*k))) for k in range(3)]
     return "M"+"L".join(f"{x:.2f} {y:.2f}" for x,y in pts)+"z"
