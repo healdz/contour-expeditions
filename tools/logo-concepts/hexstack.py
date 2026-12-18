@@ -8,7 +8,7 @@ def hexpath(cx,cy,r,rot,round_):
         a=(p1[0]+(p0[0]-p1[0])*round_,p1[1]+(p0[1]-p1[1])*round_); b=(p1[0]+(p2[0]-p1[0])*round_,p1[1]+(p2[1]-p1[1])*round_)
         d+=("M" if k==0 else "L")+f"{a[0]:.2f} {a[1]:.2f}Q{p1[0]:.2f} {p1[1]:.2f} {b[0]:.2f} {b[1]:.2f}"
     return d+"z"
-def make(n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
+def make(marker='tri',n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
     cx0,cy0=20,20; sx,sy=20+dx,20+dy  # summit
     out=[]
     for i in range(n):
@@ -16,11 +16,14 @@ def make(n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
         r=rmax+(rmin-rmax)*t
         f=t**ease
         out.append((hexpath(cx0+(sx-cx0)*f,cy0+(sy-cy0)*f,r,twist*t,round_),(n-1-i)%sub==0))
-    return out,(sx,sy,twist)
+    return out,(sx,sy,twist,marker)
 def dotpath(dot,r=2.2):
     # upright summit triangle centred on the summit
-    cx,cy,rot=dot
-    pts=[(cx+r*math.sin(math.radians(120*k)),cy+0.15-r*math.cos(math.radians(120*k))) for k in range(3)]
+    cx,cy,rot,marker=dot
+    if marker=='hex':
+        r=2.0; pts=[(cx+r*math.sin(math.radians(60*k+rot)),cy-r*math.cos(math.radians(60*k+rot))) for k in range(6)]
+    else:
+        pts=[(cx+r*math.sin(math.radians(120*k)),cy+0.15-r*math.cos(math.radians(120*k))) for k in range(3)]
     return "M"+"L".join(f"{x:.2f} {y:.2f}" for x,y in pts)+"z"
 def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
     thin="".join(f'<path d="{d}"/>' for d,ix in rings if not ix); bold="".join(f'<path d="{d}"/>' for d,ix in rings if ix)
@@ -30,11 +33,14 @@ def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
 V={
  'hex-drift':('Drift','Each ring steps up and to the right, so the slope is gentle on one side and steep on the other.',dict(dx=3.4,dy=-3.4,ease=1.0)),
  'hex-rise':('Rise','The rings climb straight up, putting the red dot near the top of the hexagon.',dict(dy=-5.0,ease=1.0)),
+ 'hex-rise-hex':('Rise, hexagon summit','Rise with a red hexagon at the top, echoing the frame.',dict(dy=-5.0,ease=1.0,marker='hex')),
  'hex-twist':('Twist','The rings drift and turn a few degrees each, like a spiralling ridge.',dict(dx=2.8,dy=-3.2,twist=24,ease=1.0)),
  'hex-tight':('Tight','Fewest rings, with the stagger saved for the inner ones, for the cleanest small icon.',dict(n=6,dx=2.4,dy=-3.8,ease=1.3,round_=0.12)),
 }
+ONLY=sys.argv[2] if len(sys.argv)>2 else None
 out=sys.argv[1]; os.makedirs(out,exist_ok=True); meta={}
 for k,(nm,desc,kw) in V.items():
+    if ONLY and k!=ONLY: continue
     rings,dot=make(**kw); open(f'{out}/{k}.svg','w').write(svg(rings,dot,k))
     meta[k]=dict(name=nm,desc=desc,step=0,top=0)
 json.dump(meta,open(f'{out}/meta.json','w'),indent=1)
