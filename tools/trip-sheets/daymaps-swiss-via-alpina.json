@@ -1,4 +1,5 @@
 {
+ "area": "swiss-via-alpina",
  "route": "route.json",
  "stops": "../../app/src/data/stops/swiss-via-alpina.json",
  "pts": [

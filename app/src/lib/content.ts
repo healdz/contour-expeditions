@@ -1,4 +1,5 @@
 import catalogJson from "../data/catalog.json";
+import vajolet from "../data/trips/dolomites-hut-to-hut.json";
 import viaAlpina from "../data/trips/swiss-via-alpina.json";
 import type { CatalogTrip, TripContent } from "./types";
 
@@ -8,6 +9,7 @@ export const catalog = catalogJson as unknown as CatalogTrip[];
 
 const contents: Record<string, TripContent> = {
   "swiss-via-alpina": viaAlpina as unknown as TripContent,
+  "dolomites-hut-to-hut": vajolet as unknown as TripContent,
 };
 
 export function tripContent(slug: string): TripContent | undefined {
@@ -17,6 +19,7 @@ export function tripContent(slug: string): TripContent | undefined {
 // Trip photos bundled in the app, so a booked trip's photo shows with no signal.
 const localPhotos: Record<string, number> = {
   "swiss-via-alpina": require("../../assets/trips/swiss-via-alpina.jpg"),
+  "dolomites-hut-to-hut": require("../../assets/trips/dolomites-hut-to-hut.jpg"),
 };
 
 export function tripPhoto(slug: string): { uri: string } | number | undefined {

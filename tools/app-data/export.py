@@ -3,6 +3,7 @@
 
 - catalog.json: every trip on the website (for the Explore tab), from tools/site-builder/trips.py.
 - trips/swiss-via-alpina.json: the full Via Alpina trip sheet and route, from tools/trip-sheets/.
+- trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
 
 Run from the repo root: python3 -I tools/app-data/export.py
 """
@@ -133,7 +134,8 @@ def via_alpina():
     gpx.pts_data.clear()
     with tempfile.TemporaryDirectory() as tmp:
         gpx.main(os.path.join(tmp, "route.gpx"))
-    points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data]
+    names = {s["name"] for s in getattr(c, "STOPS", [])}  # notable stops are shown separately (data/stops)
+    points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data if n not in names]
     return {
         "slug": "swiss-via-alpina",
         "name": "Swiss Alps: Via Alpina",
@@ -153,6 +155,44 @@ def via_alpina():
     }
 
 
+def vajolet():
+    """Dolomites: Vajolet Towers (the vajolet version of dolomites-hut-to-hut), from tools/trip-sheets/content_vajolet.py."""
+    c = load("tools/trip-sheets", "content_vajolet")
+    route = json.load(open(c.ROUTE_FILE))
+    days = [{
+        "n": d["n"], "title": d["title"], "stats": d["stats"],
+        "sections": [{"heading": h, "paragraphs": p} for h, p in d["sections"]],
+        "stops": r["names"], "route": simplify(r["coords"]),
+    } for d, r in zip(c.DAYS, route)]
+    gpx = load("tools/trip-sheets", "make_gpx")
+    gpx.pts_data.clear()
+    old = os.environ.get("CE_CONTENT")
+    os.environ["CE_CONTENT"] = "content_vajolet"
+    import importlib
+    importlib.reload(gpx)
+    with tempfile.TemporaryDirectory() as tmp:
+        gpx.main(os.path.join(tmp, "route.gpx"))
+    if old is None:
+        os.environ.pop("CE_CONTENT")
+    else:
+        os.environ["CE_CONTENT"] = old
+    # Notable stops are shown separately in the app (data/stops), so keep only the route's own points here.
+    names = {s["name"] for s in c.STOPS}
+    points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data if n not in names]
+    return {
+        "slug": "dolomites-hut-to-hut",
+        "name": c.TITLE,
+        "subtitle": "Hut to Hut in the Catinaccio",
+        "glance": c.GLANCE, "overview": c.OVERVIEW_ROWS, "days": days, "points": points,
+        "before": c.BEFORE, "after": c.AFTER,
+        "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
+        "packing": [{"heading": h, "items": items} for h, items in c.PACKING],
+        "safety": c.SAFETY, "contact": c.CONTACT, "disclaimer": c.DISCLAIMER,
+        "emergency": {"rescue": "112", "rescueName": "Emergency and mountain rescue (Italy)", "europe": "112",
+                      "support": c.SUPPORT_PHONE, "line24": c.EMERGENCY_PHONE},
+    }
+
+
 def main():
     os.makedirs(os.path.join(OUT, "trips"), exist_ok=True)
     with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as f:
@@ -161,6 +201,10 @@ def main():
     with open(os.path.join(OUT, "trips", "swiss-via-alpina.json"), "w", encoding="utf-8") as f:
         json.dump(va, f, ensure_ascii=False)
     print("route points:", [len(d["route"]) for d in va["days"]], "packing groups:", len(va["packing"]))
+    vt = vajolet()
+    with open(os.path.join(OUT, "trips", "dolomites-hut-to-hut.json"), "w", encoding="utf-8") as f:
+        json.dump(vt, f, ensure_ascii=False)
+    print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
 
 
 if __name__ == "__main__":

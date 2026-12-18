@@ -1,6 +1,6 @@
 // Renders the trip sheet's day maps (daymap-N.jpg) in our own map style with headless Chrome.
 // Needs the map preview server (see tools/map-builder/README.md): a folder served at http://127.0.0.1:8765 with
-// node_modules/maplibre-gl and puppeteer-core, an `app` link to the repo's app folder, and style-preview.json.
+// node_modules/maplibre-gl and puppeteer-core, an `app` link to the repo's app folder, and style-<area>.json (the app's style.json with {MAP} replaced by http://127.0.0.1:8765/app/assets/map/ContourMap.bundle).
 // Usage: node day_maps_own.js <preview folder> <trip config, e.g. daymaps-swiss-via-alpina.json> [CE_DOC folder]
 // The config lists the route file, the labelled places, each day's title and label sides, and the notable stops.
 const fs = require("fs");
@@ -25,12 +25,12 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
     args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
   });
   // Day 0 is the full route map (map.jpg): every day in solid red, every place labelled.
-  const full = [0, cfg.full.title, cfg.full.sub, pts.map((p) => p[0]), cfg.full.dirs || {}];
-  for (const [n, title, sub, names, dirs] of [full, ...days]) {
-    const html = tpl.replace("__LINES__", JSON.stringify(lines)).replace("__PTS__", JSON.stringify(pts))
+  const full = [0, cfg.full.title, cfg.full.sub, pts.map((p) => p[0]), cfg.full.dirs || {}, cfg.full.stopDirs || {}];
+  for (const [n, title, sub, names, dirs, sdirs] of [full, ...days]) {
+    const html = tpl.replace("__STYLE__", `/style-${cfg.area}.json`).replace("__LINES__", JSON.stringify(lines)).replace("__PTS__", JSON.stringify(pts))
       .replace("__DAY__", String(n)).replace("__TITLE__", title).replace("__SUB__", n ? sub + " · red dashed line = today's trail" : sub)
       .replace("__NAMES__", JSON.stringify(names)).replace("__DIRS__", JSON.stringify(dirs))
-      .replace("__STOPS__", JSON.stringify(stops.filter((x) => !n || x.day === n)));
+      .replace("__SDIRS__", JSON.stringify(sdirs || {})).replace("__STOPS__", JSON.stringify(stops.filter((x) => !n || x.day === n)));
     fs.writeFileSync(path.join(preview, `daymap-${n}.html`), html);
     const page = await browser.newPage();
     await page.setViewport(n ? { width: 1050, height: 615, deviceScaleFactor: 2 } : { width: 1200, height: 800, deviceScaleFactor: 2 });

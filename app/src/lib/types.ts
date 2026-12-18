@@ -28,7 +28,7 @@ export type TripContent = {
   safety: Pair[];
   contact: Pair[];
   disclaimer: string;
-  emergency: { rescue: string; europe: string; support: string; line24: string };
+  emergency: { rescue: string; rescueName?: string; europe: string; support: string; line24: string };
 };
 
 export type ItineraryDay = { title: string; meta: string; text: string };

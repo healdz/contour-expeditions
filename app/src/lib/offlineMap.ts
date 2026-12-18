@@ -8,6 +8,7 @@ import type { TripContent } from "./types";
 // asset:// URLs from inside the app).
 const BUNDLED: Record<string, object> = {
   "swiss-via-alpina": require("../../assets/map/ContourMap.bundle/swiss-via-alpina/style.json"),
+  "dolomites-hut-to-hut": require("../../assets/map/ContourMap.bundle/dolomites-hut-to-hut/style.json"),
 };
 
 // Trips without a built-in map yet use a hosted style, saved for offline use with the button on the Map tab.

@@ -15,6 +15,7 @@ export type Junction = {
 
 const JUNCTIONS: Record<string, Junction[]> = {
   "swiss-via-alpina": require("../data/junctions/swiss-via-alpina.json"),
+  "dolomites-hut-to-hut": require("../data/junctions/dolomites-hut-to-hut.json"),
 };
 
 export const junctionsFor = (slug: string): Junction[] => JUNCTIONS[slug] ?? [];

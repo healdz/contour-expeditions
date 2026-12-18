@@ -41,6 +41,11 @@ AREAS = {
         "bbox": [7.50, 46.40, 8.10, 46.70],
         "osm": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
     },
+    "dolomites-hut-to-hut": {
+        "name": "Vajolet Towers, Catinaccio / Rosengarten",
+        "bbox": [11.50, 46.36, 11.85, 46.56],
+        "osm": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
+    },
 }
 
 APP_FONTS = os.path.join(ROOT, "app", "node_modules", "@expo-google-fonts")

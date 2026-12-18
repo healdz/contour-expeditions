@@ -22,7 +22,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
-ROUTES = {"swiss-via-alpina": os.path.join(ROOT, "tools", "trip-sheets", "route.json")}
+ROUTES = {"swiss-via-alpina": os.path.join(ROOT, "tools", "trip-sheets", "route.json"),
+          "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json")}
 TRIP = os.path.join(ROOT, "app", "src", "data", "trips", "{}.json")
 OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
 
@@ -79,6 +80,11 @@ def side_word(delta):
         return "sharply back to the right" if d > 0 else "sharply back to the left"
     return "to the right" if d > 0 else "to the left"
 
+
+# Italian trails (CAI/SAT) all use red-and-white paint marks and white signposts, whatever the grade.
+ITALY = {"dolomites-hut-to-hut"}
+STYLE = {"it": False}  # set in main()
+END_GAP = {"it": 300, "ch": 60}  # metres before a day's end where a junction is just the hut's own doorstep
 
 MARKS = {"T1": "yellow trail signs", "hiking": "yellow trail signs",
          "T2": "white-red-white markings", "mountain_hiking": "white-red-white markings",
@@ -186,7 +192,7 @@ def junctions_for_day(day, route, places, ways, posts, pj):
     out = []
     for g in groups:
         s = float(np.mean([e[0] for e in g]))
-        if s < 60 or s > total - 60:
+        if s < 60 or s > total - END_GAP["it" if STYLE["it"] else "ch"]:
             continue  # the start and the finish are not junctions
         vin, vout = route_dir(s - 40, 40), route_dir(s, 50)
         b_in, b_out = bearing(vin), bearing(vout)
@@ -251,8 +257,10 @@ def junctions_for_day(day, route, places, ways, posts, pj):
         ahead = j["ahead"]
         what = kind_words(ahead)
         marks = MARKS.get(ahead.get("sac_scale", "")) or ("yellow trail signs" if ahead.get("highway") in TRAILS else None)
+        if STYLE["it"] and marks:
+            marks = "red-and-white waymarks"
         where = f" at {j['here']}" if j["here"] and not j["post"] else ""
-        sign = f"At the yellow signpost “{j['post'][2]}”" + (f" ({int(float(j['post'][3])):,} m)" if j["post"][3] else "") if j["post"] else f"At the junction{where}"
+        sign = f"At the {'' if STYLE['it'] else 'yellow '}signpost “{j['post'][2]}”" + (f" ({int(float(j['post'][3])):,} m)" if j["post"][3] else "") if j["post"] else f"At the junction{where}"
         if j["turn"] == "straight":
             first = f"{sign}, continue straight on along the {what} toward {j['next']}."
         else:
@@ -280,6 +288,7 @@ def main():
     ap.add_argument("area", choices=sorted(ROUTES))
     ap.add_argument("--data", default=os.path.expanduser("~/contour-maps-data"))
     a = ap.parse_args()
+    STYLE["it"] = a.area in ITALY
     routes = json.load(open(ROUTES[a.area], encoding="utf-8"))
     trip = json.load(open(TRIP.format(a.area), encoding="utf-8"))
     allc = np.concatenate([np.array(r["coords"]) for r in routes])
