@@ -28,6 +28,7 @@ Read this whole file before making changes. Last updated 2026-11-25.
 - **Git commits use the author `Zane <zheald@amplify.com>`.** The owner approved this. Pushing works as `zheald-amplify`, which is a collaborator on the repo. Other devices log in with different accounts.
 - Pull first (`git pull --rebase origin main`). GitHub sometimes commits to `main` itself, for example "Create CNAME".
 - **Do not link to hut websites or hut-reservation.org anywhere on the site.** The owner asked for this explicitly.
+- **`_config.yml` exclude rules match by prefix.** `app` also hid `apple-touch-icon.png`, so iPhone bookmarks never got the new logo (fixed 2026-12-18: `app/`, plus the icon is served from `assets/img/`). Icon links carry `?v=VER`; raise `VER` when an icon changes.
 - Your Bash shell is zsh. Never name a shell variable `path`, because that overwrites `$PATH`.
 
 ## How the site is built
