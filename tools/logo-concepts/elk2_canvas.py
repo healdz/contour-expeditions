@@ -23,7 +23,9 @@ grid+=f'<div style="{lab}">Current logo, finer lines</div>'+card('current-orig',
 grid+=f'<div style="{lab}">Current logo, closer lines</div>'+card('current-thin-circle','Previous step','Finer lines, red circle')+card('current-dense-a','Closer lines A','3 bold lines, 2 grey between')+card('current-dense-b','Closer lines B','Tighter spacing, 2 grey between')+card('current-dense-c','Closer lines C','Tightest, 3 grey between')
 grid+=f'<div style="{lab}">Red middle line, no dot</div>'+card('current-dense-a','Closer lines A','With the red dot, for comparison')+card('current-dense-a-red','Closer lines A, red line','Middle ridgeline red, no dot')+card('current-dense-b-red','Closer lines B, red line','Middle ridgeline red, no dot')+card('current-dense-c-red','Closer lines C, red line','Middle ridgeline red, no dot')
 grid+=f'<div style="{lab}">Grey sky</div>'+card('current-dense-a-red','Closer lines A, red line','White sky, as before')+card('current-dense-a-red-sky-light','Red line, light grey sky','Very light grey above the top ridge')+card('current-dense-a-red-sky-mid','Red line, grey sky','A shade darker above the top ridge')+'<div></div>'
-H=3640
+grid+=f'<div style="{lab}">Mountain shapes</div>'+card('ridge-twin','Twin peaks','Two summits and a saddle')+card('ridge-volcano','Volcano','One broad, even cone')+card('ridge-shoulder','Shoulder','Summit off to the right, long shoulder')+card('ridge-range','Range','Three peaks in a row')
+grid+=f'<div style="{lab}">Less curved</div>'+card('current-dense-a-red-sky-light','Red line, light grey sky','Current shape, as is')+card('ridge-original-soft','Same shape, less curved','Sharper peaks, gentler bends')+card('ridge-original-straight','Same shape, straight lines','Straight lines, crisp corners')+'<div></div>'
+H=4480
 html=f'''<!doctype html>
 <html lang="en">
 <head>
