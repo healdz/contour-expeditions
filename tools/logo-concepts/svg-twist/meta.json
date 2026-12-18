@@ -1,0 +1,26 @@
+{
+ "twist-45": {
+  "name": "Twist 45\u00b0",
+  "desc": "Each ring turns a bit more, 45\u00b0 from the outside in, while drifting up and right.",
+  "step": 0,
+  "top": 0
+ },
+ "twist-60": {
+  "name": "Spiral 60\u00b0",
+  "desc": "No drift: centred rings turn a full sixth, so the inner hexagon lines up with the frame again.",
+  "step": 0,
+  "top": 0
+ },
+ "twist-90": {
+  "name": "Twist 90\u00b0",
+  "desc": "A stronger turn with the drift, like a corkscrew ridge.",
+  "step": 0,
+  "top": 0
+ },
+ "twist-150": {
+  "name": "Vortex 150\u00b0",
+  "desc": "The most extreme: more rings and a deep turn that reads as a swirl.",
+  "step": 0,
+  "top": 0
+ }
+}
