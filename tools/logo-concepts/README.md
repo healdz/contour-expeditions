@@ -10,3 +10,4 @@ Needs `numpy scipy scikit-image matplotlib pillow`. Concepts only: the site logo
 - `simple.py OUT_DIR` writes `svg-simple/`: six simpler invented peaks (fewer lines, no noise).
 - `hexstack.py OUT_DIR` writes `svg-hexagons/`: contour rings drawn as nested, slightly offset hexagons.
 - `twist.py OUT_DIR` writes `svg-twist/`: stronger twists of the hexagon rings (45° to 150°).
+- `gallery.py` builds the "Every version" board from the git history of this folder.
