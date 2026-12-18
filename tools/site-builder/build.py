@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 38
+VER = 39
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -381,7 +381,12 @@ def hut_calendar(t, v=None):
     av = departure_av(v) if v else t["availability"]
     slug = v["value"] if v else t["slug"]
     huts = not v or v.get("availability")
-    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, (8 if huts else t.get("max_group", 10)) + 1))
+    top = 8 if huts else t.get("max_group", 10)
+    # Owner (2026-12-18): groups above 6 send a reservation request, so the size list stops at "7 or more"
+    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, min(top, 6) + 1))
+    if top > 6:
+        sizes += '<option value="7+">7 or more</option>'
+    sizes_note = '<p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>' if top > 6 else ""
     if not huts:
         head = 'Check <em>Departures</em>'
         note = "Scheduled group departures. Choose your group size, then pick a highlighted date to see how many places are left."
@@ -394,7 +399,7 @@ def hut_calendar(t, v=None):
         <div class="hut-cal" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
           <div class="hut-cal-head">
             <h3>{head}</h3><label class="hut-cal-size">Group size <select>{sizes}</select></label>
-          </div>
+          </div>{sizes_note}
           <p class="hut-cal-note">{note}</p>{body}
           <div class="hut-cal-detail" aria-live="polite"></div>
           <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact.html?trip={slug}#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>

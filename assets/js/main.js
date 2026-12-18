@@ -535,7 +535,9 @@
       tripSelect.addEventListener("change", syncVisibility);
       syncVisibility();
     } else {
+      var bigNote = cal.querySelector(".group-large-note");
       sizeSelect.addEventListener("change", function () {
+        if (bigNote) bigNote.hidden = sizeSelect.value.indexOf("+") === -1;
         if (chosen && stateOf(chosen) !== "available") chosen = null;
         detail.innerHTML = "";
         render();
