@@ -109,7 +109,7 @@ Optional trip fields:
   - accent route red `#c8553d`
   - forest green `#3e5c4d`
 - **Fonts:** Oswald (headings, uppercase), Inter (body). Bracketed labels like `[ GUIDED ]` are part of the style.
-- **Logo:** a hexagon framing stacked contour ridgelines with a red summit dot, used inline in the header and footer and as the favicon. Two alternative logo concepts exist but were not adopted: a plan-view hexagon of contour rings, and a "Contour C". They were saved in `/tmp/ce-logos`, which may be gone.
+- **Logo (2026-12-18):** a hexagon framing stacked contour ridgelines over a light grey sky (`#eef0f1`): thin grey lines (`#8a9196`, 0.3) every 2.2 units, every third one bold ink, the middle bold one route red. No summit dot. Master file `assets/img/favicon.svg`; the inline copies in the header and footer of `index.html` (clip ids `logo-hex-h`/`logo-hex-f`) are what the generator copies to every page. PNG favicons, `apple-touch-icon.png`, `favicon.ico`, `logo-512.png` and the app icons (`app/assets/`, `Logo` in `app/src/components/ui.tsx`) were rendered from it. All concepts from the logo round are in `tools/logo-concepts/` on branch `claude/project-thread-ha91u8`. The old logo (red dot over four fading ridgelines) is in git history.
 - **Home cards and top nav:** "Guided Expeditions" and "Unguided Adventures" (nav matches since 2026-11-23). The guided listing page heading is "Guided Expeditions" (2026-12-17), with the red-gondola ski photo (`guided-expeditions-hero.jpg`, from `DSC_0406`; the same photo is `customize-planning` on Customize). The unguided page still says "Unguided Trips"; its hero is `swiss-via-alpina-ridges.jpg` (2026-12-17; the dusk-over-clouds photo is taken by the Ecuador page). Nav dropdowns open on hover on desktop (`main.js`), with the "All … trips" link at the top above a divider. Because the nav labels are longer, it switches to the mobile menu below 1024px (`styles.css`); below that width the labels would wrap.
 
 ## Photos
@@ -154,7 +154,7 @@ Optional trip fields:
   - Liner rental is €10 per night. The owner gave euros, but CHF may be correct; still to confirm.
 
 ## Contact details (set 2026-11-25)
-- **Base:** Carbondale, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Set 2026-12-16.
+- **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.
 - **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; bio and portrait are still placeholders.
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
