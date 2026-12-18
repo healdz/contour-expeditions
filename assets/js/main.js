@@ -116,6 +116,74 @@
     });
   }
 
+  /* ---------- Online payment (Stripe Payment Links) ----------
+     Config comes from tools/site-builder/payments.py. In test mode the payment step only
+     appears after visiting /reserve?pay=test (remembered for this browser tab). */
+  var payConfig = null;
+  var payEl = document.getElementById("pay-config");
+  if (payEl) {
+    try { payConfig = JSON.parse(payEl.textContent); } catch (err) { payConfig = null; }
+    if (payConfig && payConfig.mode === "test") {
+      if (new URLSearchParams(window.location.search).get("pay") === "test") sessionStorage.setItem("ce-pay-test", "1");
+      if (sessionStorage.getItem("ce-pay-test") !== "1") payConfig = null;
+      else {
+        var banner = document.createElement("p");
+        banner.className = "pay-test-banner";
+        banner.textContent = "Test mode: payments go to the Stripe sandbox. Use card 4242 4242 4242 4242, any future date, any CVC.";
+        var bf = document.getElementById("booking-form");
+        if (bf) bf.insertBefore(banner, bf.firstChild);
+      }
+    }
+  }
+
+  function payFor(form) {
+    if (!payConfig || form.id !== "booking-form-el") return null;
+    var tripSel = form.querySelector("#trip-interest");
+    var trip = payConfig.trips[tripSel && tripSel.value];
+    if (!trip) return null;
+    var group = parseInt((form.querySelector("#f-group") || {}).value, 10);
+    var fields = form.querySelector('.date-fields[data-trip="' + tripSel.value + '"]');
+    var start = fields && fields.querySelector('[name="start date"]').getAttribute("data-key");
+    if (!group || !start) return null;
+    var startDate = new Date(start + "T00:00:00");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var daysAway = Math.round((startDate - today) / 86400000);
+    var kind = daysAway > trip.balance_days ? "deposit" : "full";
+    var base = trip.links[kind][String(group)];
+    if (!base) return null;
+    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var who = group + (group === 1 ? " person" : " people");
+    var when = startDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var ref = tripSel.value + "_" + start + "_g" + group;
+    var email = (form.querySelector('[name="email"]') || {}).value || "";
+    var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+    if (kind === "deposit") {
+      var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
+      return {
+        url: url,
+        button: "Pay " + money(trip.deposit * group) + " Deposit →",
+        summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
+          money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
+          " is charged to the same card on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
+        note: "Secure checkout by Stripe. Your deposit is refunded in full if we can't confirm all of the huts for your dates."
+      };
+    }
+    return {
+      url: url,
+      button: "Pay " + money(trip.price * group) + " →",
+      summary: trip.name + " for " + who + ", starting " + when + ". Your trip starts within " + trip.balance_days +
+        " days, so the full " + money(trip.price) + " per person (" + money(trip.price * group) + ") is due now.",
+      note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
+    };
+  }
+
+  /* Booking confirmation page (Stripe redirect): show the message for deposit or full payment */
+  var doneKind = new URLSearchParams(window.location.search).get("kind");
+  document.querySelectorAll(".pay-done").forEach(function (el) {
+    var k = el.getAttribute("data-kind");
+    el.hidden = doneKind === "deposit" || doneKind === "full" ? k !== doneKind : k !== "";
+  });
+
   /* ---------- Forms ----------
      All three forms (contact, reserve, customize) are emailed to info@ by Web3Forms
      (web3forms.com), sent in the background. */
@@ -149,7 +217,7 @@
       // Confirm straight away. The answers stay in the (hidden) form, and if the send
       // fails the confirmation is removed and the form comes back with an error.
       status.hidden = true;
-      var panel = done();
+      var panel = done(payFor(form));
       fetch(form.action, {
         method: "POST",
         body: fd,
@@ -176,7 +244,7 @@
     }
 
     // Replace the form with a confirmation and links to keep browsing
-    function done() {
+    function done(pay) {
       var base = document.body.getAttribute("data-root") || "";
       var panel = document.createElement("div");
       panel.className = "form-success";
@@ -201,8 +269,27 @@
         links.appendChild(a);
       });
       panel.appendChild(h);
+      if (pay) {
+        // Online payment (Stripe): the request email is sent, now take the deposit or full payment
+        h.textContent = "Secure your spot";
+        var pp = document.createElement("p");
+        pp.textContent = pay.summary;
+        var pa = document.createElement("a");
+        pa.className = "btn";
+        pa.href = pay.url;
+        pa.textContent = pay.button;
+        var pn = document.createElement("p");
+        pn.className = "pay-note";
+        pn.textContent = pay.note;
+        panel.appendChild(pp);
+        panel.appendChild(pa);
+        panel.appendChild(pn);
+        p.textContent = "Prefer to pay later? We've received your request and will be in touch. Questions? Email us at ";
+        p.appendChild(mail);
+        p.appendChild(document.createTextNode("."));
+      }
       panel.appendChild(p);
-      panel.appendChild(links);
+      if (!pay) panel.appendChild(links); // one clear next step when paying
       form.hidden = true;
       form.parentNode.insertBefore(panel, form.nextSibling);
       panel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -379,6 +466,7 @@
       };
       var commit = function (key) {
         committed = key;
+        startInput.setAttribute("data-key", key || "");
         startInput.value = key ? fmt(parse(key), fmtLong) : "";
         endInput.value = key ? fmt(parse(endOf(key)), fmtLong) : "";
         writeMessage();

@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
+import payments
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -23,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 34
+VER = 35
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -1272,9 +1273,27 @@ def build_contact(kind="contact"):
       </div>
     </section>'''
     if booking:
-        page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: choose your trip, group size, and dates.", "reserve", body)
+        pay = payments.site_config()
+        pay_json = f'\n  <script type="application/json" id="pay-config">{json.dumps(pay)}</script>' if pay else ""
+        page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: choose your trip, group size, and dates.", "reserve", body, scripts_extra=pay_json)
     else:
         page("contact.html", "Contact", "Contact Contour Expeditions about guided trips, self-guided adventures, or a custom expedition.", "contact", body)
+
+
+def build_booking_confirmed():
+    """Where Stripe sends guests after paying (Payment Link redirect). Not in the sitemap."""
+    body = f'''    <section class="page-intro" style="min-height:50vh">
+      <div class="container narrow">
+        <span class="label">Booking received</span>
+        <h1>You're on the <em>Map</em></h1>
+        <p class="lead pay-done" data-kind="deposit" hidden>Thank you! Your deposit is received and your card is saved for the balance, which is charged automatically 45 days before your start date. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your deposit is refunded in full.</p>
+        <p class="lead pay-done" data-kind="full" hidden>Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your payment is refunded in full.</p>
+        <p class="lead pay-done" data-kind="" >Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet.</p>
+        <p>A receipt is on its way to your inbox. Questions? Email <a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a> or call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+        <a class="btn" href="/index.html">Back to Base Camp →</a>
+      </div>
+    </section>'''
+    page("booking-confirmed.html", "Booking Received", "Your Contour Expeditions booking payment was received.", "", body, root="/", index=False)
 
 
 def build_404():
@@ -1330,6 +1349,7 @@ if __name__ == "__main__":
     build_contact()
     build_contact("reserve")
     build_404()
+    build_booking_confirmed()
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"  <url><loc>{abs_url(p)}</loc><lastmod>{today}</lastmod></url>\n" for p in sorted(SITEMAP, key=lambda p: (p != "index.html", p.startswith("trips/"), p)))

@@ -721,3 +721,8 @@ a.addon-callout-link .text-link { display: inline-block; }
 
 /* "Don't see your dream trip?" card at the end of the listing grids */
 .badge-custom { background: var(--ink); color: #fff; }
+
+/* Online payment step (reserve page, Stripe) */
+.form-success .pay-note { font-size: 0.85rem; color: var(--muted, #5b6166); margin-top: 0.75rem; }
+.form-success > .btn { margin-top: 0.25rem; }
+.pay-test-banner { background: #fff4d6; border-left: 4px solid #d9a400; padding: 0.6rem 0.9rem; font-size: 0.9rem; margin: 0 0 1.25rem; border-radius: 4px; }

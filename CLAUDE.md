@@ -193,6 +193,15 @@ Optional trip fields:
 - Everything we build or update must be committed and pushed to GitHub as well as saved in the project folder, so the owner can pick up from any device.
 - Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`; the repo is public). Re-copy them whenever they're rebuilt.
 
+## Online payments (Stripe, started 2026-12-18)
+- **Status:** test mode only. Stripe sandbox account `acct_1Uo7XRFGdtFHYF74` (live: `acct_1Uo8MZFQOIJgtBRR`), connected to Claude through the Stripe connector. Owner's terms draft is a Claude Doc ("Contour Expeditions booking terms (draft)"); a Terms page and privacy policy are needed before going live.
+- **Rules (owner):** Via Alpina $200 pp deposit at booking, card saved, $650 pp balance charged automatically 45 days before the start date. Bookings within 45 days pay $850 pp in full. No dynamic pricing.
+- **Payment Links:** one per group size (1–8) per kind (`deposit` saves the card off-session, `full`), listed in `tools/site-builder/payments.py`. Products: trip `prod_VpoOxekIqW6k29`, deposit `prod_VpoODocfVfGT5s`, balance `prod_VpoOWGZ2NBg6H5`. Links redirect to `/booking-confirmed?kind=...` (noindex page). Payment Links are public URLs; never put API keys in the repo.
+- **Site:** `MODE` in `payments.py` (`off` / `test` / `live`). In test mode the payment step only shows after visiting `/reserve?pay=test` (remembered per browser tab, with a yellow test banner). After the reserve form is sent (email still goes to info@), the confirmation panel shows "Pay $X Deposit" with `client_reference_id=<trip>_<YYYY-MM-DD>_g<N>` and the guest's email prefilled.
+- **Balances:** `.github/workflows/stripe-balances.yml` runs `tools/stripe_balances.py` daily at 8 AM Colorado. It needs the repo secret `STRIPE_SECRET_KEY` (a restricted key, added by the owner; does nothing without it). It creates and pays an invoice for balance x group on the due date, skips fully refunded deposits, and fails the run (GitHub emails the owner) on declined cards or missing start dates. Customer metadata `start_date` overrides the date; `balance=skip` stops the auto-charge. Manual runs default to dry run.
+- **Going live:** create the same products and 16 links in the live account, fill `links.live` in `payments.py`, set `MODE = "live"`, put a live restricted key in the secret, publish Terms/Privacy pages.
+- Business details (EIN, legal address) are in the project folder `business/business-info.md`, never in this public repo.
+
 ## Branded iPhone app (`app/`, started 2026-12-17)
 - Expo / React Native, see `app/README.md` for structure, data and how to install on the owner's iPhone (free Apple ID via Xcode, 7-day installs; Apple Developer account later).
 - Tabs agreed with the owner: My Trips (current/upcoming/past, trip codes), Map (offline, live location), Trip Sheet (sections), Packing (interactive checklist), Explore (other trips to book). Branding must match the website.
