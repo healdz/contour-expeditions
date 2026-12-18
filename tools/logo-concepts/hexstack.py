@@ -28,7 +28,7 @@ def dotpath(dot,r=2.2):
 def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
     ring=''
     if dot[3]=='ring':
-        ring=f'<path d="{rings[-1][0]}" stroke="{RED}" stroke-width="1.05"/>'; rings=rings[:-1]
+        j=len(rings)//2; ring=f'<path d="{rings[j][0]}" stroke="{RED}" stroke-width="1.05"/>'; rings=rings[:j]+rings[j+1:]
     thin="".join(f'<path d="{d}"/>' for d,ix in rings if not ix); bold="".join(f'<path d="{d}"/>' for d,ix in rings if ix)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
       f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="0.5">{thin}</g><g stroke="{color}" stroke-width="0.9">{bold}</g>{ring}</g>'

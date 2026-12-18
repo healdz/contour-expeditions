@@ -86,13 +86,10 @@ def svg(m,marker="tri",uid=None,frame=1.8,color="#1f2326",grey="#9ea5a9",w_idx=0
     uid=uid or m['key']
     cx,cy=m['dot']; P=m['paths']; ring=''
     if marker=="ring":
-        # highest closed contour around the summit, drawn in red
-        cand=[(i,j) for j,(i,cl,pts) in enumerate(m['polys']) if cl and Path(pts).contains_point((cx,cy)) and max(np.ptp([p[0] for p in pts]),np.ptp([p[1] for p in pts]))>=4]
-        if cand:
-            j=min(cand)[1]; ring=f'<path d="{P[j][1]}" stroke="{RED}" stroke-width="{w_idx*1.15:.2f}"/>'
-            rp=Path(m['polys'][j][2]); li=m['polys'][j][0]
-            # drop the red ring and any higher contours inside it, so the summit stays clean
-            P=[p for q,(p,(i,cl,pts)) in enumerate(zip(P,m['polys'])) if q!=j and not (i<li and rp.contains_points(pts).all())]
+        # one whole contour level part-way down the mountain, drawn in red
+        lv=sorted({i for i,d,ix in P}); L=lv[round((len(lv)-1)*0.45)]
+        ring="".join(f'<path d="{d}" stroke="{RED}" stroke-width="{w_idx*1.15:.2f}"/>' for i,d,ix in P if i==L)
+        P=[p for p in P if p[0]!=L]
     thin="".join(f'<path d="{d}"/>' for i,d,ix in P if not ix)
     bold="".join(f'<path d="{d}"/>' for i,d,ix in P if ix)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
