@@ -731,3 +731,4 @@ a.addon-callout-link .text-link { display: inline-block; }
 .pay-box .pay-summary { margin: 0 0 1rem; }
 .pay-box .pay-note { font-size: 0.85rem; color: var(--muted, #5b6166); margin: 0.75rem 0 0; }
 .request-alt-text { margin: 0 0 0.75rem; }
+.field-hint { font-size: 0.85rem; color: var(--muted, #5b6166); margin: -0.15rem 0 0.5rem; }

@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 37
+VER = 38
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1271,7 +1271,7 @@ def build_contact(kind="contact"):
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             {trip_field}
-            <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+            <div class="field"><label for="f-msg">Message <span class="req">*</span></label>{'<p class="field-hint" id="f-msg-hint">Let us know about any special requests or questions, such as dietary needs or travel plans.</p>' if booking else ""}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if booking else ""}></textarea></div>
             {pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
             <div class="request-alt">{'<p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p>' if booking else ""}<button class="btn" type="submit">{submit}</button></div>
           </form>
