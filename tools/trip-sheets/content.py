@@ -9,6 +9,20 @@ EMERGENCY_PHONE = "+1 (970) 456-9659"  # owner's personal number: trip sheet eme
 SUPPORT_EMAIL = "support@contour-expeditions.com"
 
 # Section order and numbering (owner, 2026-12-17). Used for the contents list and the headings.
+# Trip-specific wording used by make_pdf.py / make_docx.py (each trip has its own content module; pick it
+# with the CE_CONTENT environment variable, e.g. CE_CONTENT=content_vajolet).
+TITLE = "Swiss Alps: Via Alpina"
+HEADER = "CONTOUR EXPEDITIONS  ·  SWISS ALPS: VIA ALPINA TRIP SHEET"
+SUBTITLE = "Hut to Hut Beneath the Jungfrau  ·  Lauterbrunnen → Kandersteg"
+LEAD = "Four days crossing two high passes through the Bernese Oberland, with each night in a staffed Swiss mountain hut."
+BEFORE_TITLE = "Before: Lauterbrunnen and Interlaken"
+AFTER_TITLE = "After: Kandersteg and Beyond"
+PROFILE_NOTE = "Elevation profile. All four days use the same scale."
+MAP_CREDIT = "Map © OpenStreetMap contributors; elevation: Copernicus DEM; map style: Contour Expeditions."
+# Notable stops (lunch, swims, sights) chosen by the owner; the app shows the same list.
+import json as _json
+STOPS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "data", "stops", "swiss-via-alpina.json"), encoding="utf-8"))
+
 SECTIONS = [
     ("summary", "Trip Summary"),
     ("map", "Full Route Map"),

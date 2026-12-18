@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { DayOverview } from "../../components/DayOverview";
 import { JunctionCard } from "../../components/JunctionCard";
+import { StopCard } from "../../components/StopCard";
+import { type Stop, stopIcon, stopsFor } from "../../lib/stops";
 import { type Junction, junctionsFor } from "../../lib/junctions";
 import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
@@ -52,6 +54,8 @@ function TripMap({ trip }: { trip: TripContent }) {
   const [scrubAt, setScrubAt] = useState<[number, number] | null>(null);
   const [overview, setOverview] = useState(false);
   const [junction, setJunction] = useState<Junction | null>(null);
+  const [stop, setStop] = useState<Stop | null>(null);
+  const stops = useMemo(() => stopsFor(trip.slug), [trip.slug]);
   const junctions = useMemo(() => junctionsFor(trip.slug), [trip.slug]);
   const { height: screenH } = useWindowDimensions();
   const [follow, setFollow] = useState(false);
@@ -118,6 +122,7 @@ function TripMap({ trip }: { trip: TripContent }) {
     setScrubAt(null);
     setOverview(false);
     setJunction(null);
+    setStop(null);
     setProfileDay(k === "all" ? null : Number(k));
     setTimeout(() => fit(k), 80); // after the map has resized for the profile panel
   };
@@ -226,6 +231,20 @@ function TripMap({ trip }: { trip: TripContent }) {
               </Marker>
             );
           })}
+          {stops
+            .filter((x) => focus === "all" || x.day === Number(focus))
+            .map((x) => (
+              <Marker key={x.name} id={x.name} lngLat={[x.lon, x.lat]} anchor="center">
+                <Pressable
+                  onPress={() => { setOverview(false); setJunction(null); setStop(x); }}
+                  hitSlop={10}
+                  accessibilityLabel={x.name}
+                  style={st.stopPin}
+                >
+                  <Feather name={stopIcon[x.kind]} size={13} color="#fff" />
+                </Pressable>
+              </Marker>
+            ))}
           <UserLocation accuracy heading />
           <GeoJSONSource
             id="junctions"
@@ -237,6 +256,7 @@ function TripMap({ trip }: { trip: TripContent }) {
               const j = p ? junctions.find((x) => x.day === p.day && x.n === p.n) : undefined;
               if (j) {
                 setOverview(false);
+                setStop(null);
                 setJunction(j);
               }
             }}
@@ -300,8 +320,9 @@ function TripMap({ trip }: { trip: TripContent }) {
             <Text style={st.sosText}>SOS</Text>
           </Pressable>
         </View>
+        {stop ? <StopCard s={stop} onClose={() => setStop(null)} /> : null}
         {junction ? <JunctionCard j={junction} color={junctionColor} onClose={() => setJunction(null)} /> : null}
-        {profile && overview ? <DayOverview day={profile} color={profileColor} onClose={() => setOverview(false)} /> : null}
+        {profile && overview ? <DayOverview day={profile} color={profileColor} stops={stops.filter((x) => x.day === profile.n)} onClose={() => setOverview(false)} /> : null}
       </View>
 
       {profile ? (
@@ -361,6 +382,10 @@ function OfflineBanner({
 const st = StyleSheet.create({
   controls: { paddingHorizontal: 12, paddingTop: 10, backgroundColor: colors.paper },
   pin: { flexDirection: "row", alignItems: "center", gap: 4 },
+  stopPin: {
+    width: 26, height: 26, borderRadius: 13, backgroundColor: colors.red, borderWidth: 2, borderColor: "#fff",
+    alignItems: "center", justifyContent: "center",
+  },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2.5, borderColor: colors.ink },
   dotHut: { backgroundColor: colors.ink, borderColor: "#fff" },
   dotPass: { backgroundColor: "#fff" },
