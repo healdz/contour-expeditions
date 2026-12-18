@@ -10,6 +10,7 @@ Run from the repo root: python3 -I tools/app-data/export.py
 import json
 import math
 import os
+os.environ.pop("CE_CONTENT", None)  # a leftover trip-sheet setting must not leak into the Via Alpina export
 import re
 import tempfile
 import sys

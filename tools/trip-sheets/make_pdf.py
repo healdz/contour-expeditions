@@ -7,7 +7,7 @@ STOPS = globals().get("STOPS", [])
 LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
-    st = [f"{x['name']} (approx. {x['km']:.1f} km): {x['text']}" for x in STOPS if x["day"] == d["n"]]
+    st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
     secs = list(d["sections"])
     return secs[:1] + ([("Notable stops", st)] if st else []) + secs[1:]
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")

@@ -12,7 +12,7 @@ export function StopCard({ s, onClose }: { s: Stop; onClose: () => void }) {
           <Feather name={stopIcon[s.kind]} size={15} color="#fff" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={st.eyebrow}>DAY {s.day} · NOTABLE STOP · APPROX. {s.km.toFixed(1)} KM</Text>
+          <Text style={st.eyebrow}>DAY {s.day} · NOTABLE STOP · {s.km ? `APPROX. ${s.km.toFixed(1)} KM` : "AT THE START"}</Text>
           <Text style={st.title}>{s.name}</Text>
         </View>
         <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close">

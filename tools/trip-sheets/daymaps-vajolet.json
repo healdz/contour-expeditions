@@ -4,25 +4,18 @@
  "stops": "../../app/src/data/stops/dolomites-hut-to-hut.json",
  "pts": [
   [
-   "Vigo di Fassa",
-   46.421266,
-   11.671198,
+   "Nova Levante",
+   46.432287,
+   11.545844,
    "start",
-   "approx. 1,420 m · Start, cable car"
+   "approx. 1,190 m · Start, gondolas"
   ],
   [
-   "Ciampedie",
-   46.43416,
-   11.66416,
+   "Kölner Hütte",
+   46.4428,
+   11.61189,
    "pass",
-   "1,998 m · walking starts"
-  ],
-  [
-   "Rif. Roda di Vael",
-   46.42014,
-   11.63014,
-   "town",
-   "2,283 m"
+   "2,337 m · walking starts"
   ],
   [
    "Passo delle Coronelle",
@@ -76,38 +69,33 @@
  ],
  "full": {
   "title": "Dolomites: Vajolet Towers · Full Route",
-  "sub": "Vigo di Fassa → Mazzin · approx. 25 km · 3 days / 2 nights",
+  "sub": "Nova Levante → Mazzin · approx. 16 km · 3 days / 2 nights",
   "dirs": {
-   "Ciampedie": "right",
-   "Rif. Roda di Vael": "left",
-   "Passo delle Coronelle": "left",
+   "Passo delle Coronelle": "right",
    "Rifugio Vajolet": "right",
    "Passo Principe": "left",
    "Passo d'Antermoia": "bottom",
    "Rifugio Antermoia": "top",
    "Passo Dona": "right",
-   "Mazzin": "right",
-   "Vigo di Fassa": "right"
+   "Mazzin": "bottom",
+   "Nova Levante": "right",
+   "Kölner Hütte": "left"
   },
   "stopDirs": {
-   "Vajolet Towers (evening side trip)": "left",
-   "Christomannos eagle": "bottom",
+   "Vajolet Towers (side trip)": "left",
+   "Coffee at the Kölner Hütte": "top",
    "Lago d'Antermoia": "left"
   }
  },
  "profile": {
   "ymin": 1250,
   "ymax": 3000,
-  "xmax": 14,
+  "xmax": 7,
   "marks": {
    "1": [
     [
      0,
-     "Ciampedie"
-    ],
-    [
-     null,
-     "Rif. Roda di Vael"
+     "Kölner Hütte"
     ],
     [
      null,
@@ -152,39 +140,36 @@
    ]
   },
   "official": {
-   "Ciampedie": 1998,
-   "Rif. Roda di Vael": 2283,
    "Passo delle Coronelle": 2630,
    "Rifugio Vajolet": 2243,
    "Passo Principe": 2601,
    "Passo d'Antermoia": 2770,
    "Rifugio Antermoia": 2497,
    "Passo Dona": 2516,
-   "Mazzin": 1370
+   "Mazzin": 1370,
+   "Kölner Hütte": 2337
   }
  },
  "days": [
   [
    1,
-   "Day 1 · Vigo di Fassa → Rifugio Vajolet",
-   "Cable car to Ciampedie, then approx. 13.5 km · +1,050 m / −800 m",
+   "Day 1 · Nova Levante → Rifugio Vajolet",
+   "Gondolas to the Kölner Hütte, then approx. 4 km · +350 m / −450 m",
    [
-    "Vigo di Fassa",
-    "Ciampedie",
-    "Rif. Roda di Vael",
+    "Nova Levante",
+    "Kölner Hütte",
     "Passo delle Coronelle",
     "Rifugio Vajolet"
    ],
    {
-    "Ciampedie": "right",
-    "Rif. Roda di Vael": "left",
-    "Passo delle Coronelle": "left",
-    "Rifugio Vajolet": "right",
-    "Vigo di Fassa": "right"
+    "Nova Levante": "right",
+    "Kölner Hütte": "left",
+    "Passo delle Coronelle": "right",
+    "Rifugio Vajolet": "top"
    },
    {
-    "Vajolet Towers (evening side trip)": "left",
-    "Christomannos eagle": "bottom"
+    "Vajolet Towers (side trip)": "left",
+    "Coffee at the Kölner Hütte": "top"
    }
   ],
   [
