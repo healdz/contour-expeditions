@@ -56,7 +56,7 @@ GLANCE = [
     ("Distance", "Approx. 16 km (10 miles)"),
     ("Total ascent / descent", "Approx. 1,050 m up / 2,000 m down (after the gondolas)"),
     ("Highest point", "Passo d'Antermoia, 2,770 m"),
-    ("Difficulty", "Moderate (3 of 5): rocky mountain paths, four passes, short cable-protected sections on the Passo delle Coronelle"),
+    ("Difficulty", "Moderate (2 of 5): rocky mountain paths, four passes, short cable-protected sections on the Passo delle Coronelle"),
     ("Season", "The rifugi open from mid/late June to late September; best conditions from early July"),
     ("Accommodation", "2 Dolomites rifugi (Rifugio Vajolet and Rifugio Antermoia), half board (dinner and breakfast)"),
     ("Group size", "2–8 people recommended"),
