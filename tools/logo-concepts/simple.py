@@ -12,7 +12,7 @@ def cone(cx,cy,r,h,sk=(0,0)):
 T={
  'lone-cone':('Lone cone','A single tidy summit with an off-centre slope, the simplest mark.', lambda: cone(0,0,1.25,1)+0.3*cone(0.25,0.35,0.9,1)),
  'long-ridge':('Long ridge','One summit on a ridge running corner to corner.', lambda: bump(0,0,0.9,0.32,1,0.5,1.6)+0.3*bump(0,0,1.2,0.8,1)),
- 'twin-summits':('Twin summits','Two peaks joined by a saddle; the dot sits on the higher one.', lambda: bump(-0.2,-0.12,0.36,0.36,1)+bump(0.48,0.36,0.3,0.3,0.88)+0.2*bump(0.1,0.1,1.2,1.1,1)),
+ 'twin-summits':('Twin summits','Two peaks joined by a saddle; the dot sits on the higher one.', lambda: bump(-0.18,-0.12,0.3,0.3,1)+bump(0.28,0.22,0.24,0.24,0.85)+0.2*bump(0.1,0.1,1.2,1.1,1)),
  'steep-face':('Steep face','Lines bunch tight on one side like a north face, then relax.', lambda: bump(0,0,0.6,0.6,1)*np.where(x<0,1,1)+0.0 if False else np.exp(-((np.where(x<0,x/0.35,x/0.95))**2+(y/0.7)**2))),
  'shoulder':('Summit and shoulder','A main peak with a rounded shoulder dropping away.', lambda: bump(0,0,0.5,0.5,1)+bump(-0.42,0.38,0.38,0.3,0.55,0.6)+0.2*bump(0,0,1.2,1.2,1)),
  'horn':('Three-sided horn','Three ridges meet at a sharp summit, like a carved horn.', lambda: sum(bump(0.42*math.cos(a),0.42*math.sin(a),0.6,0.16,0.55,a) for a in [-math.pi/2,math.pi/6,5*math.pi/6])+bump(0,0,0.35,0.35,0.7)),
