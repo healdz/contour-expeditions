@@ -94,7 +94,7 @@ def svg(m,marker="tri",uid=None,frame=1.8,color="#1f2326",grey="#9ea5a9",w_idx=0
     bold="".join(f'<path d="{d}"/>' for i,d,ix in P if ix)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
      f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="{w_int}">{thin}</g><g stroke="{color}" stroke-width="{w_idx}">{bold}</g>{ring}</g>'
-     f'<path d="{HEX}" stroke="{color}" stroke-width="{frame}"/></g>'+('</svg>' if marker=="ring" else (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="1.7" fill="{RED}" stroke="#ffffff" stroke-width="0.8" paint-order="stroke"/></svg>' if marker=="circle" else f'<path d="{tri(cx,cy) if marker=="tri" else hexm(cx,cy)}" fill="{RED}" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round" paint-order="stroke"/></svg>')))
+     f'<path d="{HEX}" stroke="{color}" stroke-width="{frame}"/></g>'+('</svg>' if marker=="ring" else (f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="1.7" fill="{RED}"/></svg>' if marker=="circle" else f'<path d="{tri(cx,cy) if marker=="tri" else hexm(cx,cy)}" fill="{RED}"/></svg>')))
 if __name__=='__main__':
     out=sys.argv[1]; os.makedirs(out,exist_ok=True); meta={}
     for k in list(PEAKS)+['made-up']:
