@@ -1,0 +1,26 @@
+{
+ "hex-drift": {
+  "name": "Drift",
+  "desc": "Each ring steps up and to the right, so the slope is gentle on one side and steep on the other.",
+  "step": 0,
+  "top": 0
+ },
+ "hex-rise": {
+  "name": "Rise",
+  "desc": "The rings climb straight up, putting the red dot near the top of the hexagon.",
+  "step": 0,
+  "top": 0
+ },
+ "hex-twist": {
+  "name": "Twist",
+  "desc": "The rings drift and turn a few degrees each, like a spiralling ridge.",
+  "step": 0,
+  "top": 0
+ },
+ "hex-tight": {
+  "name": "Tight",
+  "desc": "Fewest rings, with the stagger saved for the inner ones, for the cleanest small icon.",
+  "step": 0,
+  "top": 0
+ }
+}

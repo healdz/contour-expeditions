@@ -8,3 +8,4 @@ Hexagon logos filled with the real contour lines of a mountain, centred on the s
 
 Needs `numpy scipy scikit-image matplotlib pillow`. Concepts only: the site logo is unchanged.
 - `simple.py OUT_DIR` writes `svg-simple/`: six simpler invented peaks (fewer lines, no noise).
+- `hexstack.py OUT_DIR` writes `svg-hexagons/`: contour rings drawn as nested, slightly offset hexagons.
