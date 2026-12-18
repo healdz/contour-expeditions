@@ -15,7 +15,7 @@ export function NoTrip({ what }: { what: string }) {
   );
 }
 
-// Shown when the trip's content isn't in the app yet (only the Via Alpina is so far).
+// Shown when the trip's content isn't in the app yet (the Via Alpina and the Vajolet Towers so far).
 export function NoContent({ name }: { name: string }) {
   return (
     <View style={{ padding: 16 }}>

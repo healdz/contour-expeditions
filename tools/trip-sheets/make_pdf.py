@@ -1,6 +1,15 @@
 import sys, os, re, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import *
+import importlib
+_c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the trip's content module
+globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
+STOPS = globals().get("STOPS", [])
+LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
+def day_sections(d):
+    """The day's notes, with its notable stops (if any) as an extra section after the route."""
+    st = [f"{x['name']} (approx. {x['km']:.1f} km): {x['text']}" for x in STOPS if x["day"] == d["n"]]
+    secs = list(d["sections"])
+    return secs[:1] + ([("Notable stops", st)] if st else []) + secs[1:]
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 e = html.escape
 def lbl(t): return f'<div class="label">[ {e(t)} ]</div>'
@@ -17,8 +26,8 @@ def build_parts(pages):
     parts = []
     parts.append(f"""<section class="page cover">
 {lbl("Self-Guided Trip Sheet")}
-<h1 class="title">Swiss Alps: Via Alpina</h1>
-<p class="sub">Hut to Hut Beneath the Jungfrau · Lauterbrunnen → Kandersteg</p>
+<h1 class="title">{e(TITLE)}</h1>
+<p class="sub">{e(SUBTITLE)}</p>
 <img class="hero" src="file://{COVER}">
 <h2>Contents</h2>
 <ol class="toc">{toc_rows}{toc_days}</ol>
@@ -30,7 +39,7 @@ def build_parts(pages):
 {lbl("Section " + str(num("summary")))}<h1>{e(heading("summary"))}</h1>
 <h2 style="margin-top:4px">At a Glance</h2>{kv_table(GLANCE)}
 <h2 style="break-before:page;margin-top:0">High-Level Itinerary</h2>
-<p class="lead">Four days crossing two high passes through the Bernese Oberland, with each night in a staffed Swiss mountain hut.</p>
+<p class="lead">{e(LEAD)}</p>
 <table class="grid"><thead><tr><th>Day</th><th>Route</th><th>Distance</th><th>Ascent / descent</th><th>Walking time</th><th>Overnight</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Route Summary</h2><ul>{summ}</ul>
 <p class="disclaimer">{e(DISCLAIMER)}</p>
@@ -38,10 +47,10 @@ def build_parts(pages):
     parts.append(f"""<section class="page map" id="map">{MARK("map")}
 {lbl("Section " + str(num("map")))}<h1 style="font-size:18pt;margin-bottom:6px">{e(heading("map"))}</h1>
 <img class="mapimg" src="file://{DOC}/map.jpg">
-<p class="caption">Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA). Use the GPX file on your phone for navigation.</p>
+<p class="caption">Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
 </section>""")
     bl = lambda rows: "<ul>" + "".join(f"<li><strong>{e(k)}.</strong> {e(v)}</li>" for k, v in rows) + "</ul>"
-    parts.append(f'<section class="page" id="before-after">{MARK("before-after")}{lbl("Section " + str(num("before-after")))}<h1>{e(heading("before-after"))}</h1><h2>Before: Lauterbrunnen and Interlaken</h2>{bl(BEFORE)}<h2>After: Kandersteg and Beyond</h2>{bl(AFTER)}</section>')
+    parts.append(f'<section class="page" id="before-after">{MARK("before-after")}{lbl("Section " + str(num("before-after")))}<h1>{e(heading("before-after"))}</h1><h2>{e(BEFORE_TITLE)}</h2>{bl(BEFORE)}<h2>{e(AFTER_TITLE)}</h2>{bl(AFTER)}</section>')
     parts.append(f'<section class="page" id="getting">{MARK("getting")}' + lbl("Section " + str(num("getting"))) + f"<h1>{e(heading('getting'))}</h1>" +
                  "".join(f"<h3>{e(h)}</h3>" + "".join(f"<p>{e(t)}</p>" for t in ps) for h, ps in GETTING) + "</section>")
     pack = "".join(f'<div class="pgroup"><h3>{e(h)}</h3><ul class="check">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul></div>" for h, items in PACKING)
@@ -50,20 +59,20 @@ def build_parts(pages):
     parts.append(f'<section class="page" id="safety">{MARK("safety")}{lbl("Section " + str(num("safety")))}<h1>{e(heading("safety"))}</h1>{saf}<h2>Contact Contour Expeditions</h2>{kv_table(CONTACT)}<p class="disclaimer">{e(DISCLAIMER)}</p></section>')
     for i, d in enumerate(DAYS):
         stats = "".join(f"<div><span>{e(k)}</span><strong>{e(v)}</strong></div>" for k, v in d["stats"])
-        secs = "".join(f"<h3>{e(h)}</h3>" + "".join(f"<p>{e(t)}</p>" for t in ps) for h, ps in d["sections"])
+        secs = "".join(f"<h3>{e(h)}</h3>" + "".join(f"<p>{e(t)}</p>" for t in ps) for h, ps in day_sections(d))
         top = '<span id="days"></span>' if i == 0 else ""
         sec_label = (heading("days") + "  ·  ") if i == 0 else ""
         parts.append(f"""<section class="page" id="day-{d["n"]}">{top}{MARK("day-" + str(d["n"]))}
 {lbl(sec_label + "Day " + str(d["n"]))}<h1>{e(d["title"])}</h1>
 <div class="stats">{stats}</div>
-<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA).</p>
-<img class="profile" src="file://{DOC}/profile-{d["n"]}.png"><p class="caption">Elevation profile. All four days use the same scale.</p>
+<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)}</p>
+<img class="profile" src="file://{DOC}/profile-{d["n"]}.png"><p class="caption">{e(PROFILE_NOTE)}</p>
 {secs}</section>""")
     return parts
 
 css = """
 @page { size: letter; margin: 0.65in 0.75in 0.7in;
-  @top-left { content: "CONTOUR EXPEDITIONS  ·  SWISS ALPS: VIA ALPINA TRIP SHEET"; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .12em; color: #7b858e; }
+  @top-left { content: HEADER; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .12em; color: #7b858e; }
   @bottom-right { content: "contour-expeditions.com  ·  Page " counter(page); font: 7.5pt Inter, sans-serif; color: #7b858e; } }
 @page mappage { size: letter landscape; margin: 0.45in 0.5in; }
 body { font: 10pt/1.5 Inter, sans-serif; color: #1f2326; margin: 0; }
@@ -108,9 +117,9 @@ h3 { break-after: avoid; }
 .ph { background: #fbeae6; color: #a8432e; font: 500 8pt Oswald, sans-serif; letter-spacing: .1em; padding: 1px 5px; }
 """
 def render(pages, pdf_path):
-    doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Via Alpina Trip Sheet</title>
+    doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(TITLE)} Trip Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;1,400&family=Oswald:wght@500&display=swap">
-<style>{css}</style></head><body>{"".join(build_parts(pages))}</body></html>"""
+<style>{css.replace("__HEADER__", HEADER)}</style></head><body>{"".join(build_parts(pages))}</body></html>"""
     html_path = os.path.join(DOC, "tripsheet.html")
     open(html_path, "w").write(doc)
     subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000",

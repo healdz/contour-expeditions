@@ -1,0 +1,226 @@
+{
+ "area": "dolomites-hut-to-hut",
+ "route": "vajolet/route.json",
+ "stops": "../../app/src/data/stops/dolomites-hut-to-hut.json",
+ "pts": [
+  [
+   "Vigo di Fassa",
+   46.421266,
+   11.671198,
+   "start",
+   "approx. 1,420 m · Start, cable car"
+  ],
+  [
+   "Ciampedie",
+   46.43416,
+   11.66416,
+   "pass",
+   "1,998 m · walking starts"
+  ],
+  [
+   "Rif. Roda di Vael",
+   46.42014,
+   11.63014,
+   "town",
+   "2,283 m"
+  ],
+  [
+   "Passo delle Coronelle",
+   46.43984,
+   11.61934,
+   "pass",
+   "2,630 m"
+  ],
+  [
+   "Rifugio Vajolet",
+   46.45865,
+   11.63267,
+   "hut",
+   "2,243 m · Night 1"
+  ],
+  [
+   "Passo Principe",
+   46.47425,
+   11.63916,
+   "pass",
+   "2,601 m"
+  ],
+  [
+   "Passo d'Antermoia",
+   46.47079,
+   11.64568,
+   "pass",
+   "2,770 m"
+  ],
+  [
+   "Rifugio Antermoia",
+   46.47715,
+   11.66392,
+   "hut",
+   "2,497 m · Night 2"
+  ],
+  [
+   "Passo Dona",
+   46.47617,
+   11.66957,
+   "pass",
+   "2,516 m"
+  ],
+  [
+   "Mazzin",
+   46.45804,
+   11.70139,
+   "start",
+   "1,370 m · Finish (bus)"
+  ]
+ ],
+ "full": {
+  "title": "Dolomites: Vajolet Towers · Full Route",
+  "sub": "Vigo di Fassa → Mazzin · approx. 25 km · 3 days / 2 nights",
+  "dirs": {
+   "Ciampedie": "right",
+   "Rif. Roda di Vael": "left",
+   "Passo delle Coronelle": "left",
+   "Rifugio Vajolet": "right",
+   "Passo Principe": "left",
+   "Passo d'Antermoia": "bottom",
+   "Rifugio Antermoia": "top",
+   "Passo Dona": "right",
+   "Mazzin": "right",
+   "Vigo di Fassa": "right"
+  },
+  "stopDirs": {
+   "Vajolet Towers (evening side trip)": "left",
+   "Christomannos eagle": "bottom",
+   "Lago d'Antermoia": "left"
+  }
+ },
+ "profile": {
+  "ymin": 1250,
+  "ymax": 3000,
+  "xmax": 14,
+  "marks": {
+   "1": [
+    [
+     0,
+     "Ciampedie"
+    ],
+    [
+     null,
+     "Rif. Roda di Vael"
+    ],
+    [
+     null,
+     "Passo delle Coronelle"
+    ],
+    [
+     -1,
+     "Rifugio Vajolet"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "Rifugio Vajolet"
+    ],
+    [
+     null,
+     "Passo Principe"
+    ],
+    [
+     null,
+     "Passo d'Antermoia"
+    ],
+    [
+     -1,
+     "Rifugio Antermoia"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "Rifugio Antermoia"
+    ],
+    [
+     null,
+     "Passo Dona"
+    ],
+    [
+     -1,
+     "Mazzin"
+    ]
+   ]
+  },
+  "official": {
+   "Ciampedie": 1998,
+   "Rif. Roda di Vael": 2283,
+   "Passo delle Coronelle": 2630,
+   "Rifugio Vajolet": 2243,
+   "Passo Principe": 2601,
+   "Passo d'Antermoia": 2770,
+   "Rifugio Antermoia": 2497,
+   "Passo Dona": 2516,
+   "Mazzin": 1370
+  }
+ },
+ "days": [
+  [
+   1,
+   "Day 1 · Vigo di Fassa → Rifugio Vajolet",
+   "Cable car to Ciampedie, then approx. 13.5 km · +1,050 m / −800 m",
+   [
+    "Vigo di Fassa",
+    "Ciampedie",
+    "Rif. Roda di Vael",
+    "Passo delle Coronelle",
+    "Rifugio Vajolet"
+   ],
+   {
+    "Ciampedie": "right",
+    "Rif. Roda di Vael": "left",
+    "Passo delle Coronelle": "left",
+    "Rifugio Vajolet": "right",
+    "Vigo di Fassa": "right"
+   },
+   {
+    "Vajolet Towers (evening side trip)": "left",
+    "Christomannos eagle": "bottom"
+   }
+  ],
+  [
+   2,
+   "Day 2 · Rifugio Vajolet → Rifugio Antermoia",
+   "Approx. 5 km · +550 m / −300 m",
+   [
+    "Rifugio Vajolet",
+    "Passo Principe",
+    "Passo d'Antermoia",
+    "Rifugio Antermoia"
+   ],
+   {
+    "Rifugio Vajolet": "right",
+    "Passo Principe": "left",
+    "Passo d'Antermoia": "right",
+    "Rifugio Antermoia": "top"
+   },
+   {
+    "Lago d'Antermoia": "bottom"
+   }
+  ],
+  [
+   3,
+   "Day 3 · Rifugio Antermoia → Mazzin",
+   "Approx. 6.5 km · +100 m / −1,250 m",
+   [
+    "Rifugio Antermoia",
+    "Passo Dona",
+    "Mazzin"
+   ],
+   {
+    "Rifugio Antermoia": "left",
+    "Passo Dona": "bottom",
+    "Mazzin": "right"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+// Notable stops along each trip (lunch spots, swims, sights), chosen by the owner. Shown on the map and in the
+// day overview, and on the trip sheet.
+export type Stop = { day: number; kind: "food" | "swim" | "sight"; name: string; lat: number; lon: number; km: number; text: string };
+
+const STOPS: Record<string, Stop[]> = {
+  "swiss-via-alpina": require("../data/stops/swiss-via-alpina.json"),
+  "dolomites-hut-to-hut": require("../data/stops/dolomites-hut-to-hut.json"),
+};
+
+export const stopsFor = (slug: string): Stop[] => STOPS[slug] ?? [];
+export const stopIcon = { food: "coffee", swim: "droplet", sight: "camera" } as const;

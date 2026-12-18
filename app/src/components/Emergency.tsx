@@ -7,8 +7,10 @@ import type { TripContent } from "../lib/types";
 export function Emergency({ trip, onClose, here }: { trip: TripContent["emergency"]; onClose: () => void; here: { lat: number; lon: number } | null }) {
   const call = (n: string) => Linking.openURL(`tel:${n.replace(/[^\d+]/g, "")}`);
   const rows: [string, string, string][] = [
-    ["Rega air rescue (Switzerland)", trip.rescue, "Mountain emergencies: call first"],
-    ["European emergency number", trip.europe, "Works on any phone network"],
+    ...(trip.rescue && trip.rescue !== trip.europe
+      ? [[trip.rescueName ?? "Rega air rescue (Switzerland)", trip.rescue, "Mountain emergencies: call first"] as [string, string, string]]
+      : []),
+    ["European emergency number", trip.europe, trip.rescue === trip.europe ? "Mountain rescue and all emergencies: call first" : "Works on any phone network"],
     ["Contour 24/7 emergency line", trip.line24, "After calling rescue, or for urgent problems"],
     ["Contour support", trip.support, "Questions that aren't urgent"],
   ];

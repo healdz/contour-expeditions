@@ -1,11 +1,26 @@
 import { OfflineManager, type LngLatBounds } from "@maplibre/maplibre-react-native";
 import type { TripContent } from "./types";
 
-// The topo map style is hosted on the website so the phone can save it, with its map tiles, for offline use.
-// Swiss trips use swisstopo's national map (free open data, "© swisstopo").
-export const MAP_STYLES: Record<string, string> = {
-  "swiss-via-alpina": "https://contour-expeditions.com/assets/data/map/swisstopo.json",
+// Our own topo map (made by tools/map-builder from OpenStreetMap and Copernicus elevation data) is built into
+// the app itself (assets/map/ContourMap.bundle, see plugins/withMapBundle.js), so it works offline from the
+// first launch with nothing to download. It is not on the website (owner: keep the map app-only).
+// The style's file locations start with {MAP}, filled in here with asset://ContourMap.bundle (MapLibre reads
+// asset:// URLs from inside the app).
+const BUNDLED: Record<string, object> = {
+  "swiss-via-alpina": require("../../assets/map/ContourMap.bundle/swiss-via-alpina/style.json"),
+  "dolomites-hut-to-hut": require("../../assets/map/ContourMap.bundle/dolomites-hut-to-hut/style.json"),
 };
+
+// Trips without a built-in map yet use a hosted style, saved for offline use with the button on the Map tab.
+const HOSTED: Record<string, string> = {};
+
+export const hasMap = (slug: string) => slug in BUNDLED || slug in HOSTED;
+export const isBuiltIn = (slug: string) => slug in BUNDLED;
+
+export function mapStyle(slug: string): string {
+  if (slug in BUNDLED) return JSON.stringify(BUNDLED[slug]).replaceAll("{MAP}", "asset://ContourMap.bundle");
+  return HOSTED[slug];
+}
 
 type Part = { part: string; bounds: LngLatBounds; minZoom: number; maxZoom: number };
 
@@ -64,7 +79,7 @@ export async function downloadPack(
   for (const p of parts) {
     await OfflineManager.createPack(
       {
-        mapStyle: MAP_STYLES[trip.slug],
+        mapStyle: mapStyle(trip.slug),
         bounds: p.bounds,
         minZoom: p.minZoom,
         maxZoom: p.maxZoom,
