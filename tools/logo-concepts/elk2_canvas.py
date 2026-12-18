@@ -14,11 +14,11 @@ def card(f,title,sub,extra=''):
 </div>'''
 lab='font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #4a5258; display: flex; align-items: center'
 P=[('maroon','Maroon Bells'),('capitol','Capitol Peak'),('sopris','Mt Sopris')]
-R=[('hex','Hexagon, as is','Red hexagon, current line weights'),('hexthin','Hexagon, finer lines','Thinner, crisper grey lines'),('tri','Triangle, as is','Red triangle, current line weights')]
+R=[('hex','Hexagon, as is','Red hexagon, current line weights'),('hexthin','Hexagon, finer lines','Thinner, crisper grey lines'),('tri','Triangle, as is','Red triangle, current line weights'),('trithin','Triangle, finer lines','Red triangle, thinner grey lines')]
 grid=f'<div></div>'+''.join(f'<div style="{lab}">{n}</div>' for k,n in P)
 for r,lb,sub in R:
     grid+=f'<div style="{lab}">{lb}</div>'+''.join(card(f'{k}-{r}',n,sub) for k,n in P)
-H=1540
+H=1960
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -37,7 +37,7 @@ body{{margin:0}}
 <div style="width: 1500px; height: {H}px; box-sizing: border-box; padding: 56px 64px; background: #f6f7f7; font-family: Inter, sans-serif; color: #1f2326; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h1 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; font-size: 48px; line-height: 1.05">Elk peaks: lines and summit</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 860px">Maroon Bells, Capitol Peak and Mt Sopris three ways: the red hexagon summit as it is now, the same with thinner, crisper grey contour lines, and the red triangle summit as it is now.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 860px">Maroon Bells, Capitol Peak and Mt Sopris four ways: the red hexagon summit as it is now, the same with thinner, crisper grey contour lines, the red triangle summit as it is now, and the triangle with the finer grey lines.</p>
 </div>
 <div style="display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 20px">
 {grid}
