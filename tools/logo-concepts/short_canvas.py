@@ -14,14 +14,14 @@ head=f'<div></div><div style="display: flex; flex-direction: column; gap: 2px"><
 for k,n,sub in cols: head+=f'<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; font-size: 20px">{n}</span><span style="font-size: 12px; color: #5c656b">{sub}</span></div>'
 def small(p,u): return f'<div style="display: flex; align-items: center; gap: 10px">{sv(p,u+"a",32,None if p else cursvg)}{sv(p,u+"b",16,None if p else cursvg)}</div>'
 rows=''
-for mk,ml in [('hex','Hexagon summit'),('tri','Triangle summit')]:
+for mk,ml in [('hex','Hexagon summit'),('tri','Triangle summit'),('ring','Red top contour')]:
     rows+=f'<div style="{lab}">{ml}</div>'
     if mk=='hex':
-        rows+=f'<div style="{cell}; grid-row: span 2; border-color: #c9cdd0">{sv(None,"cur",150,cursvg)}{small(None,"cur")}</div>'
+        rows+=f'<div style="{cell}; grid-row: span 3; border-color: #c9cdd0">{sv(None,"cur",150,cursvg)}{small(None,"cur")}</div>'
     for k,n,sub in cols:
         p=f'{D}/{k}-{mk}.svg'
         rows+=f'<div style="{cell}">{sv(p,k+mk,150)}{small(p,k+mk)}</div>'
-H=900
+H=1140
 html=f'''<!doctype html>
 <html lang="en">
 <head>
@@ -40,7 +40,7 @@ body{{margin:0}}
 <div style="width: 1600px; height: {H}px; box-sizing: border-box; padding: 56px 64px; background: #f6f7f7; font-family: Inter, sans-serif; color: #1f2326; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <h1 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; font-size: 48px; line-height: 1.05">Shortlist, side by side</h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 820px">Your current logo next to each finalist, with a red hexagon summit on the top row and a red triangle summit on the bottom row. Under each one are the 32 px header size and the 16 px browser-tab size.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 820px">Your current logo next to each finalist, with a red hexagon summit on the first row, a red triangle summit on the second, and on the third a red top contour line with no marker. Under each one are the 32 px header size and the 16 px browser-tab size.</p>
 </div>
 <div style="display: grid; grid-template-columns: 120px repeat(7, minmax(0, 1fr)); gap: 16px">
 {head}

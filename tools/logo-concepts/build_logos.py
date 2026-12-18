@@ -62,7 +62,7 @@ def make(key,g,nlines=4,sigma=6,tol=0.1,sub=3,arc=0.75,center=None):
     levels=np.arange(math.floor(top/thin)*thin,low-thin,-thin)
     if top-levels[0]<step*0.25: levels=levels[1:]
     idx=[abs(l/step-round(l/step))<1e-6 for l in levels]
-    paths=[]
+    paths=[]; polys=[]
     for i,lv in enumerate(levels):
         for cnt in find_contours(g,lv):
             closed=np.allclose(cnt[0],cnt[-1])
@@ -74,9 +74,9 @@ def make(key,g,nlines=4,sigma=6,tol=0.1,sub=3,arc=0.75,center=None):
             xs,ys=zip(*pts)
             if closed and max(max(xs)-min(xs),max(ys)-min(ys))<3 and not Path(pts).contains_point(tx(*si)): continue
             d=smooth_path(pts,closed)
-            paths.append((i,d,idx[i]))
+            paths.append((i,d,idx[i])); polys.append((i,closed,pts))
     dot=tx(*si)
-    return dict(key=key,sub=sub,paths=paths,dot=dot,step=step,levels=[float(l) for l in levels],top=float(top))
+    return dict(key=key,sub=sub,polys=polys,paths=paths,dot=dot,step=step,levels=[float(l) for l in levels],top=float(top))
 def tri(cx,cy,r=2.2):
     # upright summit triangle centred on the summit
     return "M"+"L".join(f"{cx+r*math.sin(math.radians(120*k)):.2f} {cy+0.15-r*math.cos(math.radians(120*k)):.2f}" for k in range(3))+"z"
@@ -84,12 +84,20 @@ def hexm(cx,cy,r=1.6):
     return "M"+"L".join(f"{cx+r*math.sin(math.radians(60*k)):.2f} {cy-r*math.cos(math.radians(60*k)):.2f}" for k in range(6))+"z"
 def svg(m,marker="tri",uid=None,frame=1.8,color="#1f2326",grey="#9ea5a9",w_idx=0.9,w_int=0.5):
     uid=uid or m['key']
-    thin="".join(f'<path d="{d}"/>' for i,d,ix in m['paths'] if not ix)
-    bold="".join(f'<path d="{d}"/>' for i,d,ix in m['paths'] if ix)
-    cx,cy=m['dot']
+    cx,cy=m['dot']; P=m['paths']; ring=''
+    if marker=="ring":
+        # highest closed contour around the summit, drawn in red
+        cand=[(i,j) for j,(i,cl,pts) in enumerate(m['polys']) if cl and Path(pts).contains_point((cx,cy)) and max(np.ptp([p[0] for p in pts]),np.ptp([p[1] for p in pts]))>=4]
+        if cand:
+            j=min(cand)[1]; ring=f'<path d="{P[j][1]}" stroke="{RED}" stroke-width="{w_idx*1.15:.2f}"/>'
+            rp=Path(m['polys'][j][2]); li=m['polys'][j][0]
+            # drop the red ring and any higher contours inside it, so the summit stays clean
+            P=[p for q,(p,(i,cl,pts)) in enumerate(zip(P,m['polys'])) if q!=j and not (i<li and rp.contains_points(pts).all())]
+    thin="".join(f'<path d="{d}"/>' for i,d,ix in P if not ix)
+    bold="".join(f'<path d="{d}"/>' for i,d,ix in P if ix)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
-     f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="{w_int}">{thin}</g><g stroke="{color}" stroke-width="{w_idx}">{bold}</g></g>'
-     f'<path d="{HEX}" stroke="{color}" stroke-width="{frame}"/></g><path d="{tri(cx,cy) if marker=="tri" else hexm(cx,cy)}" fill="{RED}" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round" paint-order="stroke"/></svg>')
+     f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="{w_int}">{thin}</g><g stroke="{color}" stroke-width="{w_idx}">{bold}</g>{ring}</g>'
+     f'<path d="{HEX}" stroke="{color}" stroke-width="{frame}"/></g>'+('</svg>' if marker=="ring" else f'<path d="{tri(cx,cy) if marker=="tri" else hexm(cx,cy)}" fill="{RED}" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round" paint-order="stroke"/></svg>'))
 if __name__=='__main__':
     out=sys.argv[1]; os.makedirs(out,exist_ok=True); meta={}
     for k in list(PEAKS)+['made-up']:

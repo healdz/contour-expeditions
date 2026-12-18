@@ -26,10 +26,13 @@ def dotpath(dot,r=2.2):
         pts=[(cx+r*math.sin(math.radians(120*k)),cy+0.15-r*math.cos(math.radians(120*k))) for k in range(3)]
     return "M"+"L".join(f"{x:.2f} {y:.2f}" for x,y in pts)+"z"
 def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
+    ring=''
+    if dot[3]=='ring':
+        ring=f'<path d="{rings[-1][0]}" stroke="{RED}" stroke-width="1.05"/>'; rings=rings[:-1]
     thin="".join(f'<path d="{d}"/>' for d,ix in rings if not ix); bold="".join(f'<path d="{d}"/>' for d,ix in rings if ix)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
-      f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="0.5">{thin}</g><g stroke="{color}" stroke-width="0.9">{bold}</g></g>'
-      f'<path d="{HEX}" stroke="{color}" stroke-width="1.8"/></g><path d="{dotpath(dot)}" fill="{RED}"/></svg>')
+      f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="0.5">{thin}</g><g stroke="{color}" stroke-width="0.9">{bold}</g>{ring}</g>'
+      f'<path d="{HEX}" stroke="{color}" stroke-width="1.8"/></g>'+('' if dot[3]=='ring' else f'<path d="{dotpath(dot)}" fill="{RED}"/>')+'</svg>')
 V={
  'hex-drift':('Drift','Each ring steps up and to the right, so the slope is gentle on one side and steep on the other.',dict(dx=3.4,dy=-3.4,ease=1.0)),
  'hex-rise':('Rise','The rings climb straight up, putting the red dot near the top of the hexagon.',dict(dy=-5.0,ease=1.0)),
