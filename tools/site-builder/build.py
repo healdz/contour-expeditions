@@ -46,7 +46,7 @@ def jsonld(data):
 
 PROVIDER = {"@type": "TravelAgency", "@id": SITE_URL + "#organization", "name": "Contour Expeditions", "url": SITE_URL,
             "logo": SITE_URL + "assets/img/favicon-512.png",
-            "address": {"@type": "PostalAddress", "addressLocality": "Carbondale", "addressRegion": "CO", "addressCountry": "US"}}
+            "address": {"@type": "PostalAddress", "addressLocality": "Golden", "addressRegion": "CO", "addressCountry": "US"}}
 
 def img(t, root, size="full"):
     name = t.get("image") if size == "full" else t.get("thumb")
@@ -142,7 +142,7 @@ def nav(root, active):
     </div>
   </header>'''
 
-BASE_CITY = "Carbondale, Colorado"
+BASE_CITY = "Golden, Colorado"
 
 
 def socials():
@@ -986,7 +986,7 @@ def build_home():
         "image": SITE_URL + DEFAULT_OG,
         "email": EMAIL,
         "telephone": PHONE_TEL,
-        "address": {"@type": "PostalAddress", "addressLocality": "Carbondale", "addressRegion": "CO", "addressCountry": "US"},
+        "address": {"@type": "PostalAddress", "addressLocality": "Golden", "addressRegion": "CO", "addressCountry": "US"},
         "description": "Guided expeditions, self-guided adventures, and custom trips in Peru, Ecuador, the Alps, Morocco, and the Balkans.",
         "areaServed": ["Peru", "Ecuador", "Italy", "Switzerland", "Morocco", "Bosnia and Herzegovina", "Montenegro"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": t["name"], "url": abs_url(f"trips/{t['slug']}.html")}} for t in TRIPS],
@@ -1193,7 +1193,7 @@ def build_about():
     </section>
 
 {cta("Let's Plan Something <em>Big</em>", "Join a guided expedition, head out on your own, or build something new.", "contact.html", "Get in Touch")}'''
-    page("about.html", "About", "About Contour Expeditions: a Carbondale, Colorado company planning guided and self-guided adventure travel in the mountains and beyond.", "about", body)
+    page("about.html", "About", "About Contour Expeditions: a Golden, Colorado company planning guided and self-guided adventure travel in the mountains and beyond.", "about", body)
 
 
 def build_contact(kind="contact"):
