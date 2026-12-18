@@ -25,6 +25,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
 VER = 35
+ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -217,11 +218,11 @@ def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{abs_url(path)}">{"" if index else chr(10) + '  <meta name="robots" content="noindex">'}{jsonld(ld) if ld else ""}
   <meta name="robots" content="max-image-preview:large">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
-  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v={ICON_VER}" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png?v={ICON_VER}" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png?v={ICON_VER}" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/img/favicon.svg?v={ICON_VER}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={ICON_VER}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">{head_extra}
