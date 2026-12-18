@@ -25,7 +25,8 @@ grid+=f'<div style="{lab}">Red middle line, no dot</div>'+card('current-dense-a'
 grid+=f'<div style="{lab}">Grey sky</div>'+card('current-dense-a-red','Closer lines A, red line','White sky, as before')+card('current-dense-a-red-sky-light','Red line, light grey sky','Very light grey above the top ridge')+card('current-dense-a-red-sky-mid','Red line, grey sky','A shade darker above the top ridge')+'<div></div>'
 grid+=f'<div style="{lab}">Mountain shapes</div>'+card('ridge-twin','Twin peaks','Two summits and a saddle')+card('ridge-volcano','Volcano','One broad, even cone')+card('ridge-shoulder','Shoulder','Summit off to the right, long shoulder')+card('ridge-range','Range','Three peaks in a row')
 grid+=f'<div style="{lab}">Less curved</div>'+card('current-dense-a-red-sky-light','Red line, light grey sky','Current shape, as is')+card('ridge-original-soft','Same shape, less curved','Sharper peaks, gentler bends')+card('ridge-original-straight','Same shape, straight lines','Straight lines, crisp corners')+'<div></div>'
-H=4480
+grid+=f'<div style="{lab}">Final pick</div>'+card('current-dense-a-red-sky-light','Red line, light grey sky','Before: three bold lines')+card('logo-final','Final logo','Fourth bold line added at the bottom')+'<div></div><div></div>'
+H=4900
 html=f'''<!doctype html>
 <html lang="en">
 <head>
