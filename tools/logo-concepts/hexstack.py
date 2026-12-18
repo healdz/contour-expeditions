@@ -17,9 +17,10 @@ def make(n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
         f=t**ease
         out.append((hexpath(cx0+(sx-cx0)*f,cy0+(sy-cy0)*f,r,twist*t,round_),(n-1-i)%sub==0))
     return out,(sx,sy,twist)
-def dotpath(dot,r=2.0):
+def dotpath(dot,r=2.2):
+    # upright summit triangle centred on the summit
     cx,cy,rot=dot
-    pts=[(cx+r*math.sin(math.radians(60*k+rot)),cy-r*math.cos(math.radians(60*k+rot))) for k in range(6)]
+    pts=[(cx+r*math.sin(math.radians(120*k)),cy+0.15-r*math.cos(math.radians(120*k))) for k in range(3)]
     return "M"+"L".join(f"{x:.2f} {y:.2f}" for x,y in pts)+"z"
 def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
     thin="".join(f'<path d="{d}"/>' for d,ix in rings if not ix); bold="".join(f'<path d="{d}"/>' for d,ix in rings if ix)
