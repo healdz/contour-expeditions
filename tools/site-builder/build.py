@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 36
+VER = 37
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1205,7 +1205,7 @@ def build_contact(kind="contact"):
         "".join(f'<option value="{v["value"]}">{e(t["name"])}: {v["label"]} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>' for v in t["variants"])
         if t.get("variants") else f'<option value="{t["slug"]}">{e(t["name"])} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>'
         for t in TRIPS)
-    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 9))
+    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))
     addon_fields = "".join(f'''<div class="field addon-field" data-addon-for="{" ".join(v["value"] for v in t["variants"] if v.get("addon"))}" hidden>
               <div class="checks"><label><input type="checkbox" name="add-on" value="{e(t["addon"]["name"])} ({t["addon"]["days"]} extra days before the start date)" disabled> Add {e(t["addon"]["name"])} ({t["addon"]["days"]} days, {t["addon"]["price"]})</label></div>
               <p class="date-fields-note">{e(t["addon"]["text"])} Your start date above is the first day of the {noun(t)}.</p>
@@ -1217,7 +1217,8 @@ def build_contact(kind="contact"):
         trip_field = f'''<div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
-              <select id="f-group" name="group size">{groups}<option value="9+">9 or more</option></select></div>
+              <select id="f-group" name="group size">{groups}<option value="7+">7 or more</option></select>
+              <p class="date-fields-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we'll be in touch to confirm availability.</p></div>
             {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}{"".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))}
             {addon_fields}'''
         form_id, subject, submit = "booking-form", "Reservation request", "Request Reservation →"

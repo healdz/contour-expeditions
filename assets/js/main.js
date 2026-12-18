@@ -141,7 +141,9 @@
     var tripSel = form.querySelector("#trip-interest");
     var trip = payConfig.trips[tripSel && tripSel.value];
     if (!trip) return null;
-    var group = parseInt((form.querySelector("#f-group") || {}).value, 10);
+    var groupValue = (form.querySelector("#f-group") || {}).value || "";
+    if (groupValue.indexOf("+") !== -1) return null; // large groups send a request instead (owner, 2026-12-18)
+    var group = parseInt(groupValue, 10);
     var fields = form.querySelector('.date-fields[data-trip="' + tripSel.value + '"]');
     var start = fields && fields.querySelector('[name="start date"]').getAttribute("data-key");
     if (!group || !start) return null;
@@ -177,6 +179,15 @@
         " days, so the full " + money(trip.price) + " per person (" + money(trip.price * group) + ") is due now.",
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
     };
+  }
+
+  /* Reserve form: note for groups of 7 or more */
+  var groupSel = document.getElementById("f-group");
+  var largeNote = document.querySelector(".group-large-note");
+  if (groupSel && largeNote) {
+    var syncLarge = function () { largeNote.hidden = groupSel.value.indexOf("+") === -1; };
+    groupSel.addEventListener("change", syncLarge);
+    syncLarge();
   }
 
   /* Pay box on the reserve form: appears once a payable trip, group size and start date are chosen */
@@ -477,7 +488,7 @@
 
       var writeMessage = function () {
         if (!msg || (msg.value && msg.value !== autoText)) return; // respect the visitor's own words
-        autoText = "Hi, I'd like to reserve " + short + " for " + people(groupSize()) +
+        autoText = "Hi, I'd like to reserve " + short + " for " + (sizeSelect.value.indexOf("+") !== -1 ? sizeSelect.value.replace("+", " or more") + " people" : people(groupSize())) +
           " starting on " + (committed ? fmt(parse(committed), fmtLong) : "___") + ".";
         msg.value = autoText;
       };
@@ -546,7 +557,11 @@
         if (picker) {
           var params = new URLSearchParams(window.location.search);
           if (params.get("trip") === trip) {
-            if (params.get("group")) sizeSelect.value = params.get("group");
+            if (params.get("group")) {
+              sizeSelect.value = params.get("group");
+              if (!sizeSelect.value && parseInt(params.get("group"), 10) >= 7) sizeSelect.value = "7+";
+              sizeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            }
             var want = params.get("start");
             if (want && data.days[want]) commit(want); else writeMessage();
           }
