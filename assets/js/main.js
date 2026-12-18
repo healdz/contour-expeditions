@@ -116,6 +116,115 @@
     });
   }
 
+  /* ---------- Online payment (Stripe Payment Links) ----------
+     Config comes from tools/site-builder/payments.py. In test mode the payment step only
+     appears after visiting /reserve?pay=test (remembered for this browser tab). */
+  var payConfig = null;
+  var payEl = document.getElementById("pay-config");
+  if (payEl) {
+    try { payConfig = JSON.parse(payEl.textContent); } catch (err) { payConfig = null; }
+    if (payConfig && payConfig.mode === "test") {
+      if (new URLSearchParams(window.location.search).get("pay") === "test") sessionStorage.setItem("ce-pay-test", "1");
+      if (sessionStorage.getItem("ce-pay-test") !== "1") payConfig = null;
+      else {
+        var banner = document.createElement("p");
+        banner.className = "pay-test-banner";
+        banner.textContent = "Test mode: payments go to the Stripe sandbox. Use card 4242 4242 4242 4242, any future date, any CVC.";
+        var bf = document.getElementById("booking-form");
+        if (bf) bf.insertBefore(banner, bf.firstChild);
+      }
+    }
+  }
+
+  function payFor(form) {
+    if (!payConfig || form.id !== "booking-form-el") return null;
+    var tripSel = form.querySelector("#trip-interest");
+    var trip = payConfig.trips[tripSel && tripSel.value];
+    if (!trip) return null;
+    var groupValue = (form.querySelector("#f-group") || {}).value || "";
+    if (groupValue.indexOf("+") !== -1) return null; // large groups send a request instead (owner, 2026-12-18)
+    var group = parseInt(groupValue, 10);
+    var fields = form.querySelector('.date-fields[data-trip="' + tripSel.value + '"]');
+    var start = fields && fields.querySelector('[name="start date"]').getAttribute("data-key");
+    if (!group || !start) return null;
+    var startDate = new Date(start + "T00:00:00");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var daysAway = Math.round((startDate - today) / 86400000);
+    var kind = daysAway > trip.balance_days ? "deposit" : "full";
+    var base = trip.links[kind][String(group)];
+    if (!base) return null;
+    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var who = group + (group === 1 ? " person" : " people");
+    var when = startDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var ref = tripSel.value + "_" + start + "_g" + group;
+    var email = (form.querySelector('[name="email"]') || {}).value || "";
+    var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+    if (kind === "deposit") {
+      var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
+      return {
+        url: url,
+        amount: money(trip.deposit * group) + " deposit",
+        button: "Pay " + money(trip.deposit * group) + " Deposit →",
+        summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
+          money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
+          " is charged to the same card on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
+        note: "Secure checkout by Stripe. Your deposit is refunded in full if we can't confirm all of the huts for your dates."
+      };
+    }
+    return {
+      url: url,
+      amount: money(trip.price * group) + " in full",
+      button: "Pay " + money(trip.price * group) + " →",
+      summary: trip.name + " for " + who + ", starting " + when + ". Your trip starts within " + trip.balance_days +
+        " days, so the full " + money(trip.price) + " per person (" + money(trip.price * group) + ") is due now.",
+      note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
+    };
+  }
+
+  /* Reserve form: note for groups of 7 or more */
+  var groupSel = document.getElementById("f-group");
+  var largeNote = document.querySelector(".group-large-note");
+  if (groupSel && largeNote) {
+    var syncLarge = function () { largeNote.hidden = groupSel.value.indexOf("+") === -1; };
+    groupSel.addEventListener("change", syncLarge);
+    syncLarge();
+  }
+
+  /* Pay box on the reserve form: appears once a payable trip, group size and start date are chosen */
+  var bookingForm = document.getElementById("booking-form-el");
+  var payBox = bookingForm && bookingForm.querySelector(".pay-box");
+  if (payBox && payConfig) {
+    var altText = bookingForm.querySelector(".request-alt-text");
+    var submitBtn = bookingForm.querySelector('.request-alt button[type="submit"]');
+    var submitLabel = submitBtn.textContent;
+    var syncPay = function () {
+      var pay = payFor(bookingForm);
+      payBox.hidden = !pay;
+      altText.hidden = !pay;
+      submitBtn.classList.toggle("btn-outline", !!pay);
+      submitBtn.textContent = pay ? "Send Reservation Request →" : submitLabel;
+      if (!pay) return;
+      payBox.querySelector(".pay-summary").textContent = pay.summary;
+      payBox.querySelector(".pay-btn").textContent = pay.button;
+      payBox.querySelector(".pay-note").textContent = pay.note;
+    };
+    bookingForm.addEventListener("change", syncPay);
+    bookingForm.addEventListener("input", syncPay);
+    payBox.querySelector(".pay-btn").addEventListener("click", function () {
+      bookingForm.setAttribute("data-paying", "1");
+      if (bookingForm.reportValidity()) bookingForm.requestSubmit();
+      else bookingForm.removeAttribute("data-paying");
+    });
+    syncPay();
+  }
+
+  /* Booking confirmation page (Stripe redirect): show the message for deposit or full payment */
+  var doneKind = new URLSearchParams(window.location.search).get("kind");
+  document.querySelectorAll(".pay-done").forEach(function (el) {
+    var k = el.getAttribute("data-kind");
+    el.hidden = doneKind === "deposit" || doneKind === "full" ? k !== doneKind : k !== "";
+  });
+
   /* ---------- Forms ----------
      All three forms (contact, reserve, customize) are emailed to info@ by Web3Forms
      (web3forms.com), sent in the background. */
@@ -149,6 +258,16 @@
       // Confirm straight away. The answers stay in the (hidden) form, and if the send
       // fails the confirmation is removed and the form comes back with an error.
       status.hidden = true;
+      // "Pay deposit" also sends the details to info@ (so abandoned checkouts aren't lost), then goes to Stripe
+      var pay = form.getAttribute("data-paying") === "1" ? payFor(form) : null;
+      form.removeAttribute("data-paying");
+      if (pay) {
+        fd.set("subject", fd.get("subject").replace("Reservation request", "Online booking started (paying " + pay.amount + ")"));
+        fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
+          .catch(function (err) { console.error("Form send failed:", err); });
+        window.location.href = pay.url;
+        return;
+      }
       var panel = done();
       fetch(form.action, {
         method: "POST",
@@ -369,7 +488,7 @@
 
       var writeMessage = function () {
         if (!msg || (msg.value && msg.value !== autoText)) return; // respect the visitor's own words
-        autoText = "Hi, I'd like to reserve " + short + " for " + people(groupSize()) +
+        autoText = "Hi, I'd like to reserve " + short + " for " + (sizeSelect.value.indexOf("+") !== -1 ? sizeSelect.value.replace("+", " or more") + " people" : people(groupSize())) +
           " starting on " + (committed ? fmt(parse(committed), fmtLong) : "___") + ".";
         msg.value = autoText;
       };
@@ -379,6 +498,8 @@
       };
       var commit = function (key) {
         committed = key;
+        startInput.setAttribute("data-key", key || "");
+        setTimeout(function () { startInput.dispatchEvent(new Event("change", { bubbles: true })); }, 0);
         startInput.value = key ? fmt(parse(key), fmtLong) : "";
         endInput.value = key ? fmt(parse(endOf(key)), fmtLong) : "";
         writeMessage();
@@ -414,7 +535,9 @@
       tripSelect.addEventListener("change", syncVisibility);
       syncVisibility();
     } else {
+      var bigNote = cal.querySelector(".group-large-note");
       sizeSelect.addEventListener("change", function () {
+        if (bigNote) bigNote.hidden = sizeSelect.value.indexOf("+") === -1;
         if (chosen && stateOf(chosen) !== "available") chosen = null;
         detail.innerHTML = "";
         render();
@@ -436,7 +559,11 @@
         if (picker) {
           var params = new URLSearchParams(window.location.search);
           if (params.get("trip") === trip) {
-            if (params.get("group")) sizeSelect.value = params.get("group");
+            if (params.get("group")) {
+              sizeSelect.value = params.get("group");
+              if (!sizeSelect.value && parseInt(params.get("group"), 10) >= 7) sizeSelect.value = "7+";
+              sizeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            }
             var want = params.get("start");
             if (want && data.days[want]) commit(want); else writeMessage();
           }

@@ -1,0 +1,43 @@
+# Charges trip balances that are due (45 days before the start date) to the card saved with the deposit.
+# See tools/stripe_balances.py. Needs the repository secret STRIPE_SECRET_KEY
+# (GitHub → Settings → Secrets and variables → Actions). Without it the job does nothing.
+# A run that finds a problem (declined card, missing start date) fails, and GitHub emails the owner.
+name: Stripe balances
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # daily, 8 AM Colorado time
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (report only, charge nothing)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stripe-balances
+  cancel-in-progress: false
+
+jobs:
+  charge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Charge due balances
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          if [ -z "$STRIPE_SECRET_KEY" ]; then echo "STRIPE_SECRET_KEY not set; nothing to do."; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 tools/stripe_balances.py --dry-run
+          else
+            python3 tools/stripe_balances.py
+          fi

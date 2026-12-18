@@ -1,6 +1,9 @@
+# Exclude rules match by prefix: plain "app" also hid apple-touch-icon.png (the iPhone bookmark icon).
+include:
+  - apple-touch-icon.png
 exclude:
   - CLAUDE.md
   - README.md
   - tools
-  - app
+  - app/
   - .github

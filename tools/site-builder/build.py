@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
+import payments
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -23,7 +24,8 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 34
+VER = 39
+ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
@@ -216,11 +218,11 @@ def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{abs_url(path)}">{"" if index else chr(10) + '  <meta name="robots" content="noindex">'}{jsonld(ld) if ld else ""}
   <meta name="robots" content="max-image-preview:large">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/img/favicon-96.png" type="image/png" sizes="96x96">
-  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v={ICON_VER}" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon-96.png?v={ICON_VER}" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/img/favicon-192.png?v={ICON_VER}" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/img/favicon.svg?v={ICON_VER}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={ICON_VER}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">{head_extra}
@@ -379,7 +381,12 @@ def hut_calendar(t, v=None):
     av = departure_av(v) if v else t["availability"]
     slug = v["value"] if v else t["slug"]
     huts = not v or v.get("availability")
-    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, (8 if huts else t.get("max_group", 10)) + 1))
+    top = 8 if huts else t.get("max_group", 10)
+    # Owner (2026-12-18): groups above 6 send a reservation request, so the size list stops at "7 or more"
+    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, min(top, 6) + 1))
+    if top > 6:
+        sizes += '<option value="7+">7 or more</option>'
+    sizes_note = '<p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>' if top > 6 else ""
     if not huts:
         head = 'Check <em>Departures</em>'
         note = "Scheduled group departures. Choose your group size, then pick a highlighted date to see how many places are left."
@@ -392,7 +399,7 @@ def hut_calendar(t, v=None):
         <div class="hut-cal" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
           <div class="hut-cal-head">
             <h3>{head}</h3><label class="hut-cal-size">Group size <select>{sizes}</select></label>
-          </div>
+          </div>{sizes_note}
           <p class="hut-cal-note">{note}</p>{body}
           <div class="hut-cal-detail" aria-live="polite"></div>
           <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact.html?trip={slug}#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
@@ -1203,7 +1210,7 @@ def build_contact(kind="contact"):
         "".join(f'<option value="{v["value"]}">{e(t["name"])}: {v["label"]} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>' for v in t["variants"])
         if t.get("variants") else f'<option value="{t["slug"]}">{e(t["name"])} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>'
         for t in TRIPS)
-    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 9))
+    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))
     addon_fields = "".join(f'''<div class="field addon-field" data-addon-for="{" ".join(v["value"] for v in t["variants"] if v.get("addon"))}" hidden>
               <div class="checks"><label><input type="checkbox" name="add-on" value="{e(t["addon"]["name"])} ({t["addon"]["days"]} extra days before the start date)" disabled> Add {e(t["addon"]["name"])} ({t["addon"]["days"]} days, {t["addon"]["price"]})</label></div>
               <p class="date-fields-note">{e(t["addon"]["text"])} Your start date above is the first day of the {noun(t)}.</p>
@@ -1215,7 +1222,8 @@ def build_contact(kind="contact"):
         trip_field = f'''<div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
-              <select id="f-group" name="group size">{groups}<option value="9+">9 or more</option></select></div>
+              <select id="f-group" name="group size">{groups}<option value="7+">7 or more</option></select>
+              <p class="date-fields-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we'll be in touch to confirm availability.</p></div>
             {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}{"".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))}
             {addon_fields}'''
         form_id, subject, submit = "booking-form", "Reservation request", "Request Reservation →"
@@ -1244,6 +1252,13 @@ def build_contact(kind="contact"):
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
+    pay_box = '''<div class="pay-box" hidden>
+              <h3>Book <em>Now</em></h3>
+              <p class="pay-summary"></p>
+              <button class="btn pay-btn" type="button">Pay Deposit →</button>
+              <p class="pay-note"></p>
+            </div>
+            ''' if payments.site_config() else ""
     body = f'''    <section class="page-intro">
       <div class="container">
         <span class="label">{intro[0]}</span>
@@ -1261,9 +1276,9 @@ def build_contact(kind="contact"):
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             {trip_field}
-            <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
-            <div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">{submit}</button></div>
+            <div class="field"><label for="f-msg">Message <span class="req">*</span></label>{'<p class="field-hint" id="f-msg-hint">Let us know about any special requests or questions, such as dietary needs or travel plans.</p>' if booking else ""}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if booking else ""}></textarea></div>
+            {pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
+            <div class="request-alt">{'<p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p>' if booking else ""}<button class="btn" type="submit">{submit}</button></div>
           </form>
         </div>
         <div>
@@ -1272,9 +1287,27 @@ def build_contact(kind="contact"):
       </div>
     </section>'''
     if booking:
-        page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: choose your trip, group size, and dates.", "reserve", body)
+        pay = payments.site_config()
+        pay_json = f'\n  <script type="application/json" id="pay-config">{json.dumps(pay)}</script>' if pay else ""
+        page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: choose your trip, group size, and dates.", "reserve", body, scripts_extra=pay_json)
     else:
         page("contact.html", "Contact", "Contact Contour Expeditions about guided trips, self-guided adventures, or a custom expedition.", "contact", body)
+
+
+def build_booking_confirmed():
+    """Where Stripe sends guests after paying (Payment Link redirect). Not in the sitemap."""
+    body = f'''    <section class="page-intro" style="min-height:50vh">
+      <div class="container narrow">
+        <span class="label">Booking received</span>
+        <h1>You're on the <em>Map</em></h1>
+        <p class="lead pay-done" data-kind="deposit" hidden>Thank you! Your deposit is received and your card is saved for the balance, which is charged automatically 45 days before your start date. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your deposit is refunded in full.</p>
+        <p class="lead pay-done" data-kind="full" hidden>Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your payment is refunded in full.</p>
+        <p class="lead pay-done" data-kind="" >Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet.</p>
+        <p>A receipt is on its way to your inbox. Questions? Email <a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a> or call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+        <a class="btn" href="/index.html">Back to Base Camp →</a>
+      </div>
+    </section>'''
+    page("booking-confirmed.html", "Booking Received", "Your Contour Expeditions booking payment was received.", "", body, root="/", index=False)
 
 
 def build_404():
@@ -1330,6 +1363,7 @@ if __name__ == "__main__":
     build_contact()
     build_contact("reserve")
     build_404()
+    build_booking_confirmed()
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"  <url><loc>{abs_url(p)}</loc><lastmod>{today}</lastmod></url>\n" for p in sorted(SITEMAP, key=lambda p: (p != "index.html", p.startswith("trips/"), p)))
