@@ -8,7 +8,7 @@ def hexpath(cx,cy,r,rot,round_):
         a=(p1[0]+(p0[0]-p1[0])*round_,p1[1]+(p0[1]-p1[1])*round_); b=(p1[0]+(p2[0]-p1[0])*round_,p1[1]+(p2[1]-p1[1])*round_)
         d+=("M" if k==0 else "L")+f"{a[0]:.2f} {a[1]:.2f}Q{p1[0]:.2f} {p1[1]:.2f} {b[0]:.2f} {b[1]:.2f}"
     return d+"z"
-def make(marker='tri',n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
+def make(marker='hex',n=7,dx=0,dy=0,twist=0,ease=1.0,rmax=13.8,rmin=3.6,round_=0.18,sub=3):
     cx0,cy0=20,20; sx,sy=20+dx,20+dy  # summit
     out=[]
     for i in range(n):
@@ -33,7 +33,7 @@ def svg(rings,dot,uid,color="#1f2326",grey="#9ea5a9"):
 V={
  'hex-drift':('Drift','Each ring steps up and to the right, so the slope is gentle on one side and steep on the other.',dict(dx=3.4,dy=-3.4,ease=1.0)),
  'hex-rise':('Rise','The rings climb straight up, putting the red dot near the top of the hexagon.',dict(dy=-5.0,ease=1.0)),
- 'hex-rise-hex':('Rise, hexagon summit','Rise with a red hexagon at the top, echoing the frame.',dict(dy=-5.0,ease=1.0,marker='hex')),
+ 'hex-rise-hex':('Rise, hexagon summit','Rise with a red hexagon at the top, echoing the frame.',dict(dy=-5.0,ease=1.0)),
  'hex-twist':('Twist','The rings drift and turn a few degrees each, like a spiralling ridge.',dict(dx=2.8,dy=-3.2,twist=24,ease=1.0)),
  'hex-tight':('Tight','Fewest rings, with the stagger saved for the inner ones, for the cleanest small icon.',dict(n=6,dx=2.4,dy=-3.8,ease=1.3,round_=0.12)),
 }

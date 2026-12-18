@@ -12,6 +12,7 @@ PEAKS = {
  'yotei':    ('Mt Yotei', 42.8270, 140.8113, 5.5, 13),
  'matterhorn':('Matterhorn', 45.9763, 7.6586, 3.2, 14),
  'cotopaxi': ('Cotopaxi', -0.6810, -78.4377, 8.0, 12),
+ 'teton':   ('Grand Teton', 43.7410, -110.8024, 3.0, 14),
  'yerupaja': ('Yerupajá', -10.2667, -76.9053, 4.0, 13),
 }
 def tile_xy(lat, lon, z):
@@ -39,7 +40,9 @@ def grid(lat,lon,hw,z,N=360):
     return map_coordinates(mos,[Y-ty0*256,X-tx0*256],order=1)
 if __name__=='__main__':
     os.makedirs('/tmp/dem',exist_ok=True)
+    only=sys.argv[1:]
     for k,(nm,la,lo,hw,z) in PEAKS.items():
+        if only and k not in only: continue
         g=grid(la,lo,hw,z); np.save(f'/tmp/dem/{k}.npy',g)
         i=np.unravel_index(g.argmax(),g.shape)
         print(k, round(g.max()), 'summit px', i)
