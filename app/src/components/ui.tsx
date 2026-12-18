@@ -1,13 +1,15 @@
 import React from "react";
 import { Pressable, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from "react-native";
-import Svg, { Circle, ClipPath, Defs, G, Path } from "react-native-svg";
+import Svg, { ClipPath, Defs, G, Path } from "react-native-svg";
 import { colors, fonts } from "../lib/theme";
 
 const RIDGE =
   "c3-2.5 5.5-5.5 8-7 1.6 1 2.6 2.4 3.8 3.2 2.2-3.7 4.2-7.2 6.7-9.2 2.6 2.3 4.6 5 6.6 7.3 1.2-.9 2.3-1.6 3.4-1.9 1.7 1.4 3.4 3 5.5 4.6";
 const HEX = "M20 3.2 34.6 11.6v16.8L20 36.8 5.4 28.4V11.6z";
 
-// The Contour Expeditions logo, the same drawing as the website header.
+// The Contour Expeditions logo, the same drawing as the website header: a light grey sky over
+// stacked ridgelines 2.2 apart, every third one bold, the middle bold one red.
+const LINES = Array.from({ length: 13 }, (_, k) => k);
 export function Logo({ size = 32, color = colors.ink }: { size?: number; color?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 40 40">
@@ -16,15 +18,23 @@ export function Logo({ size = 32, color = colors.ink }: { size?: number; color?:
           <Path d={HEX} />
         </ClipPath>
       </Defs>
-      <G fill="none" stroke={color} strokeLinecap="round" strokeLinejoin="round">
-        <G clipPath="url(#hex)" strokeWidth={1.3}>
-          {[23.5, 28, 32.5, 37].map((y, i) => (
-            <Path key={y} d={`M3 ${y}${RIDGE}`} opacity={[1, 0.7, 0.45, 0.25][i]} />
+      <G fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <G clipPath="url(#hex)">
+          <Path d={`M-1 0V23.5H3${RIDGE}H41V0Z`} fill="#eef0f1" stroke="none" />
+          {LINES.filter((k) => k % 3 !== 0 || k > 6).map((k) => (
+            <Path key={k} d={`M3 ${23.5 + 2.2 * k}${RIDGE}`} stroke="#8a9196" strokeWidth={0.3} />
+          ))}
+          {[0, 3, 6].map((k) => (
+            <Path
+              key={k}
+              d={`M3 ${23.5 + 2.2 * k}${RIDGE}`}
+              stroke={k === 3 ? colors.red : color}
+              strokeWidth={k === 3 ? 1 : 0.9}
+            />
           ))}
         </G>
-        <Path d={HEX} strokeWidth={1.8} />
+        <Path d={HEX} stroke={color} strokeWidth={1.8} />
       </G>
-      <Circle cx={21.5} cy={10.5} r={1.7} fill={colors.red} />
     </Svg>
   );
 }
