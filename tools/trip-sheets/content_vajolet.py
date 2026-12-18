@@ -26,12 +26,14 @@ PROFILE_NOTE = "Elevation profile. All three days use the same scale."
 MAP_CREDIT = "Map © OpenStreetMap contributors; elevation: Copernicus DEM; map style: Contour Expeditions."
 STOPS = _json.load(open(os.path.join(_HERE, "..", "..", "app", "src", "data", "stops", "dolomites-hut-to-hut.json"), encoding="utf-8"))
 
+LIFT_NOTE = "Black dashes: the cable car. "
+
 # GPX file (make_gpx.py)
 GPX_NAME = "Vajolet Towers: Vigo di Fassa to Mazzin"
 GPX_DESC = (f"Contour Expeditions, Dolomites: Vajolet Towers (3 days / 2 nights). Support: {SUPPORT_PHONE}. "
             "Emergency: call 112 first. Route is a planning guide: always follow the marked trail and local conditions.")
-GPX_START = ("Start: Ciampedie", "Top of the Catinaccio cable car from Vigo di Fassa. Start of Day 1.")
-GPX_EXTRA = {"Rif. Roda di Vael": (46.42014, 11.63014), "Passo delle Coronelle": (46.43984, 11.61934),
+GPX_START = ("Start: Vigo di Fassa", "Valley station of the Catinaccio cable car. Ride up to Ciampedie, where the walking starts.")
+GPX_EXTRA = {"Ciampedie": (46.43416, 11.66416), "Rif. Roda di Vael": (46.42014, 11.63014), "Passo delle Coronelle": (46.43984, 11.61934),
              "Passo Principe": (46.47425, 11.63916), "Passo Dona": (46.47617, 11.66957)}
 GPX_PASSES = {2: "Passo d'Antermoia"}
 
@@ -63,7 +65,7 @@ GLANCE = [
 ]
 
 OVERVIEW_ROWS = [
-    ("1", "Ciampedie → Roda di Vael → Passo delle Coronelle → Rifugio Vajolet", "13.5 km", "+1,050 / −800 m", "5.5–6.5 h", "Rifugio Vajolet\n2,243 m"),
+    ("1", "Vigo di Fassa → cable car to Ciampedie → Roda di Vael → Passo delle Coronelle → Rifugio Vajolet", "13.5 km", "+1,050 / −800 m", "5.5–6.5 h", "Rifugio Vajolet\n2,243 m"),
     ("2", "Rifugio Vajolet → Passo Principe → Passo d'Antermoia → Rifugio Antermoia", "5 km", "+550 / −300 m", "3–3.5 h", "Rifugio Antermoia\n2,497 m"),
     ("3", "Rifugio Antermoia → Passo Dona → Mazzin", "6.5 km", "+100 / −1,250 m", "3–4 h", "—"),
     ("", "Total", "Approx. 25 km", "+1,700 / −2,350 m", "", "2 nights"),
@@ -75,7 +77,7 @@ DAYS = [
     "stats": [("Distance", "13.5 km"), ("Ascent", "+1,050 m"), ("Descent", "−800 m"), ("Walking time", "5.5–6.5 h"), ("Overnight", "Rifugio Vajolet, 2,243 m")],
     "sections": [
       ("The route", [
-        "Ride the Catinaccio cable car from Vigo di Fassa (approx. 1,390 m) up to Ciampedie (1,998 m), a sunny balcony beneath the Catinaccio walls. "
+        "Ride the Catinaccio cable car from Vigo di Fassa (approx. 1,420 m) up to Ciampedie (1,998 m), a sunny balcony beneath the Catinaccio walls. "
         "Follow the path south-west through larch and meadows past Malga Vael and climb gently to Rifugio Roda di Vael (2,283 m), with wide views to the Latemar and the Marmolada.",
         "Continue around the southern end of the group on a balcony path, past the bronze eagle of the Christomannos monument, and down to Rifugio Paolina. "
         "From there the trail turns north along the western foot of the Catinaccio to the Kölner Hütte (Rifugio Fronza alle Coronelle, 2,337 m), a good lunch stop with views over Bolzano and the Alps.",

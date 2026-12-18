@@ -4,11 +4,18 @@
  "stops": "../../app/src/data/stops/dolomites-hut-to-hut.json",
  "pts": [
   [
+   "Vigo di Fassa",
+   46.421266,
+   11.671198,
+   "start",
+   "approx. 1,420 m · Start, cable car"
+  ],
+  [
    "Ciampedie",
    46.43416,
    11.66416,
-   "start",
-   "1,998 m · cable car top"
+   "pass",
+   "1,998 m · walking starts"
   ],
   [
    "Rif. Roda di Vael",
@@ -79,7 +86,8 @@
    "Passo d'Antermoia": "bottom",
    "Rifugio Antermoia": "top",
    "Passo Dona": "right",
-   "Mazzin": "right"
+   "Mazzin": "right",
+   "Vigo di Fassa": "right"
   },
   "stopDirs": {
    "Vajolet Towers (evening side trip)": "left",
@@ -158,9 +166,10 @@
  "days": [
   [
    1,
-   "Day 1 · Ciampedie → Rifugio Vajolet",
-   "Approx. 13.5 km · +1,050 m / −800 m",
+   "Day 1 · Vigo di Fassa → Rifugio Vajolet",
+   "Cable car to Ciampedie, then approx. 13.5 km · +1,050 m / −800 m",
    [
+    "Vigo di Fassa",
     "Ciampedie",
     "Rif. Roda di Vael",
     "Passo delle Coronelle",
@@ -170,7 +179,8 @@
     "Ciampedie": "right",
     "Rif. Roda di Vael": "left",
     "Passo delle Coronelle": "left",
-    "Rifugio Vajolet": "right"
+    "Rifugio Vajolet": "right",
+    "Vigo di Fassa": "right"
    },
    {
     "Vajolet Towers (evening side trip)": "left",

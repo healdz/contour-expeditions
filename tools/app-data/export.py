@@ -163,6 +163,7 @@ def vajolet():
         "n": d["n"], "title": d["title"], "stats": d["stats"],
         "sections": [{"heading": h, "paragraphs": p} for h, p in d["sections"]],
         "stops": r["names"], "route": simplify(r["coords"]),
+        **({"lift": r["lift"]} if r.get("lift") else {}),
     } for d, r in zip(c.DAYS, route)]
     gpx = load("tools/trip-sheets", "make_gpx")
     gpx.pts_data.clear()

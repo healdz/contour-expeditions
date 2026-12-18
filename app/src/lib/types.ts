@@ -9,6 +9,7 @@ export type TripDay = {
   sections: Section[];
   stops: string[];
   route: RoutePoint[];
+  lift?: { name: string; from: string; to: string; coords: RoutePoint[] }; // a cable car ride before the walk
 };
 
 export type TripPoint = { lat: number; lon: number; ele: number; name: string; desc: string };

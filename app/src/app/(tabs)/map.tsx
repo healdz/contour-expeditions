@@ -34,7 +34,7 @@ function boundsOfDays(trip: TripContent, days: number[] | null): [number, number
   let w = 180, s = 90, e = -180, n = -90;
   for (const d of trip.days) {
     if (days && !days.includes(d.n)) continue;
-    for (const [lat, lon] of d.route) {
+    for (const [lat, lon] of [...(d.lift?.coords ?? []), ...d.route]) {
       w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
     }
   }
@@ -105,6 +105,19 @@ function TripMap({ trip }: { trip: TripContent }) {
         properties: { day: d.n, color: dayColors[i % dayColors.length] },
         geometry: { type: "LineString", coordinates: d.route.map(([lat, lon]) => [lon, lat]) },
       })),
+    }),
+    [trip],
+  );
+
+  // Cable car rides at the start of a day (dashed black, so nobody takes them for a trail).
+  const liftData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: trip.days.flatMap((d) =>
+        d.lift
+          ? [{ type: "Feature" as const, properties: { day: d.n }, geometry: { type: "LineString" as const, coordinates: d.lift.coords.map(([lat, lon]) => [lon, lat]) } }]
+          : [],
+      ),
     }),
     [trip],
   );
@@ -198,6 +211,10 @@ function TripMap({ trip }: { trip: TripContent }) {
             trackUserLocation={follow ? "heading" : undefined}
             onTrackUserLocationChange={(ev) => !ev.nativeEvent.trackUserLocation && setFollow(false)}
           />
+          <GeoJSONSource id="lifts" data={liftData}>
+            <Layer id="lift-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 7, "line-opacity": 0.9 }} />
+            <Layer id="lift-line" type="line" paint={{ "line-color": colors.ink, "line-width": 3.5, "line-dasharray": [1, 1] }} />
+          </GeoJSONSource>
           <GeoJSONSource
             id="route"
             data={routeData}

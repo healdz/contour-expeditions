@@ -22,10 +22,11 @@ html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#f6f3ec}
 <div class="north"><svg width="18" height="20" viewBox="0 0 20 24"><path d="M10 1 17 22 10 17 3 22z" fill="#1f2326"/></svg><div style="margin-top:-4px">N</div></div>
 <script src="/node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
 <script>
-var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__;
+var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__, LIFTS = __LIFTS__;
 var all = DAY ? LINES[DAY - 1] : [].concat.apply([], LINES);  // DAY 0 = the full route map
 var ll = function (l) { return l.map(function (c) { return [c[1], c[0]]; }); };
 var B = all.reduce(function (b, c) { return b.extend([c[1], c[0]]); }, new maplibregl.LngLatBounds([all[0][1], all[0][0]], [all[0][1], all[0][0]]));
+LIFTS.forEach(function (l) { l.forEach(function (c) { B.extend([c[1], c[0]]); }); });
 var map = new maplibregl.Map({container: 'm', style: '__STYLE__', bounds: B,
   fitBoundsOptions: {padding: {top: 170, left: 120, right: 120, bottom: 120}}, attributionControl: false,
   interactive: false, fadeDuration: 0, canvasContextAttributes: {preserveDrawingBuffer: true}});
@@ -50,6 +51,10 @@ map.on('load', function () {
   map.addLayer({id: 'today-casing', type: 'line', source: 'today', paint: {'line-color': '#ffffff', 'line-width': 6, 'line-opacity': .7}});
   map.addLayer({id: 'today', type: 'line', source: 'today', paint: DAY ? {'line-color': '#c8553d', 'line-width': 3.5, 'line-dasharray': [3, 2]}
     : {'line-color': '#c8553d', 'line-width': 3.5}});
+  map.addSource('lifts', {type: 'geojson', data: {type: 'FeatureCollection', features: LIFTS.map(function (l) {
+    return {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: ll(l)}}; })}});
+  map.addLayer({id: 'lifts-casing', type: 'line', source: 'lifts', paint: {'line-color': '#ffffff', 'line-width': 6, 'line-opacity': .8}});
+  map.addLayer({id: 'lifts', type: 'line', source: 'lifts', paint: {'line-color': '#1f2326', 'line-width': 3, 'line-dasharray': [1, 1]}});
   // direction arrows along the day's route
   for (var k = 1; k < (DAY ? 6 : 0); k++) {
     var i = Math.floor(all.length * k / 6), j = Math.min(i + 4, all.length - 1);

@@ -19,6 +19,7 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 (async () => {
   const route = JSON.parse(fs.readFileSync(path.resolve(path.dirname(cfgPath), cfg.route), "utf8"));
   const lines = route.map((d) => d.coords.map((c) => [+c[0].toFixed(5), +c[1].toFixed(5)]));
+  const lifts = route.map((d) => (d.lift ? d.lift.coords : null));  // cable car rides, drawn as a thin black line
   const tpl = fs.readFileSync(path.join(__dirname, "day_template_own.html"), "utf8");
   const browser = await puppeteer.launch({
     executablePath: CHROME, headless: true,
@@ -30,7 +31,7 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
     const html = tpl.replace("__STYLE__", `/style-${cfg.area}.json`).replace("__LINES__", JSON.stringify(lines)).replace("__PTS__", JSON.stringify(pts))
       .replace("__DAY__", String(n)).replace("__TITLE__", title).replace("__SUB__", n ? sub + " · red dashed line = today's trail" : sub)
       .replace("__NAMES__", JSON.stringify(names)).replace("__DIRS__", JSON.stringify(dirs))
-      .replace("__SDIRS__", JSON.stringify(sdirs || {})).replace("__STOPS__", JSON.stringify(stops.filter((x) => !n || x.day === n)));
+      .replace("__LIFTS__", JSON.stringify(lifts.filter((l, i) => l && (!n || i === n - 1)))).replace("__SDIRS__", JSON.stringify(sdirs || {})).replace("__STOPS__", JSON.stringify(stops.filter((x) => !n || x.day === n)));
     fs.writeFileSync(path.join(preview, `daymap-${n}.html`), html);
     const page = await browser.newPage();
     await page.setViewport(n ? { width: 1050, height: 615, deviceScaleFactor: 2 } : { width: 1200, height: 800, deviceScaleFactor: 2 });

@@ -44,7 +44,7 @@ def main(out):
     days = json.load(open(ROUTE))
     info = {d["n"]: d for d in content.DAYS}
     pts = []
-    first = days[0]["coords"][0]
+    first = (days[0].get("lift") or days[0])["coords"][0]  # a lift ride before the walk, if there is one
     pts.append(wpt(first[0], first[1], first[2], START[0], START[1], "Flag, Green"))
     for d in days:
         n, c = d["day"], d["coords"]
@@ -70,6 +70,13 @@ def main(out):
     lines = []
     for i, d in enumerate(days):
         n = d["day"]
+        lift = d.get("lift")
+        if lift:
+            lseg = "".join(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}"><ele>{el:.0f}</ele></trkpt>' for la, lo, el in lift["coords"])
+            ltitle = f'{lift["name"]}, {lift["from"]} to {lift["to"]}'
+            trks += (f'  <trk><name>Day {n}: {escape(ltitle)}</name><desc>Lift ride, not a trail.</desc>\n'
+                     f'    <trkseg>{lseg}</trkseg>\n  </trk>\n')
+            lines.append((n, ltitle, "Lift ride, not a trail.", COLORS[i % len(COLORS)], lift["coords"]))
         seg = "".join(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}"><ele>{el:.0f}</ele></trkpt>' for la, lo, el in d["coords"])
         stats = "; ".join(f"{k}: {v}" for k, v in info[n]["stats"])
         # Plain tracks with no style extensions: Organic Maps showed only the first track of the styled version.

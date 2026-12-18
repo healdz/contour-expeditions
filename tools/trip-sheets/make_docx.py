@@ -4,6 +4,7 @@ import importlib
 _c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the trip's content module
 globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
 STOPS = globals().get("STOPS", [])
+LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} (approx. {x['km']:.1f} km): {x['text']}" for x in STOPS if x["day"] == d["n"]]
@@ -170,7 +171,7 @@ header_footer(ms)
 label(f"Section {num('map')}")
 h = doc.add_heading(heading("map"), level=2); h.paragraph_format.space_before = Pt(0); bookmark(h, "map")
 doc.add_picture(f"{DOC}/map.jpg", height=Inches(6.0))
-para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. "
+para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. " + LIFT_NOTE
      + MAP_CREDIT + " Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
 
 # ---------- 3. Before and after ----------
@@ -220,7 +221,7 @@ for i, d in enumerate(DAYS):
         cell_text(tb.rows[1].cells[j], v, bold=True, size=10)
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
     doc.add_picture(f"{DOC}/daymap-{d['n']}.jpg", width=Inches(7))
-    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. " + MAP_CREDIT, MUTED, 8, after=6)
+    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. " + LIFT_NOTE + MAP_CREDIT, MUTED, 8, after=6)
     doc.add_picture(f"{DOC}/profile-{d['n']}.png", width=Inches(7))
     para(PROFILE_NOTE, MUTED, 8, after=4)
     for h3, paras in day_sections(d):

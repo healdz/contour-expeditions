@@ -12,7 +12,10 @@ DAYS = [
     (["Rifugio Antermoia", "Passo Dona", "Mazzin"],
      [(46.47715, 11.66392), (46.47617, 11.66957), (46.45804, 11.70139)]),
 ]
-SHOW = [["Ciampedie", "Passo delle Coronelle", "Rifugio Vajolet"], ["Rifugio Vajolet", "Passo Principe", "Passo d'Antermoia", "Rifugio Antermoia"],
+# Day 1 starts with the Catinaccio cable car from Vigo di Fassa (line from OpenStreetMap). Kept apart from the
+# walking track so distances, climbs and profiles count walking only. lat, lon, approx. height.
+LIFTS = {1: {"name": "Catinaccio cable car", "from": "Vigo di Fassa", "to": "Ciampedie", "coords": [[46.421266, 11.671198, 1425], [46.433157, 11.665343, 1990], [46.433265, 11.665289, 1998], [46.434284, 11.664402, 1991.5]]}}
+SHOW = [["Vigo di Fassa", "Ciampedie", "Passo delle Coronelle", "Rifugio Vajolet"], ["Rifugio Vajolet", "Passo Principe", "Passo d'Antermoia", "Rifugio Antermoia"],
         ["Rifugio Antermoia", "Passo Dona", "Mazzin"]]
 
 
@@ -45,4 +48,7 @@ for n, ((names, pts), show) in enumerate(zip(DAYS, SHOW), 1):
                 "min_ele": min(c[2] for c in coords), "coords": coords})
     print(n, round(km, 1), "km  up", p["filtered ascend"], "raw", round(up), "down", round(down), "max", out[-1]["max_ele"], "time", round(int(p["total-time"]) / 3600, 1), "h")
     time.sleep(2)
+for d in out:
+    if d["day"] in LIFTS:
+        d["lift"] = LIFTS[d["day"]]
 json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "route.json"), "w"))

@@ -4,6 +4,7 @@ import importlib
 _c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the trip's content module
 globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
 STOPS = globals().get("STOPS", [])
+LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} (approx. {x['km']:.1f} km): {x['text']}" for x in STOPS if x["day"] == d["n"]]
@@ -46,7 +47,7 @@ def build_parts(pages):
     parts.append(f"""<section class="page map" id="map">{MARK("map")}
 {lbl("Section " + str(num("map")))}<h1 style="font-size:18pt;margin-bottom:6px">{e(heading("map"))}</h1>
 <img class="mapimg" src="file://{DOC}/map.jpg">
-<p class="caption">Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. {e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
+<p class="caption">Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
 </section>""")
     bl = lambda rows: "<ul>" + "".join(f"<li><strong>{e(k)}.</strong> {e(v)}</li>" for k, v in rows) + "</ul>"
     parts.append(f'<section class="page" id="before-after">{MARK("before-after")}{lbl("Section " + str(num("before-after")))}<h1>{e(heading("before-after"))}</h1><h2>{e(BEFORE_TITLE)}</h2>{bl(BEFORE)}<h2>{e(AFTER_TITLE)}</h2>{bl(AFTER)}</section>')
@@ -64,7 +65,7 @@ def build_parts(pages):
         parts.append(f"""<section class="page" id="day-{d["n"]}">{top}{MARK("day-" + str(d["n"]))}
 {lbl(sec_label + "Day " + str(d["n"]))}<h1>{e(d["title"])}</h1>
 <div class="stats">{stats}</div>
-<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. {e(MAP_CREDIT)}</p>
+<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)}</p>
 <img class="profile" src="file://{DOC}/profile-{d["n"]}.png"><p class="caption">{e(PROFILE_NOTE)}</p>
 {secs}</section>""")
     return parts
