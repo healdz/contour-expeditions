@@ -21,7 +21,8 @@ for r,lb,sub in R:
 
 grid+=f'<div style="{lab}">Current logo, finer lines</div>'+card('current-orig','Current logo','As on the site today')+card('current-thin-circle','Current, finer lines','Red circle summit')+card('current-thin-tri','Current, finer lines','Red triangle summit')+card('current-thin-hex','Current, finer lines','Red hexagon summit')
 grid+=f'<div style="{lab}">Current logo, closer lines</div>'+card('current-thin-circle','Previous step','Finer lines, red circle')+card('current-dense-a','Closer lines A','3 bold lines, 2 grey between')+card('current-dense-b','Closer lines B','Tighter spacing, 2 grey between')+card('current-dense-c','Closer lines C','Tightest, 3 grey between')
-H=2800
+grid+=f'<div style="{lab}">Red middle line, no dot</div>'+card('current-dense-a','Closer lines A','With the red dot, for comparison')+card('current-dense-a-red','Closer lines A, red line','Middle ridgeline red, no dot')+card('current-dense-b-red','Closer lines B, red line','Middle ridgeline red, no dot')+card('current-dense-c-red','Closer lines C, red line','Middle ridgeline red, no dot')
+H=3220
 html=f'''<!doctype html>
 <html lang="en">
 <head>
