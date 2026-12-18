@@ -7,3 +7,4 @@ Hexagon logos filled with the real contour lines of a mountain, centred on the s
 - `svg/` holds round 2 (smoother lines; thin grey contours with a bold black index line every third). `svg-round1/` keeps the first set. Peaks: Sopris, Capitol, Maroon Bells, Pyramid, Chimborazo, Denali, Rainier, Yotei (owner's picks), Matterhorn, Cotopaxi, Yerupajá (Claude's picks) and a made-up peak.
 
 Needs `numpy scipy scikit-image matplotlib pillow`. Concepts only: the site logo is unchanged.
+- `simple.py OUT_DIR` writes `svg-simple/`: six simpler invented peaks (fewer lines, no noise).

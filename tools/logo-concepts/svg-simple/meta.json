@@ -1,0 +1,44 @@
+{
+ "lone-cone": {
+  "name": "Lone cone",
+  "desc": "A single tidy summit with an off-centre slope, the simplest mark.",
+  "step": 1200,
+  "top": 0,
+  "nlines": 8
+ },
+ "long-ridge": {
+  "name": "Long ridge",
+  "desc": "One summit on a ridge running corner to corner.",
+  "step": 1500,
+  "top": 0,
+  "nlines": 7
+ },
+ "twin-summits": {
+  "name": "Twin summits",
+  "desc": "Two peaks joined by a saddle; the dot sits on the higher one.",
+  "step": 1500,
+  "top": 0,
+  "nlines": 7
+ },
+ "steep-face": {
+  "name": "Steep face",
+  "desc": "Lines bunch tight on one side like a north face, then relax.",
+  "step": 1200,
+  "top": 0,
+  "nlines": 8
+ },
+ "shoulder": {
+  "name": "Summit and shoulder",
+  "desc": "A main peak with a rounded shoulder dropping away.",
+  "step": 1500,
+  "top": 0,
+  "nlines": 7
+ },
+ "horn": {
+  "name": "Three-sided horn",
+  "desc": "Three ridges meet at a sharp summit, like a carved horn.",
+  "step": 2250,
+  "top": 0,
+  "nlines": 7
+ }
+}
