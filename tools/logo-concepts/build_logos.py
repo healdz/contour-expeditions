@@ -35,8 +35,21 @@ def smooth_path(pts,closed):
         c1=(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6); c2=(p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6)
         d+=f"C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {p2[0]:.2f} {p2[1]:.2f}"
     return d+("z" if closed else "")
+def smooth_line(p,closed,arc):
+    # resample at even spacing, then gaussian-smooth along the line (in logo units)
+    from scipy.ndimage import gaussian_filter1d
+    seg=np.hypot(*np.diff(p,axis=0).T); L=np.r_[0,np.cumsum(seg)]
+    if L[-1]<(1.0 if closed else 3.0): return None
+    n=max(int(L[-1]/0.15),8); t=np.linspace(0,L[-1],n)
+    q=np.c_[np.interp(t,L,p[:,0]),np.interp(t,L,p[:,1])]
+    sg=arc/0.15
+    if closed:
+        q=q[:-1]; q=gaussian_filter1d(q,sg,axis=0,mode='wrap'); q=np.vstack([q,q[:1]])
+    else:
+        q=gaussian_filter1d(q,sg,axis=0,mode='nearest')
+    return q
 def in_hex(xs,ys): return Path(HEXPTS).contains_points(np.c_[xs,ys])
-def make(key,g,nlines=6,sigma=4.5,tol=0.35,center=None):
+def make(key,g,nlines=4,sigma=6,tol=0.1,sub=3,arc=0.75,center=None):
     N=g.shape[0]; g=gaussian_filter(g,sigma)
     si=np.unravel_index(g.argmax(),g.shape) if center is None else center
     # map: summit -> (20,20), grid half width -> 18 units
@@ -45,35 +58,39 @@ def make(key,g,nlines=6,sigma=4.5,tol=0.35,center=None):
     rr,cc=np.mgrid[0:N,0:N]; X,Y=tx(rr,cc)
     mask=in_hex(X.ravel(),Y.ravel()).reshape(g.shape)
     top=g.max(); low=g[mask].min()
-    step=nice((top-low)/(nlines+0.5))
-    levels=np.arange(math.floor(top/step)*step,low,-step)
+    thin=nice((top-low)/(nlines+0.5)/sub); step=thin*sub
+    levels=np.arange(math.floor(top/thin)*thin,low-thin,-thin)
     if top-levels[0]<step*0.25: levels=levels[1:]
+    idx=[abs(l/step-round(l/step))<1e-6 for l in levels]
     paths=[]
     for i,lv in enumerate(levels):
         for cnt in find_contours(g,lv):
-            cnt=approximate_polygon(cnt,tolerance=tol/sc*0.5)
-            pts=[tx(r,c) for r,c in cnt]
-            if not in_hex(*zip(*pts)).any(): continue
             closed=np.allclose(cnt[0],cnt[-1])
+            cnt=smooth_line(np.array([tx(r,c) for r,c in cnt]),closed,arc)
+            if cnt is None: continue
+            cnt=approximate_polygon(cnt,tolerance=tol)
+            pts=[tuple(p) for p in cnt]
+            if not in_hex(*zip(*pts)).any(): continue
             xs,ys=zip(*pts)
-            if closed and max(max(xs)-min(xs),max(ys)-min(ys))<2.5 and not Path(pts).contains_point(tx(*si)): continue
+            if closed and max(max(xs)-min(xs),max(ys)-min(ys))<3 and not Path(pts).contains_point(tx(*si)): continue
             d=smooth_path(pts,closed)
-            paths.append((i,d))
+            paths.append((i,d,idx[i]))
     dot=tx(*si)
-    return dict(key=key,paths=paths,dot=dot,step=step,levels=[float(l) for l in levels],top=float(top))
-def svg(m,stroke=0.95,uid=None,frame=1.8,color="#1f2326",fade=True):
-    uid=uid or m['key']; n=max(i for i,_ in m['paths'])+1 if m['paths'] else 1
-    lines="".join(f'<path d="{d}"'+(f' opacity="{1-0.55*i/max(n-1,1):.2f}"' if fade else '')+'/>' for i,d in m['paths'])
+    return dict(key=key,sub=sub,paths=paths,dot=dot,step=step,levels=[float(l) for l in levels],top=float(top))
+def svg(m,uid=None,frame=1.8,color="#1f2326",grey="#9ea5a9",w_idx=0.9,w_int=0.5):
+    uid=uid or m['key']
+    thin="".join(f'<path d="{d}"/>' for i,d,ix in m['paths'] if not ix)
+    bold="".join(f'<path d="{d}"/>' for i,d,ix in m['paths'] if ix)
     cx,cy=m['dot']
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="hx-{uid}"><path d="{HEX}"/></clipPath></defs>'
-     f'<g fill="none" stroke="{color}" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})" stroke-width="{stroke}">{lines}</g>'
-     f'<path d="{HEX}" stroke-width="{frame}"/></g><circle cx="{cx:.2f}" cy="{cy:.2f}" r="1.7" fill="{RED}"/></svg>')
+     f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#hx-{uid})"><g stroke="{grey}" stroke-width="{w_int}">{thin}</g><g stroke="{color}" stroke-width="{w_idx}">{bold}</g></g>'
+     f'<path d="{HEX}" stroke="{color}" stroke-width="{frame}"/></g><circle cx="{cx:.2f}" cy="{cy:.2f}" r="1.7" fill="{RED}"/></svg>')
 if __name__=='__main__':
     out=sys.argv[1]; os.makedirs(out,exist_ok=True); meta={}
     for k in list(PEAKS)+['made-up']:
         g=made_up() if k=='made-up' else np.load(f'/tmp/dem/{k}.npy')
         m=make(k,g)
         open(f'{out}/{k}.svg','w').write(svg(m))
-        meta[k]=dict(name='Made-up peak' if k=='made-up' else PEAKS[k][0],step=m['step'],top=round(m['top']),nlines=len(m['levels']))
+        meta[k]=dict(name='Made-up peak' if k=='made-up' else PEAKS[k][0],step=m['step'],top=round(m['top']),nlines=len(m['levels']),step_thin=m['step']//m['sub'])
         print(k,meta[k],len(m['paths']))
     json.dump(meta,open(f'{out}/meta.json','w'),indent=1)

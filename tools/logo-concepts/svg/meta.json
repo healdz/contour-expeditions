@@ -1,74 +1,86 @@
 {
  "sopris": {
   "name": "Mt Sopris",
-  "step": 300,
-  "top": 3893,
-  "nlines": 5
+  "step": 450,
+  "top": 3871,
+  "nlines": 12,
+  "step_thin": 150
  },
  "capitol": {
   "name": "Capitol Peak",
-  "step": 200,
-  "top": 4230,
-  "nlines": 5
+  "step": 300,
+  "top": 4200,
+  "nlines": 11,
+  "step_thin": 100
  },
  "maroon": {
   "name": "Maroon Bells",
-  "step": 200,
-  "top": 4252,
-  "nlines": 6
+  "step": 300,
+  "top": 4229,
+  "nlines": 12,
+  "step_thin": 100
  },
  "pyramid": {
   "name": "Pyramid Peak",
-  "step": 200,
-  "top": 4200,
-  "nlines": 6
+  "step": 300,
+  "top": 4180,
+  "nlines": 13,
+  "step_thin": 100
  },
  "chimborazo": {
   "name": "Chimborazo",
-  "step": 400,
-  "top": 6187,
-  "nlines": 6
+  "step": 600,
+  "top": 6145,
+  "nlines": 12,
+  "step_thin": 200
  },
  "denali": {
   "name": "Denali",
-  "step": 750,
-  "top": 6036,
-  "nlines": 5
+  "step": 1200,
+  "top": 5988,
+  "nlines": 11,
+  "step_thin": 400
  },
  "rainier": {
   "name": "Mt Rainier",
-  "step": 600,
-  "top": 4304,
-  "nlines": 5
+  "step": 750,
+  "top": 4259,
+  "nlines": 13,
+  "step_thin": 250
  },
  "yotei": {
   "name": "Mt Yotei",
-  "step": 250,
-  "top": 1819,
-  "nlines": 6
+  "step": 450,
+  "top": 1802,
+  "nlines": 11,
+  "step_thin": 150
  },
  "matterhorn": {
   "name": "Matterhorn",
-  "step": 400,
-  "top": 4289,
-  "nlines": 5
+  "step": 450,
+  "top": 4251,
+  "nlines": 14,
+  "step_thin": 150
  },
  "cotopaxi": {
   "name": "Cotopaxi",
-  "step": 400,
-  "top": 5770,
-  "nlines": 5
+  "step": 600,
+  "top": 5747,
+  "nlines": 10,
+  "step_thin": 200
  },
  "yerupaja": {
   "name": "Yerupaj\u00e1",
-  "step": 400,
-  "top": 6389,
-  "nlines": 5
+  "step": 600,
+  "top": 6350,
+  "nlines": 12,
+  "step_thin": 200
  },
  "made-up": {
   "name": "Made-up peak",
-  "step": 600,
-  "top": 4654,
-  "nlines": 6
+  "step": 900,
+  "top": 4619,
+  "nlines": 12,
+  "step_thin": 300
  }
 }
