@@ -1,0 +1,18 @@
+Contour Expeditions logo (December 2026)
+
+Email signature
+  Use "Email signature logo (white).png" (or the transparent one).
+  In Gmail: Settings > See all settings > General > Signature > insert image.
+  After inserting, click the image and choose "Small" (about 220 pixels wide).
+  The file is made 3x larger than it shows, so it stays sharp on phones and Retina screens.
+
+Website, documents, social media
+  "Logo mark ... (transparent).png" - the hexagon on its own, in four sizes.
+  "Logo mark on white 1024px.png" - square, good for profile pictures (Instagram, Google Business).
+  "Logo with name, large (transparent).png" - hexagon and name, for documents and slides.
+  "Contour logo.svg" - the master file. It scales to any size; give this to printers and designers.
+
+Colours
+  Ink #1f2326   Route red #c8553d   Grey lines #8a9196   Sky #eef0f1
+Fonts
+  Oswald (the name), Inter (body text)
