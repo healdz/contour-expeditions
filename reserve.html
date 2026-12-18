@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=35">
+  <link rel="stylesheet" href="assets/css/styles.css?v=36">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -382,8 +382,14 @@
               <p class="date-fields-note">Arrive two days before your first climb day. The package covers a night in Riobamba at about 3,000 m, a night at a mountain lodge at about 4,000 m, and acclimatization hikes on the trails above it, so you start your climb rested and adapted to the altitude. Your start date above is the first day of the climb.</p>
             </div>
             <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+            <div class="pay-box" hidden>
+              <h3>Book <em>Now</em></h3>
+              <p class="pay-summary"></p>
+              <button class="btn pay-btn" type="button">Pay Deposit →</button>
+              <p class="pay-note"></p>
+            </div>
             <div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">Request Reservation →</button></div>
+            <div class="request-alt"><p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p><button class="btn" type="submit">Request Reservation →</button></div>
           </form>
         </div>
         <div>
@@ -440,6 +446,6 @@
   </footer>
 
   <script type="application/json" id="pay-config">{"mode": "test", "trips": {"swiss-via-alpina": {"name": "Swiss Via Alpina", "price": 850, "deposit": 200, "balance": 650, "balance_days": 45, "links": {"deposit": {"1": "https://book.stripe.com/test_dRm8wP0vz5cl11o29rds402", "2": "https://book.stripe.com/test_dRmaEX1zD20911og0hds403", "3": "https://book.stripe.com/test_8x228ra69209eSe3dvds404", "4": "https://book.stripe.com/test_4gM14n6TX48hbG229rds405", "5": "https://book.stripe.com/test_fZufZh0vz8oxaBY3dvds406", "6": "https://book.stripe.com/test_3cI7sLfqt7kt4dAbK1ds407", "7": "https://book.stripe.com/test_14A00j925dIRaBYdS9ds408", "8": "https://book.stripe.com/test_dRmdR9fqt2094dAcO5ds409"}, "full": {"1": "https://book.stripe.com/test_00w9AT2DHawF6lIcO5ds40a", "2": "https://book.stripe.com/test_4gMfZha69dIR11o8xPds40b", "3": "https://book.stripe.com/test_00w00j1zDdIR4dA5lDds40c", "4": "https://book.stripe.com/test_eVq9AT7Y1bAJ5hE29rds40d", "5": "https://book.stripe.com/test_aFa28r7Y148h11o4hzds40e", "6": "https://book.stripe.com/test_7sY7sL7Y1dIRh0m5lDds40f", "7": "https://book.stripe.com/test_00wcN5guxfQZ25seWdds40g", "8": "https://book.stripe.com/test_9B6bJ1emp9sBbG26pHds40h"}}}}}</script>
-  <script src="assets/js/main.js?v=35"></script>
+  <script src="assets/js/main.js?v=36"></script>
 </body>
 </html>

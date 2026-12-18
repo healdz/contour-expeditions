@@ -161,6 +161,7 @@
       var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
       return {
         url: url,
+        amount: money(trip.deposit * group) + " deposit",
         button: "Pay " + money(trip.deposit * group) + " Deposit →",
         summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
           money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
@@ -170,11 +171,40 @@
     }
     return {
       url: url,
+      amount: money(trip.price * group) + " in full",
       button: "Pay " + money(trip.price * group) + " →",
       summary: trip.name + " for " + who + ", starting " + when + ". Your trip starts within " + trip.balance_days +
         " days, so the full " + money(trip.price) + " per person (" + money(trip.price * group) + ") is due now.",
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
     };
+  }
+
+  /* Pay box on the reserve form: appears once a payable trip, group size and start date are chosen */
+  var bookingForm = document.getElementById("booking-form-el");
+  var payBox = bookingForm && bookingForm.querySelector(".pay-box");
+  if (payBox && payConfig) {
+    var altText = bookingForm.querySelector(".request-alt-text");
+    var submitBtn = bookingForm.querySelector('.request-alt button[type="submit"]');
+    var submitLabel = submitBtn.textContent;
+    var syncPay = function () {
+      var pay = payFor(bookingForm);
+      payBox.hidden = !pay;
+      altText.hidden = !pay;
+      submitBtn.classList.toggle("btn-outline", !!pay);
+      submitBtn.textContent = pay ? "Send Reservation Request →" : submitLabel;
+      if (!pay) return;
+      payBox.querySelector(".pay-summary").textContent = pay.summary;
+      payBox.querySelector(".pay-btn").textContent = pay.button;
+      payBox.querySelector(".pay-note").textContent = pay.note;
+    };
+    bookingForm.addEventListener("change", syncPay);
+    bookingForm.addEventListener("input", syncPay);
+    payBox.querySelector(".pay-btn").addEventListener("click", function () {
+      bookingForm.setAttribute("data-paying", "1");
+      if (bookingForm.reportValidity()) bookingForm.requestSubmit();
+      else bookingForm.removeAttribute("data-paying");
+    });
+    syncPay();
   }
 
   /* Booking confirmation page (Stripe redirect): show the message for deposit or full payment */
@@ -217,7 +247,17 @@
       // Confirm straight away. The answers stay in the (hidden) form, and if the send
       // fails the confirmation is removed and the form comes back with an error.
       status.hidden = true;
-      var panel = done(payFor(form));
+      // "Pay deposit" also sends the details to info@ (so abandoned checkouts aren't lost), then goes to Stripe
+      var pay = form.getAttribute("data-paying") === "1" ? payFor(form) : null;
+      form.removeAttribute("data-paying");
+      if (pay) {
+        fd.set("subject", fd.get("subject").replace("Reservation request", "Online booking started (paying " + pay.amount + ")"));
+        fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
+          .catch(function (err) { console.error("Form send failed:", err); });
+        window.location.href = pay.url;
+        return;
+      }
+      var panel = done();
       fetch(form.action, {
         method: "POST",
         body: fd,
@@ -244,7 +284,7 @@
     }
 
     // Replace the form with a confirmation and links to keep browsing
-    function done(pay) {
+    function done() {
       var base = document.body.getAttribute("data-root") || "";
       var panel = document.createElement("div");
       panel.className = "form-success";
@@ -269,27 +309,8 @@
         links.appendChild(a);
       });
       panel.appendChild(h);
-      if (pay) {
-        // Online payment (Stripe): the request email is sent, now take the deposit or full payment
-        h.textContent = "Secure your spot";
-        var pp = document.createElement("p");
-        pp.textContent = pay.summary;
-        var pa = document.createElement("a");
-        pa.className = "btn";
-        pa.href = pay.url;
-        pa.textContent = pay.button;
-        var pn = document.createElement("p");
-        pn.className = "pay-note";
-        pn.textContent = pay.note;
-        panel.appendChild(pp);
-        panel.appendChild(pa);
-        panel.appendChild(pn);
-        p.textContent = "Prefer to pay later? We've received your request and will be in touch. Questions? Email us at ";
-        p.appendChild(mail);
-        p.appendChild(document.createTextNode("."));
-      }
       panel.appendChild(p);
-      if (!pay) panel.appendChild(links); // one clear next step when paying
+      panel.appendChild(links);
       form.hidden = true;
       form.parentNode.insertBefore(panel, form.nextSibling);
       panel.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -467,6 +488,7 @@
       var commit = function (key) {
         committed = key;
         startInput.setAttribute("data-key", key || "");
+        setTimeout(function () { startInput.dispatchEvent(new Event("change", { bubbles: true })); }, 0);
         startInput.value = key ? fmt(parse(key), fmtLong) : "";
         endInput.value = key ? fmt(parse(endOf(key)), fmtLong) : "";
         writeMessage();

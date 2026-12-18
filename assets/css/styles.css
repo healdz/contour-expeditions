@@ -726,3 +726,8 @@ a.addon-callout-link .text-link { display: inline-block; }
 .form-success .pay-note { font-size: 0.85rem; color: var(--muted, #5b6166); margin-top: 0.75rem; }
 .form-success > .btn { margin-top: 0.25rem; }
 .pay-test-banner { background: #fff4d6; border-left: 4px solid #d9a400; padding: 0.6rem 0.9rem; font-size: 0.9rem; margin: 0 0 1.25rem; border-radius: 4px; }
+.pay-box { padding: 1.25rem 1.5rem; margin: 0.5rem 0 1.5rem; border-radius: var(--radius); background: var(--wash); border-left: 4px solid var(--accent, #c8553d); }
+.pay-box h3 { margin: 0 0 0.5rem; }
+.pay-box .pay-summary { margin: 0 0 1rem; }
+.pay-box .pay-note { font-size: 0.85rem; color: var(--muted, #5b6166); margin: 0.75rem 0 0; }
+.request-alt-text { margin: 0 0 0.75rem; }

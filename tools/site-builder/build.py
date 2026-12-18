@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 35
+VER = 36
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1246,6 +1246,13 @@ def build_contact(kind="contact"):
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
+    pay_box = '''<div class="pay-box" hidden>
+              <h3>Book <em>Now</em></h3>
+              <p class="pay-summary"></p>
+              <button class="btn pay-btn" type="button">Pay Deposit →</button>
+              <p class="pay-note"></p>
+            </div>
+            ''' if payments.site_config() else ""
     body = f'''    <section class="page-intro">
       <div class="container">
         <span class="label">{intro[0]}</span>
@@ -1264,8 +1271,8 @@ def build_contact(kind="contact"):
             </div>
             {trip_field}
             <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
-            <div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">{submit}</button></div>
+            {pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
+            <div class="request-alt">{'<p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p>' if booking else ""}<button class="btn" type="submit">{submit}</button></div>
           </form>
         </div>
         <div>
