@@ -513,6 +513,7 @@ TRIPS = [
         ],
         "included": [
           "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
+          "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
           "Detailed route notes and GPX files for every day",
           "Offline map app set-up and pre-trip video briefing",
           "Packing list and hut etiquette guide",
@@ -521,7 +522,7 @@ TRIPS = [
         "excluded": [
           "A guide (see our guided trips if you'd like one)",
           "Flights and transport to the Val di Fassa",
-          "Cable car ticket and the local bus back to Vigo",
+          "The local bus back to Vigo (approx. 10 minutes)",
           "Lunches, snacks and drinks",
           "Travel insurance with mountain rescue cover",
         ],
