@@ -119,3 +119,14 @@ All 66 trails in the site's [hut-to-hut section](https://hiking-trails.com/hut-t
 | [Lynx Trail](https://hiking-trails.com/trail/lynx-trail/) | Austria | 11 | 137 | Moderate | May–Oct |
 | [Adlerweg](https://hiking-trails.com/trail/adlerweg/) | Austria | 24 | 206 | Difficult | Jun to early Sep |
 | [Appalachian hut-to-hut hike](https://hiking-trails.com/trail/appalachian-hut-to-hut-hike/) | United States | 10 | 63 | Difficult | Summer to early autumn |
+
+## Trips other companies sell
+
+Picos de Europa, northern Spain. Both from Much Better Adventures, checked 2026-12-19; prices are for the first 2027 dates shown.
+
+| Trip | Nights | Hiking | Level | Price per person | Included |
+| --- | --- | --- | --- | --- | --- |
+| [Picos de Europa: The Hotels Edition](https://www.muchbetteradventures.com/en-us/products/10918-adventures-hiking-spain-picos-de-europa/) | 6, in two hotels | 5 day hikes, approx. 39 miles in total | Moderate (3 of 7) | $1,700 (May 2027) | Guides, lodging, breakfasts and dinners, Bilbao airport transfers; max group 14 |
+| [Hut-to-Hut Trekking in the Picos de Europa](https://www.muchbetteradventures.com/en-us/products/10318-adventures-hut-to-hut-trekking-picos-de-europa-spain/) | 6: 4 in refuges, 2 in guesthouses | 5 days, approx. 42 miles in total | Challenging (5 of 7) | $1,440 (June 2027) | Guides, lodging, breakfasts and dinners, transfers; max group 14 |
+
+For Contour: guided with a local partner, or self-guided with the refuges booked. El Anillo de Picos (hiking-trails.com list above) is a self-guided route there: 7 to 9 days, strenuous, with a 3 to 4 day version.
