@@ -507,12 +507,13 @@ TRIPS = [
         "no_loop": True,
         "itinerary": [
           ("Vigo di Fassa to Rifugio Roda di Vael", "Rifugio Roda di Vael approx. 2,280 m · approx. 2 hours", "Take the cable car from Vigo di Fassa up to Ciampedie and follow a balcony path through larch woods and meadows to Rifugio Roda di Vael, with the Marmolada and the Latemar across the valley. An easy first afternoon to settle into hut life. Half board: dinner tonight and breakfast tomorrow."),
-          ("Over the Coronelle pass to Rifugio Vajolet", "High point approx. 2,630 m · approx. 4–4.5 hours", "Pass the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."),
+          ("Over the Coronelle pass to Rifugio Vajolet", "High point approx. 2,630 m · approx. 4–5 hours", "Pass the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."),
           ("Over the passes to Rifugio Antermoia", "High point Passo d'Antermoia approx. 2,770 m · approx. 3–4 hours", "Climb a rocky valley to Passo Principe, then on to Passo d'Antermoia, the high point of the trip (approx. 5 km, +550 m). Descend through a wild stony basin to the turquoise Lago d'Antermoia and the rifugio on its shore. Half board: dinner tonight and breakfast tomorrow."),
           ("Passo Dona and down to the valley", "Descent to approx. 1,400 m · approx. 3–4 hours", "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa, approx. 10 minutes up the valley."),
         ],
         "included": [
           "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
+          "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
           "Detailed route notes and GPX files for every day",
           "Offline map app set-up and pre-trip video briefing",
           "Packing list and hut etiquette guide",
@@ -521,11 +522,11 @@ TRIPS = [
         "excluded": [
           "A guide (see our guided trips if you'd like one)",
           "Flights and transport to the Val di Fassa",
-          "Cable car ticket and the local bus back to Vigo",
+          "The local bus back to Vigo (approx. 10 minutes)",
           "Lunches, snacks and drinks",
           "Travel insurance with mountain rescue cover",
         ],
-        "fitness": "A moderate trek for regular hikers. Expect 2–5 hours of walking a day on rocky mountain trails, with up to approx. 550 m of ascent and a long descent on the last day, carrying a light pack. The climb to Passo delle Coronelle is steep and rocky, with cables in places, and needs a head for heights.",
+        "fitness": "A moderate trek for regular hikers. Expect 2–5 hours of walking a day on rocky mountain trails, with up to approx. 650 m of ascent and a long descent on the last day, carrying a light pack. The climb to Passo delle Coronelle is steep and rocky, with cables in places, and needs a head for heights.",
       },
       {
         "key": "alta-via-1", "alias": ["av1", "9-day"], "value": "dolomites-hut-to-hut-alta-via-1",
