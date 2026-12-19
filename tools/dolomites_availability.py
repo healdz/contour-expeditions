@@ -4,7 +4,8 @@
 Reads the public month-by-month availability tables on the two huts' own
 booking pages (Rifugio Vajolet, then Rifugio Antermoia) and writes one file in
 the same shape as tools/hut_availability.py: for each start date, the free beds
-at hut 1 on night 1 and hut 2 on night 2. Runs on a schedule via
+at each hut on its night. Rifugio Roda di Vael (night 1) has no public table, so
+it is null ("we confirm it when you book"). Runs on a schedule via
 .github/workflows/hut-availability.yml.
 
 Free beds are a minimum estimate: the dormitory beds the hut lists as free, plus
@@ -21,7 +22,8 @@ import time
 import urllib.request
 
 TRIP = "dolomites-hut-to-hut-vajolet"
-HUTS = [  # in order of nights
+HUTS = [  # in order of nights. A hut without a url has no public booking table: shown as "we confirm it" (null).
+    {"name": "Rifugio Roda di Vael", "url": None, "note": "we confirm it when you book"},
     {"name": "Rifugio Vajolet", "url": "https://booking.rifugiovajolet.com/index_en.php"},
     {"name": "Rifugio Antermoia", "url": "https://www.rifugioantermoia.com/Booking/EN/disponibilita.php"},
 ]
@@ -89,23 +91,24 @@ def fetch(hut):
 
 
 def main(out):
-    per_hut = [fetch(h) for h in HUTS]
+    per_hut = [fetch(h) if h["url"] else None for h in HUTS]
     nights = len(HUTS)
+    first = next(i for i, beds in enumerate(per_hut) if beds is not None)
     days = {}
-    for start in sorted(per_hut[0]):
-        d0 = datetime.date.fromisoformat(start)
+    for key in sorted(per_hut[first]):
+        d0 = datetime.date.fromisoformat(key) - datetime.timedelta(days=first)
         dates = [(d0 + datetime.timedelta(days=n)).isoformat() for n in range(nights)]
-        if not all(d in beds for d, beds in zip(dates, per_hut)):
+        if not all(beds is None or d in beds for d, beds in zip(dates, per_hut)):
             continue
-        counts = [beds[d] for d, beds in zip(dates, per_hut)]
-        if all(c == -1 for c in counts):
-            continue  # both huts shut: outside the season
-        days[start] = counts
+        counts = [None if beds is None else beds[d] for d, beds in zip(dates, per_hut)]
+        if all(c == -1 for c in counts if c is not None):
+            continue  # every listed hut shut: outside the season
+        days[d0.isoformat()] = counts
 
     data = {
         "trip": TRIP,
         "updated": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
-        "huts": [{"name": h["name"]} for h in HUTS],
+        "huts": [{"name": h["name"], **({"note": h["note"]} if h.get("note") else {})} for h in HUTS],
         "closedLabel": "Not available",
         "days": days,  # start date -> per hut on its night: free beds (minimum), -1 = not available
     }

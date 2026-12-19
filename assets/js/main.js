@@ -455,7 +455,7 @@
       var rows = data.huts.map(function (hut, i) {
         var n = counts[i];
         var unit = data.unit || "bed";
-        var status = n === null ? "booking opens soon" : n === -1 ? "closed" : n === 0 ? "full" : n + " " + unit + (n === 1 ? "" : "s") + (data.unit ? " left" : " free");
+        var status = n === null ? (hut.note || "booking opens soon") : n === -1 ? "closed" : n === 0 ? "full" : n + " " + unit + (n === 1 ? "" : "s") + (data.unit ? " left" : " free");
         var row = data.rowLabel ? data.rowLabel : "Night " + (i + 1);
         return "<li><strong>" + row + " · " + fmt(addDays(start, i), { weekday: "short", day: "numeric", month: "short" }) +
           "</strong> " + hut.name + " — " + status + "</li>";
