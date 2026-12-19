@@ -162,7 +162,7 @@ Optional trip fields:
 - **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere on the website. The trip sheet shows it as the 24/7 emergency line (owner, 2026-12-17).
 
 ## Waiting on the owner (open to-dos)
-- **Trip ideas (owner, 2026-12-19):** possible hut-to-hut trips to add are kept in `tools/trip-ideas.md` (first list: the 13 hikes from an Outside article). Ideas only; add new ones there.
+- **Trip ideas (owner, 2026-12-19):** possible hut-to-hut trips to add are kept in a Claude Doc, "Possible trips to add" (https://claude.ai/artifact/SocKN4RYB2nXAqVezVWMxX), with a backup copy in `tools/trip-ideas.md`. Sources so far: an Outside article (13 trips) and the hut-to-hut section of hiking-trails.com (66). Ideas only; add new ones to the doc and refresh the copy.
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
 - **Testimonials:** real ones to replace the placeholder on the home page.
 - **Content for the other six trips:** real prices, dates and photos.
