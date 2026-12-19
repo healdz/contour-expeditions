@@ -3,7 +3,6 @@
 
 - catalog.json: every trip on the website (for the Explore tab), from tools/site-builder/trips.py.
 - trips/swiss-via-alpina.json: the full Via Alpina trip sheet and route, from tools/trip-sheets/.
-- trips/vajolet-loop.json: the 4-day Vajolet loop (content_vajolet_loop.py, vajolet-loop/route.json).
 - trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
 
 Run from the repo root: python3 -I tools/app-data/export.py
@@ -157,8 +156,8 @@ def via_alpina():
     }
 
 
-def vajolet(module="content_vajolet", slug="dolomites-hut-to-hut", subtitle="Hut to Hut in the Catinaccio"):
-    """Dolomites: Vajolet Towers, from tools/trip-sheets: the 3-day trek, or the 4-day loop (content_vajolet_loop)."""
+def vajolet(module="content_vajolet", slug="dolomites-hut-to-hut", subtitle="Four-Day Loop in the Catinaccio"):
+    """Dolomites: Vajolet Towers, from tools/trip-sheets (4-day loop from Vigo di Fassa)."""
     c = load("tools/trip-sheets", module)
     route = json.load(open(c.ROUTE_FILE))
     days = [{
@@ -207,10 +206,6 @@ def main():
     vt = vajolet()
     with open(os.path.join(OUT, "trips", "dolomites-hut-to-hut.json"), "w", encoding="utf-8") as f:
         json.dump(vt, f, ensure_ascii=False)
-    vl = vajolet("content_vajolet_loop", "vajolet-loop", "Four-Day Loop in the Catinaccio")
-    with open(os.path.join(OUT, "trips", "vajolet-loop.json"), "w", encoding="utf-8") as f:
-        json.dump(vl, f, ensure_ascii=False)
-    print("loop route points:", [len(d["route"]) for d in vl["days"]], [p["name"] for p in vl["points"]])
     print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
 
 

@@ -4,18 +4,32 @@
  "stops": "../../app/src/data/stops/dolomites-hut-to-hut.json",
  "pts": [
   [
-   "Nova Levante",
-   46.432287,
-   11.545844,
+   "Vigo di Fassa",
+   46.421266,
+   11.671198,
    "start",
-   "approx. 1,190 m · Start, gondolas"
+   "approx. 1,420 m · Start, cable car"
+  ],
+  [
+   "Ciampedie",
+   46.43416,
+   11.66416,
+   "pass",
+   "1,998 m · walking starts"
+  ],
+  [
+   "Rifugio Roda di Vael",
+   46.42014,
+   11.63014,
+   "hut",
+   "2,283 m · Night 1"
   ],
   [
    "Kölner Hütte",
    46.4428,
    11.61189,
    "pass",
-   "2,337 m · walking starts"
+   "2,337 m"
   ],
   [
    "Passo delle Coronelle",
@@ -29,7 +43,7 @@
    46.45865,
    11.63267,
    "hut",
-   "2,243 m · Night 1"
+   "2,243 m · Night 2"
   ],
   [
    "Passo Principe",
@@ -50,7 +64,7 @@
    46.47715,
    11.66392,
    "hut",
-   "2,497 m · Night 2"
+   "2,497 m · Night 3"
   ],
   [
    "Passo Dona",
@@ -64,37 +78,57 @@
    46.45804,
    11.70139,
    "start",
-   "1,370 m · Finish (bus)"
+   "1,370 m · Finish, bus to Vigo"
   ]
  ],
  "full": {
   "title": "Dolomites: Vajolet Towers · Full Route",
-  "sub": "Nova Levante → Mazzin · approx. 16 km · 3 days / 2 nights",
+  "sub": "Loop from Vigo di Fassa · approx. 25 km · 4 days / 3 nights",
   "dirs": {
+   "Vigo di Fassa": "right",
+   "Ciampedie": "right",
+   "Rifugio Roda di Vael": "right",
+   "Kölner Hütte": "top",
    "Passo delle Coronelle": "right",
    "Rifugio Vajolet": "right",
-   "Passo Principe": "left",
+   "Passo Principe": "top",
    "Passo d'Antermoia": "bottom",
    "Rifugio Antermoia": "top",
    "Passo Dona": "right",
-   "Mazzin": "bottom",
-   "Nova Levante": "right",
-   "Kölner Hütte": "left"
+   "Mazzin": "right"
   },
   "stopDirs": {
    "Vajolet Towers (side trip)": "left",
-   "Coffee at the Kölner Hütte": "top",
-   "Lago d'Antermoia": "left"
+   "Coffee at the Kölner Hütte": "left",
+   "Christomannos eagle": "bottom",
+   "Coffee at Rifugio Paolina": "left",
+   "Lago d'Antermoia": "bottom",
+   "Coffee on the Passo Principe": "left",
+   "Lunch at Ciampedie": "bottom"
   }
  },
  "profile": {
   "ymin": 1250,
   "ymax": 3000,
-  "xmax": 7,
+  "xmax": 10,
   "marks": {
    "1": [
     [
      0,
+     "Ciampedie"
+    ],
+    [
+     -1,
+     "Rifugio Roda di Vael"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "Rifugio Roda di Vael"
+    ],
+    [
+     null,
      "Kölner Hütte"
     ],
     [
@@ -106,7 +140,7 @@
      "Rifugio Vajolet"
     ]
    ],
-   "2": [
+   "3": [
     [
      0,
      "Rifugio Vajolet"
@@ -124,7 +158,7 @@
      "Rifugio Antermoia"
     ]
    ],
-   "3": [
+   "4": [
     [
      0,
      "Rifugio Antermoia"
@@ -140,41 +174,63 @@
    ]
   },
   "official": {
+   "Ciampedie": 1998,
+   "Rifugio Roda di Vael": 2283,
+   "Kölner Hütte": 2337,
    "Passo delle Coronelle": 2630,
    "Rifugio Vajolet": 2243,
    "Passo Principe": 2601,
    "Passo d'Antermoia": 2770,
    "Rifugio Antermoia": 2497,
    "Passo Dona": 2516,
-   "Mazzin": 1370,
-   "Kölner Hütte": 2337
+   "Mazzin": 1370
   }
  },
  "days": [
   [
    1,
-   "Day 1 · Nova Levante → Rifugio Vajolet",
-   "Gondolas to the Kölner Hütte, then approx. 4 km · +350 m / −450 m",
+   "Day 1 · Vigo di Fassa → Rifugio Roda di Vael",
+   "Cable car to Ciampedie, then approx. 4 km · +400 m / −100 m",
    [
-    "Nova Levante",
+    "Vigo di Fassa",
+    "Ciampedie",
+    "Rifugio Roda di Vael"
+   ],
+   {
+    "Vigo di Fassa": "bottom",
+    "Ciampedie": "right",
+    "Rifugio Roda di Vael": "left"
+   },
+   {
+    "Lunch at Ciampedie": "left"
+   }
+  ],
+  [
+   2,
+   "Day 2 · Rifugio Roda di Vael → Rifugio Vajolet",
+   "Approx. 9.5 km · +650 m / −700 m",
+   [
+    "Rifugio Roda di Vael",
     "Kölner Hütte",
     "Passo delle Coronelle",
     "Rifugio Vajolet"
    ],
    {
-    "Nova Levante": "right",
-    "Kölner Hütte": "left",
+    "Rifugio Roda di Vael": "right",
+    "Kölner Hütte": "top",
     "Passo delle Coronelle": "right",
-    "Rifugio Vajolet": "top"
+    "Rifugio Vajolet": "right"
    },
    {
     "Vajolet Towers (side trip)": "left",
-    "Coffee at the Kölner Hütte": "top"
+    "Coffee at the Kölner Hütte": "left",
+    "Christomannos eagle": "bottom",
+    "Coffee at Rifugio Paolina": "left"
    }
   ],
   [
-   2,
-   "Day 2 · Rifugio Vajolet → Rifugio Antermoia",
+   3,
+   "Day 3 · Rifugio Vajolet → Rifugio Antermoia",
    "Approx. 5 km · +550 m / −300 m",
    [
     "Rifugio Vajolet",
@@ -184,18 +240,19 @@
    ],
    {
     "Rifugio Vajolet": "right",
-    "Passo Principe": "left",
+    "Passo Principe": "top",
     "Passo d'Antermoia": "right",
-    "Rifugio Antermoia": "top"
+    "Rifugio Antermoia": "right"
    },
    {
-    "Lago d'Antermoia": "bottom"
+    "Lago d'Antermoia": "bottom",
+    "Coffee on the Passo Principe": "left"
    }
   ],
   [
-   3,
-   "Day 3 · Rifugio Antermoia → Mazzin",
-   "Approx. 6.5 km · +100 m / −1,250 m",
+   4,
+   "Day 4 · Rifugio Antermoia → Mazzin",
+   "Approx. 6.5 km · +100 m / −1,250 m, then bus to Vigo di Fassa",
    [
     "Rifugio Antermoia",
     "Passo Dona",
@@ -203,9 +260,10 @@
    ],
    {
     "Rifugio Antermoia": "left",
-    "Passo Dona": "bottom",
+    "Passo Dona": "right",
     "Mazzin": "right"
-   }
+   },
+   {}
   ]
  ]
 }

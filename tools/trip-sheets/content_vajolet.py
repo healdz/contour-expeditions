@@ -1,10 +1,11 @@
-"""Trip sheet text for the Dolomites: Vajolet Towers hut to hut (3 days / 2 nights). DRAFT for the owner's review
-(2026-12-17). Same shape as content.py; pick it with CE_CONTENT=content_vajolet.
+"""Trip sheet text for the Dolomites: Vajolet Towers (4 days / 3 nights, $850 pp for now). DRAFT for the owner's review.
+Same shape as content.py; pick it with CE_CONTENT=content_vajolet.
 
-Route (owner, 2026-12-18): Nova Levante, gondolas up to the Kölner Hütte, over the Passo delle Coronelle to Rifugio
-Vajolet (night 1); over Passo Principe and Passo d'Antermoia to Rifugio Antermoia (night 2); over Passo Dona down to
-Mazzin, then buses back to Nova Levante. Distances and heights come from vajolet/route.json (BRouter, OpenStreetMap
-trails, Copernicus heights)."""
+Route (owner, 2026-12-18): a loop from Vigo di Fassa. Cable car to Ciampedie, walk to Rifugio Roda di Vael (night 1);
+past the Christomannos eagle and the Kölner Hütte, over the Passo delle Coronelle to Rifugio Vajolet (night 2); over
+Passo Principe and Passo d'Antermoia to Rifugio Antermoia (night 3); over Passo Dona down to Mazzin, then the local bus
+back to Vigo di Fassa. Distances and heights come from vajolet/route.json (BRouter, OpenStreetMap trails, Copernicus
+heights)."""
 import json as _json
 import os
 
@@ -16,26 +17,27 @@ COVER = os.path.join(_HERE, "..", "..", "assets", "img", "photos", "dolomites-hu
 ROUTE_FILE = os.path.join(_HERE, "vajolet", "route.json")
 
 TITLE = "Dolomites: Vajolet Towers"
-SUBTITLE = "Hut to Hut in the Catinaccio  ·  Nova Levante → Mazzin"
+SUBTITLE = "Hut to Hut in the Catinaccio  ·  A Four-Day Loop from Vigo di Fassa"
 HEADER = "CONTOUR EXPEDITIONS  ·  DOLOMITES: VAJOLET TOWERS TRIP SHEET"
-LEAD = ("Three days through the heart of the Catinaccio (Rosengarten), over four high passes beneath the famous Vajolet Towers, "
-        "with nights in two classic Dolomites rifugi.")
-BEFORE_TITLE = "Before: Nova Levante, Carezza and Bolzano"
+LEAD = ("Four days around the Catinaccio (Rosengarten), over four high passes and beneath the famous Vajolet Towers, "
+        "with nights in three classic Dolomites rifugi and a short bus ride back to where you started.")
+BEFORE_TITLE = "Before: Val di Fassa, Carezza and Bolzano"
 AFTER_TITLE = "After: Val di Fassa and Beyond"
-PROFILE_NOTE = "Elevation profile. All three days use the same scale."
+PROFILE_NOTE = "Elevation profile. All four days use the same scale."
 MAP_CREDIT = "Map © OpenStreetMap contributors; elevation: Copernicus DEM; map style: Contour Expeditions."
 STOPS = _json.load(open(os.path.join(_HERE, "..", "..", "app", "src", "data", "stops", "dolomites-hut-to-hut.json"), encoding="utf-8"))
 
-LIFT_NOTE = "Black dashes: the gondolas. "
+LIFT_NOTE = "Black dashes: the cable car. "
 
 # GPX file (make_gpx.py)
-GPX_NAME = "Vajolet Towers: Nova Levante to Mazzin"
-GPX_DESC = (f"Contour Expeditions, Dolomites: Vajolet Towers (3 days / 2 nights). Support: {SUPPORT_PHONE}. "
+GPX_NAME = "Vajolet Towers: loop from Vigo di Fassa"
+GPX_DESC = (f"Contour Expeditions, Dolomites: Vajolet Towers (4 days / 3 nights). Support: {SUPPORT_PHONE}. "
             "Emergency: call 112 first. Route is a planning guide: always follow the marked trail and local conditions.")
-GPX_START = ("Start: Nova Levante", "Valley station of the gondola. Ride up to the Kölner Hütte (changing on the way), where the walking starts.")
-GPX_EXTRA = {"Kölner Hütte": (46.4428, 11.61189), "Passo delle Coronelle": (46.43984, 11.61934),
+GPX_START = ("Start: Vigo di Fassa", "Valley station of the Catinaccio cable car. Ride up to Ciampedie, where the walking starts. "
+             "On Day 4 the local bus from Mazzin brings you back to Vigo di Fassa (approx. 10 minutes).")
+GPX_EXTRA = {"Ciampedie": (46.43416, 11.66416), "Kölner Hütte": (46.4428, 11.61189), "Passo delle Coronelle": (46.43984, 11.61934),
              "Passo Principe": (46.47425, 11.63916), "Passo Dona": (46.47617, 11.66957)}
-GPX_PASSES = {2: "Passo d'Antermoia"}
+GPX_PASSES = {3: "Passo d'Antermoia"}
 
 SECTIONS = [
     ("summary", "Trip Summary"),
@@ -51,48 +53,65 @@ def heading(key): return f"{num(key)}. " + dict(SECTIONS)[key]
 
 GLANCE = [
     ("Trip style", "Self-guided hut-to-hut trek"),
-    ("Duration", "3 days / 2 nights"),
-    ("Start / finish", "Nova Levante (gondolas to the Kölner Hütte) → Mazzin (buses back to Nova Levante)"),
-    ("Distance", "Approx. 16 km (10 miles)"),
-    ("Total ascent / descent", "Approx. 1,050 m up / 2,000 m down (after the gondolas)"),
+    ("Duration", "4 days / 3 nights"),
+    ("Start / finish", "Vigo di Fassa (cable car to Ciampedie on Day 1; local bus back from Mazzin on Day 4, approx. 10 minutes)"),
+    ("Distance", "Approx. 25 km (16 miles)"),
+    ("Total ascent / descent", "Approx. 1,700 m up / 2,350 m down (after the cable car)"),
     ("Highest point", "Passo d'Antermoia, 2,770 m"),
     ("Difficulty", "Moderate (2 of 5): rocky mountain paths, four passes, short cable-protected sections on the Passo delle Coronelle"),
     ("Season", "The rifugi open from mid/late June to late September; best conditions from early July"),
-    ("Accommodation", "2 Dolomites rifugi (Rifugio Vajolet and Rifugio Antermoia), half board (dinner and breakfast)"),
+    ("Accommodation", "3 Dolomites rifugi (Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia), half board (dinner and breakfast)"),
     ("Group size", "2–8 people recommended"),
-    ("Rifugio bookings", "Both rifugi are booked for you by Contour Expeditions; confirmations are sent before you travel"),
+    ("Rifugio bookings", "All three rifugi are booked for you by Contour Expeditions; confirmations are sent before you travel"),
     ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
 ]
 
 OVERVIEW_ROWS = [
-    ("1", "Nova Levante → gondolas to the Kölner Hütte → Passo delle Coronelle → Rifugio Vajolet", "4 km", "+350 / −450 m", "2–2.5 h", "Rifugio Vajolet\n2,243 m"),
-    ("2", "Rifugio Vajolet → Passo Principe → Passo d'Antermoia → Rifugio Antermoia", "5 km", "+550 / −300 m", "3–3.5 h", "Rifugio Antermoia\n2,497 m"),
-    ("3", "Rifugio Antermoia → Passo Dona → Mazzin", "6.5 km", "+100 / −1,250 m", "3–4 h", "—"),
-    ("", "Total", "Approx. 16 km", "+1,050 / −2,000 m", "", "2 nights"),
+    ("1", "Vigo di Fassa → cable car to Ciampedie → Rifugio Roda di Vael", "4 km", "+400 / −100 m", "Approx. 2 h", "Rifugio Roda di Vael\n2,283 m"),
+    ("2", "Rifugio Roda di Vael → Kölner Hütte → Passo delle Coronelle → Rifugio Vajolet", "9.5 km", "+650 / −700 m", "4–5 h", "Rifugio Vajolet\n2,243 m"),
+    ("3", "Rifugio Vajolet → Passo Principe → Passo d'Antermoia → Rifugio Antermoia", "5 km", "+550 / −300 m", "3–3.5 h", "Rifugio Antermoia\n2,497 m"),
+    ("4", "Rifugio Antermoia → Passo Dona → Mazzin → bus to Vigo di Fassa", "6.5 km", "+100 / −1,250 m", "3–4 h", "—"),
+    ("", "Total", "Approx. 25 km", "+1,700 / −2,350 m", "", "3 nights"),
 ]
 
 DAYS = [
   {
-    "n": 1, "title": "Nova Levante to Rifugio Vajolet over the Passo delle Coronelle",
-    "stats": [("Distance", "4 km"), ("Ascent", "+350 m"), ("Descent", "−450 m"), ("Walking time", "2–2.5 h"), ("Overnight", "Rifugio Vajolet, 2,243 m")],
+    "n": 1, "title": "Vigo di Fassa to Rifugio Roda di Vael",
+    "stats": [("Distance", "4 km"), ("Ascent", "+400 m"), ("Descent", "−100 m"), ("Walking time", "Approx. 2 h"), ("Overnight", "Rifugio Roda di Vael, 2,283 m")],
     "sections": [
       ("The route", [
-        "Let the gondolas do the early climbing. From Nova Levante (Welschnofen, approx. 1,190 m), ride the village gondola up, then change to the König Laurin gondolas (two sections) "
-        "to the Kölner Hütte (Rifugio Fronza alle Coronelle, 2,337 m), on a terrace beneath the west walls of the Catinaccio.",
-        "The walking starts straight away with the climb of the day: a steep, rocky path with short cable-protected sections and wooden walkways, up to the Passo delle Coronelle (2,630 m), a notch in the ridge. "
-        "Behind you are the forests of the Val d'Ega; ahead, the whole inner Catinaccio opens up.",
-        "The far side drops on rock and scree, then traverses north above the Vajolet valley. A last short climb brings you to Rifugio Vajolet (2,243 m), beneath the Vajolet Towers.",
+        "Ride the Catinaccio cable car from Vigo di Fassa up to Ciampedie (1,998 m), a sunny balcony beneath the Catinaccio walls. "
+        "Walk past Rifugio Negritella and follow the path south-west through larch woods and meadows, dipping a little before it reaches Malga Vael (2,028 m). "
+        "From there a steady climb brings you to Rifugio Roda di Vael (2,283 m), on an open shoulder with wide views across the Val di Fassa to the Marmolada and over to the Latemar.",
+        "It's an easy first day, with time to settle into rifugio life before dinner.",
       ]),
-      ("This afternoon", ["It's a short day, so there is time to climb approx. 45 minutes from Rifugio Vajolet to Rifugio Re Alberto (2,621 m), at the foot of the Vajolet Towers. "
-                          "The path is steep with short cable-protected sections; leave enough time to be back for dinner."]),
-      ("Terrain", ["Short but serious mountain ground. The climb to the Passo delle Coronelle is steep and rocky, with cables and walkways in places, and the far side is on loose scree. You need a steady head for heights. "
-                   "Don't cross in thunderstorms or when snow lies on the pass."]),
-      ("Bad-weather option", ["To avoid the pass, take the bus from Nova Levante to Vigo di Fassa, ride the Catinaccio cable car to Ciampedie and walk to Rifugio Vajolet via Gardeccia (approx. 5 km, +300 m, 1.5–2 hours). Call us if conditions look doubtful."]),
-      ("Food and water", ["Nova Levante has shops and cash machines. The Kölner Hütte serves drinks and lunch at the top of the gondola. Fill your bottles there before you start the climb."]),
+      ("Terrain", ["Clear tracks and forest paths, with a rockier mountain path for the last part. Nothing exposed."]),
+      ("Timing", ["An early afternoon cable car is fine today, but check the time of the last ride up before you travel."]),
+      ("Food and water", ["Vigo di Fassa has shops and cash machines. There are rifugi at Ciampedie for lunch before you set off. Carry 1 litre of water."]),
     ],
   },
   {
-    "n": 2, "title": "Rifugio Vajolet to Rifugio Antermoia",
+    "n": 2, "title": "Rifugio Roda di Vael to Rifugio Vajolet over the Passo delle Coronelle",
+    "stats": [("Distance", "9.5 km"), ("Ascent", "+650 m"), ("Descent", "−700 m"), ("Walking time", "4–5 h"), ("Overnight", "Rifugio Vajolet, 2,243 m")],
+    "sections": [
+      ("The route", [
+        "Start on the balcony path around the southern end of the Catinaccio, to the big bronze eagle of the Christomannos monument. The path then drops to Rifugio Paolina (2,125 m).",
+        "Turn north along the western foot of the cliffs on the Hirzelweg (Sentiero del Masarè), a high path with views over the forests of Carezza. "
+        "It climbs at the end to the Kölner Hütte (Rifugio Fronza alle Coronelle, 2,337 m), a good stop for coffee or an early lunch.",
+        "Now comes the big climb: a steep, rocky path with short cable-protected sections and wooden walkways, up to the Passo delle Coronelle (2,630 m), a notch in the ridge. "
+        "Above the hut the paths divide: keep right for the Passo delle Coronelle (Tschager Joch). The left-hand path to the Passo Santner is a via ferrata and needs climbing equipment.",
+        "The far side drops on rock and scree, then traverses north above the Vajolet valley. A last short climb brings you to Rifugio Vajolet (2,243 m), beneath the Vajolet Towers.",
+      ]),
+      ("Terrain", ["Good mountain paths as far as the Kölner Hütte. The climb to the Passo delle Coronelle is steep and rocky, with cables and walkways in places, and the far side is on loose scree. You need a steady head for heights. "
+                   "Don't cross in thunderstorms or when snow lies on the pass."]),
+      ("Bad-weather option", ["To avoid the pass, go back the way you came on Day 1 to just before Ciampedie, then follow the track to Gardeccia and up to Rifugio Vajolet (approx. 8.5 km, +500 m, approx. 3 hours). Call us if conditions look doubtful."]),
+      ("Food and water", ["Rifugio Paolina and the Kölner Hütte both serve drinks and lunch when open. Fill your bottles at the Kölner Hütte before you start the climb; carry 1.5 litres."]),
+      ("This evening", ["With energy left, climb approx. 45 minutes from Rifugio Vajolet to Rifugio Re Alberto (2,621 m), at the foot of the Vajolet Towers. "
+                        "The path is steep with short cable-protected sections; leave enough time to be back for dinner."]),
+    ],
+  },
+  {
+    "n": 3, "title": "Rifugio Vajolet to Rifugio Antermoia",
     "stats": [("Distance", "5 km"), ("Ascent", "+550 m"), ("Descent", "−300 m"), ("Walking time", "3–3.5 h"), ("Overnight", "Rifugio Antermoia, 2,497 m")],
     "sections": [
       ("The route", [
@@ -107,7 +126,7 @@ DAYS = [
     ],
   },
   {
-    "n": 3, "title": "Rifugio Antermoia to Mazzin via Passo Dona",
+    "n": 4, "title": "Rifugio Antermoia to Mazzin via Passo Dona",
     "stats": [("Distance", "6.5 km"), ("Ascent", "+100 m"), ("Descent", "−1,250 m"), ("Walking time", "3–4 h"), ("Finish", "Mazzin, 1,370 m")],
     "sections": [
       ("The route", [
@@ -115,7 +134,7 @@ DAYS = [
         "From the pass the path follows grassy ridges and then drops steadily through the Val de Dona, past summer pastures and into the forest, to the village of Mazzin (1,370 m) in the Val di Fassa.",
       ]),
       ("Terrain", ["Good paths, but a long descent of approx. 1,250 m: knees will feel it. Poles are strongly recommended."]),
-      ("Finishing up", ["Take the valley bus from Mazzin to Vigo di Fassa, then the Bolzano bus (line 180) over the Passo di Costalunga to Nova Levante. Check the connection before you set off in the morning, as buses over the pass can be infrequent."]),
+      ("Finishing up", ["The local bus runs from Mazzin back to Vigo di Fassa in approx. 10 minutes. Check the timetable at the bus stop or in the local transport app."]),
     ],
   },
 ]
@@ -124,19 +143,19 @@ GETTING = [
   ("Arriving in Italy", [
     "Fly into Venice (VCE), Verona (VRN), Innsbruck (INN) or Munich (MUC). From all of them, trains run to Bolzano or Trento.",
   ]),
-  ("To the start: Nova Levante", [
-    "From Bolzano bus station, the line 180 bus towards the Val di Fassa stops in Nova Levante (Welschnofen). Allow approx. 45 minutes.",
-    "We recommend spending the night before in Nova Levante or Carezza so you can start early.",
-    "Three gondola sections take you from the village to the Kölner Hütte: the Nova Levante gondola, then König Laurin 1 and 2. In summer they usually run from approx. 8:30 am to 5:30 pm. Check current dates and times before you travel.",
+  ("To the start: Vigo di Fassa", [
+    "From Bolzano, regional buses run up to the Val di Fassa (approx. 1–1.5 hours). From Trento, buses run via the Val di Fiemme (approx. 2 hours). In summer, shuttle services also run from the main airports to the Val di Fassa.",
+    "We recommend spending the night before in Vigo di Fassa or Pozza di Fassa so you can start relaxed and leave your bags at the hotel.",
+    "The Catinaccio cable car runs from Vigo di Fassa to Ciampedie in summer, usually from approx. 8:30 am. Check current times before you travel.",
   ]),
   ("From the finish: Mazzin", [
-    "To go back to Nova Levante, take the valley bus from Mazzin to Vigo di Fassa, then line 180 over the Passo di Costalunga. The same bus continues to Bolzano for trains home.",
+    "The local bus takes approx. 10 minutes from Mazzin back to Vigo di Fassa. In the other direction it runs up the valley to Canazei. From Vigo di Fassa, buses connect to Bolzano and Trento for trains home.",
   ]),
   ("Luggage", [
-    "Carry only what you need on the trail. Leave the rest at your hotel in Nova Levante and collect it after the trek.",
+    "Carry only what you need on the trail. Leave the rest at your hotel in the Val di Fassa and collect it after the trek.",
   ]),
   ("Tickets", [
-    "Buy gondola tickets at the valley station in Nova Levante (ask for a one-way ticket to the Kölner Hütte). Bus tickets can be bought on board or in the local transport app. Many hotels in the valley give guests a card with free local buses.",
+    "Buy cable car tickets at the valley station. Bus tickets can be bought on board or in the local transport app. Many hotels in the valley give guests a card with free local buses.",
     "All times are approximate. Check current timetables before you travel.",
   ]),
 ]
@@ -144,10 +163,11 @@ GETTING = [
 PACKING = [
   # Half board covers dinner and breakfast only, so lunches come first (owner's rule for the Via Alpina sheet).
   ("Lunch and snacks for each day", [
-    "Day 1 lunch — buy it in Nova Levante, or eat at the Kölner Hütte at the top of the gondola",
-    "Day 2 lunch — packed lunch from Rifugio Vajolet (order it the evening before), or coffee and strudel at Rifugio Passo Principe",
-    "Day 3 lunch — packed lunch from Rifugio Antermoia (order the evening before), or lunch in Mazzin after the descent",
-    "Trail snacks for 3 days — bars, nuts, chocolate; half board covers dinner and breakfast only",
+    "Day 1 lunch — buy it in Vigo di Fassa, or eat at Ciampedie at the top of the cable car",
+    "Day 2 lunch — at the Kölner Hütte or Rifugio Paolina on the way, or a packed lunch from Rifugio Roda di Vael (order it the evening before)",
+    "Day 3 lunch — packed lunch from Rifugio Vajolet (order it the evening before), or coffee and strudel at Rifugio Passo Principe",
+    "Day 4 lunch — packed lunch from Rifugio Antermoia (order the evening before), or lunch in Mazzin after the descent",
+    "Trail snacks for 4 days — bars, nuts, chocolate; half board covers dinner and breakfast only",
   ]),
   ("Rifugio essentials", [
     "Sleeping bag liner (silk or cotton) — required in the rifugi; blankets and pillows are provided. Liners can usually be bought at the rifugio",
@@ -184,8 +204,8 @@ PACKING = [
 ]
 
 BEFORE = [
-  ("Settle into Nova Levante", "Spend a night in Nova Levante (Welschnofen), a quiet village beneath the Catinaccio and the Latemar. Most people here speak German first, so you'll see every name in both languages."),
-  ("Lago di Carezza", "The small emerald lake below the Latemar, a short bus ride up the road from Nova Levante, is one of the most photographed in the Dolomites. Go early in the morning for still water."),
+  ("Settle into the Val di Fassa", "Spend a night in Vigo di Fassa or Pozza di Fassa. The valley is Ladin-speaking: look out for the Ladin names on signs and menus, and the small Ladin museum in San Giovanni (Vigo di Fassa)."),
+  ("Lago di Carezza", "The small emerald lake below the Latemar, a short bus ride over the Passo di Costalunga, is one of the most photographed in the Dolomites. Go early in the morning for still water."),
   ("Bolzano", "If you arrive through Bolzano, visit the South Tyrol Museum of Archaeology to see Ötzi, the 5,300-year-old Iceman, and have dinner in the arcaded old town."),
   ("Train for it", "In the weeks before you travel, build up to back-to-back days of 5–6 hours' hiking with 1,000 m or more of ascent, carrying your loaded pack."),
 ]

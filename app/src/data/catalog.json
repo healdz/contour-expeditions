@@ -129,11 +129,11 @@
   "type": "unguided",
   "name": "Dolomites Hut to Hut",
   "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
-  "price": "$595",
+  "price": "$850",
   "price_confirmed": false,
-  "duration": "3 to 13 Days",
+  "duration": "4 to 13 Days",
   "difficulty": 2,
-  "summary": "Three self-guided hut-to-hut routes: a short, moderate trek past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
+  "summary": "Three self-guided hut-to-hut routes: a four-day loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
   "overview": "The Dolomites are made for walking from hut to hut. Waymarked trails link a chain of mountain rifugi, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. Choose a short adventure among the Vajolet Towers in the Catinaccio (Rosengarten) group, or one of the two great Alta Via traverses. We book every rifugio for you, provide route notes and GPX tracks, and stay on call while you walk it independently.",
   "why": [
    [
@@ -152,7 +152,7 @@
   "facts": [
    [
     "Duration",
-    "3 to 13 Days"
+    "4 to 13 Days"
    ],
    [
     "Group size",
@@ -182,19 +182,24 @@
   "variants": [
    {
     "key": "vajolet",
-    "label": "Vajolet Towers · 3 Days",
-    "name": "Catinaccio Traverse",
-    "blurb": "A moderate three-day trek beneath the famous Vajolet Towers, with nights at Rifugio Vajolet and Rifugio Antermoia.",
-    "duration": "3 Days / 2 Nights",
-    "price": "$595",
+    "label": "Vajolet Towers · 4 Days",
+    "name": "Catinaccio Loop",
+    "blurb": "A moderate four-day loop from Vigo di Fassa over the Coronelle pass and beneath the famous Vajolet Towers, with three rifugio nights.",
+    "duration": "4 Days / 3 Nights",
+    "price": "$850",
     "difficulty": 2,
     "max_elev": "2,770 m",
-    "accommodation": "Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
+    "accommodation": "Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
     "itinerary": [
      {
+      "title": "Vigo di Fassa to Rifugio Roda di Vael",
+      "meta": "Rifugio Roda di Vael approx. 2,280 m · approx. 2 hours",
+      "text": "Take the cable car from Vigo di Fassa up to Ciampedie and follow a balcony path through larch woods and meadows to Rifugio Roda di Vael, with the Marmolada and the Latemar across the valley. An easy first afternoon to settle into hut life. Half board: dinner tonight and breakfast tomorrow."
+     },
+     {
       "title": "Over the Coronelle pass to Rifugio Vajolet",
-      "meta": "High point approx. 2,630 m · approx. 2–2.5 hours",
-      "text": "Ride the gondolas from Nova Levante (Welschnofen) up to the Kölner Hütte, right under the west face of the Catinaccio, and stop for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
+      "meta": "High point approx. 2,630 m · approx. 4–4.5 hours",
+      "text": "Pass the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
      },
      {
       "title": "Over the passes to Rifugio Antermoia",
@@ -204,11 +209,11 @@
      {
       "title": "Passo Dona and down to the valley",
       "meta": "Descent to approx. 1,400 m · approx. 3–4 hours",
-      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local buses back to Nova Levante, changing in Vigo di Fassa."
+      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa, approx. 10 minutes up the valley."
      }
     ],
     "included": [
-     "Both rifugi booked for you, 2 nights with half board (breakfast and dinner)",
+     "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
      "Detailed route notes and GPX files for every day",
      "Offline map app set-up and pre-trip video briefing",
      "Packing list and hut etiquette guide",
@@ -217,7 +222,7 @@
     "excluded": [
      "A guide (see our guided trips if you'd like one)",
      "Flights and transport to the Val di Fassa",
-     "Gondola tickets and local buses",
+     "Cable car ticket and the local bus back to Vigo",
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
     ],
@@ -394,7 +399,7 @@
   "faqs": [
    [
     "Which route should I choose?",
-    "The Vajolet Towers is the best place to start: three days, two rifugio nights and moderate walking. The Alta Via 1 is the classic nine-day traverse for fit hikers. The Alta Via 2 is longer, higher and harder, with via ferrata sections, and suits experienced mountain walkers."
+    "The Vajolet Towers is the best place to start: four days, three rifugio nights and moderate walking. The Alta Via 1 is the classic nine-day traverse for fit hikers. The Alta Via 2 is longer, higher and harder, with via ferrata sections, and suits experienced mountain walkers."
    ],
    [
     "What does half board mean?",

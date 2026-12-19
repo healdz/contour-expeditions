@@ -23,16 +23,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
 ROUTES = {"swiss-via-alpina": os.path.join(ROOT, "tools", "trip-sheets", "route.json"),
-          "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json"),
-          "vajolet-loop": os.path.join(ROOT, "tools", "trip-sheets", "vajolet-loop", "route.json")}
-MAP_AREA = {"vajolet-loop": "dolomites-hut-to-hut"}  # trips that share another trip's map area
+          "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json")}
+MAP_AREA = {}  # trip -> area, for trips that share another trip's map area
 TRIP = os.path.join(ROOT, "app", "src", "data", "trips", "{}.json")
 OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
 
 # Junctions added by hand where the map data doesn't show the turn.
-MANUAL = {"vajolet-loop": [dict(day=3, n=0, lat=46.433358, lon=11.661116, km=9.8, ele=1983, title="Sharp right toward Rifugio Roda di Vael",
-                               text="Just before Rifugio Negritella, turn sharp right onto the trail toward Rifugio Roda di Vael. Don't keep straight on, "
-                                    "which leads to Ciampedie and the cable car. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
+# Via ferratas are not in WALKABLE, so a split where one leaves the route has to be added here.
+MANUAL = {"dolomites-hut-to-hut": [dict(day=2, n=0, lat=46.442395, lon=11.613831, km=5.8, ele=2440, title="Keep right toward Passo delle Coronelle",
+                                        text="Above the Kölner Hütte, the path divides. Keep right toward the Passo delle Coronelle (Tschager Joch). Don't go left toward the "
+                                             "Passo Santner, which is a via ferrata and needs climbing equipment. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
 
 WALKABLE = {"path", "footway", "track", "bridleway", "steps", "pedestrian", "living_street", "residential",
             "unclassified", "service", "tertiary", "secondary", "primary", "road"}
@@ -40,7 +40,7 @@ TRAILS = {"path", "footway", "track", "bridleway", "steps"}
 ON = 12      # m: a way vertex this close to the route is on the route
 LEAVE = 60   # m: a branch must get this far from the route to count
 PER_DAY = 8
-PER_DAY_TRIP = {"vajolet-loop": 20}  # a long day with many forest tracks needs more
+PER_DAY_TRIP = {"dolomites-hut-to-hut": 12}  # forest tracks on day 1 and a longer day 2 need more
 SPACING = 250  # m between kept junctions
 
 
@@ -90,7 +90,7 @@ def side_word(delta):
 
 
 # Italian trails (CAI/SAT) all use red-and-white paint marks and white signposts, whatever the grade.
-ITALY = {"dolomites-hut-to-hut", "vajolet-loop"}
+ITALY = {"dolomites-hut-to-hut"}
 STYLE = {"it": False}  # set in main()
 END_GAP = {"it": 300, "ch": 60}  # metres before a day's end where a junction is just the hut's own doorstep
 

@@ -57,8 +57,8 @@ map.on('load', function () {
   map.addLayer({id: 'lifts', type: 'line', source: 'lifts', paint: {'line-color': '#1f2326', 'line-width': 3, 'line-dasharray': [1, 1]}});
   // direction arrows along the day's route
   for (var k = 1; k < (DAY ? 6 : 0); k++) {
-    var i = Math.floor(all.length * k / 6), j = Math.min(i + 4, all.length - 1);
-    var p = map.project([all[i][1], all[i][0]]), q = map.project([all[j][1], all[j][0]]);
+    var i = Math.floor(all.length * k / 6), w = Math.ceil(all.length / 30), h = Math.max(i - w, 0), j = Math.min(i + w, all.length - 1);  // wide enough that a switchback doesn't turn the arrow round
+    var p = map.project([all[h][1], all[h][0]]), q = map.project([all[j][1], all[j][0]]);
     var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI, el = document.createElement('div');
     el.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" style="transform:rotate(' + ang + 'deg);display:block"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#c8553d" stroke-width="1.5"/><path d="M6 5l5 4-5 4" fill="none" stroke="#c8553d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     new maplibregl.Marker({element: el}).setLngLat([all[i][1], all[i][0]]).addTo(map);

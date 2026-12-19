@@ -3,20 +3,24 @@ in the same shape as the Via Alpina one. Run: python3 -I route_brouter.py  (writ
 Only the waypoint coordinates below are sent to brouter.de."""
 import json, math, os, time, urllib.request
 
-# Waypoints from OpenStreetMap. Day 1 starts at the Kölner Hütte, the top of the gondolas from Nova Levante
-# (owner, 2026-12-18; before that it started in Vigo di Fassa).
+# Waypoints from OpenStreetMap. The 4-day loop from Vigo di Fassa (owner, 2026-12-18): day 1 starts at Ciampedie, the
+# top of the Catinaccio cable car, and day 4 ends at the Mazzin bus stop (local bus back to Vigo).
 DAYS = [
-    (["Kölner Hütte", "Passo delle Coronelle", "Rifugio Vajolet"],
-     [(46.4428, 11.61189), (46.43984, 11.61934), (46.45865, 11.63267)]),
+    (["Ciampedie", "Rifugio Roda di Vael"],
+     [(46.43416, 11.66416), (46.42014, 11.63014)]),
+    (["Rifugio Roda di Vael", "Christomannos eagle", "Kölner Hütte", "Passo delle Coronelle", "Rifugio Vajolet"],
+     [(46.42014, 11.63014), (46.41383, 11.62302), (46.4428, 11.61189), (46.43984, 11.61934), (46.45865, 11.63267)]),
     (["Rifugio Vajolet", "Passo Principe", "Passo d'Antermoia", "Rifugio Antermoia"],
      [(46.45865, 11.63267), (46.47425, 11.63916), (46.47079, 11.64568), (46.47715, 11.66392)]),
     (["Rifugio Antermoia", "Passo Dona", "Mazzin"],
      [(46.47715, 11.66392), (46.47617, 11.66957), (46.45804, 11.70139)]),
 ]
-# Day 1 starts with the gondolas from Nova Levante up to the Kölner Hütte (lines from OpenStreetMap, in lifts.json).
-# Kept apart from the walking track so distances, climbs and profiles count walking only. lat, lon, approx. height.
+# Day 1 starts with the Catinaccio cable car from Vigo di Fassa (line from OpenStreetMap, in lifts.json). Kept apart
+# from the walking track so distances, climbs and profiles count walking only. lat, lon, approx. height.
 LIFTS = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lifts.json"), encoding="utf-8")).items()}
-SHOW = [["Nova Levante", "Kölner Hütte", "Passo delle Coronelle", "Rifugio Vajolet"], ["Rifugio Vajolet", "Passo Principe", "Passo d'Antermoia", "Rifugio Antermoia"],
+SHOW = [["Vigo di Fassa", "Ciampedie", "Rifugio Roda di Vael"],
+        ["Rifugio Roda di Vael", "Kölner Hütte", "Passo delle Coronelle", "Rifugio Vajolet"],
+        ["Rifugio Vajolet", "Passo Principe", "Passo d'Antermoia", "Rifugio Antermoia"],
         ["Rifugio Antermoia", "Passo Dona", "Mazzin"]]
 
 
