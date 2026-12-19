@@ -43,7 +43,7 @@ def wpt(lat, lon, ele, name, desc, sym):
 def main(out):
     days = json.load(open(ROUTE))
     info = {d["n"]: d for d in content.DAYS}
-    pts = []
+    pts, named = [], {START[0].split(': ')[-1]}  # named: places already marked, so a loop doesn't repeat them
     first = (days[0].get("lift") or days[0])["coords"][0]  # a lift ride before the walk, if there is one
     pts.append(wpt(first[0], first[1], first[2], START[0], START[1], "Flag, Green"))
     for d in days:
@@ -54,14 +54,17 @@ def main(out):
             pts.append(wpt(top[0], top[1], top[2], PASSES[n], f"Day {n} high point (approx. {top[2]:,.0f} m).", "Summit"))
         for name in list(d["names"][1:-1]) + [k for k in EXTRA if k not in d["names"]]:
             # a place named in the day's list, or (Vajolet) any extra point the day's track passes within approx. 150 m
-            if name in EXTRA and (name in d["names"] or min((c_[0] - EXTRA[name][0]) ** 2 + (c_[1] - EXTRA[name][1]) ** 2 for c_ in c) < 3e-6):
+            if name in EXTRA and name not in named and (name in d["names"] or min((c_[0] - EXTRA[name][0]) ** 2 + (c_[1] - EXTRA[name][1]) ** 2 for c_ in c) < 3e-6):
                 p = nearest(c, *EXTRA[name])
                 pts.append(wpt(p[0], p[1], p[2], name, f"On Day {n}.", "Waypoint"))
+                named.add(name)
         for s_ in getattr(content, "STOPS", []):
             if s_["day"] == n:
                 pts.append(wpt(s_["lat"], s_["lon"], nearest(c, s_["lat"], s_["lon"])[2], s_["name"], f"Day {n}, approx. {s_['km']:.1f} km. {s_['text']}",
                                STOP_SYM.get(s_["kind"], "Waypoint")))
         last = n == len(days)
+        if last and (d.get("lift") or {}).get("after"):
+            break  # a loop: the last day ends with the ride back down to the start, already marked
         stats = "; ".join(f"{k}: {v}" for k, v in info[n]["stats"])
         pts.append(wpt(end[0], end[1], end[2], ("Finish: " if last else "Night " + str(n) + ": ") + d["names"][-1],
                        f"End of Day {n}. {stats}", "Flag, Red" if last else "Lodge"))
@@ -71,17 +74,22 @@ def main(out):
     for i, d in enumerate(days):
         n = d["day"]
         lift = d.get("lift")
+        lift_trk = ""
         if lift:
             lseg = "".join(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}"><ele>{el:.0f}</ele></trkpt>' for la, lo, el in lift["coords"])
             ltitle = f'{lift["name"]}, {lift["from"]} to {lift["to"]}'
-            trks += (f'  <trk><name>Day {n}: {escape(ltitle)}</name><desc>Lift ride, not a trail.</desc>\n'
+            lift_trk = (f'  <trk><name>Day {n}: {escape(ltitle)}</name><desc>Lift ride, not a trail.</desc>\n'
                      f'    <trkseg>{lseg}</trkseg>\n  </trk>\n')
+            if not lift.get("after"):
+                trks += lift_trk
             lines.append((n, ltitle, "Lift ride, not a trail.", COLORS[i % len(COLORS)], lift["coords"]))
         seg = "".join(f'<trkpt lat="{la:.6f}" lon="{lo:.6f}"><ele>{el:.0f}</ele></trkpt>' for la, lo, el in d["coords"])
         stats = "; ".join(f"{k}: {v}" for k, v in info[n]["stats"])
         # Plain tracks with no style extensions: Organic Maps showed only the first track of the styled version.
         trks += (f'  <trk><name>Day {n}: {escape(info[n]["title"])}</name><desc>{escape(stats)}</desc>'
                  f'<number>{n}</number>\n    <trkseg>{seg}</trkseg>\n  </trk>\n')
+        if lift and lift.get("after"):
+            trks += lift_trk
         lines.append((n, info[n]["title"], stats, COLORS[i % len(COLORS)], d["coords"]))
 
     desc = getattr(content, "GPX_DESC", None) or (f"Contour Expeditions, Swiss Alps: Via Alpina (4 days / 3 nights). Support: {content.SUPPORT_PHONE}. "

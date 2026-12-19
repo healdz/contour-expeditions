@@ -23,9 +23,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
 ROUTES = {"swiss-via-alpina": os.path.join(ROOT, "tools", "trip-sheets", "route.json"),
-          "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json")}
+          "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json"),
+          "vajolet-loop": os.path.join(ROOT, "tools", "trip-sheets", "vajolet-loop", "route.json")}
+MAP_AREA = {"vajolet-loop": "dolomites-hut-to-hut"}  # trips that share another trip's map area
 TRIP = os.path.join(ROOT, "app", "src", "data", "trips", "{}.json")
 OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
+
+# Junctions added by hand where the map data doesn't show the turn.
+MANUAL = {"vajolet-loop": [dict(day=3, n=0, lat=46.433358, lon=11.661116, km=9.8, ele=1983, title="Sharp right toward Rifugio Roda di Vael",
+                               text="Just before Rifugio Negritella, turn sharp right onto the trail toward Rifugio Roda di Vael. Don't keep straight on, "
+                                    "which leads to Ciampedie and the cable car. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
 
 WALKABLE = {"path", "footway", "track", "bridleway", "steps", "pedestrian", "living_street", "residential",
             "unclassified", "service", "tertiary", "secondary", "primary", "road"}
@@ -33,6 +40,7 @@ TRAILS = {"path", "footway", "track", "bridleway", "steps"}
 ON = 12      # m: a way vertex this close to the route is on the route
 LEAVE = 60   # m: a branch must get this far from the route to count
 PER_DAY = 8
+PER_DAY_TRIP = {"vajolet-loop": 20}  # a long day with many forest tracks needs more
 SPACING = 250  # m between kept junctions
 
 
@@ -82,7 +90,7 @@ def side_word(delta):
 
 
 # Italian trails (CAI/SAT) all use red-and-white paint marks and white signposts, whatever the grade.
-ITALY = {"dolomites-hut-to-hut"}
+ITALY = {"dolomites-hut-to-hut", "vajolet-loop"}
 STYLE = {"it": False}  # set in main()
 END_GAP = {"it": 300, "ch": 60}  # metres before a day's end where a junction is just the hut's own doorstep
 
@@ -289,13 +297,15 @@ def main():
     ap.add_argument("--data", default=os.path.expanduser("~/contour-maps-data"))
     a = ap.parse_args()
     STYLE["it"] = a.area in ITALY
+    global PER_DAY
+    PER_DAY = PER_DAY_TRIP.get(a.area, PER_DAY)
     routes = json.load(open(ROUTES[a.area], encoding="utf-8"))
     trip = json.load(open(TRIP.format(a.area), encoding="utf-8"))
     allc = np.concatenate([np.array(r["coords"]) for r in routes])
     pad = 0.01
     bbox = [allc[:, 1].min() - pad, allc[:, 0].min() - pad, allc[:, 1].max() + pad, allc[:, 0].max() + pad]
     pj = Proj(float(allc[:, 0].mean()))
-    ways, posts = load_ways(os.path.join(a.data, a.area, "area.geojsonseq"), bbox)
+    ways, posts = load_ways(os.path.join(a.data, MAP_AREA.get(a.area, a.area), "area.geojsonseq"), bbox)
     print(f"{len(ways)} ways, {len(posts)} signposts near the route")
 
     result = []
@@ -316,6 +326,12 @@ def main():
         print(f"day {r['day']}: {len(js)} junctions")
         result += js
 
+    for m in MANUAL.get(a.area, []):
+        result.append(dict(m))
+    result.sort(key=lambda j: (j["day"], j["km"]))
+    for d in {j["day"] for j in result}:
+        for n, j in enumerate([j for j in result if j["day"] == d], 1):
+            j["n"] = n
     os.makedirs(os.path.dirname(OUT.format(a.area)), exist_ok=True)
     with open(OUT.format(a.area), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)

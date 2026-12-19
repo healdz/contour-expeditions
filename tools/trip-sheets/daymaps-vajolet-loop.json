@@ -1,0 +1,268 @@
+{
+ "area": "dolomites-hut-to-hut",
+ "route": "vajolet-loop/route.json",
+ "stops": "../../app/src/data/stops/vajolet-loop.json",
+ "pts": [
+  [
+   "Nova Levante",
+   46.432287,
+   11.545844,
+   "start",
+   "approx. 1,190 m · Start and finish"
+  ],
+  [
+   "Kölner Hütte",
+   46.4428,
+   11.61189,
+   "pass",
+   "2,337 m · gondola top station"
+  ],
+  [
+   "Passo delle Coronelle",
+   46.43984,
+   11.61934,
+   "pass",
+   "2,630 m"
+  ],
+  [
+   "Rifugio Vajolet",
+   46.45865,
+   11.63267,
+   "hut",
+   "2,243 m · Night 1"
+  ],
+  [
+   "Passo Principe",
+   46.47425,
+   11.63916,
+   "pass",
+   "2,601 m"
+  ],
+  [
+   "Passo d'Antermoia",
+   46.47079,
+   11.64568,
+   "pass",
+   "2,770 m"
+  ],
+  [
+   "Rifugio Antermoia",
+   46.47715,
+   11.66392,
+   "hut",
+   "2,497 m · Night 2"
+  ],
+  [
+   "Rifugio Roda di Vael",
+   46.42014,
+   11.63014,
+   "hut",
+   "2,283 m · Night 3"
+  ],
+  [
+   "Gardeccia",
+   46.44707,
+   11.64,
+   "pass",
+   "1,949 m"
+  ]
+ ],
+ "full": {
+  "title": "Dolomites: Vajolet Towers Loop · Full Route",
+  "sub": "Nova Levante → Nova Levante · approx. 28 km · 4 days / 3 nights",
+  "dirs": {
+   "Passo delle Coronelle": "right",
+   "Rifugio Vajolet": "right",
+   "Passo Principe": "left",
+   "Passo d'Antermoia": "bottom",
+   "Rifugio Antermoia": "right",
+   "Nova Levante": "right",
+   "Kölner Hütte": "left",
+   "Rifugio Roda di Vael": "right",
+   "Gardeccia": "left"
+  },
+  "stopDirs": {
+   "Vajolet Towers (side trip)": "left",
+   "Coffee at the Kölner Hütte": "top",
+   "Lago d'Antermoia": "top",
+   "Coffee at Rifugio Paolina": "left",
+   "Christomannos eagle": "bottom",
+   "Lunch at Rifugio Vajolet": "bottom",
+   "Coffee at Gardeccia": "right"
+  }
+ },
+ "profile": {
+  "ymin": 1500,
+  "ymax": 3000,
+  "xmax": 14.5,
+  "marks": {
+   "1": [
+    [
+     0,
+     "Kölner Hütte"
+    ],
+    [
+     null,
+     "Passo delle Coronelle"
+    ],
+    [
+     -1,
+     "Rifugio Vajolet"
+    ]
+   ],
+   "2": [
+    [
+     0,
+     "Rifugio Vajolet"
+    ],
+    [
+     null,
+     "Passo Principe"
+    ],
+    [
+     null,
+     "Passo d'Antermoia"
+    ],
+    [
+     -1,
+     "Rifugio Antermoia"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "Rifugio Antermoia"
+    ],
+    [
+     null,
+     "Passo d'Antermoia"
+    ],
+    [
+     null,
+     "Passo Principe"
+    ],
+    [
+     null,
+     "Rifugio Vajolet"
+    ],
+    [
+     null,
+     "Gardeccia"
+    ],
+    [
+     -1,
+     "Rifugio Roda di Vael"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "Rifugio Roda di Vael"
+    ],
+    [
+     -1,
+     "Kölner Hütte"
+    ]
+   ]
+  },
+  "official": {
+   "Passo delle Coronelle": 2630,
+   "Rifugio Vajolet": 2243,
+   "Passo Principe": 2601,
+   "Passo d'Antermoia": 2770,
+   "Rifugio Antermoia": 2497,
+   "Passo Dona": 2516,
+   "Mazzin": 1370,
+   "Kölner Hütte": 2337,
+   "Rifugio Roda di Vael": 2283,
+   "Gardeccia": 1949
+  }
+ },
+ "days": [
+  [
+   1,
+   "Day 1 · Nova Levante → Rifugio Vajolet",
+   "Gondolas to the Kölner Hütte, then approx. 4 km · +350 m / −450 m",
+   [
+    "Nova Levante",
+    "Kölner Hütte",
+    "Passo delle Coronelle",
+    "Rifugio Vajolet"
+   ],
+   {
+    "Nova Levante": "right",
+    "Kölner Hütte": "left",
+    "Passo delle Coronelle": "right",
+    "Rifugio Vajolet": "top"
+   },
+   {
+    "Vajolet Towers (side trip)": "left",
+    "Coffee at the Kölner Hütte": "top"
+   }
+  ],
+  [
+   2,
+   "Day 2 · Rifugio Vajolet → Rifugio Antermoia",
+   "Approx. 5 km · +550 m / −300 m",
+   [
+    "Rifugio Vajolet",
+    "Passo Principe",
+    "Passo d'Antermoia",
+    "Rifugio Antermoia"
+   ],
+   {
+    "Rifugio Vajolet": "right",
+    "Passo Principe": "left",
+    "Passo d'Antermoia": "right",
+    "Rifugio Antermoia": "top"
+   },
+   {
+    "Lago d'Antermoia": "bottom"
+   }
+  ],
+  [
+   3,
+   "Day 3 · Rifugio Antermoia → Rifugio Roda di Vael",
+   "Approx. 13.5 km · +900 m / −1,100 m",
+   [
+    "Rifugio Antermoia",
+    "Passo d'Antermoia",
+    "Passo Principe",
+    "Rifugio Vajolet",
+    "Gardeccia",
+    "Rifugio Roda di Vael"
+   ],
+   {
+    "Rifugio Antermoia": "right",
+    "Passo d'Antermoia": "right",
+    "Passo Principe": "left",
+    "Rifugio Vajolet": "left",
+    "Gardeccia": "left",
+    "Rifugio Roda di Vael": "left"
+   },
+   {
+    "Lunch at Rifugio Vajolet": "right",
+    "Coffee at Gardeccia": "right"
+   }
+  ],
+  [
+   4,
+   "Day 4 · Rifugio Roda di Vael → Nova Levante",
+   "Approx. 5.5 km · +500 m / −400 m, then the gondolas down",
+   [
+    "Rifugio Roda di Vael",
+    "Kölner Hütte",
+    "Nova Levante"
+   ],
+   {
+    "Rifugio Roda di Vael": "right",
+    "Kölner Hütte": "top",
+    "Nova Levante": "right"
+   },
+   {
+    "Christomannos eagle": "bottom",
+    "Coffee at Rifugio Paolina": "left"
+   }
+  ]
+ ]
+}

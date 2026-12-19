@@ -3,6 +3,7 @@
 
 - catalog.json: every trip on the website (for the Explore tab), from tools/site-builder/trips.py.
 - trips/swiss-via-alpina.json: the full Via Alpina trip sheet and route, from tools/trip-sheets/.
+- trips/vajolet-loop.json: the 4-day Vajolet loop (content_vajolet_loop.py, vajolet-loop/route.json).
 - trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
 
 Run from the repo root: python3 -I tools/app-data/export.py
@@ -156,9 +157,9 @@ def via_alpina():
     }
 
 
-def vajolet():
-    """Dolomites: Vajolet Towers (the vajolet version of dolomites-hut-to-hut), from tools/trip-sheets/content_vajolet.py."""
-    c = load("tools/trip-sheets", "content_vajolet")
+def vajolet(module="content_vajolet", slug="dolomites-hut-to-hut", subtitle="Hut to Hut in the Catinaccio"):
+    """Dolomites: Vajolet Towers, from tools/trip-sheets: the 3-day trek, or the 4-day loop (content_vajolet_loop)."""
+    c = load("tools/trip-sheets", module)
     route = json.load(open(c.ROUTE_FILE))
     days = [{
         "n": d["n"], "title": d["title"], "stats": d["stats"],
@@ -169,7 +170,7 @@ def vajolet():
     gpx = load("tools/trip-sheets", "make_gpx")
     gpx.pts_data.clear()
     old = os.environ.get("CE_CONTENT")
-    os.environ["CE_CONTENT"] = "content_vajolet"
+    os.environ["CE_CONTENT"] = module
     import importlib
     importlib.reload(gpx)
     with tempfile.TemporaryDirectory() as tmp:
@@ -182,9 +183,9 @@ def vajolet():
     names = {s["name"] for s in c.STOPS}
     points = [{"lat": la, "lon": lo, "ele": round(el), "name": n, "desc": de} for la, lo, el, n, de in gpx.pts_data if n not in names]
     return {
-        "slug": "dolomites-hut-to-hut",
+        "slug": slug,
         "name": c.TITLE,
-        "subtitle": "Hut to Hut in the Catinaccio",
+        "subtitle": subtitle,
         "glance": c.GLANCE, "overview": c.OVERVIEW_ROWS, "days": days, "points": points,
         "before": c.BEFORE, "after": c.AFTER,
         "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
@@ -206,6 +207,10 @@ def main():
     vt = vajolet()
     with open(os.path.join(OUT, "trips", "dolomites-hut-to-hut.json"), "w", encoding="utf-8") as f:
         json.dump(vt, f, ensure_ascii=False)
+    vl = vajolet("content_vajolet_loop", "vajolet-loop", "Four-Day Loop in the Catinaccio")
+    with open(os.path.join(OUT, "trips", "vajolet-loop.json"), "w", encoding="utf-8") as f:
+        json.dump(vl, f, ensure_ascii=False)
+    print("loop route points:", [len(d["route"]) for d in vl["days"]], [p["name"] for p in vl["points"]])
     print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
 
 

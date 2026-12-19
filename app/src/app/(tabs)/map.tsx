@@ -27,7 +27,7 @@ export default function MapScreen() {
   const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
   if (!activeBooking) return <NoTrip what="route map" />;
   if (!trip || !hasMap(trip.slug)) return <NoContent name={activeBooking.tripName} />;
-  return <TripMap trip={trip} />;
+  return <TripMap key={trip.slug} trip={trip} start={activeBooking.start} />;
 }
 
 function boundsOfDays(trip: TripContent, days: number[] | null): [number, number, number, number] {
@@ -41,7 +41,7 @@ function boundsOfDays(trip: TripContent, days: number[] | null): [number, number
   return [w, s, e, n];
 }
 
-function TripMap({ trip }: { trip: TripContent }) {
+function TripMap({ trip, start }: { trip: TripContent; start: string }) {
   const camera = useRef<CameraRef>(null);
   const map = useRef<MapRef>(null);
   const zoomBy = async (dz: number) => {
@@ -97,19 +97,22 @@ function TripMap({ trip }: { trip: TripContent }) {
     ).catch((e) => setOffline({ state: "error", msg: String(e?.message ?? e) }));
   };
 
+  // On a loop trip, part of a day can retrace an earlier one: shift each line to the right of the walking direction
+  // so both colours show side by side.
+  const loop = trip.days.some((d) => d.lift?.after);
   const routeData = useMemo<GeoJSON.FeatureCollection>(
     () => ({
       type: "FeatureCollection",
       features: trip.days.map((d, i) => ({
         type: "Feature",
-        properties: { day: d.n, color: dayColors[i % dayColors.length] },
+        properties: { day: d.n, color: dayColors[i % dayColors.length], offset: loop ? 2.5 : 0 },
         geometry: { type: "LineString", coordinates: d.route.map(([lat, lon]) => [lon, lat]) },
       })),
     }),
     [trip],
   );
 
-  // Cable car rides at the start of a day (dashed black, so nobody takes them for a trail).
+  // Cable car rides at the start or end of a day (dashed black, so nobody takes them for a trail).
   const liftData = useMemo<GeoJSON.FeatureCollection>(
     () => ({
       type: "FeatureCollection",
@@ -165,13 +168,17 @@ function TripMap({ trip }: { trip: TripContent }) {
   // Which day's route is the guest nearest to, and how much is left of it.
   let status: string | null = null;
   if (here) {
+    // Where two days share a trail, go by today's date.
+    const [y, m, dd] = start.split("-").map(Number);
+    const today = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(y, m - 1, dd).getTime()) / 864e5) + 1;
+    const onToday = (x: { d: { n: number }; p: { offRouteM: number } }) => (x.d.n === today && x.p.offRouteM < 150 ? 1 : 0);
     const best = trip.days
       .map((d) => ({ d, p: progressOn(d.route, [here.lat, here.lon]) }))
-      .sort((a, b) => a.p.offRouteM - b.p.offRouteM)[0];
+      .sort((a, b) => onToday(b) - onToday(a) || a.p.offRouteM - b.p.offRouteM)[0];
     if (best.p.offRouteM > 2000) status = `You're ${km(best.p.offRouteM)} from the route.`;
     else
       status =
-        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.stops[best.d.stops.length - 1]}` +
+        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.lift?.after ? best.d.lift.from : best.d.stops[best.d.stops.length - 1]}` +
         (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
   }
 
@@ -224,13 +231,14 @@ function TripMap({ trip }: { trip: TripContent }) {
               if (day) pick(`${day}`);
             }}
           >
-            <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9 }} layout={{ "line-join": "round", "line-cap": "round" }} />
+            <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9, "line-offset": ["get", "offset"] }} layout={{ "line-join": "round", "line-cap": "round" }} />
             <Layer
               id="route-line"
               type="line"
               paint={{
                 "line-color": ["get", "color"],
                 "line-width": 4.5,
+                "line-offset": ["get", "offset"],
                 "line-opacity": focus === "all" || follow ? 1 : ["case", ["==", ["get", "day"], Number(focus)], 1, 0.3],
               }}
               layout={{ "line-join": "round", "line-cap": "round" }}
@@ -238,7 +246,7 @@ function TripMap({ trip }: { trip: TripContent }) {
           </GeoJSONSource>
           {trip.points.map((p) => {
             const hut = /^(Night|Start|Finish)/.test(p.name);
-            const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, "");
+            const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish|Start and finish): /, "");
             return (
               <Marker key={p.name} id={p.name} lngLat={[p.lon, p.lat]} anchor="left" offset={[-7, 0]}>
                 <View style={st.pin}>

@@ -83,6 +83,50 @@ export const BOOKINGS: Booking[] = [
     notes: "This is a sample booking for testing the app. Rifugio codes and times are placeholders.",
   },
   {
+    // Test code for the 4-day Vajolet Towers loop (owner, 2026-12-18). Rifugio codes and times are placeholders.
+    code: "VL-DEMO",
+    trip: "vajolet-loop",
+    tripName: "Dolomites: Vajolet Towers Loop",
+    guest: "Sample Guest",
+    groupSize: 2,
+    start: "2027-08-10",
+    end: "2027-08-13",
+    sample: true,
+    huts: [
+      {
+        hut: "Rifugio Vajolet",
+        night: "2027-08-10",
+        code: "SAMPLE-VAJ-2468",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks, showers and extras; bring some euros in cash"],
+        ],
+      },
+      {
+        hut: "Rifugio Antermoia",
+        night: "2027-08-11",
+        code: "SAMPLE-ANT-1357",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
+        ],
+      },
+      {
+        hut: "Rifugio Roda di Vael",
+        night: "2027-08-12",
+        code: "SAMPLE-RDV-8642",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
+        ],
+      },
+    ],
+    notes: "This is a sample booking for testing the app. Rifugio codes and times are placeholders.",
+  },
+  {
     code: "VA-PAST",
     trip: "swiss-via-alpina",
     tripName: "Swiss Alps: Via Alpina",
