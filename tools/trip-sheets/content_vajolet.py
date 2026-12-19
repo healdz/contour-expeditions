@@ -63,6 +63,7 @@ GLANCE = [
     ("Accommodation", "3 Dolomites rifugi (Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia), half board (dinner and breakfast)"),
     ("Group size", "2–8 people recommended"),
     ("Rifugio bookings", "All three rifugi are booked for you by Contour Expeditions; confirmations are sent before you travel"),
+    ("Cable car ticket", "Included: one way, Vigo di Fassa to Ciampedie on Day 1"),
     ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
 ]
 
@@ -155,7 +156,7 @@ GETTING = [
     "Carry only what you need on the trail. Leave the rest at your hotel in the Val di Fassa and collect it after the trek.",
   ]),
   ("Tickets", [
-    "Buy cable car tickets at the valley station. Bus tickets can be bought on board or in the local transport app. Many hotels in the valley give guests a card with free local buses.",
+    "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie is included in your trip. We send you the details before you travel. The local bus back from Mazzin on Day 4 is not included. Bus tickets can be bought on board or in the local transport app. Many hotels in the valley give guests a card with free local buses.",
     "All times are approximate. Check current timetables before you travel.",
   ]),
 ]
