@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=39">
+  <link rel="stylesheet" href="assets/css/styles.css?v=40">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,7 +82,7 @@
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
-              <select id="trip-interest" name="trip" required><option value="">Select a trip</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut-vajolet">Dolomites Hut to Hut: Vajolet Towers · 3 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-1">Dolomites Hut to Hut: Alta Via 1 · 9 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-2">Dolomites Hut to Hut: Alta Via 2 · 13 Days (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Unguided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina (Unguided)</option></select></div>
+              <select id="trip-interest" name="trip" required><option value="">Select a trip</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut-vajolet">Dolomites Hut to Hut: Vajolet Towers · 4 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-1">Dolomites Hut to Hut: Alta Via 1 · 9 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-2">Dolomites Hut to Hut: Alta Via 2 · 13 Days (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Unguided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina (Unguided)</option></select></div>
             <div class="field"><label for="f-group">Group size</label>
               <select id="f-group" name="group size"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more</option></select>
               <p class="date-fields-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we'll be in touch to confirm availability.</p></div>
@@ -346,10 +346,10 @@
                 <div class="field"><label for="f-end-dolomites-hut-to-hut-vajolet">End date</label>
                   <input class="date-input" id="f-end-dolomites-hut-to-hut-vajolet" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
               </div>
-              <p class="date-fields-note">Huts are open June through early October. This trip is 3 days / 2 nights, so the end date is set from your start date.</p>
+              <p class="date-fields-note">Huts are open June through early October. This trip is 4 days / 3 nights, so the end date is set from your start date.</p>
               <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message below and we may be able to help.</p>
               <dialog class="date-dialog" aria-labelledby="dd-title-dolomites-hut-to-hut-vajolet">
-                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/dolomites-hut-to-hut-vajolet.json" data-trip="dolomites-hut-to-hut-vajolet" data-nights="2">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/dolomites-hut-to-hut-vajolet.json" data-trip="dolomites-hut-to-hut-vajolet" data-nights="3">
                   <div class="hut-cal-head">
                     <h3 id="dd-title-dolomites-hut-to-hut-vajolet">Available <em>Dates</em></h3>
                     <button type="button" class="date-dialog-close" aria-label="Close">×</button>
@@ -447,6 +447,6 @@
   </footer>
 
   <script type="application/json" id="pay-config">{"mode": "test", "trips": {"swiss-via-alpina": {"name": "Swiss Via Alpina", "price": 850, "deposit": 200, "balance": 650, "balance_days": 45, "links": {"deposit": {"1": "https://book.stripe.com/test_dRm8wP0vz5cl11o29rds402", "2": "https://book.stripe.com/test_dRmaEX1zD20911og0hds403", "3": "https://book.stripe.com/test_8x228ra69209eSe3dvds404", "4": "https://book.stripe.com/test_4gM14n6TX48hbG229rds405", "5": "https://book.stripe.com/test_fZufZh0vz8oxaBY3dvds406", "6": "https://book.stripe.com/test_3cI7sLfqt7kt4dAbK1ds407", "7": "https://book.stripe.com/test_14A00j925dIRaBYdS9ds408", "8": "https://book.stripe.com/test_dRmdR9fqt2094dAcO5ds409"}, "full": {"1": "https://book.stripe.com/test_00w9AT2DHawF6lIcO5ds40a", "2": "https://book.stripe.com/test_4gMfZha69dIR11o8xPds40b", "3": "https://book.stripe.com/test_00w00j1zDdIR4dA5lDds40c", "4": "https://book.stripe.com/test_eVq9AT7Y1bAJ5hE29rds40d", "5": "https://book.stripe.com/test_aFa28r7Y148h11o4hzds40e", "6": "https://book.stripe.com/test_7sY7sL7Y1dIRh0m5lDds40f", "7": "https://book.stripe.com/test_00wcN5guxfQZ25seWdds40g", "8": "https://book.stripe.com/test_9B6bJ1emp9sBbG26pHds40h"}}}}}</script>
-  <script src="assets/js/main.js?v=39"></script>
+  <script src="assets/js/main.js?v=40"></script>
 </body>
 </html>
