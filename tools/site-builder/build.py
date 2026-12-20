@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 45
+VER = 46
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1008,6 +1008,36 @@ def build_home():
     page("index.html", "", "Contour Expeditions: guided expeditions, self-guided adventures, and custom trips in Peru, Ecuador, the Dolomites, Morocco, and the Balkans.", "home", body, ld=home_ld)
 
 
+APP_FEATURES = [
+    ("Offline Topo Maps", "A map drawn for your route that works in airplane mode, with your live position on the trail."),
+    ("Day-by-Day Profiles", "Tap a day to see its distance, climb and elevation profile, with a marker that moves along the map."),
+    ("Route Notes", "Directions at the junctions that matter, and the viewpoints, lakes and lunch stops worth knowing about."),
+    ("Your Bookings", "Dates, hut and refuge reservation codes, check-in and dinner times, all in one place."),
+    ("Trip Sheet and Packing List", "The full trip sheet to read on the train, and a packing checklist you can tick off as you go."),
+    ("Help in One Tap", "Local emergency numbers and our 24/7 support line, ready when you need them."),
+]
+
+
+def app_section():
+    shots = [("app-my-trips", "The My Trips screen of the Contour app, showing a Via Alpina booking with dates, huts booked and the route"),
+             ("app-packing", "The Packing screen of the Contour app, with a lunch and snacks checklist for each day"),
+             ("app-trip-sheet", "The Trip Sheet screen of the Contour app, showing the Via Alpina at a glance")]
+    phones = "".join(f'<figure class="phone"><img src="assets/img/photos/{n}.jpg" alt="{a}" width="390" height="844" loading="lazy"></figure>' for n, a in shots)
+    feats = "".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in APP_FEATURES)
+    return f'''    <section class="section section-panel app-feature" id="app">
+      <div class="container">
+        <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip, <em>In Your Pocket</em></h2>
+          <p class="lead">Every self-guided trip comes with the Contour Expeditions app for iPhone. Enter the trip code we send you before you travel, and your whole trip is there. It keeps working when the signal doesn't.</p></div>
+        <div class="app-layout">
+          <div class="phones">{phones}</div>
+          <ul class="app-list">{feats}</ul>
+        </div>
+        <p class="app-note">Launching for the 2027 season. Prefer paper? Every trip still comes with a printable trip sheet.</p>
+      </div>
+    </section>
+'''
+
+
 def build_listing(kind):
     trips = GUIDED if kind == "guided" else UNGUIDED
     if kind == "guided":
@@ -1046,6 +1076,7 @@ def build_listing(kind):
       </div>
     </section>
 
+{app_section() if kind == "unguided" else ""}
     <section class="section">
       <div class="container">
         <div class="section-head"><span class="label">How It Works</span><h2>What to <em>Expect</em></h2></div>
@@ -1167,7 +1198,7 @@ def build_about():
       <div class="container split">
         <div>
           <span class="label">Our Story</span>
-          <h2>Why <em>Contour</em></h2>
+          <h2>Shaped by the <em>Lines</em></h2>
           <p class="lead">Contour lines show you the shape of the land before you ever set foot on it. That's how we approach every trip: understand the terrain, plan with care, then go and experience it fully.</p>
           <p>Contour Expeditions is a small company based in {BASE_CITY}. It grew out of years of planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans.</p>
           <p>Guided trips are led by experienced local partner guides who know their mountains best. Self-guided adventures are planned and supported by Contour, and custom trips are built around your own line on the map.</p>
@@ -1176,7 +1207,19 @@ def build_about():
       </div>
     </section>
 
-    <section class="section">
+    <section class="section why">
+      <div class="container">
+        <div class="section-head"><span class="label">Why Contour</span><h2>Small on <em>Purpose</em></h2></div>
+        <ul class="why-list">
+          <li><h3>One Planner, Start to Finish</h3><p>The person who answers your first email is the one who planned your route. No hand-offs, no call centre.</p></li>
+          <li><h3>Bookings Done for You</h3><p>We book the huts, refuges and lodging before you leave home, and send you every reservation code.</p></li>
+          <li><h3>Our Own Trip App</h3><p>Offline maps, daily route notes and your bookings on your phone. <a class="text-link" href="unguided-trips.html#app">See the app →</a></p></li>
+          <li><h3>Help Around the Clock</h3><p>A 24/7 support line on self-guided trips, and experienced local partner guides on guided ones.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-panel">
       <div class="container">
         <div class="section-head"><span class="label">Values</span><h2>What We <em>Stand For</em></h2></div>
         <div class="grid grid-3 numbered">
@@ -1187,7 +1230,7 @@ def build_about():
       </div>
     </section>
 
-    <section class="section section-panel">
+    <section class="section">
       <div class="container">
         <div class="split founder">
           <img src="assets/img/placeholders/team-1.svg" alt="Portrait of Zane, founder of Contour Expeditions" loading="lazy">
