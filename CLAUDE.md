@@ -210,3 +210,7 @@ Optional trip fields:
 - Hut details live only inside the app; never link hut sites on the website.
 - Next: topo background map that works offline (licensed tiles or our own), then installing on the owner's iPhone.
 - `app/` is excluded from the website by `_config.yml`.
+
+## Camino de Santiago 5-day trip (planning only, 2026-12-20)
+- Owner asked for options and said **don't publish to the website** (or the app). Files in `tools/trip-planning/camino/`: options doc export (live Claude Doc "Camino de Santiago 5-day trip options"), `Camino booking sheet.xlsx` (built by `make_booking_sheet.py`: booking links, lodging availability sources, pre-booking checks). Copies in the project folder `trips/camino-de-santiago/`.
+- Options: A Sarria (Francés), B Tui (Portugués, recommended), B2 Spiritual Variant with boat (Compostela to confirm), C Ferrol (Inglés), D Santiago to Finisterre and Muxía (no Compostela). Format 5 days / 4 nights, self-guided, private rooms + Paq Mochila luggage transfer. $895 pp is a placeholder. No live calendar: lodging availability is per property.
