@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 44
+VER = 45
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1379,12 +1379,33 @@ def build_checkout():
                 <div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
                 <div class="field"><label for="f-country">Country of residence <span class="req">*</span></label><select id="f-country" name="country" required autocomplete="country-name"><option value="">Select</option>{countries}</select></div>
               </div>
+              <div class="field"><label for="f-home-line1">Home address <span class="req">*</span></label><input id="f-home-line1" name="home address" required autocomplete="address-line1"></div>
+              <div class="form-row">
+                <div class="field"><label for="f-home-city">City <span class="req">*</span></label><input id="f-home-city" name="home city" required autocomplete="address-level2"></div>
+                <div class="field"><label for="f-home-region">State / region</label><input id="f-home-region" name="home region" autocomplete="address-level1"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f-home-zip">Postal code <span class="req">*</span></label><input id="f-home-zip" name="home postal code" required autocomplete="postal-code"></div>
+                <div></div>
+              </div>
               <div class="other-travellers" hidden>
                 <h3 class="step-sub">Other travellers</h3>
                 <p class="date-fields-note">Names as they appear on each passport, so we can book huts and permits.</p>
                 <div class="other-travellers-list"></div>
               </div>
-              <div class="field"><label for="f-msg">Special requests</label><p class="field-hint" id="f-msg-hint">Dietary needs, travel plans, or anything else we should know.</p><textarea id="f-msg" name="message" aria-describedby="f-msg-hint"></textarea></div>
+              <h3 class="step-sub">Emergency contact</h3>
+              <p class="date-fields-note">Someone at home we can reach if anything happens during the trip. Not travelling with you.</p>
+              <div class="form-row">
+                <div class="field"><label for="f-ec-name">Full name <span class="req">*</span></label><input id="f-ec-name" name="emergency contact name" required autocomplete="off"></div>
+                <div class="field"><label for="f-ec-rel">Relationship</label><input id="f-ec-rel" name="emergency contact relationship" placeholder="e.g. partner, parent, friend" autocomplete="off"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f-ec-phone">Phone <span class="req">*</span></label><input id="f-ec-phone" name="emergency contact phone" type="tel" required autocomplete="off"></div>
+                <div class="field"><label for="f-ec-email">Email</label><input id="f-ec-email" name="emergency contact email" type="email" autocomplete="off"></div>
+              </div>
+              <h3 class="step-sub">Anything we should know</h3>
+              <div class="field"><label for="f-diet">Dietary restrictions or allergies</label><p class="field-hint" id="f-diet-hint">For everyone in your group, so we can let the huts and guides know. Leave blank if none.</p><textarea id="f-diet" name="dietary restrictions or allergies" aria-describedby="f-diet-hint" rows="3"></textarea></div>
+              <div class="field"><label for="f-msg">Anything else we should know?</label><p class="field-hint" id="f-msg-hint">Travel plans, medical conditions, experience level, celebrations, questions.</p><textarea id="f-msg" name="anything else" aria-describedby="f-msg-hint"></textarea></div>
               {step_actions(True, '<button class="btn step-next" type="button">Continue to Billing →</button>')}
             </fieldset>
             <fieldset class="checkout-step" data-step="3" hidden>
