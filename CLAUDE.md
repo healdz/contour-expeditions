@@ -128,7 +128,7 @@ Optional trip fields:
   4. Rebuild and check a screenshot.
 - **Cropping:** card crops are adjusted with an inline `object-position` style.
 - **Photo source folder:** the owner keeps full-size photos in `~/Desktop/Contour Expeditions Trip Sheets/` on their Mac (connect it with "Add folder"). Non-trip pages use: `guided-trips-hero`, `unguided-trips-hero`, `customize-hero`, `customize-planning` (ski gondola), `about-hero-flags` (prayer flags, 2026-12-17; the old cow photo moved to the Via Alpina gallery as `swiss-via-alpina-cow`), `about-story-ridge` (three climbers on a ridge above glaciers, 2026-12-17), all in `assets/img/photos/`. Still unused from that folder (good candidates for trip pages): Peru Huayhuash shots `_DSD7003`, `_DSD7539`-style lakes and peaks, a rafting shot (`47a8ce25...`), `DSC_0025` (lit camp tent at night), `DSC_0561` (black-and-white coast), `DSC_0966` (sea arch, portrait), `IMG_6562` (night sky over clouds).
-- **Still placeholders on non-trip pages:** Zane's founder portrait on About, and the trip thumbnails for the six unfinished trips.
+- **Still placeholders on non-trip pages:** the trip thumbnails for the six unfinished trips.
 
 ## Client trip sheets (`tools/trip-sheets/`)
 - **Output:** the Via Alpina trip sheet is a Word file (for Google Docs) and a PDF, saved in `~/Desktop/Contour Expeditions Trip Sheets/`.
@@ -162,7 +162,7 @@ Optional trip fields:
 
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.
-- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; the bio is the owner's own short version (2026-12-20, to be expanded) and the portrait is still a placeholder.
+- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; the bio is the owner's own short version (2026-12-20, to be expanded) and the portrait is `about-zane.jpg` (from `IMG_7254.JPG`, two people on a summit).
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
 - **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours of booking" FAQ is a separate promise and was left in.)

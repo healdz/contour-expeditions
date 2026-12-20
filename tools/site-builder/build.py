@@ -1237,7 +1237,7 @@ def build_about():
     <section class="section">
       <div class="container">
         <div class="split founder">
-          <img src="assets/img/placeholders/team-1.svg" alt="Portrait of Zane, founder of Contour Expeditions" loading="lazy">
+          <img style="aspect-ratio: 4 / 5" src="assets/img/photos/about-zane.jpg" alt="Zane, founder of Contour Expeditions, with another climber on a rocky summit above the clouds" loading="lazy">
           <div>
             <span class="label">The Founder</span>
             <h2>Meet <em>Zane</em></h2>
