@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STOPS_DIR = os.path.join(HERE, "..", "..", "app", "src", "data", "stops")
 LC, VRD, ARIO, VBN, URR = "Lagos de Covadonga", "Refugio de Vegarredonda", "Refugio de Vega de Ario", "Refugio de Vegabaño", "Refugio de Vega de Urriellu"
 POINTS = {  # passes and villages marked on the map (lat, lon), as in picos/route_picos.py
-    "Vega Huerta": (43.19187, -4.96068), "Collado del Burro": (43.17754, -4.96294), "Posada de Valdeón": (43.15247, -4.92058),
+    "Collado del Burro": (43.17754, -4.96294), "Posada de Valdeón": (43.15247, -4.92058),
     "Collado de Pandébano": (43.23262, -4.78693), "Canal de Trea": (43.22782, -4.89491),
 }
 NIGHT = {VRD: "1,460 m", ARIO: "1,625 m", VBN: "approx. 1,320 m", URR: "1,953 m", "Caín": "approx. 460 m", "Bulnes": "approx. 650 m", "Poncebos": "approx. 220 m"}
