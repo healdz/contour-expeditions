@@ -145,7 +145,7 @@ BACK_UP = dict(
 LOOPS = {
     "lakes": dict(days=[START, TO_ARIO, END], name="Covadonga Lakes Loop", price="$695", difficulty="Moderate to challenging (3 of 5): rocky mountain paths, patchy waymarks, no climbing",
                   lead="Three days in the Western Massif of the Picos de Europa, from the glacial lakes of Covadonga to a cliff-top balcony and the high pastures above the Cares Gorge.",
-                  high="Refugio de Vega de Ario approach, approx. 1,700 m (Mirador de Ordiales 1,750 m; optional Jultayu 1,939 m)", season="Mid-June to the end of September"),
+                  high="Mirador de Ordiales, approx. 1,750 m (optional Jultayu 1,939 m)", season="Mid-June to the end of September"),
     "vindio": dict(days=[START, HIGH, VALLEY, TREA, END], name="Vindio Ring", price="$1,150", difficulty="Challenging (4 of 5): long days on rough limestone, two sections graded alpine (T4), short easy scrambling",
                    lead="The classic circuit of the Western Massif: high limestone passes, a green valley, and a steep climb out of the Cares Gorge.",
                    high="Collado del Burro, 2,133 m", season="Mid-June to the end of September; the high passes are best from July"),
