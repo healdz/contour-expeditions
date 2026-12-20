@@ -162,13 +162,14 @@ Optional trip fields:
 
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.
-- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; bio and portrait are still placeholders.
+- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; the bio is the owner's own short version (2026-12-20, to be expanded) and the portrait is still a placeholder.
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@` and `help@`. The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
 - **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours of booking" FAQ is a separate promise and was left in.)
 - **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere on the website. The trip sheet shows it as the 24/7 emergency line (owner, 2026-12-17).
 
 ## Waiting on the owner (open to-dos)
+- **Expand Zane's founder bio (owner, 2026-12-20):** the About page has a one-sentence bio in the owner's words for now. Ask for background, favourite mountains and why Contour started. Don't say or imply that Zane plans or books every trip alone.
 - **Trip ideas (owner, 2026-12-19):** possible hut-to-hut trips to add are kept in a Claude Doc, "Possible trips to add" (https://claude.ai/artifact/SocKN4RYB2nXAqVezVWMxX), with a backup copy in `tools/trip-ideas.md`. Sources so far: an Outside article (13 trips) and the hut-to-hut section of hiking-trails.com (66). Ideas only; add new ones to the doc and refresh the copy.
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
 - **Testimonials:** real ones to replace the placeholder on the home page.
