@@ -803,3 +803,19 @@ a.addon-callout-link .text-link { display: inline-block; }
 .summary-note:empty { display: none; }
 .summary-help { margin: 1rem 0 0; font-size: 0.95rem; }
 @media (max-width: 860px) { .summary-help { display: none; } .summary-img { aspect-ratio: 16 / 5; } }
+
+/* Policy pages (Terms, Cancellation, Privacy) and the booking-form agreement */
+.legal-updated { color: var(--slate-light); font-size: 0.9rem; margin-top: 0.5rem; }
+.legal .container > h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+.legal .container > h2:first-child { margin-top: 0; }
+.legal p, .legal li { line-height: 1.65; }
+.legal ul, .legal ol { padding-left: 1.25rem; margin: 0 0 1rem; }
+.legal li { margin-bottom: 0.4rem; }
+.legal-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--rule); margin: 0.5rem 0 1.25rem; font-size: 0.95rem; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--rule); }
+.legal-table th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--slate-light); font-weight: 400; background: var(--wash); }
+.footer-legal a { color: inherit; }
+.footer-legal a:hover { color: var(--accent); }
+.terms-field label { align-items: flex-start; line-height: 1.5; }
+.terms-field input { margin-top: 0.3rem; flex-shrink: 0; }
+.form-privacy { margin: 0 0 1rem; }
