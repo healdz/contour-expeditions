@@ -386,6 +386,11 @@
         if (!billName.value) billName.value = document.getElementById("f-name").value;
         var billCountry = document.getElementById("f-bill-country");
         if (!billCountry.value) billCountry.value = document.getElementById("f-country").value;
+        // Billing address starts as the home address from step 2
+        [["f-bill-line1", "f-home-line1"], ["f-bill-city", "f-home-city"], ["f-bill-region", "f-home-region"], ["f-bill-zip", "f-home-zip"]].forEach(function (pair) {
+          var to = document.getElementById(pair[0]), from = document.getElementById(pair[1]);
+          if (to && from && !to.value) to.value = from.value;
+        });
       }
       syncSummary();
       if (push && window.history && history.pushState) history.pushState({ step: n }, "");
