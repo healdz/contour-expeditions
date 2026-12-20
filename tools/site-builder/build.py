@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 42
+VER = 43
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -427,7 +427,7 @@ def date_fields(t, v=None):
                   <input class="date-input" id="f-end-{slug}" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
               </div>
               <p class="date-fields-note">{note}</p>
-              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message below and we may be able to help.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
               <dialog class="date-dialog" aria-labelledby="dd-title-{slug}">
                 <div class="hut-cal hut-cal-picker" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
                   <div class="hut-cal-head">
@@ -1203,38 +1203,55 @@ def build_about():
     page("about.html", "About", "About Contour Expeditions: a Golden, Colorado company planning guided and self-guided adventure travel in the mountains and beyond.", "about", body)
 
 
-def build_contact(kind="contact"):
-    """kind="contact": Get in Touch (questions). kind="reserve": Book Your Adventure (reservations)."""
-    booking = kind == "reserve"
-    opts = "".join(
+def trip_options():
+    return "".join(
         "".join(f'<option value="{v["value"]}">{e(t["name"])}: {v["label"]} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>' for v in t["variants"])
         if t.get("variants") else f'<option value="{t["slug"]}">{e(t["name"])} ({"Guided" if t["type"] == "guided" else "Unguided"})</option>'
         for t in TRIPS)
-    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))
-    addon_fields = "".join(f'''<div class="field addon-field" data-addon-for="{" ".join(v["value"] for v in t["variants"] if v.get("addon"))}" hidden>
-              <div class="checks"><label><input type="checkbox" name="add-on" value="{e(t["addon"]["name"])} ({t["addon"]["days"]} extra days before the start date)" disabled> Add {e(t["addon"]["name"])} ({t["addon"]["days"]} days, {t["addon"]["price"]})</label></div>
-              <p class="date-fields-note">{e(t["addon"]["text"])} Your start date above is the first day of the {noun(t)}.</p>
+
+
+def group_options():
+    return "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7+">7 or more</option>'
+
+
+def addon_fields(start_word="start date above"):
+    return "".join(f'''<div class="field addon-field" data-addon-for="{" ".join(v["value"] for v in t["variants"] if v.get("addon"))}" hidden>
+              <div class="checks"><label><input type="checkbox" name="add-on" value="{e(t["addon"]["name"])} ({t["addon"]["days"]} extra days before the start date)" disabled> Add {e(t["addon"]["name"])} ({t["addon"]["days"]} days, {t["addon"]["price"]} per person)</label></div>
+              <p class="date-fields-note">{e(t["addon"]["text"])} Your {start_word} is the first day of the {noun(t)}.</p>
             </div>''' for t in TRIPS if t.get("addon") and t.get("variants"))
-    if booking:
-        intro = ("Reservations", "Book Your <em>Adventure</em>",
-                 "Tell us which trip you'd like to book, how many people are coming, and your preferred dates. "
-                 "We'll confirm availability and send your booking and payment details. Don't see your dates? Tell us when you're looking to go and we may be able to help.")
-        trip_field = f'''<div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
+
+
+def calendar_fields():
+    return "".join(date_fields(t) for t in TRIPS if t.get("availability")) + "".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))
+
+
+def build_contact(kind="contact"):
+    """kind="contact": Get in Touch (general questions). kind="enquire": Ask About a Trip (the old
+    reservation request form, reworded for people not ready to book; owner, 2026-12-20)."""
+    enquire = kind == "enquire"
+    opts = trip_options()
+    if enquire:
+        intro = ("Questions", "Ask About a <em>Trip</em>",
+                 "Interested in a trip but not ready to book? Tell us which trip you're thinking about, roughly when and how many of you, "
+                 "and ask us anything. We'll get back to you with answers and current availability.")
+        trip_field = f'''<div class="field"><label for="trip-interest">Trip you're interested in <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="field"><label for="f-group">Group size</label>
-              <select id="f-group" name="group size">{groups}<option value="7+">7 or more</option></select>
-              <p class="date-fields-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we'll be in touch to confirm availability.</p></div>
-            {"".join(date_fields(t) for t in TRIPS if t.get("availability"))}{"".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))}
-            {addon_fields}'''
-        form_id, subject, submit = "booking-form", "Reservation request", "Request Reservation →"
-        done = ("Reservation request received", "We've received your reservation request and will confirm the details shortly.")
-        side = f'''<h2>How Booking <em>Works</em></h2>
+              <select id="f-group" name="group size">{group_options()}</select>
+              <p class="date-fields-note group-large-note" hidden>Larger groups are welcome. Tell us how many of you there are and we'll check what's possible.</p></div>
+            {calendar_fields()}
+            {addon_fields()}'''
+        form_id, subject, submit = "enquiry-form", "Trip question", "Send My Question →"
+        done = ("Question received", "Thanks for your question. We'll get back to you with answers and availability shortly.")
+        side = f'''<h2>What Happens <em>Next</em></h2>
           <ol class="steps steps-compact">
-            <li><span class="pin">1</span><div><h3>Send Your Request</h3><p>Choose your trip, group size, and dates.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Confirm</h3><p>We check availability and get back to you.</p></div></li>
-            <li><span class="pin">3</span><div><h3>Secure Your Spot</h3><p>Pay the deposit to lock in your dates.</p></div></li>
+            <li><span class="pin">1</span><div><h3>Ask Away</h3><p>Pick the trip you're curious about and ask us anything.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Reply</h3><p>We answer your questions and check availability for your dates.</p></div></li>
+            <li><span class="pin">3</span><div><h3>Book When Ready</h3><p>No commitment until you decide to book.</p></div></li>
           </ol>
-          <p>Have a question first? <a class="text-link" href="contact.html">Get in touch →</a></p>'''
+          <p>Ready to go? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
+          <p>Something else? <a class="text-link" href="contact.html">Get in touch →</a></p>'''
+        hint = '<p class="field-hint" id="f-msg-hint">What would you like to know? For example fitness, gear, travel, dates or dietary needs.</p>'
     else:
         intro = ("Contact", "Get in <em>Touch</em>",
                  "Questions about a trip, a custom expedition, or anything else? Send us a message and we'll get back to you.")
@@ -1251,14 +1268,9 @@ def build_contact(kind="contact"):
             <li><strong>Follow along</strong>{socials()}</li>
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
+          <p>Questions about a specific trip? <a class="text-link" href="enquire.html">Ask about a trip →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
-    pay_box = '''<div class="pay-box" hidden>
-              <h3>Book <em>Now</em></h3>
-              <p class="pay-summary"></p>
-              <button class="btn pay-btn" type="button">Pay Deposit →</button>
-              <p class="pay-note"></p>
-            </div>
-            ''' if payments.site_config() else ""
+        hint = ""
     body = f'''    <section class="page-intro">
       <div class="container">
         <span class="label">{intro[0]}</span>
@@ -1276,9 +1288,9 @@ def build_contact(kind="contact"):
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             {trip_field}
-            <div class="field"><label for="f-msg">Message <span class="req">*</span></label>{'<p class="field-hint" id="f-msg-hint">Let us know about any special requests or questions, such as dietary needs or travel plans.</p>' if booking else ""}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if booking else ""}></textarea></div>
-            {pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div class="request-alt">{'<p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p>' if booking else ""}<button class="btn" type="submit">{submit}</button></div>
+            <div class="field"><label for="f-msg">{"Your questions" if enquire else "Message"} <span class="req">*</span></label>{hint}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if hint else ""}{' data-auto="enquire"' if enquire else ""}></textarea></div>
+            <div class="form-status" role="status" tabindex="-1" hidden></div>
+            <div><button class="btn" type="submit">{submit}</button></div>
           </form>
         </div>
         <div>
@@ -1286,12 +1298,134 @@ def build_contact(kind="contact"):
         </div>
       </div>
     </section>'''
-    if booking:
-        pay = payments.site_config()
-        pay_json = f'\n  <script type="application/json" id="pay-config">{json.dumps(pay)}</script>' if pay else ""
-        page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: choose your trip, group size, and dates.", "reserve", body, scripts_extra=pay_json)
+    if enquire:
+        page("enquire.html", "Ask About a Trip", "Questions about a Contour Expeditions trip? Ask about dates, fitness, gear or anything else before you book.", "enquire", body)
     else:
         page("contact.html", "Contact", "Contact Contour Expeditions about guided trips, self-guided adventures, or a custom expedition.", "contact", body)
+
+
+def checkout_catalog(root=""):
+    """Per trip (or trip version): what the booking summary needs. Prices are per person, in USD."""
+    out = {}
+    for t in TRIPS:
+        ad = t.get("addon")
+        for v in t.get("variants") or [None]:
+            tv = {**t, **(v or {})}
+            value = v["value"] if v else t["slug"]
+            nights = (v or {}).get("nights") or (t.get("availability") or {}).get("nights")
+            cal = bool(v and has_calendar(v)) or bool(not v and t.get("availability"))
+            out[value] = {
+                "name": t["name"], "label": v["label"] if v else "", "duration": tv.get("duration", ""),
+                "nights": nights, "price": _usd(tv["price"]), "deposit": _usd(tv["deposit"]),
+                "confirmed": bool(t.get("price_confirmed")), "img": img(t, root, "thumb"), "cal": cal,
+                "addon": {"name": ad["name"], "days": ad["days"], "price": _usd(ad["price"])} if ad and v and v.get("addon") else None,
+            }
+    return out
+
+
+def build_checkout():
+    """Book Your Adventure: a three-step checkout (owner, 2026-12-20), modelled on hosted travel checkouts:
+    1 Package (trip, group, dates, add-on), 2 Traveller details, 3 Billing. A summary card follows along.
+    Payable trips (payments.py) go to Stripe after step 3; every other trip sends a booking request."""
+    nocal = " ".join(k for k, c in checkout_catalog().items() if not c["cal"])
+    groups = group_options()
+    countries = "".join(f"<option>{c}</option>" for c in ("United States", "Canada", "United Kingdom", "Australia", "New Zealand", "Ireland", "Germany", "France", "Switzerland", "Italy", "Spain", "Netherlands", "Other"))
+    step_actions = lambda back, nxt: f'''<div class="step-actions">{'<button class="btn btn-outline step-back" type="button">← Back</button>' if back else ""}{nxt}</div>'''
+    body = f'''    <section class="page-intro page-intro-tight">
+      <div class="container">
+        <span class="label">Reservations</span>
+        <h1>Book Your <em>Adventure</em></h1>
+        <p class="lead">Three quick steps: confirm your trip, tell us who's coming, then billing.</p>
+      </div>
+    </section>
+
+    <section class="section section-panel checkout-section">
+      <div class="container">
+        <ol class="checkout-steps" aria-label="Booking steps">
+          <li data-step="1" aria-current="step"><span class="pin">1</span><span class="step-name">Package</span></li>
+          <li data-step="2"><span class="pin">2</span><span class="step-name">Traveller Details</span></li>
+          <li data-step="3"><span class="pin">3</span><span class="step-name">Billing</span></li>
+        </ol>
+        <div class="checkout">
+          <div id="booking-form">
+            {form_open("booking-form-el", "Booking request", "Booking request received", "We've received your booking request. We'll check availability and email you to confirm your booking and deposit.").replace('class="form"', 'class="form checkout-form" novalidate')}
+            <fieldset class="checkout-step" data-step="1">
+              <legend><h2 class="step-title" tabindex="-1">Confirm Your <em>Package</em></h2></legend>
+              <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
+                <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{trip_options()}</select></div>
+              <div class="field"><label for="f-group">Number of travellers</label>
+                <select id="f-group" name="group size">{groups}</select>
+                <p class="date-fields-note group-large-note" hidden>For more than 6 people we confirm availability before taking any payment. Continue to send us your booking request.</p></div>
+              {calendar_fields()}
+              <div class="field nocal-field" data-trips="{nocal}" hidden><label for="f-pref-date">Preferred start date <span class="req">*</span></label>
+                <input id="f-pref-date" name="preferred start date" type="date" disabled>
+                <p class="date-fields-note">Scheduled dates for this trip aren't published yet. Choose when you'd like to go and we'll confirm.</p></div>
+              {addon_fields()}
+              <p class="step-error" role="alert" hidden></p>
+              {step_actions(False, '<button class="btn step-next" type="button">Continue to Traveller Details →</button>')}
+              <p class="not-ready">Not ready to book yet? <a class="text-link not-ready-link" href="enquire.html">Ask us about this trip →</a></p>
+            </fieldset>
+            <fieldset class="checkout-step" data-step="2" hidden>
+              <legend><h2 class="step-title" tabindex="-1">Traveller <em>Details</em></h2></legend>
+              <h3 class="step-sub">Lead traveller</h3>
+              <div class="form-row">
+                <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+                <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+                <div class="field"><label for="f-country">Country of residence <span class="req">*</span></label><select id="f-country" name="country" required autocomplete="country-name"><option value="">Select</option>{countries}</select></div>
+              </div>
+              <div class="other-travellers" hidden>
+                <h3 class="step-sub">Other travellers</h3>
+                <p class="date-fields-note">Names as they appear on each passport, so we can book huts and permits.</p>
+                <div class="other-travellers-list"></div>
+              </div>
+              <div class="field"><label for="f-msg">Special requests</label><p class="field-hint" id="f-msg-hint">Dietary needs, travel plans, or anything else we should know.</p><textarea id="f-msg" name="message" aria-describedby="f-msg-hint"></textarea></div>
+              {step_actions(True, '<button class="btn step-next" type="button">Continue to Billing →</button>')}
+            </fieldset>
+            <fieldset class="checkout-step" data-step="3" hidden>
+              <legend><h2 class="step-title" tabindex="-1">Billing</h2></legend>
+              <div class="pay-plan" aria-live="polite"></div>
+              <h3 class="step-sub">Billing address</h3>
+              <div class="field"><label for="f-bill-name">Name of person paying <span class="req">*</span></label><input id="f-bill-name" name="billing name" required autocomplete="billing name"></div>
+              <div class="field"><label for="f-bill-line1">Address <span class="req">*</span></label><input id="f-bill-line1" name="billing address" required autocomplete="billing address-line1"></div>
+              <div class="form-row">
+                <div class="field"><label for="f-bill-city">City <span class="req">*</span></label><input id="f-bill-city" name="billing city" required autocomplete="billing address-level2"></div>
+                <div class="field"><label for="f-bill-region">State / region</label><input id="f-bill-region" name="billing region" autocomplete="billing address-level1"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f-bill-zip">Postal code <span class="req">*</span></label><input id="f-bill-zip" name="billing postal code" required autocomplete="billing postal-code"></div>
+                <div class="field"><label for="f-bill-country">Country <span class="req">*</span></label><select id="f-bill-country" name="billing country" required autocomplete="billing country-name"><option value="">Select</option>{countries}</select></div>
+              </div>
+              <div class="field checks"><label><input type="checkbox" name="confirmed" value="Yes" required> I confirm these details are correct and understand my booking is confirmed once we've checked availability.</label></div>
+              <div class="form-status" role="status" tabindex="-1" hidden></div>
+              {step_actions(True, '<button class="btn checkout-submit" type="submit">Request to Book →</button>')}
+              <p class="pay-note"></p>
+            </fieldset>
+          </form>
+          </div>
+          <aside class="checkout-summary" aria-label="Your trip">
+            <div class="summary-card">
+              <img class="summary-img" alt="" hidden>
+              <div class="summary-body">
+                <span class="label">Your Trip</span>
+                <h3 class="summary-name">Choose a trip</h3>
+                <p class="summary-version"></p>
+                <dl class="summary-rows"></dl>
+                <p class="summary-note"></p>
+              </div>
+            </div>
+            <p class="summary-help">Questions first? <a class="text-link not-ready-link" href="enquire.html">Ask about this trip →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>'''
+    pay = payments.site_config()
+    extra = f'\n  <script type="application/json" id="checkout-trips">{json.dumps(checkout_catalog())}</script>'
+    if pay:
+        extra += f'\n  <script type="application/json" id="pay-config">{json.dumps(pay)}</script>'
+    page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions: confirm your trip, add traveller details, and pay securely.", "reserve", body, scripts_extra=extra)
 
 
 def build_booking_confirmed():
@@ -1361,7 +1495,8 @@ if __name__ == "__main__":
     build_customize()
     build_about()
     build_contact()
-    build_contact("reserve")
+    build_contact("enquire")
+    build_checkout()
     build_404()
     build_booking_confirmed()
     import datetime
