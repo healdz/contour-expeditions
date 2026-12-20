@@ -743,6 +743,19 @@ TRIPS = [
     "activities": "Refuge-to-refuge trekking",
     "price": "$695", "deposit": "$200",
     "colors": ("#6f7f6a", "#e7ece4", "#2f3a2c"),
+    "image": "picos-de-europa.jpg", "thumb": "picos-de-europa-card.jpg", "hero_pos": "50% 55%",
+    "photos": {
+      "overview": ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
+      "itinerary": ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
+      "included": ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
+    },
+    # Photos from Wikimedia Commons (owner has none yet, 2026-12-20). Attribution required: keep these credits.
+    "credits": [
+      ("Lago Enol", "Fabianb82", "Public domain", "https://commons.wikimedia.org/wiki/File:LagoEnol.JPG", None),
+      ("Cow at Lago Enol", "Wamba Wambez", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lago_Enol_-_panoramio_(1).jpg", "https://creativecommons.org/licenses/by-sa/3.0/"),
+      ("Picu Urriellu", "AnaisGoepner", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pico_Urriellu_o_Naranjo_de_Bulnes_desde_su_base-Refugio_Urriellu-PN_Picos_de_Europa-Asturias-Spain.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"),
+      ("Cattle above the lakes", "Robot8A", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lagos_de_Covadonga_Ago_2020_22_16_26_275000.jpeg", "https://creativecommons.org/licenses/by-sa/4.0/"),
+    ],
     "card": "Limestone peaks, glacial lakes and the Cares Gorge: three self-guided refuge-to-refuge loops in Spain's Picos de Europa, with every night booked for you.",
     "overview": "The Picos de Europa rise straight out of the green hills of northern Spain, barely 20 km from the Atlantic. Grey limestone towers, deep gorges and high pastures dotted with cattle are linked by a ring of staffed mountain refuges, the Anillo de Picos. Start at the glacial lakes of Covadonga and walk from refuge to refuge with a light pack, with dinner and a bunk waiting each night. Pick a short taste of the Western Massif, the classic five-day ring, or the grand eight-day loop that adds the Cares Gorge and a night beneath the Naranjo de Bulnes.",
     "picker": {

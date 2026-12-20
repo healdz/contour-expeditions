@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 47
+VER = 48
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -333,6 +333,15 @@ def side_photo(t, root, section):
     key, alt, *pos = t["photos"][section]  # optional third item: CSS object-position for the crop
     style = f' style="object-position: {pos[0]}"' if pos else ""
     return f'<figure class="side-photo"><img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></figure>'
+
+
+def photo_credits(t):
+    """Credits for photos used under an open licence (e.g. Wikimedia Commons): title, author, licence, source page, licence link."""
+    if not t.get("credits"):
+        return ""
+    items = "; ".join(f'<a href="{src}" rel="noopener">{e(title)}</a> by {e(by)}, ' + (f'<a href="{lic_url}" rel="license noopener">{lic}</a>' if lic_url else lic)
+                      for title, by, lic, src, lic_url in t["credits"])
+    return f'    <div class="container"><p class="photo-credits">Photos from Wikimedia Commons, cropped and resized: {items}.</p></div>\n'
 
 
 def gallery(t, root):
@@ -863,7 +872,7 @@ def build_trip(t):
       </div>
     </section>
 
-{gallery(t, root) if t.get("gallery") else ""}{cta("Ready for Your Next <em>Expedition</em>?", "Spots are limited — reserve yours or reach out with questions.", "#dates-prices", "Reserve My Spot")}'''
+{gallery(t, root) if t.get("gallery") else ""}{photo_credits(t)}{cta("Ready for Your Next <em>Expedition</em>?", "Spots are limited — reserve yours or reach out with questions.", "#dates-prices", "Reserve My Spot")}'''
 
     leaflet_css = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">'
     leaflet_js = '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>'
