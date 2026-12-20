@@ -1,6 +1,8 @@
 # Refreshes hut availability for the Swiss Via Alpina and Dolomites (Vajolet Towers) calendars.
 # Writes the JSON files to assets/data/huts/ on main (only when availability changed),
-# so the site serves them itself. The repo is private, so raw.githubusercontent.com no longer works.
+# so the site serves them itself.
+# It also keeps itself and the Stripe balances workflow switched on: GitHub pauses scheduled
+# workflows after 60 days without repo activity, which can happen in the off-season.
 name: Hut availability
 
 on:
@@ -17,6 +19,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 
 concurrency:
   group: hut-availability
@@ -41,7 +44,7 @@ jobs:
           python3 tools/dolomites_availability.py "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
             || cp assets/data/huts/dolomites-hut-to-hut-vajolet.json "$RUNNER_TEMP/out/"
 
-      # The repo is private, so the site serves the files itself (assets/data/huts/).
+      # The site serves the files itself (assets/data/huts/).
       # Commit to main only when the availability changed (ignoring the "updated" time),
       # then ask GitHub Pages to rebuild.
       - name: Commit changed availability
@@ -64,3 +67,17 @@ jobs:
           git push -q origin HEAD:main
           curl -fsS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages rebuild request failed; the next push will publish it"
+
+      # Keep-alive: re-enabling a workflow resets GitHub's 60-day inactivity timer.
+      # Runs once a week (Mondays, first run of the day) so it never lapses.
+      - name: Keep scheduled workflows switched on
+        if: github.event_name == 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date -u +%u%H)" != "100" ]; then echo "Not Monday's first run; skipping"; exit 0; fi
+          for wf in hut-availability.yml stripe-balances.yml; do
+            curl -fsS -X PUT -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/$wf/enable" \
+              && echo "Kept $wf switched on" || echo "Could not re-enable $wf"
+          done
