@@ -10,7 +10,7 @@ Writes one calendar file per loop, in the same format as the other hut
 calendars (start date -> per night: free beds, null = not open for booking
 yet or confirmed by us, -1 = not available):
     python3 tools/picos_availability.py OUT_DIR
-Refuges whose season isn't open for booking yet count as "booking opens soon".
+Refuge nights not open for booking yet show as "available" (owner, 2026-12-19).
 Guesthouse nights (Caín, Bulnes, Poncebos) are always confirmed by hand.
 Never link the refuge sites on the website.
 """
@@ -31,6 +31,7 @@ REFUGES = {  # booking-system id
     "urriellu": (4, "Refugio de Vega de Urriellu"),
 }
 GUESTHOUSE_NOTE = "we confirm it when you book"
+OPENS_NOTE = "available"
 
 # Loop -> nights in order (refuge key, or a guesthouse name), and the start-date season.
 LOOPS = {
@@ -77,7 +78,9 @@ def main(out_dir):
     for trip, (nights, ((m0, d0), (m1, d1))) in LOOPS.items():
         huts = []
         for n in nights:
-            huts.append({"name": REFUGES[n][1]} if n in REFUGES else {"name": n, "note": GUESTHOUSE_NOTE})
+            # Owner (2026-12-19): show refuge nights as available until the refuge opens its
+            # season for booking (the central booking system opens each January).
+            huts.append({"name": REFUGES[n][1], "note": OPENS_NOTE} if n in REFUGES else {"name": n, "note": GUESTHOUSE_NOTE})
         days = {}
         day = datetime.date(year, m0, d0)
         while day <= datetime.date(year, m1, d1):
