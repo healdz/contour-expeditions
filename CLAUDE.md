@@ -128,7 +128,7 @@ Optional trip fields:
   4. Rebuild and check a screenshot.
 - **Cropping:** card crops are adjusted with an inline `object-position` style.
 - **Photo source folder:** the owner keeps full-size photos in `~/Desktop/Contour Expeditions Trip Sheets/` on their Mac (connect it with "Add folder"). Non-trip pages use: `guided-trips-hero`, `unguided-trips-hero`, `customize-hero`, `customize-planning` (ski gondola), `about-hero-flags` (prayer flags, 2026-12-17; the old cow photo moved to the Via Alpina gallery as `swiss-via-alpina-cow`), `about-story-ridge` (three climbers on a ridge above glaciers, 2026-12-17), all in `assets/img/photos/`. Still unused from that folder (good candidates for trip pages): Peru Huayhuash shots `_DSD7003`, `_DSD7539`-style lakes and peaks, a rafting shot (`47a8ce25...`), `DSC_0025` (lit camp tent at night), `DSC_0561` (black-and-white coast), `DSC_0966` (sea arch, portrait), `IMG_6562` (night sky over clouds).
-- **Still placeholders on non-trip pages:** Zane's founder portrait on About, and the trip thumbnails for the six unfinished trips.
+- **Founder photo (2026-12-20):** `about-zane.jpg` (owner's summit photo, IMG_7254, 4:5). **Still placeholders on non-trip pages:** the trip thumbnails for the six unfinished trips.
 
 ## Client trip sheets (`tools/trip-sheets/`)
 - **Output:** the Via Alpina trip sheet is a Word file (for Google Docs) and a PDF, saved in `~/Desktop/Contour Expeditions Trip Sheets/`.
