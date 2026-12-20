@@ -590,7 +590,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
 /* ---------- Hut availability calendar ---------- */
 .dates-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 2rem; align-items: start; }
-@media (max-width: 980px) { .dates-layout { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .dates-layout { grid-template-columns: minmax(0, 1fr); } }
 .hut-cal { background: #fff; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 1.25rem 1.25rem 1.1rem; }
 .hut-cal-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .hut-cal-head h3 { margin: 0; font-size: 1.15rem; }
@@ -604,7 +604,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .hut-cal-month { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.92rem; }
 .hut-cal-nav button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .hut-cal-nav button:disabled { opacity: 0.3; cursor: default; }
-.hut-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.hut-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .hut-cal-grid .dow { text-align: center; font-family: var(--font-display); letter-spacing: 0.08em; font-size: 0.68rem; color: var(--slate-light); padding: 0.2rem 0; }
 .hut-cal-grid .day { aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; font: inherit; font-size: 0.78rem; border: 1px solid transparent; padding: 0; background: none; color: inherit; }
 .hut-cal-grid button.day { cursor: pointer; }
@@ -732,3 +732,16 @@ a.addon-callout-link .text-link { display: inline-block; }
 .pay-box .pay-note { font-size: 0.85rem; color: var(--muted, #5b6166); margin: 0.75rem 0 0; }
 .request-alt-text { margin: 0 0 0.75rem; }
 .field-hint { font-size: 0.85rem; color: var(--muted, #5b6166); margin: -0.15rem 0 0.5rem; }
+
+/* Phones: keep the dates table and calendar inside the screen */
+.dates-layout > * { min-width: 0; }
+@media (max-width: 560px) {
+  .dates-table thead { display: none; }
+  .dates-table, .dates-table tbody { display: block; }
+  .dates-table tr { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.75rem; align-items: center; padding: 0.9rem 1rem; border-bottom: 1px solid var(--rule); }
+  .dates-table tr:last-child { border-bottom: 0; }
+  .dates-table td { padding: 0; border: 0; text-align: left; }
+  .dates-table td:first-child { grid-column: 1 / -1; font-weight: 600; }
+  .dates-table td:last-child { grid-column: 1 / -1; text-align: left; margin-top: 0.3rem; }
+  .hut-cal { padding: 1rem 0.85rem 0.9rem; }
+}
