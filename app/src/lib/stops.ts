@@ -5,6 +5,9 @@ export type Stop = { day: number; kind: "food" | "swim" | "sight"; name: string;
 const STOPS: Record<string, Stop[]> = {
   "swiss-via-alpina": require("../data/stops/swiss-via-alpina.json"),
   "dolomites-hut-to-hut": require("../data/stops/dolomites-hut-to-hut.json"),
+  "picos-de-europa-lakes": require("../data/stops/picos-de-europa-lakes.json"),
+  "picos-de-europa-vindio": require("../data/stops/picos-de-europa-vindio.json"),
+  "picos-de-europa-grand": require("../data/stops/picos-de-europa-grand.json"),
 };
 
 export const stopsFor = (slug: string): Stop[] => STOPS[slug] ?? [];

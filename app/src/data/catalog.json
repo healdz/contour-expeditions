@@ -732,6 +732,251 @@
   "book": "https://contour-expeditions.com/reserve?trip=balkans-bikepacking"
  },
  {
+  "slug": "picos-de-europa",
+  "type": "unguided",
+  "name": "Anillo de Picos",
+  "subtitle": "Refuge to refuge through the Picos de Europa",
+  "price": "$695",
+  "price_confirmed": false,
+  "duration": "3 to 8 Days",
+  "difficulty": 3,
+  "summary": "Limestone peaks, glacial lakes and the Cares Gorge: three self-guided refuge-to-refuge loops in Spain's Picos de Europa, with every night booked for you.",
+  "overview": "The Picos de Europa rise straight out of the green hills of northern Spain, barely 20 km from the Atlantic. Grey limestone towers, deep gorges and high pastures dotted with cattle are linked by a ring of staffed mountain refuges, the Anillo de Picos. Start at the glacial lakes of Covadonga and walk from refuge to refuge with a light pack, with dinner and a bunk waiting each night. Pick a short taste of the Western Massif, the classic five-day ring, or the grand eight-day loop that adds the Cares Gorge and a night beneath the Naranjo de Bulnes.",
+  "why": [
+   [
+    "The Hard Part, Done",
+    "Picos refuges fill up in summer, and the rules and deposits differ from hut to hut. We secure every night before you set off."
+   ],
+   [
+    "Freedom of the Trail",
+    "Walk at your own pace with your own crew, with no group schedule to keep."
+   ],
+   [
+    "Never Truly Alone",
+    "GPX tracks, route notes, and a 24/7 support line mean help is always one call away."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "3 to 8 Days"
+   ],
+   [
+    "Group size",
+    "Your Group (2–6 recommended)"
+   ],
+   [
+    "Start / finish",
+    "Lagos de Covadonga (round trip, near Cangas de Onís)"
+   ],
+   [
+    "Accommodation",
+    "Mountain refuges, half board (breakfast and dinner) • village guesthouses"
+   ],
+   [
+    "Activities",
+    "Refuge-to-refuge trekking"
+   ],
+   [
+    "Highest point",
+    "2,133 m"
+   ]
+  ],
+  "fitness": "Fitness requirements vary by loop. See each loop's details above.",
+  "itinerary": [],
+  "included": [],
+  "excluded": [],
+  "variants": [
+   {
+    "key": "lakes",
+    "label": "Lakes Loop · 3 Days",
+    "name": "Covadonga Lakes Loop",
+    "blurb": "Two refuge nights in the Western Massif, from the Covadonga lakes to the Ordiales viewpoint and the high pastures of Ario.",
+    "duration": "3 Days / 2 Nights",
+    "price": "$695",
+    "difficulty": 3,
+    "max_elev": "1,750 m",
+    "accommodation": "Refugio de Vegarredonda and Refugio de Vega de Ario, half board (breakfast and dinner)",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Start at Lago Enol and climb through beech woods and pastures to Refugio de Vegarredonda. Drop your bags and walk on to the Mirador de Ordiales, a balcony with a sheer drop of nearly 1,000 m, before returning to the refuge for dinner."
+     },
+     {
+      "title": "Across the massif to Refugio de Vega de Ario",
+      "meta": "Approx. 15 km · approx. +750 m / −580 m · approx. 6 hours",
+      "text": "A long, varied day across the Western Massif, past shepherds' huts and through high limestone hollows, to Refugio de Vega de Ario. Its terrace looks straight across the Cares Gorge to the Central Massif."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 7 km · descent approx. 550 m · approx. 3 hours",
+      "text": "An early option: climb the Jultayu (approx. 1,940 m, +2 hours) for the best view down into the Cares Gorge. Then descend past the Lago de la Ercina to finish at the lakes."
+     }
+    ],
+    "included": [
+     "Both refuges booked for you, 2 nights with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes",
+     "Lunches, snacks and drinks",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-lakes"
+   },
+   {
+    "key": "vindio",
+    "label": "Vindio Ring · 5 Days",
+    "name": "Western Massif Ring",
+    "blurb": "The classic five-day circuit of the Western Massif, with three refuge nights and a night in the hamlet of Caín.",
+    "duration": "5 Days / 4 Nights",
+    "price": "$1,150",
+    "difficulty": 4,
+    "max_elev": "2,133 m",
+    "accommodation": "Refugios de Vegarredonda, Vegabaño and Vega de Ario, half board • guesthouse in Caín",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Climb from Lago Enol through beech woods and pastures to Refugio de Vegarredonda, then walk on to the Mirador de Ordiales viewpoint before dinner."
+     },
+     {
+      "title": "High passes to Refugio de Vegabaño",
+      "meta": "High point approx. 2,130 m · approx. 15.5 km · approx. +1,180 m / −1,330 m · 8–9 hours",
+      "text": "The big day. Cross the wild limestone heart of the massif past Vega Huerta and over the Altos de la Canal, then drop through pastures and an old oak to Refugio de Vegabaño in its meadow. Start early."
+     },
+     {
+      "title": "Down to Caín",
+      "meta": "Approx. 17 km · approx. +300 m / −1,100 m · 5–6 hours",
+      "text": "Descend through the Valdeón valley and its villages to Caín, a hamlet at the head of the Cares Gorge. Tonight is a guesthouse, with a real bed and a shower."
+     },
+     {
+      "title": "Up the Canal de Trea to Refugio de Vega de Ario",
+      "meta": "Approx. 7 km · approx. +1,300 m · 6–7 hours",
+      "text": "Walk the first stretch of the Cares Gorge path, then turn up the Canal de Trea, a steep, rugged climb through the gorge wall to Refugio de Vega de Ario."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 10 km · approx. 4–5 hours with the Jultayu",
+      "text": "Climb the Jultayu for a last look down into the Cares Gorge, then descend past the Lago de la Ercina to finish at the lakes."
+     }
+    ],
+    "included": [
+     "All four nights booked for you: three refuges with half board (breakfast and dinner) and a guesthouse in Caín",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes",
+     "Lunches, snacks and drinks, and dinner in Caín",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-vindio"
+   },
+   {
+    "key": "grand",
+    "label": "Grand Ring · 8 Days",
+    "name": "Western and Central Massifs",
+    "blurb": "The Vindio Ring plus the full Cares Gorge, the car-free village of Bulnes and a night below the Naranjo de Bulnes.",
+    "duration": "8 Days / 7 Nights",
+    "price": "$1,950",
+    "difficulty": 4,
+    "max_elev": "2,133 m",
+    "accommodation": "Four mountain refuges, half board • guesthouses in Caín, Bulnes and Poncebos",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Climb from Lago Enol to Refugio de Vegarredonda and walk on to the Mirador de Ordiales viewpoint before dinner."
+     },
+     {
+      "title": "High passes to Refugio de Vegabaño",
+      "meta": "High point approx. 2,130 m · approx. 15.5 km · 8–9 hours",
+      "text": "Cross the limestone heart of the Western Massif past Vega Huerta, then descend to Refugio de Vegabaño. The longest day of the trip."
+     },
+     {
+      "title": "Down to Caín",
+      "meta": "Approx. 17 km · approx. −1,100 m · 5–6 hours",
+      "text": "Through the Valdeón valley to the hamlet of Caín. Guesthouse night."
+     },
+     {
+      "title": "The Cares Gorge to Bulnes",
+      "meta": "Approx. 14 km · 5–6 hours",
+      "text": "Walk the whole Cares Gorge path, cut into the cliffs high above the river, to Poncebos. Then climb the old mule track (or take the underground funicular) to Bulnes, a village with no road. Night in Bulnes."
+     },
+     {
+      "title": "Bulnes to Refugio de Vega de Urriellu",
+      "meta": "Refuge approx. 1,950 m · approx. 8 km · approx. +1,300 m · 4–5 hours",
+      "text": "Climb via the Collado de Pandébano to the refuge at the foot of the Naranjo de Bulnes (Picu Urriellu), the 500 m limestone wall that is the emblem of the Picos."
+     },
+     {
+      "title": "Down to Poncebos",
+      "meta": "Approx. 10 km · approx. −1,700 m · 4–5 hours",
+      "text": "A morning below the Naranjo, then a long descent back through Bulnes to Poncebos. Guesthouse night."
+     },
+     {
+      "title": "Up the Canal de Trea to Refugio de Vega de Ario",
+      "meta": "Approx. 11 km · approx. +1,400 m · 7 hours",
+      "text": "Walk back into the Cares Gorge and climb the steep Canal de Trea to Refugio de Vega de Ario."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 10 km · 4–5 hours with the Jultayu",
+      "text": "Climb the Jultayu for a last view of the gorge, then descend past the Lago de la Ercina to the lakes."
+     }
+    ],
+    "included": [
+     "All seven nights booked for you: refuges with half board (breakfast and dinner) and guesthouses in Caín, Bulnes and Poncebos",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes, and the Bulnes funicular",
+     "Lunches, snacks and drinks, and dinners at guesthouses",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-grand"
+   }
+  ],
+  "faqs": [
+   [
+    "Which loop should I choose?",
+    "The Lakes Loop is the best start: three days, two refuge nights and a taste of the Western Massif. The Vindio Ring is the classic five-day circuit for experienced hikers. The Grand Ring adds the Cares Gorge and the Naranjo de Bulnes for a full week."
+   ],
+   [
+    "What does half board mean?",
+    "Half board means breakfast and dinner are included at every refuge you stay in. Refuge dinners are simple and filling. Lunches, snacks and drinks are not included; refuges sell drinks and often packed lunches, mostly for cash."
+   ],
+   [
+    "What are the refuges like?",
+    "Staffed mountain refuges with shared bunk rooms, blankets, and simple washrooms. Bring a sleeping-bag liner, a head torch and spare shoes for inside."
+   ],
+   [
+    "When is the best time to go?",
+    "Mid-June to the end of September. Snow can linger on the high passes into June, and days get short and the weather unsettled from October."
+   ]
+  ],
+  "image": null,
+  "hero": null,
+  "gallery": [],
+  "url": "https://contour-expeditions.com/trips/picos-de-europa",
+  "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa"
+ },
+ {
   "slug": "peru-huayhuash",
   "type": "guided",
   "name": "Peruvian Trekking",

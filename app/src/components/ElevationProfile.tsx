@@ -52,7 +52,7 @@ export function ElevationProfile({
             const d = distanceM([p.lat, p.lon], [r[0], r[1]]);
             if (d < bestD) { bestD = d; best = i; }
           });
-          return { name: p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, ""), i: best, d: bestD };
+          return { name: p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish|Start and finish): /, ""), i: best, d: bestD };
         })
         .filter((m) => m.d < 300)
         .sort((a, b) => a.i - b.i)

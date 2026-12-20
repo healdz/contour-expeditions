@@ -65,6 +65,8 @@ def main(out):
         last = n == len(days)
         if last and (d.get("lift") or {}).get("after"):
             break  # a loop: the last day ends with the ride back down to the start, already marked
+        if last and getattr(content, "GPX_LOOP", False):
+            break  # a loop on foot: the finish is the start, already marked
         stats = "; ".join(f"{k}: {v}" for k, v in info[n]["stats"])
         pts.append(wpt(end[0], end[1], end[2], ("Finish: " if last else "Night " + str(n) + ": ") + d["names"][-1],
                        f"End of Day {n}. {stats}", "Flag, Red" if last else "Lodge"))
