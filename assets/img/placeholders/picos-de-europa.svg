@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7f6a"/><stop offset="1" stop-color="#e7ece4"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+<circle cx="1228" cy="220" r="70" fill="#fff" fill-opacity="0.55"/>
+<polygon points="0,1000 0,420 101,538 211,578 280,663 352,627 419,736 506,614 621,592 711,484 825,367 957,268 1045,303 1179,421 1312,443 1378,569 1443,584 1520,529 1598,539 1600,489 1600,1000" fill="#2f3a2c" fill-opacity="0.45"/><polygon points="0,1000 0,550 147,481 281,496 365,469 495,515 627,420 713,419 841,403 941,396 1059,366 1150,429 1299,490 1369,506 1496,505 1599,554 1600,578 1600,1000" fill="#2f3a2c" fill-opacity="0.7"/><polygon points="0,1000 0,700 69,636 182,580 285,521 407,508 552,437 683,449 783,422 887,438 1021,488 1089,545 1183,541 1328,468 1481,502 1600,515 1600,1000" fill="#2f3a2c" fill-opacity="1"/>
+<text x="1560" y="964" text-anchor="end" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#fff" fill-opacity="0.7">PHOTO PLACEHOLDER · ANILLO DE PICOS</text>
+</svg>
