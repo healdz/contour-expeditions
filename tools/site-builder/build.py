@@ -900,8 +900,8 @@ def build_home():
       <img style="object-position: 50% 15%" src="assets/img/photos/home-hero.jpg?v=2" alt="Frosted scree slopes below a sheer, snow-capped Andean peak" fetchpriority="high">
       <div class="container">
         <span class="label">Contour Expeditions</span>
-        <p class="hero-title">Follow the <em>Lines</em></p>
-        <h1 class="subtitle">Guided &amp; self-guided adventure trips in Peru, Ecuador, the Alps &amp; beyond</h1>
+        <p class="hero-title">Discover What Lies Between the <em>Lines</em></p>
+        <h1 class="subtitle">Guided &amp; self-guided adventures in Peru, Ecuador, the Alps &amp; beyond. We map the route; you explore everything in between.</h1>
         <div class="hero-actions">
           <a class="btn" href="#ways">Explore Expeditions →</a>
           <a class="btn btn-light" href="customize.html">Plan a Custom Trip</a>
@@ -1032,6 +1032,10 @@ def app_section():
           <div class="phones">{phones}</div>
           <ul class="app-list">{feats}</ul>
         </div>
+        <figure class="app-map">
+          <a href="assets/img/photos/app-map-vajolet.jpg" target="_blank" rel="noopener"><img src="assets/img/photos/app-map-vajolet.jpg" alt="Topographic map of the Vajolet Towers loop in the Dolomites, with the red route line, the three rifugios, the passes and the cable car from Vigo di Fassa" width="1800" height="1200" loading="lazy"></a>
+          <figcaption>The Vajolet Towers loop on the map we draw for the app and trip sheet: your route, huts, passes and coffee stops, with the terrain shaded in.</figcaption>
+        </figure>
         <p class="app-note">Launching for the 2027 season. Prefer paper? Every trip still comes with a printable trip sheet.</p>
       </div>
     </section>
@@ -1211,7 +1215,7 @@ def build_about():
       <div class="container">
         <div class="section-head"><span class="label">Why Contour</span><h2>Small on <em>Purpose</em></h2></div>
         <ul class="why-list">
-          <li><h3>One Planner, Start to Finish</h3><p>The person who answers your first email is the one who planned your route. No hand-offs, no call centre.</p></li>
+          <li><h3>A Real Person to Talk To</h3><p>Your questions go to Zane, the founder, from your first email to the end of your trip. No call centre.</p></li>
           <li><h3>Bookings Done for You</h3><p>We book the huts, refuges and lodging before you leave home, and send you every reservation code.</p></li>
           <li><h3>Our Own Trip App</h3><p>Offline maps, daily route notes and your bookings on your phone. <a class="text-link" href="unguided-trips.html#app">See the app →</a></p></li>
           <li><h3>Help Around the Clock</h3><p>A 24/7 support line on self-guided trips, and experienced local partner guides on guided ones.</p></li>
@@ -1238,7 +1242,7 @@ def build_about():
             <span class="label">The Founder</span> <span class="todo">Placeholder</span>
             <h2>Meet <em>Zane</em></h2>
             <p class="lead">Placeholder bio: background, favourite mountains, and why you started Contour Expeditions.</p>
-            <p>Zane plans every route, answers every enquiry, and works directly with the local partner guides on each guided trip.</p>
+            <p>Zane answers your questions, books your huts and lodging, and works directly with the local partner guides on each guided trip.</p>
             {socials()}
           </div>
         </div>
