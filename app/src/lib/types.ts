@@ -21,6 +21,7 @@ export type TripContent = {
   glance: Pair[];
   overview: string[][];
   days: TripDay[];
+  loop?: boolean; // starts and ends at the same place, so days can share a trail
   points: TripPoint[];
   before: Pair[];
   after: Pair[];

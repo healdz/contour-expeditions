@@ -99,7 +99,7 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
 
   // On a loop trip, part of a day can retrace an earlier one: shift each line to the right of the walking direction
   // so both colours show side by side.
-  const loop = trip.days.some((d) => d.lift?.after);
+  const loop = trip.loop || trip.days.some((d) => d.lift?.after);
   const routeData = useMemo<GeoJSON.FeatureCollection>(
     () => ({
       type: "FeatureCollection",
