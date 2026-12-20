@@ -24,11 +24,13 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 42
+VER = 43
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
+PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
+LEGAL_UPDATED = "December 2026"  # shown on the Terms, Cancellation and Privacy pages; change when their wording changes
 
 
 def abs_url(path):
@@ -192,6 +194,7 @@ def footer(root):
       </div>
       <div class="footer-bottom">
         <span>© {YEAR} Contour Expeditions • All rights reserved</span>
+        <span class="footer-legal"><a href="{root}terms.html">Booking Terms</a> · <a href="{root}cancellation-policy.html">Cancellation Policy</a> · <a href="{root}privacy.html">Privacy</a></span>
         <span class="scale-bar" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><i></i></span> 0 — 10 KM · N ↑</span>
       </div>
     </div>
@@ -779,11 +782,11 @@ def build_trip(t):
         faqs.append(("What support do I get on the trip?", "You'll have a pre-trip video briefing, GPX tracks and route notes, and a 24/7 support line that connects to our team. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes."))
     faqs += [
         ("What happens after I book?", "You'll receive a welcome pack with packing list, travel logistics, and recommended training within 48 hours, followed by a planning call with our team about 8 weeks before departure."),
-        ("What's your cancellation policy?", "Deposits are refundable up to 90 days before departure. Within 90 days, payments can be transferred to a future trip. Full terms are provided when you book."),
+        ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and you can move to new dates once, free, if you ask at least 46 days before. Full details are in our Cancellation and Refund Policy."),
     ]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
-            <div class="content"><p>{e(a)}</p></div>
+            <div class="content"><p>{e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>')}</p></div>
           </details>''' for q, a in faqs)
     why = "".join(f'<div class="item"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["why"])
     kind = "Guided Expedition" if guided else "Self-Guided Adventure"
@@ -1143,7 +1146,7 @@ def build_customize():
             <select id="c-budget" name="budget"><option value="">Select…</option><option>Under $2,000</option><option>$2,000 – $4,000</option><option>$4,000 – $7,000</option><option>$7,000+</option></select></div>
           <div class="field"><label for="c-details">Tell us more <span class="req">*</span></label><textarea id="c-details" name="details" required placeholder="Your idea, objectives, any constraints…"></textarea></div>
           <div class="form-status" role="status" tabindex="-1" hidden></div>
-          <div><button class="btn" type="submit">Send Enquiry →</button></div>
+          {PRIVACY_NOTE}<div><button class="btn" type="submit">Send Enquiry →</button></div>
         </form>
       </div>
     </section>'''
@@ -1252,6 +1255,9 @@ def build_contact(kind="contact"):
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
           <p>Planning something bigger? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
+    terms_box = '''<div class="field terms-field"><div class="checks"><label><input type="checkbox" name="terms" value="Agreed to the Booking Terms and Cancellation Policy" required> <span>I have read and agree to the <a class="text-link" href="terms.html" target="_blank">Booking Terms</a> and <a class="text-link" href="cancellation-policy.html" target="_blank">Cancellation Policy</a>. <span class="req">*</span></span></label></div></div>
+            '''
+    privacy_note = PRIVACY_NOTE
     pay_box = '''<div class="pay-box" hidden>
               <h3>Book <em>Now</em></h3>
               <p class="pay-summary"></p>
@@ -1277,7 +1283,7 @@ def build_contact(kind="contact"):
             </div>
             {trip_field}
             <div class="field"><label for="f-msg">Message <span class="req">*</span></label>{'<p class="field-hint" id="f-msg-hint">Let us know about any special requests or questions, such as dietary needs or travel plans.</p>' if booking else ""}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if booking else ""}></textarea></div>
-            {pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
+            {terms_box if booking else privacy_note}{pay_box if booking else ""}<div class="form-status" role="status" tabindex="-1" hidden></div>
             <div class="request-alt">{'<p class="request-alt-text" hidden>Not ready to book yet? Send us a reservation request and we&#39;ll be in touch to talk through the details with you.</p>' if booking else ""}<button class="btn" type="submit">{submit}</button></div>
           </form>
         </div>
@@ -1308,6 +1314,70 @@ def build_booking_confirmed():
       </div>
     </section>'''
     page("booking-confirmed.html", "Booking Received", "Your Contour Expeditions booking payment was received.", "", body, root="/", index=False)
+
+
+def md_inline(text):
+    import re
+    t = e(text, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"\[([^\]]+)\]\((/[a-z-]*)\)", lambda m: f'<a class="text-link" href="{m.group(2)}.html">{m.group(1)}</a>', t)
+
+
+def md_to_html(md):
+    """Just enough Markdown for the legal pages: ## headings, paragraphs, - and 1. lists, pipe tables, **bold**, [links](/page)."""
+    out, lines, i = [], md.strip().split("\n"), 0
+    while i < len(lines):
+        ln = lines[i]
+        if not ln.strip():
+            i += 1
+        elif ln.startswith("## "):
+            out.append(f"<h2>{md_inline(ln[3:])}</h2>"); i += 1
+        elif ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip("|").split("|")]); i += 1
+            head, body = rows[0], [r for r in rows[2:]]
+            out.append('<div class="table-wrap"><table class="legal-table"><thead><tr>' + "".join(f"<th>{md_inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{md_inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+        elif ln.startswith("- ") or ln[:3].rstrip(".").isdigit() and ". " in ln[:4]:
+            tag = "ul" if ln.startswith("- ") else "ol"
+            items = []
+            while i < len(lines) and (lines[i].startswith("- ") if tag == "ul" else (lines[i][:1].isdigit() and ". " in lines[i][:4])):
+                items.append(lines[i].split(" ", 1)[1]); i += 1
+            out.append(f"<{tag}>" + "".join(f"<li>{md_inline(x)}</li>" for x in items) + f"</{tag}>")
+        else:
+            para = []
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith(("## ", "|", "- ")):
+                para.append(lines[i]); i += 1
+            out.append(f"<p>{md_inline(' '.join(para))}</p>")
+    return "\n          ".join(out)
+
+
+LEGAL_PAGES = [
+    ("terms", "Booking Terms", "Booking <em>Terms</em>", "Booking terms and conditions for Contour Expeditions guided and self-guided trips: deposits, balances, changes and your responsibilities."),
+    ("cancellation-policy", "Cancellation and Refund Policy", "Cancellation <em>Policy</em>", "Contour Expeditions cancellation and refund policy: deposits are fully refundable up to 90 days before departure."),
+    ("privacy", "Privacy Policy", "Privacy <em>Policy</em>", "How Contour Expeditions collects, uses and protects your personal information."),
+]
+
+
+def build_legal():
+    for slug, title, heading, desc in LEGAL_PAGES:
+        with open(os.path.join(os.path.dirname(__file__), "legal", slug + ".md")) as f:
+            content = md_to_html(f.read())
+        body = f'''    <section class="page-intro">
+      <div class="container narrow">
+        <span class="label">Policies</span>
+        <h1>{heading}</h1>
+        <p class="legal-updated">Last updated {LEGAL_UPDATED}</p>
+      </div>
+    </section>
+
+    <section class="section section-panel legal" style="padding-top:2.5rem">
+      <div class="container narrow">
+          {content}
+      </div>
+    </section>'''
+        page(slug + ".html", title, desc, "", body)
 
 
 def build_404():
@@ -1364,6 +1434,7 @@ if __name__ == "__main__":
     build_contact("reserve")
     build_404()
     build_booking_confirmed()
+    build_legal()
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"  <url><loc>{abs_url(p)}</loc><lastmod>{today}</lastmod></url>\n" for p in sorted(SITEMAP, key=lambda p: (p != "index.html", p.startswith("trips/"), p)))
