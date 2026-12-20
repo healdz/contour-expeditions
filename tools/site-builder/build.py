@@ -1239,10 +1239,9 @@ def build_about():
         <div class="split founder">
           <img src="assets/img/placeholders/team-1.svg" alt="Portrait of Zane, founder of Contour Expeditions" loading="lazy">
           <div>
-            <span class="label">The Founder</span> <span class="todo">Placeholder</span>
+            <span class="label">The Founder</span>
             <h2>Meet <em>Zane</em></h2>
-            <p class="lead">Placeholder bio: background, favourite mountains, and why you started Contour Expeditions.</p>
-            <p>Zane answers your questions, books your huts and lodging, and works directly with the local partner guides on each guided trip.</p>
+            <p class="lead">As the founder of Contour Expeditions, Zane is looking to share his lifelong passion for exploring the world's mountains with you.</p>
             {socials()}
           </div>
         </div>
