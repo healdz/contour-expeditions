@@ -763,7 +763,10 @@ TRIPS = [
         "accommodation": "Refugio de Vegarredonda and Refugio de Vega de Ario, half board (breakfast and dinner)",
         "activities": "Refuge-to-refuge trekking • Glacial lakes • Viewpoints",
         "price": "$695", "deposit": "$200", "nights": 2, "short": "the Lakes Loop",
-        "dates": [("Mid-Jun – Sep 2027: flexible start, we confirm both refuges when you book", "$695 USD per person", "available"),
+        # Live refuge beds, refreshed every 6 hours by tools/picos_availability.py (.github/workflows/hut-availability.yml).
+        "availability": {"data": "/assets/data/huts/picos-de-europa-lakes.json",
+                         "nights": 2, "short": "the Lakes Loop", "season": "mid-June through September"},
+        "dates": [("Mid-Jun – Sep 2027: flexible start on any day both refuges have beds", "$695 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Lagos de Covadonga", "Mirador de Ordiales", "Ref. Vegarredonda", "Ref. Vega de Ario", "Lagos de Covadonga"],
         "itinerary": [
@@ -797,7 +800,9 @@ TRIPS = [
         "accommodation": "Refugios de Vegarredonda, Vegabaño and Vega de Ario, half board • guesthouse in Caín",
         "activities": "Refuge-to-refuge trekking • High passes • Gorges",
         "price": "$1,150", "deposit": "$200", "nights": 4, "short": "the Vindio Ring",
-        "dates": [("Mid-Jun – Sep 2027: flexible start, we confirm every night when you book", "$1,150 USD per person", "available"),
+        "availability": {"data": "/assets/data/huts/picos-de-europa-vindio.json",
+                         "nights": 4, "short": "the Vindio Ring", "season": "mid-June through September"},
+        "dates": [("Mid-Jun – Sep 2027: flexible start on any day the refuges have beds", "$1,150 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Lagos de Covadonga", "Mirador de Ordiales", "Ref. Vegarredonda", "Vega Huerta", "Ref. Vegabaño", "Posada de Valdeón", "Caín", "Canal de Trea", "Ref. Vega de Ario", "Lagos de Covadonga"],
         "itinerary": [
@@ -833,7 +838,9 @@ TRIPS = [
         "accommodation": "Four mountain refuges, half board • guesthouses in Caín, Bulnes and Poncebos",
         "activities": "Refuge-to-refuge trekking • Cares Gorge • Naranjo de Bulnes",
         "price": "$1,950", "deposit": "$300", "nights": 7, "short": "the Grand Ring",
-        "dates": [("Late Jun – mid-Sep 2027: flexible start, we confirm every night when you book", "$1,950 USD per person", "available"),
+        "availability": {"data": "/assets/data/huts/picos-de-europa-grand.json",
+                         "nights": 7, "short": "the Grand Ring", "season": "late June through mid-September"},
+        "dates": [("Late Jun – mid-Sep 2027: flexible start on any day the refuges have beds", "$1,950 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Lagos de Covadonga", "Mirador de Ordiales", "Ref. Vegarredonda", "Vega Huerta", "Ref. Vegabaño", "Posada de Valdeón", "Caín", "Poncebos", "Bulnes", "Collado de Pandébano", "Ref. Vega de Urriellu", "Bulnes", "Poncebos", "Canal de Trea", "Ref. Vega de Ario", "Lagos de Covadonga"],
         "itinerary": [
@@ -864,7 +871,7 @@ TRIPS = [
       },
     ],
     "why": [
-      ("The Hard Part, Done", "Most Picos refuges are booked by phone, in Spanish, and fill up in summer. We secure every night before you set off."),
+      ("The Hard Part, Done", "Picos refuges fill up in summer, and the rules and deposits differ from hut to hut. We secure every night before you set off."),
       ("Freedom of the Trail", "Walk at your own pace with your own crew, with no group schedule to keep."),
       ("Never Truly Alone", "GPX tracks, route notes, and a 24/7 support line mean help is always one call away."),
     ],

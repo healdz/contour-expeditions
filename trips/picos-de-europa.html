@@ -157,7 +157,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=42">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=43">
 </head>
 <body data-root="../">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -513,7 +513,7 @@
       <div class="container">
         <span class="label">Why Go</span>
         <h2 id="why-h">Why You'll Love <em>This Trip</em></h2>
-        <div class="grid grid-3 numbered"><div class="item"><h3>The Hard Part, Done</h3><p>Most Picos refuges are booked by phone, in Spanish, and fill up in summer. We secure every night before you set off.</p></div><div class="item"><h3>Freedom of the Trail</h3><p>Walk at your own pace with your own crew, with no group schedule to keep.</p></div><div class="item"><h3>Never Truly Alone</h3><p>GPX tracks, route notes, and a 24/7 support line mean help is always one call away.</p></div></div>
+        <div class="grid grid-3 numbered"><div class="item"><h3>The Hard Part, Done</h3><p>Picos refuges fill up in summer, and the rules and deposits differ from hut to hut. We secure every night before you set off.</p></div><div class="item"><h3>Freedom of the Trail</h3><p>Walk at your own pace with your own crew, with no group schedule to keep.</p></div><div class="item"><h3>Never Truly Alone</h3><p>GPX tracks, route notes, and a 24/7 support line mean help is always one call away.</p></div></div>
       </div>
     </section>
 
@@ -523,14 +523,14 @@
       <div class="container">
         <h2 id="dates-h-lakes">Lakes Loop Dates &amp; <em>Prices</em> <span class="todo">Sample dates</span></h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
-        <div class="">
+        <div class="dates-layout">
         <div>
         <div class="table-wrap">
           <table class="dates-table" data-trip="picos-de-europa-lakes">
             <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
             <tbody>
               <tr>
-                <td>Mid-Jun – Sep 2027: flexible start, we confirm both refuges when you book</td>
+                <td>Mid-Jun – Sep 2027: flexible start on any day both refuges have beds</td>
                 <td>$695 USD per person</td>
                 <td><span class="status status-available">Available</span></td>
                 <td><a class="btn btn-small " href="../reserve?trip=picos-de-europa-lakes#booking-form">Reserve →</a></td>
@@ -550,6 +550,27 @@
           <a class="text-link" href="../contact?trip=picos-de-europa-lakes#contact-form">Not ready to book? Ask a question →</a>
         </div>
         </div>
+        <div class="hut-cal" data-src="/assets/data/huts/picos-de-europa-lakes.json" data-trip="picos-de-europa-lakes" data-nights="2">
+          <div class="hut-cal-head">
+            <h3>Check Hut <em>Availability</em></h3><label class="hut-cal-size">Group size <select><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more</option></select></label>
+          </div><p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>
+          <p class="hut-cal-note">The huts on this route are open from <strong>mid-June through September</strong>. A start date is available when each hut has beds for your group on consecutive nights.</p>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+          <div class="hut-cal-detail" aria-live="polite"></div>
+          <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact?trip=picos-de-europa-lakes#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
+          <noscript><p>Turn on JavaScript to see availability.</p></noscript>
+        </div>
         </div>
       </div>
     </section>
@@ -559,14 +580,14 @@
       <div class="container">
         <h2 id="dates-h-vindio">Vindio Ring Dates &amp; <em>Prices</em> <span class="todo">Sample dates</span></h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
-        <div class="">
+        <div class="dates-layout">
         <div>
         <div class="table-wrap">
           <table class="dates-table" data-trip="picos-de-europa-vindio">
             <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
             <tbody>
               <tr>
-                <td>Mid-Jun – Sep 2027: flexible start, we confirm every night when you book</td>
+                <td>Mid-Jun – Sep 2027: flexible start on any day the refuges have beds</td>
                 <td>$1,150 USD per person</td>
                 <td><span class="status status-available">Available</span></td>
                 <td><a class="btn btn-small " href="../reserve?trip=picos-de-europa-vindio#booking-form">Reserve →</a></td>
@@ -586,6 +607,27 @@
           <a class="text-link" href="../contact?trip=picos-de-europa-vindio#contact-form">Not ready to book? Ask a question →</a>
         </div>
         </div>
+        <div class="hut-cal" data-src="/assets/data/huts/picos-de-europa-vindio.json" data-trip="picos-de-europa-vindio" data-nights="4">
+          <div class="hut-cal-head">
+            <h3>Check Hut <em>Availability</em></h3><label class="hut-cal-size">Group size <select><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more</option></select></label>
+          </div><p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>
+          <p class="hut-cal-note">The huts on this route are open from <strong>mid-June through September</strong>. A start date is available when each hut has beds for your group on consecutive nights.</p>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+          <div class="hut-cal-detail" aria-live="polite"></div>
+          <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact?trip=picos-de-europa-vindio#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
+          <noscript><p>Turn on JavaScript to see availability.</p></noscript>
+        </div>
         </div>
       </div>
     </section>
@@ -595,14 +637,14 @@
       <div class="container">
         <h2 id="dates-h-grand">Grand Ring Dates &amp; <em>Prices</em> <span class="todo">Sample dates</span></h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
-        <div class="">
+        <div class="dates-layout">
         <div>
         <div class="table-wrap">
           <table class="dates-table" data-trip="picos-de-europa-grand">
             <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
             <tbody>
               <tr>
-                <td>Late Jun – mid-Sep 2027: flexible start, we confirm every night when you book</td>
+                <td>Late Jun – mid-Sep 2027: flexible start on any day the refuges have beds</td>
                 <td>$1,950 USD per person</td>
                 <td><span class="status status-available">Available</span></td>
                 <td><a class="btn btn-small " href="../reserve?trip=picos-de-europa-grand#booking-form">Reserve →</a></td>
@@ -621,6 +663,27 @@
           <span>From <strong>$1,950 USD per person</strong> · $300 deposit • Flexible payments</span>
           <a class="text-link" href="../contact?trip=picos-de-europa-grand#contact-form">Not ready to book? Ask a question →</a>
         </div>
+        </div>
+        <div class="hut-cal" data-src="/assets/data/huts/picos-de-europa-grand.json" data-trip="picos-de-europa-grand" data-nights="7">
+          <div class="hut-cal-head">
+            <h3>Check Hut <em>Availability</em></h3><label class="hut-cal-size">Group size <select><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more</option></select></label>
+          </div><p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>
+          <p class="hut-cal-note">The huts on this route are open from <strong>late June through mid-September</strong>. A start date is available when each hut has beds for your group on consecutive nights.</p>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+          <div class="hut-cal-detail" aria-live="polite"></div>
+          <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact?trip=picos-de-europa-grand#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
+          <noscript><p>Turn on JavaScript to see availability.</p></noscript>
         </div>
         </div>
       </div>
@@ -724,6 +787,6 @@
     </div>
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="../assets/js/main.js?v=42"></script>
+  <script src="../assets/js/main.js?v=43"></script>
 </body>
 </html>

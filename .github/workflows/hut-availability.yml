@@ -1,4 +1,4 @@
-# Refreshes hut availability for the Swiss Via Alpina and Dolomites (Vajolet Towers) calendars.
+# Refreshes hut availability for the Swiss Via Alpina, Dolomites (Vajolet Towers) and Anillo de Picos calendars.
 # Writes the JSON files to assets/data/huts/ on main (only when availability changed),
 # so the site serves them itself.
 # It also keeps itself and the Stripe balances workflow switched on: GitHub pauses scheduled
@@ -14,6 +14,7 @@ on:
     paths:
       - tools/hut_availability.py
       - tools/dolomites_availability.py
+      - tools/picos_availability.py
       - .github/workflows/hut-availability.yml
 
 permissions:
@@ -43,6 +44,9 @@ jobs:
           # Dolomites (Vajolet Towers): if the huts' pages can't be read, keep the last good file.
           python3 tools/dolomites_availability.py "$RUNNER_TEMP/out/dolomites-hut-to-hut-vajolet.json" \
             || cp assets/data/huts/dolomites-hut-to-hut-vajolet.json "$RUNNER_TEMP/out/"
+          # Anillo de Picos (three loops): if the refuge feed can't be read, keep the last good files.
+          python3 tools/picos_availability.py "$RUNNER_TEMP/out" \
+            || cp assets/data/huts/picos-de-europa-*.json "$RUNNER_TEMP/out/"
 
       # The site serves the files itself (assets/data/huts/).
       # Commit to main only when the availability changed (ignoring the "updated" time),

@@ -162,6 +162,7 @@
     if (kind === "deposit") {
       var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
       return {
+        kind: "deposit",
         url: url,
         amount: money(trip.deposit * group) + " deposit",
         button: "Pay " + money(trip.deposit * group) + " Deposit →",
@@ -172,6 +173,7 @@
       };
     }
     return {
+      kind: "full",
       url: url,
       amount: money(trip.price * group) + " in full",
       button: "Pay " + money(trip.price * group) + " →",
@@ -190,33 +192,233 @@
     syncLarge();
   }
 
-  /* Pay box on the reserve form: appears once a payable trip, group size and start date are chosen */
+  /* ---------- Booking checkout (reserve page, owner 2026-12-20) ----------
+     Three steps in one form: 1 Package, 2 Traveller details, 3 Billing.
+     A summary card follows along. Payable trips (payments.py) go to Stripe after step 3;
+     every other trip (and groups of 7+) sends a booking request to info@. */
   var bookingForm = document.getElementById("booking-form-el");
-  var payBox = bookingForm && bookingForm.querySelector(".pay-box");
-  if (payBox && payConfig) {
-    var altText = bookingForm.querySelector(".request-alt-text");
-    var submitBtn = bookingForm.querySelector('.request-alt button[type="submit"]');
-    var submitLabel = submitBtn.textContent;
-    var syncPay = function () {
-      var pay = payFor(bookingForm);
-      payBox.hidden = !pay;
-      altText.hidden = !pay;
-      submitBtn.classList.toggle("btn-outline", !!pay);
-      submitBtn.textContent = pay ? "Send Reservation Request →" : submitLabel;
-      if (!pay) return;
-      payBox.querySelector(".pay-summary").textContent = pay.summary;
-      payBox.querySelector(".pay-btn").textContent = pay.button;
-      payBox.querySelector(".pay-note").textContent = pay.note;
+  var catalogEl = document.getElementById("checkout-trips");
+  if (bookingForm && catalogEl) (function () {
+    var catalog = JSON.parse(catalogEl.textContent);
+    var stepEls = Array.prototype.slice.call(bookingForm.querySelectorAll(".checkout-step"));
+    var marks = document.querySelectorAll(".checkout-steps li");
+    var stepError = bookingForm.querySelector(".step-error");
+    var noCal = bookingForm.querySelector(".nocal-field");
+    var noCalInput = noCal && noCal.querySelector("input");
+    var others = bookingForm.querySelector(".other-travellers");
+    var othersList = bookingForm.querySelector(".other-travellers-list");
+    var summary = document.querySelector(".checkout-summary");
+    var submitBtn = bookingForm.querySelector(".checkout-submit");
+    var current = 1;
+    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var dfmt = function (d, o) { return d.toLocaleDateString("en-GB", o || { day: "numeric", month: "short", year: "numeric" }); };
+
+    var chosenTrip = function () { return catalog[tripField.value] || null; };
+    var groupInfo = function () {
+      var v = groupSel.value;
+      return { large: v.indexOf("+") !== -1, n: parseInt(v, 10) || 7 };
     };
-    bookingForm.addEventListener("change", syncPay);
-    bookingForm.addEventListener("input", syncPay);
-    payBox.querySelector(".pay-btn").addEventListener("click", function () {
-      bookingForm.setAttribute("data-paying", "1");
-      if (bookingForm.reportValidity()) bookingForm.requestSubmit();
-      else bookingForm.removeAttribute("data-paying");
+    var startKey = function () {
+      var f = bookingForm.querySelector('.date-fields[data-trip="' + tripField.value + '"]');
+      if (f) return f.querySelector('[name="start date"]').getAttribute("data-key") || "";
+      return noCal && !noCal.hidden ? noCalInput.value : "";
+    };
+    var addonOn = function () {
+      var box = bookingForm.querySelector(".addon-field:not([hidden]) input");
+      return !!(box && box.checked);
+    };
+
+    // Trips without a published calendar ask for a preferred start date instead
+    var syncNoCal = function () {
+      if (!noCal) return;
+      var show = !!tripField.value && noCal.getAttribute("data-trips").split(" ").indexOf(tripField.value) !== -1;
+      noCal.hidden = !show;
+      noCalInput.disabled = !show;
+      noCalInput.required = show;
+    };
+
+    // Name fields for everyone else in the group
+    var syncOthers = function () {
+      var g = groupInfo();
+      var want = g.large ? 0 : g.n - 1;
+      var have = othersList.children.length;
+      for (var i = have; i < want; i++) {
+        var row = document.createElement("div");
+        row.className = "field";
+        var id = "f-traveller-" + (i + 2);
+        var lab = document.createElement("label");
+        lab.setAttribute("for", id);
+        lab.innerHTML = "Traveller " + (i + 2) + ' full name <span class="req">*</span>';
+        var inp = document.createElement("input");
+        inp.id = id; inp.name = "traveller " + (i + 2); inp.required = true; inp.autocomplete = "off";
+        row.appendChild(lab); row.appendChild(inp);
+        othersList.appendChild(row);
+      }
+      for (var j = have; j > want; j--) othersList.removeChild(othersList.lastChild);
+      others.hidden = want === 0;
+    };
+
+    var row = function (dl, k, v, cls) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = k; dd.textContent = v;
+      if (cls) { dt.className = cls; dd.className = cls; }
+      dl.appendChild(dt); dl.appendChild(dd);
+    };
+
+    // The summary card and the payment plan on step 3
+    var syncSummary = function () {
+      var t = chosenTrip(), g = groupInfo(), key = startKey();
+      var img = summary.querySelector(".summary-img");
+      var dl = summary.querySelector(".summary-rows");
+      var note = summary.querySelector(".summary-note");
+      var plan = bookingForm.querySelector(".pay-plan");
+      dl.innerHTML = ""; plan.innerHTML = ""; note.textContent = "";
+      var pay = payFor(bookingForm);
+      if (!t) {
+        img.hidden = true;
+        summary.querySelector(".summary-name").textContent = "Choose a trip";
+        summary.querySelector(".summary-version").textContent = "";
+        return;
+      }
+      img.hidden = false;
+      img.src = t.img;
+      summary.querySelector(".summary-name").textContent = t.name;
+      summary.querySelector(".summary-version").textContent = [t.label, t.duration].filter(Boolean).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(" · ");
+      var dates = "Not chosen yet";
+      if (key) {
+        var s = new Date(key + "T00:00:00");
+        dates = dfmt(s);
+        if (t.nights) { var end = new Date(s); end.setDate(end.getDate() + t.nights); dates = dfmt(s, { day: "numeric", month: "short" }) + " – " + dfmt(end); }
+      }
+      row(dl, "Dates", dates);
+      row(dl, "Travellers", g.large ? "7 or more" : g.n + (g.n === 1 ? " person" : " people"));
+      row(dl, "Trip price", money(t.price) + " per person");
+      var per = t.price;
+      if (t.addon && addonOn()) {
+        row(dl, t.addon.name, "+" + money(t.addon.price) + " per person");
+        per += t.addon.price;
+      }
+      var depositEach = t.deposit;
+      if (g.large) {
+        row(dl, "Total", "We'll confirm", "total");
+      } else {
+        row(dl, "Total", money(per * g.n), "total");
+        row(dl, pay ? "Due today" : "Deposit to book", money((pay && pay.kind === "full" ? per : depositEach) * g.n), "due");
+      }
+      if (!t.confirmed) note.textContent = "Sample price. We confirm the final price before you pay.";
+
+      // Step 3: how payment works for this booking
+      var h = document.createElement("div");
+      h.className = "pay-plan-box";
+      var p1 = document.createElement("p"), p2 = document.createElement("p");
+      if (pay) {
+        p1.innerHTML = "<strong>" + (pay.kind === "deposit" ? "Pay a deposit today" : "Pay in full today") + "</strong>";
+        p2.textContent = pay.summary;
+        submitBtn.textContent = pay.button;
+        bookingForm.querySelector(".pay-note").textContent = pay.note + " You'll enter your card on the next page.";
+      } else {
+        p1.innerHTML = "<strong>No payment today</strong>";
+        p2.textContent = g.large
+          ? "For groups of 7 or more we confirm availability and pricing first, then email you a secure payment link."
+          : "We'll check availability for your dates, then email you a secure payment link for the " + money(depositEach) +
+            " per person deposit (" + money(depositEach * g.n) + "). The balance is due 45 days before your trip starts.";
+        submitBtn.textContent = "Request to Book →";
+        bookingForm.querySelector(".pay-note").textContent = "";
+      }
+      h.appendChild(p1); h.appendChild(p2);
+      plan.appendChild(h);
+    };
+
+    // "Not ready to book yet?" carries the trip, group and date over to Ask About a Trip
+    var syncNotReady = function () {
+      var base = document.body.getAttribute("data-root") || "";
+      var q = [];
+      if (tripField.value) q.push("trip=" + encodeURIComponent(tripField.value));
+      if (tripField.value) q.push("group=" + encodeURIComponent(groupSel.value.replace("+", "")));
+      var key = startKey();
+      if (key && !(noCal && !noCal.hidden)) q.push("start=" + key);
+      document.querySelectorAll(".not-ready-link").forEach(function (a) {
+        a.href = base + "enquire" + (q.length ? "?" + q.join("&") : "") + "#enquiry-form";
+      });
+    };
+
+    var sync = function () { syncNoCal(); syncOthers(); syncSummary(); syncNotReady(); };
+    bookingForm.addEventListener("change", sync);
+    bookingForm.addEventListener("input", sync);
+
+    var showError = function (msg) {
+      stepError.textContent = msg || "";
+      stepError.hidden = !msg;
+    };
+
+    // Check one step's fields; returns true when it's complete
+    var stepValid = function (n) {
+      var el = stepEls[n - 1];
+      if (n === 1) {
+        showError("");
+        if (!tripField.reportValidity()) return false;
+        var f = bookingForm.querySelector('.date-fields[data-trip="' + tripField.value + '"]');
+        if (f && !startKey()) {
+          showError("Please choose a start date for your trip.");
+          f.querySelector('[name="start date"]').focus();
+          return false;
+        }
+      }
+      var fields = el.querySelectorAll("input, select, textarea");
+      for (var i = 0; i < fields.length; i++) {
+        var x = fields[i];
+        if (x.disabled || x.closest("[hidden]") !== null && x.closest("[hidden]") !== el) continue;
+        if (!x.checkValidity()) { x.reportValidity(); return false; }
+      }
+      return true;
+    };
+
+    var show = function (n, push) {
+      current = n;
+      stepEls.forEach(function (el, i) { el.hidden = i !== n - 1; });
+      marks.forEach(function (m) {
+        var k = parseInt(m.getAttribute("data-step"), 10);
+        if (k === n) m.setAttribute("aria-current", "step"); else m.removeAttribute("aria-current");
+        m.classList.toggle("is-done", k < n);
+      });
+      if (n === 3) {
+        var billName = document.getElementById("f-bill-name");
+        if (!billName.value) billName.value = document.getElementById("f-name").value;
+        var billCountry = document.getElementById("f-bill-country");
+        if (!billCountry.value) billCountry.value = document.getElementById("f-country").value;
+      }
+      syncSummary();
+      if (push && window.history && history.pushState) history.pushState({ step: n }, "");
+      document.querySelector(".checkout-steps").scrollIntoView({ behavior: "smooth", block: "start" });
+      var title = stepEls[n - 1].querySelector(".step-title");
+      if (title) title.focus({ preventScroll: true });
+    };
+
+    bookingForm.querySelectorAll(".step-next").forEach(function (b) {
+      b.addEventListener("click", function () { if (stepValid(current)) show(current + 1, true); });
     });
-    syncPay();
-  }
+    bookingForm.querySelectorAll(".step-back").forEach(function (b) {
+      b.addEventListener("click", function () { if (history.state && history.state.step) history.back(); else show(current - 1, false); });
+    });
+    window.addEventListener("popstate", function (e) {
+      var want = (e.state && e.state.step) || 1;
+      for (var k = 1; k < want; k++) if (!stepValid(k)) { show(k, false); return; }
+      show(want, false);
+    });
+    if (window.history && history.replaceState) history.replaceState({ step: 1 }, "");
+
+    // The form is novalidate: each step is checked here. Pressing Enter before the
+    // last step moves on instead of sending the form.
+    bookingForm.addEventListener("submit", function (e) {
+      if (current < stepEls.length || !stepValid(current)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (current < stepEls.length && stepValid(current)) show(current + 1, true);
+      }
+    });
+
+    sync(); // the calendar fills ?start= later, with a change event
+  })();
 
   /* Booking confirmation page (Stripe redirect): show the message for deposit or full payment */
   var doneKind = new URLSearchParams(window.location.search).get("kind");
@@ -258,11 +460,10 @@
       // Confirm straight away. The answers stay in the (hidden) form, and if the send
       // fails the confirmation is removed and the form comes back with an error.
       status.hidden = true;
-      // "Pay deposit" also sends the details to info@ (so abandoned checkouts aren't lost), then goes to Stripe
-      var pay = form.getAttribute("data-paying") === "1" ? payFor(form) : null;
-      form.removeAttribute("data-paying");
+      // Paying also sends the details to info@ (so abandoned checkouts aren't lost), then goes to Stripe
+      var pay = payFor(form);
       if (pay) {
-        fd.set("subject", fd.get("subject").replace("Reservation request", "Online booking started (paying " + pay.amount + ")"));
+        fd.set("subject", fd.get("subject").replace("Booking request", "Online booking started (paying " + pay.amount + ")"));
         fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
           .catch(function (err) { console.error("Form send failed:", err); });
         window.location.href = pay.url;
@@ -487,9 +688,9 @@
       var short = fields.getAttribute("data-trip-short");
 
       var writeMessage = function () {
-        if (!msg || (msg.value && msg.value !== autoText)) return; // respect the visitor's own words
-        autoText = "Hi, I'd like to reserve " + short + " for " + (sizeSelect.value.indexOf("+") !== -1 ? sizeSelect.value.replace("+", " or more") + " people" : people(groupSize())) +
-          " starting on " + (committed ? fmt(parse(committed), fmtLong) : "___") + ".";
+        if (!msg || !msg.hasAttribute("data-auto") || (msg.value && msg.value !== autoText)) return; // respect the visitor's own words
+        autoText = "Hi, I'm interested in " + short + " for " + (sizeSelect.value.indexOf("+") !== -1 ? sizeSelect.value.replace("+", " or more") + " people" : people(groupSize())) +
+          " starting on " + (committed ? fmt(parse(committed), fmtLong) : "___") + ". ";
         msg.value = autoText;
       };
       var clearMessage = function () {
