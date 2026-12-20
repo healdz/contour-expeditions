@@ -50,7 +50,7 @@ Each version's `availability` is `{"data": "/assets/data/huts/<value>.json", "ni
 - Find out whether the huts publish availability: hut-reservation.org (Swiss/Austrian huts, see `tools/hut_availability.py`), care4uhotel booking tables (`tools/dolomites_availability.py`), reservarefugios.com (`tools/picos_availability.py`), or another public feed. Allowed hosts may need adding to the environment's network list; ask Zane if a host is refused.
 - Write `tools/<region>_availability.py OUT_DIR` in the same JSON format (start date -> per night: free beds, `null` = not bookable yet or "we confirm it when you book", `-1` = full or closed). Nights with no public booking (guesthouses, huts without a table) are `null`. A start date is available only when every hut has enough beds on consecutive nights. Keep the last file if the feed fails.
 - Add a step to `.github/workflows/hut-availability.yml` and commit a first JSON file so the calendar works immediately.
-- If no hut has a public feed, give the version `season_window` and let the build write an "all available in season" file, or use waitlist `dates` only.
+- If no hut has a public feed, give the version `"season_window": ["2027-06-15", "2027-09-30"]` (and optionally `huts`: `[{"name": ...}]`) and let the build write an "all available in season" file, or use waitlist `dates` only.
 
 ## 4. Build and check
 
