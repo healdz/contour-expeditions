@@ -213,6 +213,6 @@ Optional trip fields:
 - `app/` is excluded from the website by `_config.yml`.
 
 ### Anillo de Picos versions (`variants` in `trips.py`, added 2026-12-19)
-- Same picker system as Dolomites, no add-on, no live calendar. Keys: `lakes` (default), `vindio`, `grand`; select values `picos-de-europa-<key>`. All loops start and end at Lagos de Covadonga (bus from Cangas de Onís).
-- Picos refuges are booked by phone or email (no public availability tables), so the dates rows say "we confirm every night when you book". The owner's booking sheet is the Claude Doc "Anillo de Picos: booking sheet".
+- Same picker system as Dolomites, no add-on. Keys: `lakes` (default), `vindio`, `grand`; select values `picos-de-europa-<key>`. All loops start and end at Lagos de Covadonga (bus from Cangas de Onís).
+- Live refuge calendar on all three loops (2026-12-19): the refuges share one booking system, reservarefugios.com. `tools/picos_availability.py OUT_DIR` reads its public JSON feed (`https://reservas.reservarefugios.com/calendar/<id>/<year>/<month>`: per date `is_open` and `services.Pernocta.quantity_available`; ids Vegarredonda 5, Vega de Ario 6, Vegabaño 8, Urriellu 4) and writes `assets/data/huts/picos-de-europa-<key>.json`. Dates not open for booking count as "booking opens soon"; guesthouse nights (Caín, Bulnes, Poncebos) are null with "we confirm it when you book". Runs in `hut-availability.yml`; keeps the last files if the feed fails. The owner's booking sheet is the Claude Doc "Anillo de Picos: booking sheet".
 - The Horcados Rojos descent (Cabaña Verónica to Urriellu) lost its handrail, so the Grand Ring reaches Urriellu from Bulnes instead. Never link refuge websites on the site.
