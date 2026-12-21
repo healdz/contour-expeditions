@@ -565,14 +565,13 @@
     box.className = "lightbox";
     box.setAttribute("aria-label", "Photo viewer");
     box.innerHTML =
-      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<figure><img alt=""></figure>' +
       '<button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>' +
       '<button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>' +
       '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
       '<span class="lb-count" aria-live="polite"></span>';
     document.body.appendChild(box);
     var boxImg = box.querySelector("img");
-    var boxCap = box.querySelector("figcaption");
     var boxCount = box.querySelector(".lb-count");
     var current = 0, opener = null;
     if (photos.length < 2) {
@@ -584,7 +583,6 @@
       current = (i + photos.length) % photos.length;
       boxImg.src = photos[current].src;
       boxImg.alt = photos[current].alt;
-      boxCap.textContent = photos[current].alt;
       boxCount.textContent = (current + 1) + " / " + photos.length;
     };
 
@@ -600,7 +598,7 @@
     box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
     // clicking anywhere except the photo, its caption or a button closes the viewer
     box.addEventListener("click", function (e) {
-      if (!e.target.closest("img, figcaption, button, .lb-count")) box.close();
+      if (!e.target.closest("img, button, .lb-count")) box.close();
     });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") showPhoto(current - 1);
