@@ -748,9 +748,9 @@ TRIPS = [
     "colors": ("#6f7f6a", "#e7ece4", "#2f3a2c"),
     "image": "picos-de-europa.jpg", "thumb": "picos-de-europa-card.jpg", "hero_pos": "50% 55%",
     "photos": {
-      "overview": ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
+      "overview": ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
       "itinerary": ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
-      "included": ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
+      "included": ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
     },
     "gallery": [
       ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
