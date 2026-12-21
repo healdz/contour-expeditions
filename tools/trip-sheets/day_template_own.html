@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- A trip-sheet day map drawn with our own map (tools/map-builder), rendered by day_maps_own.js. -->
+<link rel="stylesheet" href="/node_modules/maplibre-gl/dist/maplibre-gl.css">
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(/app/node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(/app/node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf)}
+@font-face{font-family:Oswald;font-weight:500;src:url(/app/node_modules/@expo-google-fonts/oswald/500Medium/Oswald_500Medium.ttf)}
+html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#f6f3ec}
+#m{position:absolute;inset:0}
+.lbl{background:#fff;border:1.5px solid #1f2326;border-radius:2px;padding:2px 6px;font:600 13px Inter,sans-serif;color:#1f2326;white-space:nowrap}
+.lbl small{display:block;font-weight:500;font-size:11px;color:#4a535b}
+.lbl.hut{border-color:#c8553d}
+.pin{position:relative}
+.dot{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box}
+.title{position:absolute;z-index:10;top:14px;left:14px;background:rgba(255,255,255,.94);border:1.5px solid #1f2326;padding:8px 12px;font:500 15px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1f2326}
+.title span{display:block;font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#4a535b;margin-top:2px}
+.north{position:absolute;z-index:10;top:14px;right:14px;background:rgba(255,255,255,.94);border:1.5px solid #1f2326;width:38px;height:46px;text-align:center;font:500 13px Oswald,sans-serif;padding-top:4px;box-sizing:border-box}
+.maplibregl-ctrl-scale{font:500 11px Inter,sans-serif;border-color:#1f2326;background:rgba(255,255,255,.85)}
+.maplibregl-ctrl-attrib{font:10px Inter,sans-serif}
+</style></head><body><div id="m"></div>
+<div class="title">__TITLE__<span>__SUB__</span></div>
+<div class="north"><svg width="18" height="20" viewBox="0 0 20 24"><path d="M10 1 17 22 10 17 3 22z" fill="#1f2326"/></svg><div style="margin-top:-4px">N</div></div>
+<script src="/node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+<script>
+var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__, LIFTS = __LIFTS__;
+var all = DAY ? LINES[DAY - 1] : [].concat.apply([], LINES);  // DAY 0 = the full route map
+var ll = function (l) { return l.map(function (c) { return [c[1], c[0]]; }); };
+var B = all.reduce(function (b, c) { return b.extend([c[1], c[0]]); }, new maplibregl.LngLatBounds([all[0][1], all[0][0]], [all[0][1], all[0][0]]));
+LIFTS.forEach(function (l) { l.forEach(function (c) { B.extend([c[1], c[0]]); }); });
+var map = new maplibregl.Map({container: 'm', style: '__STYLE__', bounds: B,
+  fitBoundsOptions: {padding: {top: 170, left: 120, right: 120, bottom: 120}}, attributionControl: false,
+  interactive: false, fadeDuration: 0, canvasContextAttributes: {preserveDrawingBuffer: true}});
+map.addControl(new maplibregl.AttributionControl({compact: false}), 'bottom-right');
+map.addControl(new maplibregl.ScaleControl({maxWidth: 180, unit: 'metric'}), 'bottom-left');
+map.on('load', function () {
+  // Zoom in 15% past the padded fit (as on the earlier day maps), keeping the whole day in the frame.
+  var zFit = map.getZoom(), zMax = map.cameraForBounds(B, {padding: 90}).zoom;
+  map.jumpTo({center: B.getCenter(), zoom: Math.min(zFit + Math.log2(1.15), zMax)});
+  // Hide the map's own labels for the places we label ourselves.
+  ['hut', 'hut-label', 'pass', 'peak', 'poi-label', 'place'].forEach(function (id) {
+    if (!map.getLayer(id)) return;
+    var f = map.getFilter(id), not = NAMES.map(function (n) { return ['!', ['in', n.replace(/hütte$/, ''), ['coalesce', ['get', 'name'], '']]]; });
+    map.setFilter(id, f ? ['all', f].concat(not) : ['all'].concat(not));
+  });
+  map.addSource('others', {type: 'geojson', data: {type: 'FeatureCollection', features: LINES.map(function (l, i) {
+    return (i === DAY - 1 || !DAY) ? null : {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: ll(l)}};
+  }).filter(Boolean)}});
+  map.addLayer({id: 'others', type: 'line', source: 'others', paint: {'line-color': '#1f2326', 'line-width': 3, 'line-opacity': .35, 'line-dasharray': [2, 2]}});
+  map.addSource('today', {type: 'geojson', data: {type: 'FeatureCollection', features: (DAY ? [all] : LINES).map(function (l) {
+    return {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: ll(l)}}; })}});
+  map.addLayer({id: 'today-casing', type: 'line', source: 'today', paint: {'line-color': '#ffffff', 'line-width': 6, 'line-opacity': .7}});
+  map.addLayer({id: 'today', type: 'line', source: 'today', paint: DAY ? {'line-color': '#c8553d', 'line-width': 3.5, 'line-dasharray': [3, 2]}
+    : {'line-color': '#c8553d', 'line-width': 3.5}});
+  map.addSource('lifts', {type: 'geojson', data: {type: 'FeatureCollection', features: LIFTS.map(function (l) {
+    return {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: ll(l)}}; })}});
+  map.addLayer({id: 'lifts-casing', type: 'line', source: 'lifts', paint: {'line-color': '#ffffff', 'line-width': 6, 'line-opacity': .8}});
+  map.addLayer({id: 'lifts', type: 'line', source: 'lifts', paint: {'line-color': '#1f2326', 'line-width': 3, 'line-dasharray': [1, 1]}});
+  // direction arrows along the day's route
+  for (var k = 1; k < (DAY ? 6 : 0); k++) {
+    var i = Math.floor(all.length * k / 6), j = Math.min(i + 4, all.length - 1);
+    var p = map.project([all[i][1], all[i][0]]), q = map.project([all[j][1], all[j][0]]);
+    var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI, el = document.createElement('div');
+    el.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" style="transform:rotate(' + ang + 'deg);display:block"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#c8553d" stroke-width="1.5"/><path d="M6 5l5 4-5 4" fill="none" stroke="#c8553d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    new maplibregl.Marker({element: el}).setLngLat([all[i][1], all[i][0]]).addTo(map);
+  }
+  PTS.filter(function (p) { return NAMES.indexOf(p[0]) !== -1; }).forEach(function (p) {
+    var s = p[3] === 'hut' ? 'width:18px;height:18px;border:2px solid #1f2326;background:#c8553d'
+          : p[3] === 'pass' ? 'width:14px;height:14px;border:2px solid #1f2326;background:#fff'
+          : p[3] === 'start' ? 'width:18px;height:18px;border:3px solid #fff;background:#1f2326'
+          : 'width:12px;height:12px;border:2px solid #1f2326;background:#fff';
+    var d = DIRS[p[0]] || 'right', off = {right: 'left:14px;top:0;transform:translateY(-50%)', left: 'left:-14px;top:0;transform:translate(-100%,-50%)',
+      bottom: 'left:0;top:12px;transform:translateX(-50%)', top: 'left:0;top:-12px;transform:translate(-50%,-100%)'}[d];
+    var el = document.createElement('div');
+    el.className = 'pin';
+    el.innerHTML = '<div class="dot" style="' + s + '"></div><div class="lbl' + (p[3] === 'hut' ? ' hut' : '') + '" style="position:absolute;' + off + '">' + p[0] + '<small>' + p[4] + '</small></div>';
+    new maplibregl.Marker({element: el, anchor: 'top-left'}).setLngLat([p[2], p[1]]).addTo(map);
+  });
+  // notable stops: red circles with a small icon and the stop's name
+  var ICON = {food: '<path d="M4 7h9v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M13 8h1.5a2 2 0 0 1 0 4H13" fill="none" stroke="#fff" stroke-width="1.6"/>',
+              swim: '<path d="M10 3c2.5 3.5 4 5.6 4 7.5a4 4 0 0 1-8 0C6 8.6 7.5 6.5 10 3z" fill="none" stroke="#fff" stroke-width="1.6"/>',
+              sight: '<rect x="3.5" y="6.5" width="13" height="9" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="10" cy="11" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/>'};
+  var SOFF = {right: 'left:16px;top:0;transform:translateY(-50%)', left: 'left:-16px;top:0;transform:translate(-100%,-50%)',
+              bottom: 'left:0;top:16px;transform:translateX(-50%)', top: 'left:0;top:-16px;transform:translate(-50%,-100%)'};
+  STOPS.forEach(function (x) {
+    var el = document.createElement('div');
+    el.className = 'pin';
+    el.innerHTML = '<div class="dot" style="width:24px;height:24px;background:#c8553d;border:2px solid #fff;box-shadow:0 0 0 1px #1f2326"><svg width="20" height="20" viewBox="0 0 20 20">' + ICON[x.kind] + '</svg></div>' +
+      '<div class="lbl" style="position:absolute;' + SOFF[SDIRS[x.name] || 'right'] + ';font-size:11px;padding:1px 5px;border-color:#c8553d">' + x.name + '</div>';
+    new maplibregl.Marker({element: el, anchor: 'top-left'}).setLngLat([x.lon, x.lat]).addTo(map);
+  });
+  map.once('idle', function () { setTimeout(function () { document.title = 'ready'; }, 300); });
+});
+</script></body></html>

@@ -1,6 +1,15 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import *
+import importlib
+_c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the trip's content module
+globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
+STOPS = globals().get("STOPS", [])
+LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
+def day_sections(d):
+    """The day's notes, with its notable stops (if any) as an extra section after the route."""
+    st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
+    secs = list(d["sections"])
+    return secs[:1] + ([("Notable stops", st)] if st else []) + secs[1:]
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -70,7 +79,7 @@ def field(paragraph, instr):
 def header_footer(section):
     section.header.is_linked_to_previous = False; section.footer.is_linked_to_previous = False
     hp = section.header.paragraphs[0]; hp.text = ""
-    r = hp.add_run("CONTOUR EXPEDITIONS  ·  SWISS ALPS: VIA ALPINA TRIP SHEET"); r.font.name = HEAD; r.font.size = Pt(8); r.font.color.rgb = MUTED
+    r = hp.add_run(HEADER); r.font.name = HEAD; r.font.size = Pt(8); r.font.color.rgb = MUTED
     fp = section.footer.paragraphs[0]; fp.text = ""; fp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     r = fp.add_run("contour-expeditions.com  ·  Page "); r.font.size = Pt(8); r.font.color.rgb = MUTED
     field(fp, "PAGE")
@@ -111,9 +120,9 @@ def kv(rows):
 
 # ---------- Cover + contents ----------
 label("Self-Guided Trip Sheet")
-t = doc.add_paragraph(); r = t.add_run("Swiss Alps: Via Alpina"); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
+t = doc.add_paragraph(); r = t.add_run(TITLE); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
 t.paragraph_format.space_after = Pt(0)
-para("Hut to Hut Beneath the Jungfrau  ·  Lauterbrunnen → Kandersteg", SLATE, 12, italic=True, after=10)
+para(SUBTITLE, SLATE, 12, italic=True, after=10)
 doc.add_picture(COVER, width=Inches(5.6))
 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 doc.add_heading("Contents", level=2)
@@ -134,7 +143,7 @@ doc.add_heading("At a Glance", level=2)
 kv(GLANCE)
 doc.add_page_break()
 doc.add_heading("High-Level Itinerary", level=2).paragraph_format.space_before = Pt(0)
-para("Four days crossing two high passes through the Bernese Oberland, with each night in a staffed Swiss mountain hut.", SLATE)
+para(LEAD, SLATE)
 tb = doc.add_table(rows=1, cols=6); borders(tb); tb.autofit = False
 for c, h in zip(tb.rows[0].cells, ("Day", "Route", "Distance", "Ascent / descent", "Walking time", "Overnight")):
     cell_text(c, h, color=RGBColor(0xFF, 0xFF, 0xFF), size=8.5, font=HEAD, caps=True); shade(c, "1F2326")
@@ -162,16 +171,16 @@ header_footer(ms)
 label(f"Section {num('map')}")
 h = doc.add_heading(heading("map"), level=2); h.paragraph_format.space_before = Pt(0); bookmark(h, "map")
 doc.add_picture(f"{DOC}/map.jpg", height=Inches(6.0))
-para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. "
-     "Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA). Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
+para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. " + LIFT_NOTE
+     + MAP_CREDIT + " Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
 
 # ---------- 3. Before and after ----------
 portrait(True)
 section_head("before-after")
-doc.add_heading("Before: Lauterbrunnen and Interlaken", level=2)
+doc.add_heading(BEFORE_TITLE, level=2)
 for k, v in BEFORE:
     p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
-doc.add_heading("After: Kandersteg and Beyond", level=2)
+doc.add_heading(AFTER_TITLE, level=2)
 for k, v in AFTER:
     p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k + ". "); r.bold = True; p.add_run(v)
 
@@ -212,10 +221,10 @@ for i, d in enumerate(DAYS):
         cell_text(tb.rows[1].cells[j], v, bold=True, size=10)
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
     doc.add_picture(f"{DOC}/daymap-{d['n']}.jpg", width=Inches(7))
-    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Map © OpenStreetMap contributors, SRTM; map style © OpenTopoMap (CC-BY-SA).", MUTED, 8, after=6)
+    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. " + LIFT_NOTE + MAP_CREDIT, MUTED, 8, after=6)
     doc.add_picture(f"{DOC}/profile-{d['n']}.png", width=Inches(7))
-    para("Elevation profile. All four days use the same scale.", MUTED, 8, after=4)
-    for h3, paras in d["sections"]:
+    para(PROFILE_NOTE, MUTED, 8, after=4)
+    for h3, paras in day_sections(d):
         doc.add_heading(h3, level=3)
         for t in paras: para(t)
 

@@ -91,7 +91,7 @@ export default function MyTrips() {
         />
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Button title="Add trip" onPress={add} />
-        <Text style={st.hint}>Testing codes: VA-DEMO (upcoming) and VA-PAST (past trip).</Text>
+        <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers, 3 days), VL-DEMO (Vajolet Towers, 4-day loop) and VA-PAST (past trip).</Text>
       </Card>
     </ScrollView>
   );
@@ -126,7 +126,7 @@ function Overview({ b, onDetails }: { b: Booking; onDetails: () => void }) {
       <View style={st.heroText}>
         <Text style={st.heroKicker}>[ {heading.toUpperCase()} ]</Text>
         <Text style={st.heroTitle}>{b.tripName}</Text>
-        {info?.subtitle ? <Text style={st.heroSub}>{info.subtitle}</Text> : null}
+        {trip?.subtitle || info?.subtitle ? <Text style={st.heroSub}>{trip?.subtitle || info?.subtitle}</Text> : null}
       </View>
       <View style={st.heroBody}>
         <View style={st.facts}>

@@ -1,0 +1,10 @@
+[
+ {"day": 1, "kind": "food", "name": "Lunch in Mürren", "lat": 46.56097, "lon": 7.89520, "km": 5.9,
+  "text": "Mürren is the natural lunch stop, approx. halfway through the day: cafés, restaurants and a small shop around the village street, all with views across to the Eiger, Mönch and Jungfrau. Last shop and cash machine before the huts; fill your water here."},
+ {"day": 3, "kind": "sight", "name": "Bridge in the Gamchi valley", "lat": 46.51518, "lon": 7.79703, "km": 2.0,
+  "text": "After the descent from the Gspaltenhornhütte, the trail crosses the glacier stream in the Gamchi valley on a bridge, a good spot for a photo and a break before the long climb to the Hohtürli."},
+ {"day": 4, "kind": "swim", "name": "Swim in the Oeschinensee", "lat": 46.50189, "lon": 7.71934, "km": 6.1,
+  "text": "Where the trail first reaches the lake, on its quieter eastern side, there are good spots for a (very cold) swim before you walk on to the busier western end."},
+ {"day": 4, "kind": "food", "name": "Coffee or lunch at the Oeschinensee", "lat": 46.49764, "lon": 7.71423, "km": 7.5,
+  "text": "At the western end of the lake the lakeside restaurants (Berghotel and Berghaus Oeschinensee, and Zur Sennhütte on the way) are a classic stop for coffee, rösti or cake with the view back to the Blüemlisalp, before the descent or the gondola down to Kandersteg."}
+]

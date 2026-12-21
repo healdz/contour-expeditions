@@ -2,13 +2,19 @@ import Feather from "@expo/vector-icons/Feather";
 import { Camera, type CameraRef, GeoJSONSource, Layer, Map, type MapRef, Marker, UserLocation } from "@maplibre/maplibre-react-native";
 import * as Location from "expo-location";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { DayOverview } from "../../components/DayOverview";
+import { JunctionCard } from "../../components/JunctionCard";
+import { StopCard } from "../../components/StopCard";
+import { type Stop, stopIcon, stopsFor } from "../../lib/stops";
+import { type Junction, junctionsFor } from "../../lib/junctions";
+import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
 import { tripContent } from "../../lib/content";
 import { km, progressOn } from "../../lib/geo";
-import { MAP_STYLES, downloadPack, isSaved, tripBounds } from "../../lib/offlineMap";
+import { downloadPack, hasMap, isBuiltIn, isSaved, mapStyle, tripBounds } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
 import type { TripContent } from "../../lib/types";
@@ -20,22 +26,22 @@ export default function MapScreen() {
   const { activeBooking } = useStore();
   const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
   if (!activeBooking) return <NoTrip what="route map" />;
-  if (!trip || !MAP_STYLES[trip.slug]) return <NoContent name={activeBooking.tripName} />;
-  return <TripMap trip={trip} />;
+  if (!trip || !hasMap(trip.slug)) return <NoContent name={activeBooking.tripName} />;
+  return <TripMap key={trip.slug} trip={trip} start={activeBooking.start} />;
 }
 
 function boundsOfDays(trip: TripContent, days: number[] | null): [number, number, number, number] {
   let w = 180, s = 90, e = -180, n = -90;
   for (const d of trip.days) {
     if (days && !days.includes(d.n)) continue;
-    for (const [lat, lon] of d.route) {
+    for (const [lat, lon] of [...(d.lift?.coords ?? []), ...d.route]) {
       w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
     }
   }
   return [w, s, e, n];
 }
 
-function TripMap({ trip }: { trip: TripContent }) {
+function TripMap({ trip, start }: { trip: TripContent; start: string }) {
   const camera = useRef<CameraRef>(null);
   const map = useRef<MapRef>(null);
   const zoomBy = async (dz: number) => {
@@ -44,6 +50,14 @@ function TripMap({ trip }: { trip: TripContent }) {
     camera.current?.zoomTo(Math.max(8, Math.min(17, z + dz)), { duration: 250 });
   };
   const [focus, setFocus] = useState("all");
+  const [profileDay, setProfileDay] = useState<number | null>(null);
+  const [scrubAt, setScrubAt] = useState<[number, number] | null>(null);
+  const [overview, setOverview] = useState(false);
+  const [junction, setJunction] = useState<Junction | null>(null);
+  const [stop, setStop] = useState<Stop | null>(null);
+  const stops = useMemo(() => stopsFor(trip.slug), [trip.slug]);
+  const junctions = useMemo(() => junctionsFor(trip.slug), [trip.slug]);
+  const { height: screenH } = useWindowDimensions();
   const [follow, setFollow] = useState(false);
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
   const [locMsg, setLocMsg] = useState("");
@@ -65,7 +79,10 @@ function TripMap({ trip }: { trip: TripContent }) {
     return () => sub?.remove();
   }, []);
 
+  const builtIn = isBuiltIn(trip.slug);
+  const style = useMemo(() => mapStyle(trip.slug), [trip.slug]);
   useEffect(() => {
+    if (builtIn) return; // the map is part of the app: always offline, nothing to save
     isSaved(trip.slug, trip)
       .then((ok) => setOffline({ state: ok ? "saved" : "none" }))
       .catch(() => setOffline({ state: "none" }));
@@ -80,37 +97,88 @@ function TripMap({ trip }: { trip: TripContent }) {
     ).catch((e) => setOffline({ state: "error", msg: String(e?.message ?? e) }));
   };
 
+  // On a loop trip, part of a day can retrace an earlier one: shift each line to the right of the walking direction
+  // so both colours show side by side.
+  const loop = trip.days.some((d) => d.lift?.after);
   const routeData = useMemo<GeoJSON.FeatureCollection>(
     () => ({
       type: "FeatureCollection",
       features: trip.days.map((d, i) => ({
         type: "Feature",
-        properties: { day: d.n, color: dayColors[i % dayColors.length] },
+        properties: { day: d.n, color: dayColors[i % dayColors.length], offset: loop ? 2.5 : 0 },
         geometry: { type: "LineString", coordinates: d.route.map(([lat, lon]) => [lon, lat]) },
       })),
     }),
     [trip],
   );
 
+  // Cable car rides at the start or end of a day (dashed black, so nobody takes them for a trail).
+  const liftData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: trip.days.flatMap((d) =>
+        d.lift
+          ? [{ type: "Feature" as const, properties: { day: d.n }, geometry: { type: "LineString" as const, coordinates: d.lift.coords.map(([lat, lon]) => [lon, lat]) } }]
+          : [],
+      ),
+    }),
+    [trip],
+  );
+
+  const fit = (k: string) =>
+    camera.current?.fitBounds(boundsOfDays(trip, k === "all" ? null : [Number(k)]), {
+      padding: { top: 50, bottom: 50, left: 40, right: 70 },
+      duration: 600,
+    });
+
+  // Picking a day (a chip, or tapping its line on the map) zooms to it and opens its elevation profile.
   const pick = (k: string) => {
     setFollow(false);
     setFocus(k);
-    camera.current?.fitBounds(boundsOfDays(trip, k === "all" ? null : [Number(k)]), {
-      padding: { top: 50, bottom: 50, left: 40, right: 40 },
-      duration: 600,
-    });
+    setScrubAt(null);
+    setOverview(false);
+    setJunction(null);
+    setStop(null);
+    setProfileDay(k === "all" ? null : Number(k));
+    setTimeout(() => fit(k), 80); // after the map has resized for the profile panel
   };
+
+  const scrubData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: scrubAt ? [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [scrubAt[1], scrubAt[0]] } }] : [],
+    }),
+    [scrubAt],
+  );
+  const junctionData = useMemo<GeoJSON.FeatureCollection>(
+    () => ({
+      type: "FeatureCollection",
+      features: junctions.map((j) => ({
+        type: "Feature",
+        properties: { day: j.day, n: j.n, color: dayColors[Math.max(0, trip.days.findIndex((d) => d.n === j.day)) % dayColors.length] },
+        geometry: { type: "Point", coordinates: [j.lon, j.lat] },
+      })),
+    }),
+    [junctions, trip],
+  );
+  const junctionColor = junction ? dayColors[Math.max(0, trip.days.findIndex((d) => d.n === junction.day)) % dayColors.length] : colors.ink;
+  const profile = profileDay ? trip.days.find((d) => d.n === profileDay) : undefined;
+  const profileColor = dayColors[Math.max(0, trip.days.findIndex((d) => d.n === profileDay)) % dayColors.length];
 
   // Which day's route is the guest nearest to, and how much is left of it.
   let status: string | null = null;
   if (here) {
+    // Where two days share a trail, go by today's date.
+    const [y, m, dd] = start.split("-").map(Number);
+    const today = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(y, m - 1, dd).getTime()) / 864e5) + 1;
+    const onToday = (x: { d: { n: number }; p: { offRouteM: number } }) => (x.d.n === today && x.p.offRouteM < 150 ? 1 : 0);
     const best = trip.days
       .map((d) => ({ d, p: progressOn(d.route, [here.lat, here.lon]) }))
-      .sort((a, b) => a.p.offRouteM - b.p.offRouteM)[0];
+      .sort((a, b) => onToday(b) - onToday(a) || a.p.offRouteM - b.p.offRouteM)[0];
     if (best.p.offRouteM > 2000) status = `You're ${km(best.p.offRouteM)} from the route.`;
     else
       status =
-        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.stops[best.d.stops.length - 1]}` +
+        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.lift?.after ? best.d.lift.from : best.d.stops[best.d.stops.length - 1]}` +
         (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
   }
 
@@ -132,7 +200,7 @@ function TripMap({ trip }: { trip: TripContent }) {
         <Map
           ref={map}
           style={{ flex: 1 }}
-          mapStyle={MAP_STYLES[trip.slug]}
+          mapStyle={style}
           logo={false}
           attribution
           attributionPosition={{ bottom: 8, left: 8 }}
@@ -150,14 +218,27 @@ function TripMap({ trip }: { trip: TripContent }) {
             trackUserLocation={follow ? "heading" : undefined}
             onTrackUserLocationChange={(ev) => !ev.nativeEvent.trackUserLocation && setFollow(false)}
           />
-          <GeoJSONSource id="route" data={routeData}>
-            <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9 }} layout={{ "line-join": "round", "line-cap": "round" }} />
+          <GeoJSONSource id="lifts" data={liftData}>
+            <Layer id="lift-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 7, "line-opacity": 0.9 }} />
+            <Layer id="lift-line" type="line" paint={{ "line-color": colors.ink, "line-width": 3.5, "line-dasharray": [1, 1] }} />
+          </GeoJSONSource>
+          <GeoJSONSource
+            id="route"
+            data={routeData}
+            hitbox={{ top: 22, bottom: 22, left: 22, right: 22 }}
+            onPress={(e) => {
+              const day = e.nativeEvent.features?.[0]?.properties?.day;
+              if (day) pick(`${day}`);
+            }}
+          >
+            <Layer id="route-casing" type="line" paint={{ "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.9, "line-offset": ["get", "offset"] }} layout={{ "line-join": "round", "line-cap": "round" }} />
             <Layer
               id="route-line"
               type="line"
               paint={{
                 "line-color": ["get", "color"],
                 "line-width": 4.5,
+                "line-offset": ["get", "offset"],
                 "line-opacity": focus === "all" || follow ? 1 : ["case", ["==", ["get", "day"], Number(focus)], 1, 0.3],
               }}
               layout={{ "line-join": "round", "line-cap": "round" }}
@@ -165,7 +246,7 @@ function TripMap({ trip }: { trip: TripContent }) {
           </GeoJSONSource>
           {trip.points.map((p) => {
             const hut = /^(Night|Start|Finish)/.test(p.name);
-            const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish): /, "");
+            const label = p.name.replace(/^Night \d: /, "").replace(/^(Start|Finish|Start and finish): /, "");
             return (
               <Marker key={p.name} id={p.name} lngLat={[p.lon, p.lat]} anchor="left" offset={[-7, 0]}>
                 <View style={st.pin}>
@@ -175,10 +256,73 @@ function TripMap({ trip }: { trip: TripContent }) {
               </Marker>
             );
           })}
+          {stops
+            .filter((x) => focus === "all" || x.day === Number(focus))
+            .map((x) => (
+              <Marker key={x.name} id={x.name} lngLat={[x.lon, x.lat]} anchor="center">
+                <Pressable
+                  onPress={() => { setOverview(false); setJunction(null); setStop(x); }}
+                  hitSlop={10}
+                  accessibilityLabel={x.name}
+                  style={st.stopPin}
+                >
+                  <Feather name={stopIcon[x.kind]} size={13} color="#fff" />
+                </Pressable>
+              </Marker>
+            ))}
           <UserLocation accuracy heading />
+          <GeoJSONSource
+            id="junctions"
+            data={junctionData}
+            hitbox={{ top: 14, bottom: 14, left: 14, right: 14 }}
+            onPress={(e) => {
+              e.stopPropagation?.();
+              const p = e.nativeEvent.features?.[0]?.properties;
+              const j = p ? junctions.find((x) => x.day === p.day && x.n === p.n) : undefined;
+              if (j) {
+                setOverview(false);
+                setStop(null);
+                setJunction(j);
+              }
+            }}
+          >
+            <Layer
+              id="junction-dot"
+              type="circle"
+              minzoom={focus === "all" ? 12 : 10}
+              filter={focus === "all" ? ["literal", true] : ["==", ["get", "day"], Number(focus)]}
+              paint={{
+                "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 7, 15, 11],
+                "circle-color": ["get", "color"],
+                "circle-stroke-color": "#ffffff",
+                "circle-stroke-width": 2.5,
+              }}
+            />
+            <Layer
+              id="junction-num"
+              type="symbol"
+              minzoom={focus === "all" ? 12 : 10}
+              filter={focus === "all" ? ["literal", true] : ["==", ["get", "day"], Number(focus)]}
+              layout={{
+                "text-field": ["to-string", ["get", "n"]],
+                "text-font": ["Inter SemiBold"],
+                "text-size": ["interpolate", ["linear"], ["zoom"], 11, 9, 15, 12],
+                "text-allow-overlap": true,
+                "text-ignore-placement": true,
+              }}
+              paint={{ "text-color": "#ffffff" }}
+            />
+          </GeoJSONSource>
+          <GeoJSONSource id="scrub" data={scrubData}>
+            <Layer
+              id="scrub-dot"
+              type="circle"
+              paint={{ "circle-radius": 11, "circle-color": profileColor, "circle-stroke-color": "#ffffff", "circle-stroke-width": 4 }}
+            />
+          </GeoJSONSource>
         </Map>
 
-        <OfflineBanner offline={offline} onSave={save} />
+        {builtIn ? null : <OfflineBanner offline={offline} onSave={save} />}
 
         <View style={st.fabs}>
           <View style={st.zoom}>
@@ -201,7 +345,24 @@ function TripMap({ trip }: { trip: TripContent }) {
             <Text style={st.sosText}>SOS</Text>
           </Pressable>
         </View>
+        {stop ? <StopCard s={stop} onClose={() => setStop(null)} /> : null}
+        {junction ? <JunctionCard j={junction} color={junctionColor} onClose={() => setJunction(null)} /> : null}
+        {profile && overview ? <DayOverview day={profile} color={profileColor} stops={stops.filter((x) => x.day === profile.n)} onClose={() => setOverview(false)} /> : null}
       </View>
+
+      {profile ? (
+        <View style={{ height: Math.round(screenH * 0.3) }}>
+          <ElevationProfile
+            day={profile}
+            color={profileColor}
+            points={trip.points}
+            onScrub={setScrubAt}
+            onClose={() => pick("all")}
+            onTitlePress={() => setOverview(!overview)}
+            overviewOpen={overview}
+          />
+        </View>
+      ) : null}
 
       <View style={st.status}>
         <Text style={st.statusText}>{status ?? (locMsg || "Finding your location…")}</Text>
@@ -246,6 +407,10 @@ function OfflineBanner({
 const st = StyleSheet.create({
   controls: { paddingHorizontal: 12, paddingTop: 10, backgroundColor: colors.paper },
   pin: { flexDirection: "row", alignItems: "center", gap: 4 },
+  stopPin: {
+    width: 26, height: 26, borderRadius: 13, backgroundColor: colors.red, borderWidth: 2, borderColor: "#fff",
+    alignItems: "center", justifyContent: "center",
+  },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2.5, borderColor: colors.ink },
   dotHut: { backgroundColor: colors.ink, borderColor: "#fff" },
   dotPass: { backgroundColor: "#fff" },
