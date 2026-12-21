@@ -30,7 +30,11 @@ SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
-LEGAL_UPDATED = "December 2026"  # shown on the Terms, Cancellation and Privacy pages; change when their wording changes
+LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
+    "terms": "December 20, 2026",
+    "cancellation-policy": "December 20, 2026",
+    "privacy": "December 21, 2026",
+}
 
 
 def abs_url(path):
@@ -1576,7 +1580,7 @@ def build_legal():
       <div class="container narrow">
         <span class="label">Policies</span>
         <h1>{heading}</h1>
-        <p class="legal-updated">Last updated {LEGAL_UPDATED}</p>
+        <p class="legal-updated">Last updated {LEGAL_UPDATED[slug]}</p>
       </div>
     </section>
 
