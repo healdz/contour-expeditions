@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 48
+VER = 49
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -771,6 +771,33 @@ def picker_html(t):
     </section>'''
 
 
+def getting_there(t, root):
+    """Getting There section: airports, onward travel, and a link to ask us to arrange transport."""
+    g = t.get("getting_there")
+    if not g:
+        return ""
+    airports = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in g["airports"])
+    travel = "".join(f'<h3>{e(h)}</h3><p>{e(x)}</p>' for h, x in g["travel"])
+    return f'''    <section class="section" id="getting-there" aria-labelledby="getting-there-h">
+      <div class="container">
+        <span class="label">Travel</span>
+        <h2 id="getting-there-h">Getting <em>There</em></h2>
+        <div class="grid grid-2 getting-there">
+          <div><h3>Where to Fly</h3><ul class="airport-list">{airports}</ul></div>
+          <div>{travel}</div>
+        </div>
+        <a class="addon-callout addon-callout-link transport-callout" href="{root}contact.html?trip={t["slug"]}&amp;help=transport#contact-form">
+          <span class="label">Transport</span>
+          <h3>Interested in having us help arrange transportation?</h3>
+          <p>Airport transfers, trains, buses or a private driver: tell us your travel plans and we'll help you get to the start and home again.</p>
+          <span class="text-link">Please reach out →</span>
+        </a>
+      </div>
+    </section>
+
+'''
+
+
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -850,7 +877,7 @@ def build_trip(t):
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div>
           <span class="label">Overview</span>
-          <p class="overview">{e(t["overview"])}</p>
+          <p class="overview">{e(t["overview"])}</p>{f'\n          <p class="overview fly-note">{e(t["getting_there"]["fly"])} <a class="text-link" href="#getting-there">Getting there →</a></p>' if t.get("getting_there") else ""}
         </div>{side_photo(t, root, "overview") if "overview" in photos else ""}
       </div>
     </section>
@@ -865,7 +892,7 @@ def build_trip(t):
       </div>
     </section>
 
-{dates_html}
+{getting_there(t, root)}{dates_html}
 
     <section class="section" aria-labelledby="faq-h">
       <div class="container narrow">

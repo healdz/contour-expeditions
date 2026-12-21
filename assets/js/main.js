@@ -95,6 +95,12 @@
       Array.prototype.find.call(tripField.options, function (o) { return o.value.indexOf(wanted + "-") === 0; });
     if (match) tripField.value = match.value;
   }
+  /* "Help arranging transportation?" links from trip pages: ?help=transport */
+  var msgField = document.getElementById("f-msg");
+  if (msgField && !msgField.value && params.get("help") === "transport" && document.getElementById("contact-form")) {
+    var tripName = tripField && tripField.value ? tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") : "my trip";
+    msgField.value = "Hi, I'd like help arranging transportation for " + tripName + ". My travel plans: ";
+  }
 
   /* Optional add-on (reserve form): shown only for the treks that offer it */
   var addons = document.querySelectorAll(".addon-field");

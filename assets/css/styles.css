@@ -846,3 +846,15 @@ a.addon-callout-link .text-link { display: inline-block; }
 .app-map figcaption { margin-top: 0.75rem; color: var(--slate); font-size: 0.95rem; text-align: center; }
 .photo-credits { margin: 0 0 2.5rem; font-size: 0.8rem; color: var(--slate); }
 .photo-credits a { color: inherit; }
+
+/* Getting There (trip pages) */
+.fly-note { margin-top: 1rem; font-size: 1.05rem; }
+.getting-there { gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.getting-there h3 { margin: 0 0 0.6rem; }
+.getting-there p { color: var(--slate); margin: 0 0 1.2rem; }
+.airport-list { list-style: none; margin: 0; padding: 0; }
+.airport-list li { padding: 0.7rem 0; border-bottom: 1px solid rgba(31, 35, 38, 0.12); }
+.airport-list li:first-child { padding-top: 0; }
+.airport-list strong { display: block; font-size: 0.95rem; color: var(--accent); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+.airport-list span { color: var(--slate); font-size: 0.95rem; }
+.transport-callout { margin-top: 2rem; }

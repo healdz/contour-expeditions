@@ -962,3 +962,102 @@ TRIPS = [
     "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
   },
 ]
+
+
+# Getting there (owner, 2026-12-21): a one-line "fly in / out" sentence for each
+# overview, plus a Getting There section on each trip page. Travel times are
+# approximate. "airports" are (name, note), best first; "travel" is (heading, text).
+GETTING_THERE = {
+    "peru-huayhuash": {
+        "fly": "Fly in and out of Lima (LIM); the trip starts and ends in Huaraz, a scenic bus ride or short domestic flight from the capital.",
+        "airports": [
+            ("Lima (LIM)", "Peru's main international airport, with direct flights from the US and Europe. This is the one to book."),
+            ("Huaraz (ATA)", "A small airport near Huaraz with limited domestic flights from Lima. Handy when it runs, but not daily."),
+        ],
+        "travel": [
+            ("Lima to Huaraz", "Comfortable long-distance buses run day and night from Lima to Huaraz (approx. 8 hours). Many guests take the overnight bus, or spend a night in Lima first."),
+            ("Arrive early", "Huaraz sits at approx. 3,050 m. On the 5- and 8-day treks we recommend the acclimatization add-on, or arriving a few days early to adjust; the 14-day trek includes it."),
+        ],
+    },
+    "ecuador-mountaineering": {
+        "fly": "Fly in and out of Quito (UIO); every version starts and ends in Quito, with transport to the mountains and back included.",
+        "airports": [
+            ("Quito (UIO)", "Ecuador's main gateway for the highlands, approx. 45–60 minutes from the city, with direct flights from several US hubs."),
+            ("Guayaquil (GYE)", "On the coast. Sometimes cheaper from abroad, with a short domestic flight (approx. 45 minutes) up to Quito."),
+        ],
+        "travel": [
+            ("In Quito", "Plan to arrive at least a day before the start. Quito sits at approx. 2,850 m, so a day or two in the city is a gentle first step for acclimatization."),
+            ("Getting around", "Transport from Quito to the mountains and back is included. Transport elsewhere in Ecuador can be arranged."),
+        ],
+    },
+    "dolomites-multisport": {
+        "fly": "Fly in and out of Venice (VCE); private transfers to the mountains and back are included.",
+        "airports": [
+            ("Venice Marco Polo (VCE)", "The start and end of the trip, with direct flights from the US and across Europe."),
+            ("Treviso (TSF)", "A smaller airport near Venice, popular with budget airlines. We can meet you here too."),
+        ],
+        "travel": [
+            ("Transfers", "Private transfers between Venice and the Dolomites (approx. 2.5 hours) are included, along with all ground transport during the trip."),
+        ],
+    },
+    "dolomites-hut-to-hut": {
+        "fly": "For the Vajolet Towers loop, fly in and out of Verona (VRN), Venice (VCE) or Innsbruck (INN); the trek starts and ends in Vigo di Fassa in the Val di Fassa.",
+        "airports": [
+            ("Verona (VRN)", "Approx. 2 hours by car to Vigo di Fassa, or by train to Bolzano and bus up the valley."),
+            ("Venice Marco Polo (VCE)", "Approx. 3 hours by car. The most international flights, and the closest airport to the end of Alta Via 1."),
+            ("Innsbruck (INN)", "Approx. 2 hours by car over the Brenner Pass. Good for Alta Via 2, which starts in Bressanone."),
+            ("Munich (MUC)", "Approx. 4 hours by car or train. A big hub that can be cheaper from the US."),
+        ],
+        "travel": [
+            ("Vajolet Towers", "Take the train to Bolzano, then the regular bus up to Vigo di Fassa (approx. 1 hour 15 minutes). The loop finishes in Mazzin, a 10-minute bus ride back to Vigo."),
+            ("Alta Via 1 and 2", "Alta Via 1 starts at Lago di Braies (train to Dobbiaco, then bus) and finishes in Belluno, approx. 1.5–2 hours from Venice. Alta Via 2 starts in Bressanone on the Brenner railway and finishes in Feltre, with trains to Venice and Padua."),
+        ],
+    },
+    "morocco-surf-safari": {
+        "fly": "Fly in and out of Agadir (AGA), where you pick up your vehicle and boards at the airport.",
+        "airports": [
+            ("Agadir (AGA)", "The start and end of the trip. Direct flights from many European cities, and connections from the US through Casablanca or Europe."),
+            ("Marrakech (RAK)", "More flights and often cheaper, approx. 3–3.5 hours by road from Agadir."),
+        ],
+        "travel": [
+            ("On arrival", "Collect your vehicle and boards at Agadir airport and drive approx. 30 minutes to Taghazout for your first night."),
+        ],
+    },
+    "balkans-bikepacking": {
+        "fly": "Fly in and out of Sarajevo (SJJ); airport transfers on arrival and departure are included.",
+        "airports": [
+            ("Sarajevo (SJJ)", "The start and end of the loop, usually reached with one connection through a major European hub."),
+            ("Dubrovnik (DBV)", "More flights in summer. Approx. 5 hours by road from Sarajevo, so best if you want a few days on the coast first."),
+        ],
+        "travel": [
+            ("Transfers", "We meet you at Sarajevo airport and take you back at the end. Your bike is built or fitted on arrival day."),
+        ],
+    },
+    "picos-de-europa": {
+        "fly": "Fly in and out of Asturias Airport (OVD), approx. 1 hour 15 minutes from Cangas de Onís, the nearest town to the Lagos de Covadonga where every loop starts and ends.",
+        "airports": [
+            ("Asturias (OVD)", "The closest airport, approx. 1 hour 15 minutes by car to Cangas de Onís. Flights from Madrid, Barcelona, London and other European cities."),
+            ("Santander (SDR)", "Approx. 1 hour 45 minutes to 2 hours by car. A good backup, with budget flights from the UK and Europe."),
+            ("Bilbao (BIO)", "Approx. 3 hours by car, with the most international flights in northern Spain."),
+            ("Madrid (MAD)", "Where most US travellers arrive. Connect to Asturias with a short flight, or take the train to Oviedo (approx. 3.5 hours)."),
+        ],
+        "travel": [
+            ("To Cangas de Onís", "Drive, or take the bus from Asturias Airport via Oviedo (approx. 2–2.5 hours with the change). Cangas de Onís has the hotels, shops and bus links, so it's the best base before and after the trek."),
+            ("Up to the lakes", "In summer the road to the Lagos de Covadonga is closed to private cars, so take the shuttle bus from Cangas de Onís (approx. 45 minutes)."),
+        ],
+    },
+    "swiss-via-alpina": {
+        "fly": "Fly in and out of Zurich (ZRH) or Geneva (GVA); Swiss trains take you to Lauterbrunnen at the start and home from Kandersteg at the end.",
+        "airports": [
+            ("Zurich (ZRH)", "The best choice: direct flights from the US and a train station inside the airport. Approx. 2.5 hours by train to Lauterbrunnen."),
+            ("Geneva (GVA)", "Approx. 3–3.5 hours by train to Lauterbrunnen, and a little closer to Kandersteg for the trip home."),
+            ("Basel (BSL)", "Approx. 2.5–3 hours by train, with budget flights from across Europe."),
+        ],
+        "travel": [
+            ("To the start", "Take the train to Interlaken Ost, then the short mountain train to Lauterbrunnen (approx. 20 minutes)."),
+            ("From the finish", "Trains leave Kandersteg every hour, via Spiez to Bern, Zurich and Geneva."),
+        ],
+    },
+}
+for _t in TRIPS:
+    _t["getting_there"] = GETTING_THERE.get(_t["slug"])
