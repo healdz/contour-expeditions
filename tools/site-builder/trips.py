@@ -756,7 +756,6 @@ TRIPS = [
       ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
       ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
       ("stone-barns", "Old stone barns with red tile roofs beside a track, below a steep limestone crag"),
-      ("refuge-snow", "A lone refuge on a green shoulder with patches of snow, with the jagged Picos de Europa behind"),
       ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
       ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
       ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
