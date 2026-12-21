@@ -542,9 +542,25 @@
     }
   });
 
-  /* ---------- Photo gallery lightbox ---------- */
-  var galleryItems = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
-  if (galleryItems.length) {
+  /* ---------- Photo gallery lightbox ----------
+     Gallery tiles, the side photos and the hero's "View Photos" button all open
+     one viewer with every photo on the page (gallery first, then any others). */
+  var photoTriggers = Array.prototype.slice.call(document.querySelectorAll(".gallery-item, .photo-open"));
+  if (photoTriggers.length) {
+    var photos = [];
+    var photoIndex = function (src) {
+      for (var j = 0; j < photos.length; j++) if (photos[j].src === src) return j;
+      return -1;
+    };
+    var addPhoto = function (el) {
+      var src = el.getAttribute("data-full");
+      var thumb = el.querySelector("img");
+      var alt = el.getAttribute("data-alt") || (thumb ? thumb.alt : "");
+      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt });
+    };
+    document.querySelectorAll(".gallery-item").forEach(addPhoto);
+    document.querySelectorAll(".photo-open").forEach(addPhoto);
+
     var box = document.createElement("dialog");
     box.className = "lightbox";
     box.setAttribute("aria-label", "Photo viewer");
@@ -552,23 +568,30 @@
       '<figure><img alt=""><figcaption></figcaption></figure>' +
       '<button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>' +
       '<button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>' +
-      '<button class="lb-close" type="button" aria-label="Close">&times;</button>';
+      '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
+      '<span class="lb-count" aria-live="polite"></span>';
     document.body.appendChild(box);
     var boxImg = box.querySelector("img");
     var boxCap = box.querySelector("figcaption");
-    var current = 0;
-
-    function showPhoto(i) {
-      current = (i + galleryItems.length) % galleryItems.length;
-      var thumb = galleryItems[current].querySelector("img");
-      boxImg.src = galleryItems[current].getAttribute("data-full");
-      boxImg.alt = thumb.alt;
-      boxCap.textContent = thumb.alt;
+    var boxCount = box.querySelector(".lb-count");
+    var current = 0, opener = null;
+    if (photos.length < 2) {
+      box.querySelector(".lb-prev").hidden = true;
+      box.querySelector(".lb-next").hidden = true;
     }
 
-    galleryItems.forEach(function (item, i) {
+    var showPhoto = function (i) {
+      current = (i + photos.length) % photos.length;
+      boxImg.src = photos[current].src;
+      boxImg.alt = photos[current].alt;
+      boxCap.textContent = photos[current].alt;
+      boxCount.textContent = (current + 1) + " / " + photos.length;
+    };
+
+    photoTriggers.forEach(function (item) {
       item.addEventListener("click", function () {
-        showPhoto(i);
+        opener = item;
+        showPhoto(Math.max(0, photoIndex(item.getAttribute("data-full"))));
         box.showModal();
       });
     });
@@ -580,7 +603,7 @@
       if (e.key === "ArrowLeft") showPhoto(current - 1);
       if (e.key === "ArrowRight") showPhoto(current + 1);
     });
-    box.addEventListener("close", function () { galleryItems[current].focus(); });
+    box.addEventListener("close", function () { if (opener) opener.focus(); });
   }
 
   /* ---------- Hut availability calendar ----------

@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 49
+VER = 50
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -336,7 +336,8 @@ def photo(t, root, key, size="sm"):
 def side_photo(t, root, section):
     key, alt, *pos = t["photos"][section]  # optional third item: CSS object-position for the crop
     style = f' style="object-position: {pos[0]}"' if pos else ""
-    return f'<figure class="side-photo"><img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></figure>'
+    return (f'<figure class="side-photo"><button class="photo-open" type="button" data-full="{photo(t, root, key, "full")}" aria-label="View larger: {e(alt)}">'
+            f'<img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></button></figure>')
 
 
 def photo_credits(t):
@@ -798,6 +799,15 @@ def getting_there(t, root):
 '''
 
 
+def hero_photos_btn(t, root):
+    """A "View photos" button on a trip hero that opens the photo viewer (trips with real photos only)."""
+    if not t.get("image"):
+        return ""
+    alt = t.get("alt", t["name"] + " landscape")
+    return f'''<button class="hero-photos photo-open" type="button" data-full="{img(t, root)}" data-alt="{e(alt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>View Photos</button>
+'''
+
+
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -865,7 +875,7 @@ def build_trip(t):
         <span class="label">{kind}</span>
         <h1>{e(t["name"])}</h1>
         <p class="subtitle">{e(t["subtitle"])}</p>
-        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
+{hero_photos_btn(t, root)}        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
         <div class="hero-actions">
           <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{t["picker"]["title"] if variants else "Dates &amp; Prices"}</a>
           <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>

@@ -858,3 +858,22 @@ a.addon-callout-link .text-link { display: inline-block; }
 .airport-list strong { display: block; font-size: 0.95rem; color: var(--accent); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
 .airport-list span { color: var(--slate); font-size: 0.95rem; }
 .transport-callout { margin-top: 2rem; }
+
+/* Clickable trip photos: side photos and the hero's View Photos button open the viewer */
+.photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); }
+.side-photo .photo-open img { transition: transform 0.4s, box-shadow 0.3s; }
+.side-photo .photo-open:hover img, .side-photo .photo-open:focus-visible img { transform: scale(1.015); }
+.lightbox button[hidden] { display: none; }
+.lightbox .lb-count { position: absolute; top: 1.6rem; left: 1.5rem; font-size: 0.85rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.75); }
+.hero .hero-photos {
+  position: absolute; right: 0; bottom: clamp(2.5rem, 6vw, 4.5rem);
+  display: inline-flex; align-items: center; gap: 0.5rem; width: auto;
+  padding: 0.55rem 0.95rem; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: var(--radius);
+  background: rgba(20, 24, 27, 0.35); color: #fff; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+  backdrop-filter: blur(4px); transition: background 0.2s;
+}
+.hero .hero-photos:hover, .hero .hero-photos:focus-visible { background: rgba(20, 24, 27, 0.6); }
+.hero .hero-photos svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.hero .hero-photos circle { fill: currentColor; stroke: none; }
+@media (max-width: 640px) { .hero .hero-photos { position: static; margin: 0 0 1rem; } }
