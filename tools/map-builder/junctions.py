@@ -30,9 +30,9 @@ TRIP = os.path.join(ROOT, "app", "src", "data", "trips", "{}.json")
 OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
 
 # Junctions added by hand where the map data doesn't show the turn.
-MANUAL = {"vajolet-loop": [dict(day=3, n=0, lat=46.433358, lon=11.661116, km=9.8, ele=1983, title="Sharp right toward Rifugio Roda di Vael",
-                               text="Just before Rifugio Negritella, turn sharp right onto the trail toward Rifugio Roda di Vael. Don't keep straight on, "
-                                    "which leads to Ciampedie and the cable car. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
+MANUAL = {"vajolet-loop": [dict(day=1, n=0, lat=46.433358, lon=11.661116, km=0.3, ele=1983, title="Straight toward Rifugio Roda di Vael",
+                               text="At Rifugio Negritella, keep straight on along the trail toward Rifugio Roda di Vael. Don't take the track to the right, "
+                                    "which leads to Gardeccia. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
 
 WALKABLE = {"path", "footway", "track", "bridleway", "steps", "pedestrian", "living_street", "residential",
             "unclassified", "service", "tertiary", "secondary", "primary", "road"}
