@@ -309,7 +309,7 @@ def variant_card(t, key, root, heading, image=None):
 FEATURED = [
     ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
     ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
-    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", None),
+    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "ecuador-mountaineering-chimborazo-sm.jpg"),
     ("swiss-via-alpina", None, None, None),
     ("morocco-surf-safari", None, None, None),
     ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),

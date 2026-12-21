@@ -244,6 +244,9 @@ TRIPS = [
     "price": "$750", "deposit": "$200",
     "image": "ecuador-mountaineering.jpg", "hero_pos": "50% 47%",
     "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp",
+    "photos": {
+      "overview": ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo", "42% 50%"),
+    },
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both: glaciated summits above 5,800 m, with a night at high camp on Chimborazo.",
     "overview": "Ecuador's Avenue of the Volcanoes holds two of the world's great beginner-friendly high peaks. Cotopaxi (5,897 m) is a perfect cone of ice and one of the highest active volcanoes on Earth. Chimborazo (6,263 m) is the summit farthest from the centre of the Earth. Every climb is fully supported by experienced local partner guides, with equipment, permits, meals on the mountain and transport from Quito all arranged. No technical experience is needed, just good fitness and a willingness to start in the dark: you climb through the night to reach the summit at sunrise.",
