@@ -2,6 +2,18 @@
  {
   "day": 1,
   "n": 1,
+  "lat": 46.434224,
+  "lon": 11.663093,
+  "km": 0.1,
+  "ele": 1980,
+  "title": "Bear left toward Rifugio Roda di Vael",
+  "text": "At the junction at Ciampedie, bear left onto the farm track toward Rifugio Roda di Vael. Don't take the farm track to the right. Follow the red-and-white waymarks.",
+  "signpost": null,
+  "draft": true
+ },
+ {
+  "day": 1,
+  "n": 2,
   "lat": 46.433358,
   "lon": 11.661116,
   "km": 0.3,
@@ -13,7 +25,7 @@
  },
  {
   "day": 1,
-  "n": 2,
+  "n": 3,
   "lat": 46.432304,
   "lon": 11.658933,
   "km": 0.5,
@@ -25,7 +37,7 @@
  },
  {
   "day": 1,
-  "n": 3,
+  "n": 4,
   "lat": 46.425111,
   "lon": 11.643767,
   "km": 2.1,
@@ -37,7 +49,7 @@
  },
  {
   "day": 1,
-  "n": 4,
+  "n": 5,
   "lat": 46.425197,
   "lon": 11.6323,
   "km": 3.3,
@@ -134,6 +146,18 @@
  {
   "day": 2,
   "n": 8,
+  "lat": 46.442687,
+  "lon": 11.612266,
+  "km": 5.6,
+  "ele": 2340,
+  "title": "Bear left toward Passo delle Coronelle",
+  "text": "At the junction at Kölner Hütte, bear left onto the mountain trail toward Passo delle Coronelle. Don't take the mountain trail to the right. Follow the red-and-white waymarks.",
+  "signpost": null,
+  "draft": true
+ },
+ {
+  "day": 2,
+  "n": 9,
   "lat": 46.439937,
   "lon": 11.616885,
   "km": 6.3,
@@ -145,7 +169,7 @@
  },
  {
   "day": 2,
-  "n": 9,
+  "n": 10,
   "lat": 46.442272,
   "lon": 11.619655,
   "km": 6.9,
@@ -157,7 +181,7 @@
  },
  {
   "day": 2,
-  "n": 10,
+  "n": 11,
   "lat": 46.442605,
   "lon": 11.622286,
   "km": 7.2,
@@ -169,7 +193,7 @@
  },
  {
   "day": 2,
-  "n": 11,
+  "n": 12,
   "lat": 46.452486,
   "lon": 11.627232,
   "km": 8.5,
@@ -181,7 +205,7 @@
  },
  {
   "day": 2,
-  "n": 12,
+  "n": 13,
   "lat": 46.457122,
   "lon": 11.630661,
   "km": 9.2,
