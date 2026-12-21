@@ -158,6 +158,18 @@
  {
   "day": 2,
   "n": 9,
+  "lat": 46.442395,
+  "lon": 11.613831,
+  "km": 5.8,
+  "ele": 2440,
+  "title": "Keep right toward Passo delle Coronelle",
+  "text": "Above the Kölner Hütte, the path divides. Keep right toward the Passo delle Coronelle (Tschager Joch). Don't go left toward the Passo Santner, which is a via ferrata and needs climbing equipment. Follow the red-and-white waymarks.",
+  "signpost": null,
+  "draft": true
+ },
+ {
+  "day": 2,
+  "n": 10,
   "lat": 46.439937,
   "lon": 11.616885,
   "km": 6.3,
@@ -169,7 +181,7 @@
  },
  {
   "day": 2,
-  "n": 10,
+  "n": 11,
   "lat": 46.442272,
   "lon": 11.619655,
   "km": 6.9,
@@ -181,7 +193,7 @@
  },
  {
   "day": 2,
-  "n": 11,
+  "n": 12,
   "lat": 46.442605,
   "lon": 11.622286,
   "km": 7.2,
@@ -193,7 +205,7 @@
  },
  {
   "day": 2,
-  "n": 12,
+  "n": 13,
   "lat": 46.452486,
   "lon": 11.627232,
   "km": 8.5,
@@ -205,7 +217,7 @@
  },
  {
   "day": 2,
-  "n": 13,
+  "n": 14,
   "lat": 46.457122,
   "lon": 11.630661,
   "km": 9.2,

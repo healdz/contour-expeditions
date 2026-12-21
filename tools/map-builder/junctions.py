@@ -32,7 +32,11 @@ OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
 # Junctions added by hand where the map data doesn't show the turn.
 MANUAL = {"vajolet-loop": [dict(day=1, n=0, lat=46.433358, lon=11.661116, km=0.3, ele=1983, title="Straight toward Rifugio Roda di Vael",
                                text="At Rifugio Negritella, keep straight on along the trail toward Rifugio Roda di Vael. Don't take the track to the right, "
-                                    "which leads to Gardeccia. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
+                                    "which leads to Gardeccia. Follow the red-and-white waymarks.", signpost=None, draft=True),
+                              # Via ferratas are not in WALKABLE, so a split where one leaves the route has to be added here.
+                              dict(day=2, n=0, lat=46.442395, lon=11.613831, km=5.8, ele=2440, title="Keep right toward Passo delle Coronelle",
+                                   text="Above the Kölner Hütte, the path divides. Keep right toward the Passo delle Coronelle (Tschager Joch). Don't go left toward the "
+                                        "Passo Santner, which is a via ferrata and needs climbing equipment. Follow the red-and-white waymarks.", signpost=None, draft=True)]}
 
 WALKABLE = {"path", "footway", "track", "bridleway", "steps", "pedestrian", "living_street", "residential",
             "unclassified", "service", "tertiary", "secondary", "primary", "road"}
