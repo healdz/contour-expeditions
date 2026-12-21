@@ -598,7 +598,10 @@
     box.querySelector(".lb-prev").addEventListener("click", function () { showPhoto(current - 1); });
     box.querySelector(".lb-next").addEventListener("click", function () { showPhoto(current + 1); });
     box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
-    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    // clicking anywhere except the photo, its caption or a button closes the viewer
+    box.addEventListener("click", function (e) {
+      if (!e.target.closest("img, figcaption, button, .lb-count")) box.close();
+    });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") showPhoto(current - 1);
       if (e.key === "ArrowRight") showPhoto(current + 1);
