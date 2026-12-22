@@ -209,6 +209,12 @@ Optional trip fields:
 - Explain things in plain language and give exact click paths for GitHub, Wix and Google steps.
 - The owner can't see the live site from their work network. Use their phone, or the reader proxy above, to confirm changes are live.
 
+## Google Drive trip folders (owner, 2026-12-22)
+- The shared Drive folder "Contour Expeditions Trip Sheets" (ID `1mhEILRdEAOTQgajoaBJaj1NLvERjXILa`) holds one folder per trip: every website trip (all lengths share one folder) plus Camino de Santiago (an idea). The owner's Contour account is an editor of the parent, and everything inside inherits that.
+- Each trip folder has the current trip sheets (Word and PDF), a `Photos` subfolder, a blank "Trip Booking Checklist" Google Sheet for the owner to fill in, and a "Trip Information" Google Doc (a snapshot of the website content, open to-dos and internal notes; HTML copies in the project folder, `trips/drive-docs/`). Trips with traced routes also have "Route Files (GPX and KML)".
+- **Put new or rebuilt trip sheets and route files in the trip's own folder, not the parent.** Move replaced ones to "Older versions" (the Dolomites Hut to Hut folder has one).
+- When uploading photos, PDFs or Word files with the Drive connector, set `disableConversionToGoogleType`, or Drive turns them into Google Docs. Files over approx. 7.5 MB can't be sent.
+
 ## Backups (owner, 2026-12-17)
 - Everything we build or update must be committed and pushed to GitHub as well as saved in the project folder, so the owner can pick up from any device.
 - Finished trip sheet files (Word, PDF, GPX, KML) are copied to `tools/trip-sheets/output/` (excluded from the published site by `_config.yml`; the repo is public). Re-copy them whenever they're rebuilt.
