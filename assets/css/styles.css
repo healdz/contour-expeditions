@@ -350,6 +350,7 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
   height: 440px; border: 1.5px solid var(--ink); border-radius: var(--radius);
   background: var(--wash); z-index: 0;
 }
+.route-map-tall { height: min(640px, 75vh); }
 .map-note { font-size: 0.82rem; color: var(--slate-light); margin-top: 0.6rem; }
 
 /* Itinerary + FAQ accordions (native <details>) */
@@ -565,17 +566,17 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
   .gallery-item:last-child:nth-child(3n+1):not(:first-child) { grid-column: auto; }
 }
 
-.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(15, 18, 20, 0.94); color: #fff; }
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
 .lightbox[open] { display: flex; align-items: center; justify-content: center; }
-.lightbox::backdrop { background: rgba(15, 18, 20, 0.94); }
+.lightbox::backdrop { background: rgba(70, 76, 80, 0.6); backdrop-filter: blur(2px); }
 .lightbox figure { margin: 0; max-width: 92vw; text-align: center; }
-.lightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 2px; margin: 0 auto; }
-.lightbox figcaption { margin-top: 0.9rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.8); }
+.lightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: var(--radius); margin: 0 auto; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); cursor: default; }
+.lightbox figcaption { display: inline-block; margin-top: 0.9rem; padding: 0.35rem 0.8rem; border-radius: var(--radius); background: rgba(20, 24, 27, 0.55); font-size: 0.9rem; color: #fff; cursor: default; }
 .lightbox button {
-  position: absolute; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
+  position: absolute; background: rgba(20, 24, 27, 0.45); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3);
   width: 48px; height: 48px; border-radius: 50%; font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
-.lightbox button:hover { background: rgba(255, 255, 255, 0.25); }
+.lightbox button:hover { background: rgba(20, 24, 27, 0.7); }
 .lightbox .lb-close { top: 1.25rem; right: 1.25rem; }
 .lightbox .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
@@ -846,3 +847,42 @@ a.addon-callout-link .text-link { display: inline-block; }
 .app-map figcaption { margin-top: 0.75rem; color: var(--slate); font-size: 0.95rem; text-align: center; }
 .photo-credits { margin: 0 0 2.5rem; font-size: 0.8rem; color: var(--slate); }
 .photo-credits a { color: inherit; }
+
+/* Getting There (trip pages) */
+.fly-note { margin-top: 1rem; font-size: 1.05rem; }
+.getting-there { gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.getting-there h3 { margin: 0 0 0.6rem; }
+.getting-there p { color: var(--slate); margin: 0 0 1.2rem; }
+.airport-list { list-style: none; margin: 0; padding: 0; }
+.airport-list li { padding: 0.7rem 0; border-bottom: 1px solid rgba(31, 35, 38, 0.12); }
+.airport-list li:first-child { padding-top: 0; }
+.airport-list strong { display: block; font-size: 0.95rem; color: var(--accent); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+.airport-list span { color: var(--slate); font-size: 0.95rem; }
+.transport-callout { margin-top: 2rem; }
+
+/* Clickable trip photos: side photos and the hero's View Photos button open the viewer */
+.photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); }
+.side-photo .photo-open img { transition: transform 0.4s, box-shadow 0.3s; }
+.side-photo .photo-open:hover img, .side-photo .photo-open:focus-visible img { transform: scale(1.015); }
+.lightbox button[hidden] { display: none; }
+.lightbox .lb-count { position: absolute; top: 1.4rem; left: 1.25rem; padding: 0.3rem 0.7rem; border-radius: var(--radius); background: rgba(20, 24, 27, 0.55); font-size: 0.85rem; letter-spacing: 0.08em; color: #fff; }
+.lightbox { cursor: zoom-out; }
+.hero .hero-photos {
+  position: absolute; right: 0; bottom: clamp(2.5rem, 6vw, 4.5rem);
+  display: inline-flex; align-items: center; gap: 0.5rem; width: auto;
+  padding: 0.55rem 0.95rem; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: var(--radius);
+  background: rgba(20, 24, 27, 0.35); color: #fff; cursor: pointer;
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+  backdrop-filter: blur(4px); transition: background 0.2s;
+}
+.hero .hero-photos:hover, .hero .hero-photos:focus-visible { background: rgba(20, 24, 27, 0.6); }
+.hero .hero-photos svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.hero .hero-photos circle { fill: currentColor; stroke: none; }
+@media (max-width: 640px) { .hero .hero-photos { position: static; margin: 0 0 1rem; } }
+
+/* Airport transfers in the checkout (trips that include them, e.g. Fishermen's Trail) */
+.transfer-field { display: grid; gap: 0.9rem; }
+.transfer-field .step-sub { margin: 0.25rem 0 0; display: flex; align-items: center; gap: 0.6rem; }
+.included-tag { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--forest); padding: 0.15rem 0.5rem; border-radius: 3px; }
+.transfer-places { display: grid; gap: 0.9rem; }
+.transfer-places[hidden] { display: none; }

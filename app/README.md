@@ -12,7 +12,7 @@ Branding matches the website: colours and fonts in `src/lib/theme.ts`, the logo 
 
 ## Data
 - Trip content is generated from the website and trip sheet: run `python3 -I tools/app-data/export.py` from the repo root after changing `tools/site-builder/trips.py` or `tools/trip-sheets/content.py`. It writes `src/data/catalog.json` and `src/data/trips/<slug>.json`.
-- Bookings (trip codes, dates, group size, hut reservation codes) are in `src/lib/bookings.ts` for now. `VA-DEMO` and `VA-PAST` are sample bookings for testing.
+- Bookings (trip codes, dates, group size, hut reservation codes) are in `src/lib/bookings.ts` for now. `VA-DEMO`, `VA-PAST`, `VT-DEMO` and the `PE-` codes are sample bookings for testing.
 - Everything the guest does (codes, ticks, own items) is saved on the phone with AsyncStorage.
 
 ## Develop and check

@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 48
+VER = 54
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -309,7 +309,7 @@ def variant_card(t, key, root, heading, image=None):
 FEATURED = [
     ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
     ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
-    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", None),
+    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "ecuador-mountaineering-chimborazo-sm.jpg"),
     ("swiss-via-alpina", None, None, None),
     ("morocco-surf-safari", None, None, None),
     ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
@@ -336,7 +336,8 @@ def photo(t, root, key, size="sm"):
 def side_photo(t, root, section):
     key, alt, *pos = t["photos"][section]  # optional third item: CSS object-position for the crop
     style = f' style="object-position: {pos[0]}"' if pos else ""
-    return f'<figure class="side-photo"><img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></figure>'
+    return (f'<figure class="side-photo"><button class="photo-open" type="button" data-full="{photo(t, root, key, "full")}" aria-label="View larger: {e(alt)}">'
+            f'<img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></button></figure>')
 
 
 def photo_credits(t):
@@ -591,7 +592,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       <div class="container">
         <span class="label">The Route</span>
         <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
-        <div class="route-map" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
+        <div class="route-map{" route-map-tall" if t.get("map_fit") == "route" else ""}" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""}{' data-fit="route"' if t.get("map_fit") == "route" else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
         <p class="map-note">Route shown is approximate and for illustration only.{(" " + t.get("loop_note", "The faint line is the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
       </div>
     </section>
@@ -771,6 +772,42 @@ def picker_html(t):
     </section>'''
 
 
+def getting_there(t, root):
+    """Getting There section: airports, onward travel, and a link to ask us to arrange transport."""
+    g = t.get("getting_there")
+    if not g:
+        return ""
+    airports = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in g["airports"])
+    travel = "".join(f'<h3>{e(h)}</h3><p>{e(x)}</p>' for h, x in g["travel"])
+    return f'''    <section class="section" id="getting-there" aria-labelledby="getting-there-h">
+      <div class="container">
+        <span class="label">Travel</span>
+        <h2 id="getting-there-h">Getting <em>There</em></h2>
+        <div class="grid grid-2 getting-there">
+          <div><h3>Where to Fly</h3><ul class="airport-list">{airports}</ul></div>
+          <div>{travel}</div>
+        </div>
+        <a class="addon-callout addon-callout-link transport-callout" href="{root}contact.html?trip={t["slug"]}&amp;help=transport#contact-form">
+          <span class="label">Transport</span>
+          <h3>Interested in having us help arrange transportation?</h3>
+          <p>Airport transfers, trains, buses or a private driver: tell us your travel plans and we'll help you get to the start and home again.</p>
+          <span class="text-link">Please reach out →</span>
+        </a>
+      </div>
+    </section>
+
+'''
+
+
+def hero_photos_btn(t, root):
+    """A "View photos" button on a trip hero that opens the photo viewer (trips with real photos only)."""
+    if not t.get("image"):
+        return ""
+    alt = t.get("alt", t["name"] + " landscape")
+    return f'''<button class="hero-photos photo-open" type="button" data-full="{img(t, root)}" data-alt="{e(alt)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>View Photos</button>
+'''
+
+
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -838,7 +875,7 @@ def build_trip(t):
         <span class="label">{kind}</span>
         <h1>{e(t["name"])}</h1>
         <p class="subtitle">{e(t["subtitle"])}</p>
-        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
+{hero_photos_btn(t, root)}        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
         <div class="hero-actions">
           <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{t["picker"]["title"] if variants else "Dates &amp; Prices"}</a>
           <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>
@@ -850,7 +887,7 @@ def build_trip(t):
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div>
           <span class="label">Overview</span>
-          <p class="overview">{e(t["overview"])}</p>
+          <p class="overview">{e(t["overview"])}</p>{f'\n          <p class="overview fly-note">{e(t["getting_there"]["fly"])} <a class="text-link" href="#getting-there">Getting there →</a></p>' if t.get("getting_there") else ""}
         </div>{side_photo(t, root, "overview") if "overview" in photos else ""}
       </div>
     </section>
@@ -865,7 +902,7 @@ def build_trip(t):
       </div>
     </section>
 
-{dates_html}
+{getting_there(t, root)}{dates_html}
 
     <section class="section" aria-labelledby="faq-h">
       <div class="container narrow">
@@ -1283,6 +1320,39 @@ def addon_fields(start_word="start date above"):
             </div>''' for t in TRIPS if t.get("addon") and t.get("variants"))
 
 
+def transfer_fields():
+    """Airport pickup and drop-off for trips that include transfers (owner, 2026-12-21: Fishermen's Trail).
+    "No flights yet" lets the guest book now and confirm the places later."""
+    out = ""
+    for t in TRIPS:
+        tr = t.get("transfers")
+        if not tr:
+            continue
+        values = " ".join(v["value"] for v in t.get("variants") or []) or t["slug"]
+        sl = t["slug"]
+        opts = lambda xs: "".join(f"<option>{e(x)}</option>" for x in xs)
+        out += f'''<div class="field transfer-field" data-trips="{values}" hidden>
+              <h3 class="step-sub">Airport transfers <span class="included-tag">Included</span></h3>
+              <p class="date-fields-note">A private driver picks you up at the start and drops you off at the end. Tell us where, or confirm later.</p>
+              <div class="checks transfer-later"><label><input type="checkbox" name="transfers" value="No flights yet, will confirm pickup and drop-off later" disabled> I don't have flights yet. I'll confirm my pickup and drop-off later.</label></div>
+              <div class="transfer-places">
+                <div class="form-row">
+                  <div class="field"><label for="f-pickup-{sl}">Pickup <span class="req">*</span></label>
+                    <select id="f-pickup-{sl}" name="pickup" required disabled><option value="">Select</option>{opts(tr["pickup"])}</select></div>
+                  <div class="field"><label for="f-arrive-{sl}">Arrival flight and time</label>
+                    <input id="f-arrive-{sl}" name="arrival flight" placeholder="e.g. TP 202, 7:40 AM" autocomplete="off" disabled></div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label for="f-dropoff-{sl}">Drop-off <span class="req">*</span></label>
+                    <select id="f-dropoff-{sl}" name="drop-off" required disabled><option value="">Select</option>{opts(tr["dropoff"])}</select></div>
+                  <div class="field"><label for="f-depart-{sl}">Departure flight and time</label>
+                    <input id="f-depart-{sl}" name="departure flight" placeholder="e.g. TP 201, 1:15 PM" autocomplete="off" disabled></div>
+                </div>
+              </div>
+            </div>'''
+    return out
+
+
 def calendar_fields():
     return "".join(date_fields(t) for t in TRIPS if t.get("availability")) + "".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))
 
@@ -1380,6 +1450,7 @@ def checkout_catalog(root=""):
                 "name": t["name"], "label": v["label"] if v else "", "duration": tv.get("duration", ""),
                 "nights": nights, "price": _usd(tv["price"]), "deposit": _usd(tv["deposit"]),
                 "confirmed": bool(t.get("price_confirmed")), "img": img(t, root, "thumb"), "cal": cal,
+                "transfers": bool(t.get("transfers")),
                 "addon": {"name": ad["name"], "days": ad["days"], "price": _usd(ad["price"])} if ad and v and v.get("addon") else None,
             }
     return out
@@ -1423,6 +1494,7 @@ def build_checkout():
                 <input id="f-pref-date" name="preferred start date" type="date" disabled>
                 <p class="date-fields-note">Scheduled dates for this trip aren't published yet. Choose when you'd like to go and we'll confirm.</p></div>
               {addon_fields()}
+              {transfer_fields()}
               <p class="step-error" role="alert" hidden></p>
               {step_actions(False, '<button class="btn step-next" type="button">Continue to Traveller Details →</button>')}
               <p class="not-ready">Not ready to book yet? <a class="text-link not-ready-link" href="enquire.html">Ask us about this trip →</a></p>

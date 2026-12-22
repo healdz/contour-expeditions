@@ -91,7 +91,7 @@ export default function MyTrips() {
         />
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Button title="Add trip" onPress={add} />
-        <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers, 3 days), VL-DEMO (Vajolet Towers, 4-day loop) and VA-PAST (past trip).</Text>
+        <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers, 3 days), VL-DEMO (Vajolet Towers, 4-day loop), PE-DEMO (Picos de Europa) and VA-PAST (past trip).</Text>
       </Card>
     </ScrollView>
   );

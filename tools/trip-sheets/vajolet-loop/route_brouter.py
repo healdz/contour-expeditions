@@ -1,15 +1,21 @@
-"""Build the 4-day Vajolet loop's route.json (owner, 2026-12-18: start and end in Nova Levante, extra night at
-Rifugio Roda di Vael). Days 1 and 2 are the same as the 3-day trek (../vajolet/route.json); days 3 and 4 come from
-BRouter (hiking-mountain profile). Run: python3 -I route_brouter.py. Only the coordinates below go to brouter.de."""
+"""Build the 4-day Vajolet loop's route.json (owner, 2026-12-21: start in Vigo di Fassa, matching the website).
+Day 1: Catinaccio cable car Vigo di Fassa -> Ciampedie, walk to Rifugio Roda di Vael. Day 2: Christomannos eagle ->
+Kölner Hütte -> Passo delle Coronelle -> Rifugio Vajolet. Days 3 and 4 are days 2 and 3 of the 3-day trek
+(../vajolet/route.json): over the passes to Rifugio Antermoia, then Passo Dona to Mazzin and the bus back to Vigo.
+Days 1 and 2 come from BRouter (hiking-mountain profile). Run: python3 -I route_brouter.py.
+Only the coordinates below go to brouter.de."""
 import json, math, os, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 base = json.load(open(os.path.join(HERE, "..", "vajolet", "route.json")))
 DAYS = {
-    3: (["Rifugio Antermoia", "Passo d'Antermoia", "Passo Principe", "Rifugio Vajolet", "Rifugio Gardeccia", "Rifugio Roda di Vael"],
-        [(46.47715, 11.66392), (46.47079, 11.64568), (46.47425, 11.63916), (46.45865, 11.63267), (46.44707, 11.64), (46.42014, 11.63014)]),
-    4: (["Rifugio Roda di Vael", "Kölner Hütte", "Nova Levante"], [(46.42014, 11.63014), (46.4428, 11.61189)]),
+    1: (["Vigo di Fassa", "Ciampedie", "Rifugio Roda di Vael"], [(46.43416, 11.66416), (46.42014, 11.63014)]),
+    2: (["Rifugio Roda di Vael", "Kölner Hütte", "Passo delle Coronelle", "Rifugio Vajolet"],
+        [(46.42014, 11.63014), (46.4428, 11.61189), (46.43984, 11.61934), (46.45865, 11.63267)]),
 }
+# Catinaccio cable car, line from OpenStreetMap (lat, lon, approx. height); kept apart from the walking track.
+LIFT = {"name": "Catinaccio cable car", "from": "Vigo di Fassa", "to": "Ciampedie",
+        "coords": [[46.421266, 11.671198, 1425], [46.433157, 11.665343, 1990], [46.433265, 11.665289, 1998], [46.434284, 11.664402, 1991.5]]}
 
 
 def fetch(pts):
@@ -27,7 +33,7 @@ def dist(a, b):
     return math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 111000 * math.cos(math.radians(a[0])))
 
 
-out = base[:2]
+out = []
 for n, (names, pts) in DAYS.items():
     f = fetch(pts)["features"][0]
     co = [[round(c[1], 6), round(c[0], 6), round(c[2], 1)] for c in f["geometry"]["coordinates"]]
@@ -37,7 +43,9 @@ for n, (names, pts) in DAYS.items():
     out.append({"day": n, "names": names, "km": round(km, 2), "ascent_filtered": int(f["properties"]["filtered ascend"]),
                 "up_raw": round(up), "down_raw": round(down), "max_ele": max(c[2] for c in co), "min_ele": min(c[2] for c in co), "coords": co})
     print(n, round(km, 1), "km up", round(up), "down", round(down), "max", out[-1]["max_ele"])
-# The same gondolas back down to Nova Levante, after the walk on day 4.
-up = base[0]["lift"]
-out[3]["lift"] = {"name": up["name"], "from": up["to"], "to": up["from"], "coords": up["coords"][::-1], "after": True}
+out[0]["lift"] = LIFT
+for n, d in ((3, base[1]), (4, base[2])):
+    d = dict(d, day=n)
+    out.append(d)
+    print(n, d["km"], "km up", d["up_raw"], "down", d["down_raw"])
 json.dump(out, open(os.path.join(HERE, "route.json"), "w"))

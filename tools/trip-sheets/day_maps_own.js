@@ -15,6 +15,7 @@ const { pts, days } = cfg;
 const stops = cfg.stops ? JSON.parse(fs.readFileSync(path.resolve(path.dirname(cfgPath), cfg.stops), "utf8")) : [];
 const puppeteer = require(path.join(preview, "node_modules", "puppeteer-core"));
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const EXTRA = process.platform === "darwin" ? [] : ["--no-sandbox"];
 
 (async () => {
   const route = JSON.parse(fs.readFileSync(path.resolve(path.dirname(cfgPath), cfg.route), "utf8"));
@@ -23,7 +24,7 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
   const tpl = fs.readFileSync(path.join(__dirname, "day_template_own.html"), "utf8");
   const browser = await puppeteer.launch({
     executablePath: CHROME, headless: true,
-    args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+    args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", ...EXTRA],
   });
   // Day 0 is the full route map (map.jpg): every day in solid red, every place labelled.
   const full = [0, cfg.full.title, cfg.full.sub, pts.map((p) => p[0]), cfg.full.dirs || {}, cfg.full.stopDirs || {}];
@@ -41,7 +42,11 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
     const name = n ? `daymap-${n}` : "map";
     const png = path.join(DOC, `${name}.png`);
     await page.screenshot({ path: png });
-    execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", path.join(DOC, `${name}.jpg`)], { stdio: "ignore" });
+    if (process.platform === "darwin") {
+      execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "82", png, "--out", path.join(DOC, `${name}.jpg`)], { stdio: "ignore" });
+    } else {  // no sips outside macOS (e.g. a cloud session): convert with Pillow
+      execFileSync("python3", ["-I", "-c", "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], quality=82)", png, path.join(DOC, `${name}.jpg`)]);
+    }
     fs.unlinkSync(png);
     await page.close();
     console.log("day", n, "done");

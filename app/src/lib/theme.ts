@@ -18,4 +18,4 @@ export const fonts = {
 };
 
 // One colour per day on the map, matching the KML route file.
-export const dayColors = ["#c8553d", "#3e5c4d", "#2f6db5", "#8a4fb0"];
+export const dayColors = ["#c8553d", "#3e5c4d", "#2f6db5", "#8a4fb0", "#b57a12", "#12808a", "#b03a78", "#6b5446"];

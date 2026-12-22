@@ -129,11 +129,11 @@
   "type": "unguided",
   "name": "Dolomites Hut to Hut",
   "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
-  "price": "$595",
+  "price": "$850",
   "price_confirmed": false,
-  "duration": "3 to 13 Days",
+  "duration": "4 to 13 Days",
   "difficulty": 2,
-  "summary": "Three self-guided hut-to-hut routes: a short, moderate trek past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
+  "summary": "Three self-guided hut-to-hut routes: a four-day loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
   "overview": "The Dolomites are made for walking from hut to hut. Waymarked trails link a chain of mountain rifugi, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. Choose a short adventure among the Vajolet Towers in the Catinaccio (Rosengarten) group, or one of the two great Alta Via traverses. We book every rifugio for you, provide route notes and GPX tracks, and stay on call while you walk it independently.",
   "why": [
    [
@@ -152,7 +152,7 @@
   "facts": [
    [
     "Duration",
-    "3 to 13 Days"
+    "4 to 13 Days"
    ],
    [
     "Group size",
@@ -182,19 +182,24 @@
   "variants": [
    {
     "key": "vajolet",
-    "label": "Vajolet Towers · 3 Days",
-    "name": "Catinaccio Traverse",
-    "blurb": "A moderate three-day trek beneath the famous Vajolet Towers, with nights at Rifugio Vajolet and Rifugio Antermoia.",
-    "duration": "3 Days / 2 Nights",
-    "price": "$595",
+    "label": "Vajolet Towers · 4 Days",
+    "name": "Catinaccio Loop",
+    "blurb": "A moderate four-day loop from Vigo di Fassa over the Coronelle pass and beneath the famous Vajolet Towers, with three rifugio nights.",
+    "duration": "4 Days / 3 Nights",
+    "price": "$850",
     "difficulty": 2,
     "max_elev": "2,770 m",
-    "accommodation": "Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
+    "accommodation": "Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
     "itinerary": [
      {
+      "title": "Vigo di Fassa to Rifugio Roda di Vael",
+      "meta": "Rifugio Roda di Vael approx. 2,280 m · approx. 2 hours",
+      "text": "Take the cable car from Vigo di Fassa up to Ciampedie and follow a balcony path through larch woods and meadows to Rifugio Roda di Vael, with the Marmolada and the Latemar across the valley. An easy first afternoon to settle into hut life. Half board: dinner tonight and breakfast tomorrow."
+     },
+     {
       "title": "Over the Coronelle pass to Rifugio Vajolet",
-      "meta": "High point approx. 2,630 m · approx. 2–2.5 hours",
-      "text": "Ride the gondolas from Nova Levante (Welschnofen) up to the Kölner Hütte, right under the west face of the Catinaccio, and stop for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
+      "meta": "High point approx. 2,630 m · approx. 4–5 hours",
+      "text": "Pass the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
      },
      {
       "title": "Over the passes to Rifugio Antermoia",
@@ -204,11 +209,12 @@
      {
       "title": "Passo Dona and down to the valley",
       "meta": "Descent to approx. 1,400 m · approx. 3–4 hours",
-      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local buses back to Nova Levante, changing in Vigo di Fassa."
+      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa, approx. 10 minutes up the valley."
      }
     ],
     "included": [
-     "Both rifugi booked for you, 2 nights with half board (breakfast and dinner)",
+     "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
+     "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
      "Detailed route notes and GPX files for every day",
      "Offline map app set-up and pre-trip video briefing",
      "Packing list and hut etiquette guide",
@@ -217,7 +223,7 @@
     "excluded": [
      "A guide (see our guided trips if you'd like one)",
      "Flights and transport to the Val di Fassa",
-     "Gondola tickets and local buses",
+     "The local bus back to Vigo (approx. 10 minutes)",
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
     ],
@@ -394,7 +400,7 @@
   "faqs": [
    [
     "Which route should I choose?",
-    "The Vajolet Towers is the best place to start: three days, two rifugio nights and moderate walking. The Alta Via 1 is the classic nine-day traverse for fit hikers. The Alta Via 2 is longer, higher and harder, with via ferrata sections, and suits experienced mountain walkers."
+    "The Vajolet Towers is the best place to start: four days, three rifugio nights and moderate walking. The Alta Via 1 is the classic nine-day traverse for fit hikers. The Alta Via 2 is longer, higher and harder, with via ferrata sections, and suits experienced mountain walkers."
    ],
    [
     "What does half board mean?",
@@ -724,6 +730,588 @@
   "gallery": [],
   "url": "https://contour-expeditions.com/trips/balkans-bikepacking",
   "book": "https://contour-expeditions.com/reserve?trip=balkans-bikepacking"
+ },
+ {
+  "slug": "picos-de-europa",
+  "type": "unguided",
+  "name": "Anillo de Picos",
+  "subtitle": "Refuge to refuge through the Picos de Europa",
+  "price": "$695",
+  "price_confirmed": false,
+  "duration": "3 to 8 Days",
+  "difficulty": 3,
+  "summary": "Limestone peaks, glacial lakes and the Cares Gorge: three self-guided refuge-to-refuge loops in Spain's Picos de Europa, with every night booked for you.",
+  "overview": "The Picos de Europa rise straight out of the green hills of northern Spain, barely 20 km from the Atlantic. Grey limestone towers, deep gorges and high pastures dotted with cattle are linked by a ring of staffed mountain refuges, the Anillo de Picos. Start at the glacial lakes of Covadonga and walk from refuge to refuge with a light pack, with dinner and a bunk waiting each night. Pick a short taste of the Western Massif, the classic five-day ring, or the grand eight-day loop that adds the Cares Gorge and a night beneath the Naranjo de Bulnes.",
+  "why": [
+   [
+    "The Hard Part, Done",
+    "Picos refuges fill up in summer, and the rules and deposits differ from hut to hut. We secure every night before you set off."
+   ],
+   [
+    "Freedom of the Trail",
+    "Walk at your own pace with your own crew, with no group schedule to keep."
+   ],
+   [
+    "Never Truly Alone",
+    "GPX tracks, route notes, and a 24/7 support line mean help is always one call away."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "3 to 8 Days"
+   ],
+   [
+    "Group size",
+    "Your Group (2–6 recommended)"
+   ],
+   [
+    "Start / finish",
+    "Lagos de Covadonga (round trip, near Cangas de Onís)"
+   ],
+   [
+    "Accommodation",
+    "Mountain refuges, half board (breakfast and dinner) • village guesthouses"
+   ],
+   [
+    "Activities",
+    "Refuge-to-refuge trekking"
+   ],
+   [
+    "Highest point",
+    "2,133 m"
+   ]
+  ],
+  "fitness": "Fitness requirements vary by loop. See each loop's details above.",
+  "itinerary": [],
+  "included": [],
+  "excluded": [],
+  "variants": [
+   {
+    "key": "lakes",
+    "label": "Lakes Loop · 3 Days",
+    "name": "Covadonga Lakes Loop",
+    "blurb": "Two refuge nights in the Western Massif, from the Covadonga lakes to the Ordiales viewpoint and the high pastures of Ario.",
+    "duration": "3 Days / 2 Nights",
+    "price": "$695",
+    "difficulty": 3,
+    "max_elev": "1,750 m",
+    "accommodation": "Refugio de Vegarredonda and Refugio de Vega de Ario, half board (breakfast and dinner)",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Start at Lago Enol and climb through beech woods and pastures to Refugio de Vegarredonda. Drop your bags and walk on to the Mirador de Ordiales, a balcony with a sheer drop of nearly 1,000 m, before returning to the refuge for dinner."
+     },
+     {
+      "title": "Across the massif to Refugio de Vega de Ario",
+      "meta": "Approx. 15 km · approx. +750 m / −580 m · approx. 6 hours",
+      "text": "A long, varied day across the Western Massif, past shepherds' huts and through high limestone hollows, to Refugio de Vega de Ario. Its terrace looks straight across the Cares Gorge to the Central Massif."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 7 km · descent approx. 550 m · approx. 3 hours",
+      "text": "An early option: climb the Jultayu (approx. 1,940 m, +2 hours) for the best view down into the Cares Gorge. Then descend past the Lago de la Ercina to finish at the lakes."
+     }
+    ],
+    "included": [
+     "Both refuges booked for you, 2 nights with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes",
+     "Lunches, snacks and drinks",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-lakes"
+   },
+   {
+    "key": "vindio",
+    "label": "Vindio Ring · 5 Days",
+    "name": "Western Massif Ring",
+    "blurb": "The classic five-day circuit of the Western Massif, with three refuge nights and a night in the hamlet of Caín.",
+    "duration": "5 Days / 4 Nights",
+    "price": "$1,150",
+    "difficulty": 4,
+    "max_elev": "2,133 m",
+    "accommodation": "Refugios de Vegarredonda, Vegabaño and Vega de Ario, half board • guesthouse in Caín",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Climb from Lago Enol through beech woods and pastures to Refugio de Vegarredonda, then walk on to the Mirador de Ordiales viewpoint before dinner."
+     },
+     {
+      "title": "High passes to Refugio de Vegabaño",
+      "meta": "High point approx. 2,130 m · approx. 15.5 km · approx. +1,180 m / −1,330 m · 8–9 hours",
+      "text": "The big day. Cross the wild limestone heart of the massif past Vega Huerta and over the Altos de la Canal, then drop through pastures and an old oak to Refugio de Vegabaño in its meadow. Start early."
+     },
+     {
+      "title": "Down to Caín",
+      "meta": "Approx. 17 km · approx. +300 m / −1,100 m · 5–6 hours",
+      "text": "Descend through the Valdeón valley and its villages to Caín, a hamlet at the head of the Cares Gorge. Tonight is a guesthouse, with a real bed and a shower."
+     },
+     {
+      "title": "Up the Canal de Trea to Refugio de Vega de Ario",
+      "meta": "Approx. 7 km · approx. +1,300 m · 6–7 hours",
+      "text": "Walk the first stretch of the Cares Gorge path, then turn up the Canal de Trea, a steep, rugged climb through the gorge wall to Refugio de Vega de Ario."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 10 km · approx. 4–5 hours with the Jultayu",
+      "text": "Climb the Jultayu for a last look down into the Cares Gorge, then descend past the Lago de la Ercina to finish at the lakes."
+     }
+    ],
+    "included": [
+     "All four nights booked for you: three refuges with half board (breakfast and dinner) and a guesthouse in Caín",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes",
+     "Lunches, snacks and drinks, and dinner in Caín",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-vindio"
+   },
+   {
+    "key": "grand",
+    "label": "Grand Ring · 8 Days",
+    "name": "Western and Central Massifs",
+    "blurb": "The Vindio Ring plus the full Cares Gorge, the car-free village of Bulnes and a night below the Naranjo de Bulnes.",
+    "duration": "8 Days / 7 Nights",
+    "price": "$1,950",
+    "difficulty": 4,
+    "max_elev": "2,133 m",
+    "accommodation": "Four mountain refuges, half board • guesthouses in Caín, Bulnes and Poncebos",
+    "itinerary": [
+     {
+      "title": "Covadonga lakes to Refugio de Vegarredonda",
+      "meta": "Refuge approx. 1,460 m · approx. 11 km · approx. 5–6 hours",
+      "text": "Climb from Lago Enol to Refugio de Vegarredonda and walk on to the Mirador de Ordiales viewpoint before dinner."
+     },
+     {
+      "title": "High passes to Refugio de Vegabaño",
+      "meta": "High point approx. 2,130 m · approx. 15.5 km · 8–9 hours",
+      "text": "Cross the limestone heart of the Western Massif past Vega Huerta, then descend to Refugio de Vegabaño. The longest day of the trip."
+     },
+     {
+      "title": "Down to Caín",
+      "meta": "Approx. 17 km · approx. −1,100 m · 5–6 hours",
+      "text": "Through the Valdeón valley to the hamlet of Caín. Guesthouse night."
+     },
+     {
+      "title": "The Cares Gorge to Bulnes",
+      "meta": "Approx. 14 km · 5–6 hours",
+      "text": "Walk the whole Cares Gorge path, cut into the cliffs high above the river, to Poncebos. Then climb the old mule track (or take the underground funicular) to Bulnes, a village with no road. Night in Bulnes."
+     },
+     {
+      "title": "Bulnes to Refugio de Vega de Urriellu",
+      "meta": "Refuge approx. 1,950 m · approx. 8 km · approx. +1,300 m · 4–5 hours",
+      "text": "Climb via the Collado de Pandébano to the refuge at the foot of the Naranjo de Bulnes (Picu Urriellu), the 500 m limestone wall that is the emblem of the Picos."
+     },
+     {
+      "title": "Down to Poncebos",
+      "meta": "Approx. 10 km · approx. −1,700 m · 4–5 hours",
+      "text": "A morning below the Naranjo, then a long descent back through Bulnes to Poncebos. Guesthouse night."
+     },
+     {
+      "title": "Up the Canal de Trea to Refugio de Vega de Ario",
+      "meta": "Approx. 11 km · approx. +1,400 m · 7 hours",
+      "text": "Walk back into the Cares Gorge and climb the steep Canal de Trea to Refugio de Vega de Ario."
+     },
+     {
+      "title": "Ario to the Covadonga lakes",
+      "meta": "Approx. 10 km · 4–5 hours with the Jultayu",
+      "text": "Climb the Jultayu for a last view of the gorge, then descend past the Lago de la Ercina to the lakes."
+     }
+    ],
+    "included": [
+     "All seven nights booked for you: refuges with half board (breakfast and dinner) and guesthouses in Caín, Bulnes and Poncebos",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and refuge etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Cangas de Onís",
+     "The bus between Cangas de Onís and the lakes, and the Bulnes funicular",
+     "Lunches, snacks and drinks, and dinners at guesthouses",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-grand"
+   }
+  ],
+  "faqs": [
+   [
+    "Which loop should I choose?",
+    "The Lakes Loop is the best start: three days, two refuge nights and a taste of the Western Massif. The Vindio Ring is the classic five-day circuit for experienced hikers. The Grand Ring adds the Cares Gorge and the Naranjo de Bulnes for a full week."
+   ],
+   [
+    "What does half board mean?",
+    "Half board means breakfast and dinner are included at every refuge you stay in. Refuge dinners are simple and filling. Lunches, snacks and drinks are not included; refuges sell drinks and often packed lunches, mostly for cash."
+   ],
+   [
+    "What are the refuges like?",
+    "Staffed mountain refuges with shared bunk rooms, blankets, and simple washrooms. Bring a sleeping-bag liner, a head torch and spare shoes for inside."
+   ],
+   [
+    "When is the best time to go?",
+    "Mid-June to the end of September. Snow can linger on the high passes into June, and days get short and the weather unsettled from October."
+   ]
+  ],
+  "image": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-card.jpg",
+  "hero": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-hut-path-sm.jpg",
+    "alt": "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-refuge-dusk-sm.jpg",
+    "alt": "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-stone-barns-sm.jpg",
+    "alt": "Old stone barns with red tile roofs beside a track, below a steep limestone crag"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-urriellu-sm.jpg",
+    "alt": "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-enol-cow-sm.jpg",
+    "alt": "A brown cow grazing on the shore of Lago Enol below a limestone peak"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-meadow-cows-sm.jpg",
+    "alt": "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
+    "alt": "Lago Enol in the Picos de Europa"
+   }
+  ],
+  "url": "https://contour-expeditions.com/trips/picos-de-europa",
+  "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa"
+ },
+ {
+  "slug": "portugal-fishermens-trail",
+  "type": "unguided",
+  "name": "Fishermen's Trail",
+  "subtitle": "Inn to inn along Portugal's wild Atlantic coast",
+  "price": "$875",
+  "price_confirmed": false,
+  "duration": "5 to 13 Days",
+  "difficulty": 2,
+  "summary": "Cliff-top paths, empty beaches and whitewashed fishing villages: walk Portugal's Atlantic coast inn to inn, with your bags moved and airport transfers included.",
+  "overview": "The Fishermen's Trail follows the paths that local fishermen cut along the cliffs of Portugal's southwest coast, the wildest stretch of shoreline in southern Europe. You walk on sandy tracks above the Atlantic, drop down to coves and long empty beaches, and finish each day in a whitewashed village with a seafood restaurant and a comfortable room waiting. It is inn to inn, not hut to hut: every night is a private room in a guesthouse or small hotel with breakfast, your bag travels ahead by van, and we pick you up at the airport and drive you back at the end. The trail is at its best in spring and autumn, when the Alps are still snowed in.",
+  "why": [
+   [
+    "Rooms Booked, Bags Moved",
+    "Every night is a private room with breakfast, and your bag is waiting when you arrive. You walk with just a day pack."
+   ],
+   [
+    "Door to Door",
+    "We pick you up at Lisbon or Faro airport and drive you back at the end. No buses or timetables to work out."
+   ],
+   [
+    "A Spring and Autumn Escape",
+    "Mild weather, wildflowers and empty beaches in the months when the Alps are still snowed in."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "5 to 13 Days"
+   ],
+   [
+    "Group size",
+    "Your Group (2–6 recommended)"
+   ],
+   [
+    "Start / finish",
+    "Lisbon or Faro airport (private transfers included)"
+   ],
+   [
+    "Accommodation",
+    "Guesthouses and small hotels, private rooms, breakfast included"
+   ],
+   [
+    "Activities",
+    "Coastal walking • Sea cliffs • Beaches • Fishing villages"
+   ],
+   [
+    "Highest point",
+    "approx. 150 m"
+   ]
+  ],
+  "fitness": "Fitness requirements vary by walk. See each walk's details above.",
+  "itinerary": [],
+  "included": [],
+  "excluded": [],
+  "variants": [
+   {
+    "key": "alentejo",
+    "label": "Alentejo Coast · 5 Days",
+    "name": "Vila Nova de Milfontes to Odeceixe",
+    "blurb": "The classic stretch in three walking days, from the Mira river past the storks' nests of Cabo Sardão to Odeceixe.",
+    "duration": "5 Days / 4 Nights",
+    "price": "$875",
+    "difficulty": 2,
+    "max_elev": "approx. 100 m",
+    "accommodation": "Guesthouses and small hotels in Vila Nova de Milfontes, Almograve, Zambujeira do Mar and Odeceixe, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Vila Nova de Milfontes",
+      "meta": "Private transfer · approx. 2 hours from Lisbon",
+      "text": "We meet you at Lisbon airport (or Faro) and drive you to Vila Nova de Milfontes, a lively little town where the Mira river meets the Atlantic. Time for a swim on the river beach and dinner by the water."
+     },
+     {
+      "title": "Vila Nova de Milfontes to Almograve",
+      "meta": "Approx. 16 km · approx. 4–5 hours",
+      "text": "Cross the Mira by the road bridge (or the small seasonal boat), then follow dunes and dark schist cliffs to the quiet village of Almograve. A gentle first day, with time for a swim."
+     },
+     {
+      "title": "Almograve to Zambujeira do Mar",
+      "meta": "Approx. 22 km · approx. 6–7 hours",
+      "text": "The longest and finest day. Pass the fishing harbour of Lapa de Pombas and the lighthouse at Cabo Sardão, where white storks nest on the sea stacks, the only place in the world they do. Finish in Zambujeira, perched above its beach."
+     },
+     {
+      "title": "Zambujeira do Mar to Odeceixe",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Walk past the tiny fishing port of Entrada da Barca and the cove at Azenha do Mar, then turn inland along the Seixe river to Odeceixe, the first village in the Algarve."
+     },
+     {
+      "title": "Odeceixe and transfer home",
+      "meta": "Private transfer · approx. 1 hour 45 minutes to Faro, approx. 3 hours to Lisbon",
+      "text": "Spend the morning on Odeceixe beach, where the river meets the sea, then we drive you to Faro or Lisbon airport, or to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "4 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-alentejo"
+   },
+   {
+    "key": "algarve",
+    "label": "Algarve Coast · 8 Days",
+    "name": "Aljezur to Lagos",
+    "blurb": "The southern half: the wild west coast of the Algarve, Cape St. Vincent at the tip of Europe, and the sheltered coves of the south coast to Lagos.",
+    "duration": "8 Days / 7 Nights",
+    "price": "$1,295",
+    "difficulty": 3,
+    "max_elev": "approx. 150 m",
+    "accommodation": "Guesthouses and small hotels from Aljezur to Lagos, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Aljezur",
+      "meta": "Private transfer · approx. 1.5 hours from Faro, approx. 3 hours from Lisbon",
+      "text": "We meet you at Faro airport (or Lisbon) and drive you to Aljezur, a small town below the ruins of a Moorish castle."
+     },
+     {
+      "title": "Aljezur to Praia da Arrifana",
+      "meta": "Approx. 19 km · approx. 5 hours",
+      "text": "Out to the sea at Monte Clérigo, then along high cliffs to the surf beach and old fortress of Arrifana."
+     },
+     {
+      "title": "Praia da Arrifana to Carrapateira",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "A wild, empty stretch of cliffs, pine woods and sandy tracks to the village of Carrapateira above Bordeira beach."
+     },
+     {
+      "title": "Carrapateira to Vila do Bispo",
+      "meta": "Approx. 15 km · approx. 4–5 hours",
+      "text": "Around the Pontal headland, down to the surf beach at Praia do Amado, then up onto the high plateau to Vila do Bispo."
+     },
+     {
+      "title": "Vila do Bispo to Sagres via Cape St. Vincent",
+      "meta": "Approx. 21 km · approx. 5–6 hours",
+      "text": "Walk the cliff edge to Cabo de São Vicente, the southwest tip of mainland Europe, then along the cliffs to Sagres and its fortress."
+     },
+     {
+      "title": "Sagres to Salema",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "Onto the gentler south coast: the beach at Martinhal and the sheltered coves of Zavial and Ingrina, to the fishing village of Salema."
+     },
+     {
+      "title": "Salema to Lagos",
+      "meta": "Approx. 22.5 km · approx. 6 hours",
+      "text": "Past the ruined fort at Almádena, the village of Burgau and Praia da Luz, then over the dark headland of Rocha Negra to finish in the old town of Lagos. Celebrate with dinner by the harbour."
+     },
+     {
+      "title": "Transfer home",
+      "meta": "Private transfer · approx. 1 hour to Faro, approx. 3 hours to Lisbon",
+      "text": "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "7 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-algarve"
+   },
+   {
+    "key": "full",
+    "label": "Full Trail · 13 Days",
+    "name": "Porto Covo to Lagos",
+    "blurb": "The whole trail: the Alentejo cliffs, the wild west coast of the Algarve, Cape St. Vincent and the sheltered south coast to Lagos.",
+    "duration": "13 Days / 12 Nights",
+    "price": "$1,850",
+    "difficulty": 3,
+    "max_elev": "approx. 150 m",
+    "accommodation": "Guesthouses and small hotels from Porto Covo to Lagos, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Porto Covo",
+      "meta": "Private transfer · approx. 2 hours from Lisbon",
+      "text": "We meet you at Lisbon airport (or Faro) and drive you to the fishing village of Porto Covo."
+     },
+     {
+      "title": "Porto Covo to Vila Nova de Milfontes",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Cliff-top tracks, coves and long sandy stretches to Milfontes on the Mira river."
+     },
+     {
+      "title": "Vila Nova de Milfontes to Almograve",
+      "meta": "Approx. 16 km · approx. 4–5 hours",
+      "text": "Dunes and dark cliffs to the village of Almograve."
+     },
+     {
+      "title": "Almograve to Zambujeira do Mar",
+      "meta": "Approx. 22 km · approx. 6–7 hours",
+      "text": "Past the storks' nests on the sea stacks at Cabo Sardão to Zambujeira."
+     },
+     {
+      "title": "Zambujeira do Mar to Odeceixe",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Through small fishing coves, then along the Seixe river into the Algarve."
+     },
+     {
+      "title": "Odeceixe to Aljezur",
+      "meta": "Approx. 23 km · approx. 6 hours",
+      "text": "Over the hills and along the coast past Rogil to the castle town of Aljezur."
+     },
+     {
+      "title": "Aljezur to Praia da Arrifana",
+      "meta": "Approx. 19 km · approx. 5 hours",
+      "text": "Back to the sea at Monte Clérigo, then high cliffs to the surf beach and old fortress of Arrifana."
+     },
+     {
+      "title": "Praia da Arrifana to Carrapateira",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "A wild, empty stretch of cliffs, pine woods and sandy tracks to the village of Carrapateira above Bordeira beach."
+     },
+     {
+      "title": "Carrapateira to Vila do Bispo",
+      "meta": "Approx. 15 km · approx. 4–5 hours",
+      "text": "Around the Pontal headland, down to the surf beach at Praia do Amado, then up onto the high plateau to Vila do Bispo."
+     },
+     {
+      "title": "Vila do Bispo to Sagres via Cape St. Vincent",
+      "meta": "Approx. 21 km · approx. 5–6 hours",
+      "text": "Walk the cliff edge to Cabo de São Vicente, the southwest tip of mainland Europe, then along the cliffs to Sagres and its fortress."
+     },
+     {
+      "title": "Sagres to Salema",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "Onto the gentler south coast: the beach at Martinhal and the sheltered coves of Zavial and Ingrina, to the fishing village of Salema."
+     },
+     {
+      "title": "Salema to Lagos",
+      "meta": "Approx. 22.5 km · approx. 6 hours",
+      "text": "Past the ruined fort at Almádena, the village of Burgau and Praia da Luz, then over the dark headland of Rocha Negra to finish in the old town of Lagos. Celebrate with dinner by the harbour."
+     },
+     {
+      "title": "Transfer home",
+      "meta": "Private transfer · approx. 1 hour to Faro, approx. 3 hours to Lisbon",
+      "text": "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "12 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-full"
+   }
+  ],
+  "faqs": [
+   [
+    "Which walk should I choose?",
+    "The Alentejo Coast is the best start: three walking days on the most famous part of the trail. The Algarve Coast is six walking days with more varied scenery, from wild surf beaches to Cape St. Vincent and the sheltered south coast. The Full Trail is eleven walking days from Porto Covo to Lagos, for people who want the whole coast."
+   ],
+   [
+    "Which meals are included?",
+    "Breakfast every morning. Lunches and dinners are not included: every stop is a village or town with cafés and seafood restaurants, and you'll pass a café or shop on most days to pick up lunch. We send you our favourite places to eat."
+   ],
+   [
+    "How do the airport transfers work?",
+    "A private driver meets you at Lisbon or Faro airport and takes you to the start, then picks you up at the finish and takes you to the airport, or to a hotel in Lisbon or the Algarve. If you haven't booked flights yet, tick the box when you book and send us your flight times later."
+   ],
+   [
+    "Is this a hut-to-hut trip?",
+    "No. You stay in guesthouses and small hotels with private rooms and your own bathroom, not mountain huts. Your luggage is moved for you each day, so you carry only a day pack."
+   ],
+   [
+    "How hard is the walking?",
+    "There is little climbing, but much of the trail is soft sand, which is slower and more tiring than it looks. Allow approx. 4 km an hour, and wear trail shoes or light boots. Gaiters help."
+   ]
+  ],
+  "image": null,
+  "hero": null,
+  "gallery": [],
+  "url": "https://contour-expeditions.com/trips/portugal-fishermens-trail",
+  "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail"
  },
  {
   "slug": "peru-huayhuash",

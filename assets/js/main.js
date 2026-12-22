@@ -95,6 +95,12 @@
       Array.prototype.find.call(tripField.options, function (o) { return o.value.indexOf(wanted + "-") === 0; });
     if (match) tripField.value = match.value;
   }
+  /* "Help arranging transportation?" links from trip pages: ?help=transport */
+  var msgField = document.getElementById("f-msg");
+  if (msgField && !msgField.value && params.get("help") === "transport" && document.getElementById("contact-form")) {
+    var tripName = tripField && tripField.value ? tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") : "my trip";
+    msgField.value = "Hi, I'd like help arranging transportation for " + tripName + ". My travel plans: ";
+  }
 
   /* Optional add-on (reserve form): shown only for the treks that offer it */
   var addons = document.querySelectorAll(".addon-field");
@@ -237,6 +243,20 @@
       noCalInput.required = show;
     };
 
+    // Airport pickup and drop-off, for trips that include transfers. "No flights yet" skips the places for now.
+    var syncTransfers = function () {
+      bookingForm.querySelectorAll(".transfer-field").forEach(function (box) {
+        var show = !!tripField.value && box.getAttribute("data-trips").split(" ").indexOf(tripField.value) !== -1;
+        var later = box.querySelector(".transfer-later input");
+        var places = box.querySelector(".transfer-places");
+        box.hidden = !show;
+        later.disabled = !show;
+        if (!show) later.checked = false;
+        places.hidden = !show || later.checked;
+        places.querySelectorAll("input, select").forEach(function (x) { x.disabled = places.hidden; });
+      });
+    };
+
     // Name fields for everyone else in the group
     var syncOthers = function () {
       var g = groupInfo();
@@ -293,6 +313,7 @@
       row(dl, "Dates", dates);
       row(dl, "Travellers", g.large ? "7 or more" : g.n + (g.n === 1 ? " person" : " people"));
       row(dl, "Trip price", money(t.price) + " per person");
+      if (t.transfers) row(dl, "Airport transfers", "Included");
       var per = t.price;
       if (t.addon && addonOn()) {
         row(dl, t.addon.name, "+" + money(t.addon.price) + " per person");
@@ -342,7 +363,7 @@
       });
     };
 
-    var sync = function () { syncNoCal(); syncOthers(); syncSummary(); syncNotReady(); };
+    var sync = function () { syncNoCal(); syncTransfers(); syncOthers(); syncSummary(); syncNotReady(); };
     bookingForm.addEventListener("change", sync);
     bookingForm.addEventListener("input", sync);
 
@@ -536,45 +557,69 @@
     }
   });
 
-  /* ---------- Photo gallery lightbox ---------- */
-  var galleryItems = Array.prototype.slice.call(document.querySelectorAll(".gallery-item"));
-  if (galleryItems.length) {
+  /* ---------- Photo gallery lightbox ----------
+     Gallery tiles, the side photos and the hero's "View Photos" button all open
+     one viewer with every photo on the page (gallery first, then any others). */
+  var photoTriggers = Array.prototype.slice.call(document.querySelectorAll(".gallery-item, .photo-open"));
+  if (photoTriggers.length) {
+    var photos = [];
+    var photoIndex = function (src) {
+      for (var j = 0; j < photos.length; j++) if (photos[j].src === src) return j;
+      return -1;
+    };
+    var addPhoto = function (el) {
+      var src = el.getAttribute("data-full");
+      var thumb = el.querySelector("img");
+      var alt = el.getAttribute("data-alt") || (thumb ? thumb.alt : "");
+      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt });
+    };
+    document.querySelectorAll(".gallery-item").forEach(addPhoto);
+    document.querySelectorAll(".photo-open").forEach(addPhoto);
+
     var box = document.createElement("dialog");
     box.className = "lightbox";
     box.setAttribute("aria-label", "Photo viewer");
     box.innerHTML =
-      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<figure><img alt=""></figure>' +
       '<button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>' +
       '<button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>' +
-      '<button class="lb-close" type="button" aria-label="Close">&times;</button>';
+      '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
+      '<span class="lb-count" aria-live="polite"></span>';
     document.body.appendChild(box);
     var boxImg = box.querySelector("img");
-    var boxCap = box.querySelector("figcaption");
-    var current = 0;
-
-    function showPhoto(i) {
-      current = (i + galleryItems.length) % galleryItems.length;
-      var thumb = galleryItems[current].querySelector("img");
-      boxImg.src = galleryItems[current].getAttribute("data-full");
-      boxImg.alt = thumb.alt;
-      boxCap.textContent = thumb.alt;
+    var boxCount = box.querySelector(".lb-count");
+    var current = 0, opener = null;
+    if (photos.length < 2) {
+      box.querySelector(".lb-prev").hidden = true;
+      box.querySelector(".lb-next").hidden = true;
     }
 
-    galleryItems.forEach(function (item, i) {
+    var showPhoto = function (i) {
+      current = (i + photos.length) % photos.length;
+      boxImg.src = photos[current].src;
+      boxImg.alt = photos[current].alt;
+      boxCount.textContent = (current + 1) + " / " + photos.length;
+    };
+
+    photoTriggers.forEach(function (item) {
       item.addEventListener("click", function () {
-        showPhoto(i);
+        opener = item;
+        showPhoto(Math.max(0, photoIndex(item.getAttribute("data-full"))));
         box.showModal();
       });
     });
     box.querySelector(".lb-prev").addEventListener("click", function () { showPhoto(current - 1); });
     box.querySelector(".lb-next").addEventListener("click", function () { showPhoto(current + 1); });
     box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
-    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    // clicking anywhere except the photo, its caption or a button closes the viewer
+    box.addEventListener("click", function (e) {
+      if (!e.target.closest("img, button, .lb-count")) box.close();
+    });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") showPhoto(current - 1);
       if (e.key === "ArrowRight") showPhoto(current + 1);
     });
-    box.addEventListener("close", function () { galleryItems[current].focus(); });
+    box.addEventListener("close", function () { if (opener) opener.focus(); });
   }
 
   /* ---------- Hut availability calendar ----------
@@ -793,7 +838,7 @@
       var loop = el.getAttribute("data-loop");
       var loopLatLngs = loop ? JSON.parse(loop) : null;
 
-      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") ? 0.5 : 1 });
+      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") || el.hasAttribute("data-fit") ? 0.25 : 1 });
       L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
         maxZoom: 17,
         attribution:
@@ -819,7 +864,8 @@
           .bindTooltip(p[2], { className: "route-label", direction: "top", offset: [0, -6] });
       });
 
-      var bounds = L.latLngBounds(loopLatLngs || latlngs);
+      // data-fit="route": zoom to this version's own stretch, not the whole trail
+      var bounds = L.latLngBounds(el.getAttribute("data-fit") === "route" ? latlngs : (loopLatLngs || latlngs));
       // data-focus="[lat, lng, r]": frame a whole mountain (r degrees around it) instead of only the route
       var focus = el.getAttribute("data-focus");
       if (focus) {

@@ -244,6 +244,9 @@ TRIPS = [
     "price": "$750", "deposit": "$200",
     "image": "ecuador-mountaineering.jpg", "hero_pos": "50% 47%",
     "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp",
+    "photos": {
+      "overview": ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo", "42% 50%"),
+    },
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both: glaciated summits above 5,800 m, with a night at high camp on Chimborazo.",
     "overview": "Ecuador's Avenue of the Volcanoes holds two of the world's great beginner-friendly high peaks. Cotopaxi (5,897 m) is a perfect cone of ice and one of the highest active volcanoes on Earth. Chimborazo (6,263 m) is the summit farthest from the centre of the Earth. Every climb is fully supported by experienced local partner guides, with equipment, permits, meals on the mountain and transport from Quito all arranged. No technical experience is needed, just good fitness and a willingness to start in the dark: you climb through the night to reach the summit at sunrise.",
@@ -745,10 +748,19 @@ TRIPS = [
     "colors": ("#6f7f6a", "#e7ece4", "#2f3a2c"),
     "image": "picos-de-europa.jpg", "thumb": "picos-de-europa-card.jpg", "hero_pos": "50% 55%",
     "photos": {
-      "overview": ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
+      "overview": ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
       "itinerary": ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
-      "included": ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
+      "included": ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
     },
+    "gallery": [
+      ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
+      ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
+      ("stone-barns", "Old stone barns with red tile roofs beside a track, below a steep limestone crag"),
+      ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
+      ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
+      ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
+      ("", "Lago Enol in the Picos de Europa"),
+    ],
     # Photos from Wikimedia Commons (owner has none yet, 2026-12-20). Attribution required: keep these credits.
     "credits": [
       ("Lago Enol", "Fabianb82", "Public domain", "https://commons.wikimedia.org/wiki/File:LagoEnol.JPG", None),
@@ -903,6 +915,186 @@ TRIPS = [
               [43.2250,-4.8130,"Collado de Pandébano"],[43.2000,-4.8170,"Ref. Vega de Urriellu"]],
   },
   {
+    "slug": "portugal-fishermens-trail", "type": "unguided",
+    "name": "Fishermen's Trail", "subtitle": "Inn to inn along Portugal's wild Atlantic coast",
+    "nav": "Portugal | Fishermen's Trail", "navsub": "5 to 13 days · Self-guided coastal walking",
+    "coords": "37.52°N 8.78°W", "max_elev": "approx. 150 m",
+    "duration": "5 to 13 Days", "group": "Your Group (2–6 recommended)", "difficulty": 2,
+    "start_end": "Lisbon or Faro airport (private transfers included)",
+    "accommodation": "Guesthouses and small hotels, private rooms, breakfast included",
+    "activities": "Coastal walking • Sea cliffs • Beaches • Fishing villages",
+    "price": "$875", "deposit": "$200",
+    "colors": ("#5f8a96", "#e6eef0", "#2c3d42"),
+    "card": "Cliff-top paths, empty beaches and whitewashed fishing villages: walk Portugal's Atlantic coast inn to inn, with your bags moved and airport transfers included.",
+    "overview": "The Fishermen's Trail follows the paths that local fishermen cut along the cliffs of Portugal's southwest coast, the wildest stretch of shoreline in southern Europe. You walk on sandy tracks above the Atlantic, drop down to coves and long empty beaches, and finish each day in a whitewashed village with a seafood restaurant and a comfortable room waiting. It is inn to inn, not hut to hut: every night is a private room in a guesthouse or small hotel with breakfast, your bag travels ahead by van, and we pick you up at the airport and drive you back at the end. The trail is at its best in spring and autumn, when the Alps are still snowed in.",
+    "picker": {
+      "title": "Choose Your Walk",
+      "eyebrow": "Three Lengths, One Coast",
+      "noun": "Walk",
+      "intro": "The Alentejo Coast is the classic stretch: three walking days from Vila Nova de Milfontes to Odeceixe, past the most famous cliffs on the trail. The Algarve Coast is the southern half, from Aljezur past Cape St. Vincent, the southwest tip of Europe, to Lagos. The Full Trail walks the whole route from Porto Covo to Lagos.",
+      "default": "alentejo",
+    },
+    # Owner (2026-12-21): luggage transfer and airport pickup/drop-off included; lunches and dinners not included,
+    # breakfast included. Prices are placeholders, a little above Via Alpina and below other operators on this trail.
+    # Dates: the owner will send guidance; until then each version takes a preferred start date at checkout.
+    "transfers": {
+      "pickup": ["Lisbon Airport (LIS)", "Faro Airport (FAO)", "A hotel or address in Lisbon", "Somewhere else (tell us below)"],
+      "dropoff": ["Lisbon Airport (LIS)", "Faro Airport (FAO)", "A hotel or address in Lisbon", "A hotel or address in Lagos or the Algarve", "Somewhere else (tell us below)"],
+    },
+    "variants": [
+      {
+        "key": "alentejo", "alias": ["5-day", "4-night", "alentejo-coast"], "value": "portugal-fishermens-trail-alentejo",
+        "label": "Alentejo Coast · 5 Days", "name": "Vila Nova de Milfontes to Odeceixe", "head": "Alentejo Coast ",
+        "blurb": "The classic stretch in three walking days, from the Mira river past the storks' nests of Cabo Sardão to Odeceixe.",
+        "tags": ["4 nights", "Moderate"],
+        "duration": "5 Days / 4 Nights", "difficulty": 2, "max_elev": "approx. 100 m",
+        "start_end": "Lisbon or Faro airport (private transfers included)",
+        "accommodation": "Guesthouses and small hotels in Vila Nova de Milfontes, Almograve, Zambujeira do Mar and Odeceixe, private rooms with breakfast",
+        "activities": "Coastal walking • Sea cliffs • Beaches",
+        "price": "$875", "deposit": "$200", "nights": 4, "short": "the Alentejo Coast walk",
+        "dates": [("2027 season: choose your start date", "$875 USD per person", "available"),
+                  ("2028 season", "TBD", "waitlist")],
+        "route": ["Vila Nova de Milfontes", "Almograve", "Cabo Sardão", "Zambujeira do Mar", "Azenha do Mar", "Odeceixe"],
+        "itinerary": [
+          ("Airport pickup and transfer to Vila Nova de Milfontes", "Private transfer · approx. 2 hours from Lisbon", "We meet you at Lisbon airport (or Faro) and drive you to Vila Nova de Milfontes, a lively little town where the Mira river meets the Atlantic. Time for a swim on the river beach and dinner by the water."),
+          ("Vila Nova de Milfontes to Almograve", "Approx. 16 km · approx. 4–5 hours", "Cross the Mira by the road bridge (or the small seasonal boat), then follow dunes and dark schist cliffs to the quiet village of Almograve. A gentle first day, with time for a swim."),
+          ("Almograve to Zambujeira do Mar", "Approx. 22 km · approx. 6–7 hours", "The longest and finest day. Pass the fishing harbour of Lapa de Pombas and the lighthouse at Cabo Sardão, where white storks nest on the sea stacks, the only place in the world they do. Finish in Zambujeira, perched above its beach."),
+          ("Zambujeira do Mar to Odeceixe", "Approx. 19 km · approx. 5–6 hours", "Walk past the tiny fishing port of Entrada da Barca and the cove at Azenha do Mar, then turn inland along the Seixe river to Odeceixe, the first village in the Algarve."),
+          ("Odeceixe and transfer home", "Private transfer · approx. 1 hour 45 minutes to Faro, approx. 3 hours to Lisbon", "Spend the morning on Odeceixe beach, where the river meets the sea, then we drive you to Faro or Lisbon airport, or to wherever you're heading next."),
+        ],
+        "included": [
+          "4 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+          "Breakfast every morning",
+          "Luggage transfer every walking day (one bag per person)",
+          "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
+          "Detailed route notes and GPX files for every day",
+          "Offline map app set-up and pre-trip video briefing",
+          "24/7 support line while you're on the trail",
+        ],
+        "excluded": [
+          "A guide (see our guided trips if you'd like one)",
+          "Flights",
+          "Lunches and dinners (every stop has restaurants), snacks and drinks",
+          "Local tourist taxes, paid at some guesthouses",
+          "Single room supplement",
+          "Travel insurance",
+        ],
+        "fitness": "For regular walkers. Expect 16–22 km a day, 4–7 hours, with little climbing but long stretches of soft sand that are tiring on the legs. You carry only a day pack.",
+      },
+      {
+        "key": "algarve", "alias": ["8-day", "7-night", "southern-half", "algarve-coast"], "value": "portugal-fishermens-trail-algarve",
+        "label": "Algarve Coast · 8 Days", "name": "Aljezur to Lagos", "head": "Algarve Coast ",
+        "blurb": "The southern half: the wild west coast of the Algarve, Cape St. Vincent at the tip of Europe, and the sheltered coves of the south coast to Lagos.",
+        "tags": ["7 nights", "Moderate–Challenging"],
+        "duration": "8 Days / 7 Nights", "difficulty": 3, "max_elev": "approx. 150 m",
+        "start_end": "Lisbon or Faro airport (private transfers included)",
+        "accommodation": "Guesthouses and small hotels from Aljezur to Lagos, private rooms with breakfast",
+        "activities": "Coastal walking • Sea cliffs • Surf beaches • Cape St. Vincent",
+        "price": "$1,295", "deposit": "$200", "nights": 7, "short": "the Algarve Coast walk",
+        "dates": [("2027 season: choose your start date", "$1,295 USD per person", "available"),
+                  ("2028 season", "TBD", "waitlist")],
+        "route": ["Aljezur", "Praia da Arrifana", "Carrapateira", "Praia do Amado", "Vila do Bispo", "Cabo de São Vicente", "Sagres", "Salema", "Praia da Luz", "Lagos"],
+        "itinerary": [
+          ("Airport pickup and transfer to Aljezur", "Private transfer · approx. 1.5 hours from Faro, approx. 3 hours from Lisbon", "We meet you at Faro airport (or Lisbon) and drive you to Aljezur, a small town below the ruins of a Moorish castle."),
+          ("Aljezur to Praia da Arrifana", "Approx. 19 km · approx. 5 hours", "Out to the sea at Monte Clérigo, then along high cliffs to the surf beach and old fortress of Arrifana."),
+          ("Praia da Arrifana to Carrapateira", "Approx. 20 km · approx. 5–6 hours", "A wild, empty stretch of cliffs, pine woods and sandy tracks to the village of Carrapateira above Bordeira beach."),
+          ("Carrapateira to Vila do Bispo", "Approx. 15 km · approx. 4–5 hours", "Around the Pontal headland, down to the surf beach at Praia do Amado, then up onto the high plateau to Vila do Bispo."),
+          ("Vila do Bispo to Sagres via Cape St. Vincent", "Approx. 21 km · approx. 5–6 hours", "Walk the cliff edge to Cabo de São Vicente, the southwest tip of mainland Europe, then along the cliffs to Sagres and its fortress."),
+          ("Sagres to Salema", "Approx. 20 km · approx. 5–6 hours", "Onto the gentler south coast: the beach at Martinhal and the sheltered coves of Zavial and Ingrina, to the fishing village of Salema."),
+          ("Salema to Lagos", "Approx. 22.5 km · approx. 6 hours", "Past the ruined fort at Almádena, the village of Burgau and Praia da Luz, then over the dark headland of Rocha Negra to finish in the old town of Lagos. Celebrate with dinner by the harbour."),
+          ("Transfer home", "Private transfer · approx. 1 hour to Faro, approx. 3 hours to Lisbon", "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."),
+        ],
+        "included": [
+          "7 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+          "Breakfast every morning",
+          "Luggage transfer every walking day (one bag per person)",
+          "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
+          "Detailed route notes and GPX files for every day",
+          "Offline map app set-up and pre-trip video briefing",
+          "24/7 support line while you're on the trail",
+        ],
+        "excluded": [
+          "A guide (see our guided trips if you'd like one)",
+          "Flights",
+          "Lunches and dinners (every stop has restaurants), snacks and drinks",
+          "Local tourist taxes, paid at some guesthouses",
+          "Single room supplement",
+          "Travel insurance",
+        ],
+        "fitness": "For fit, regular walkers. Six walking days of 15–23 km, 4–6 hours each, with more climbs and descents into valleys and coves than the Alentejo half, and soft sand in places. You carry only a day pack.",
+      },
+      {
+        "key": "full", "alias": ["13-day", "12-night", "full-trail"], "value": "portugal-fishermens-trail-full",
+        "label": "Full Trail · 13 Days", "name": "Porto Covo to Lagos", "head": "Full Trail ",
+        "blurb": "The whole trail: the Alentejo cliffs, the wild west coast of the Algarve, Cape St. Vincent and the sheltered south coast to Lagos.",
+        "tags": ["12 nights", "Moderate–Challenging"],
+        "duration": "13 Days / 12 Nights", "difficulty": 3, "max_elev": "approx. 150 m",
+        "start_end": "Lisbon or Faro airport (private transfers included)",
+        "accommodation": "Guesthouses and small hotels from Porto Covo to Lagos, private rooms with breakfast",
+        "activities": "Coastal walking • Sea cliffs • Beaches • Cape St. Vincent",
+        "price": "$1,850", "deposit": "$300", "nights": 12, "short": "the Full Trail",
+        "dates": [("2027 season: choose your start date", "$1,850 USD per person", "available"),
+                  ("2028 season", "TBD", "waitlist")],
+        "route": ["Porto Covo", "Ilha do Pessegueiro", "Praia do Malhão", "Vila Nova de Milfontes", "Almograve", "Cabo Sardão", "Zambujeira do Mar", "Azenha do Mar", "Odeceixe", "Rogil", "Aljezur", "Praia da Arrifana", "Carrapateira", "Praia do Amado", "Vila do Bispo", "Cabo de São Vicente", "Sagres", "Salema", "Praia da Luz", "Lagos"],
+        "itinerary": [
+          ("Airport pickup and transfer to Porto Covo", "Private transfer · approx. 2 hours from Lisbon", "We meet you at Lisbon airport (or Faro) and drive you to the fishing village of Porto Covo."),
+          ("Porto Covo to Vila Nova de Milfontes", "Approx. 19 km · approx. 5–6 hours", "Cliff-top tracks, coves and long sandy stretches to Milfontes on the Mira river."),
+          ("Vila Nova de Milfontes to Almograve", "Approx. 16 km · approx. 4–5 hours", "Dunes and dark cliffs to the village of Almograve."),
+          ("Almograve to Zambujeira do Mar", "Approx. 22 km · approx. 6–7 hours", "Past the storks' nests on the sea stacks at Cabo Sardão to Zambujeira."),
+          ("Zambujeira do Mar to Odeceixe", "Approx. 19 km · approx. 5–6 hours", "Through small fishing coves, then along the Seixe river into the Algarve."),
+          ("Odeceixe to Aljezur", "Approx. 23 km · approx. 6 hours", "Over the hills and along the coast past Rogil to the castle town of Aljezur."),
+          ("Aljezur to Praia da Arrifana", "Approx. 19 km · approx. 5 hours", "Back to the sea at Monte Clérigo, then high cliffs to the surf beach and old fortress of Arrifana."),
+          ("Praia da Arrifana to Carrapateira", "Approx. 20 km · approx. 5–6 hours", "A wild, empty stretch of cliffs, pine woods and sandy tracks to the village of Carrapateira above Bordeira beach."),
+          ("Carrapateira to Vila do Bispo", "Approx. 15 km · approx. 4–5 hours", "Around the Pontal headland, down to the surf beach at Praia do Amado, then up onto the high plateau to Vila do Bispo."),
+          ("Vila do Bispo to Sagres via Cape St. Vincent", "Approx. 21 km · approx. 5–6 hours", "Walk the cliff edge to Cabo de São Vicente, the southwest tip of mainland Europe, then along the cliffs to Sagres and its fortress."),
+          ("Sagres to Salema", "Approx. 20 km · approx. 5–6 hours", "Onto the gentler south coast: the beach at Martinhal and the sheltered coves of Zavial and Ingrina, to the fishing village of Salema."),
+          ("Salema to Lagos", "Approx. 22.5 km · approx. 6 hours", "Past the ruined fort at Almádena, the village of Burgau and Praia da Luz, then over the dark headland of Rocha Negra to finish in the old town of Lagos. Celebrate with dinner by the harbour."),
+          ("Transfer home", "Private transfer · approx. 1 hour to Faro, approx. 3 hours to Lisbon", "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."),
+        ],
+        "included": [
+          "12 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+          "Breakfast every morning",
+          "Luggage transfer every walking day (one bag per person)",
+          "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
+          "Detailed route notes and GPX files for every day",
+          "Offline map app set-up and pre-trip video briefing",
+          "24/7 support line while you're on the trail",
+        ],
+        "excluded": [
+          "A guide (see our guided trips if you'd like one)",
+          "Flights",
+          "Lunches and dinners (every stop has restaurants), snacks and drinks",
+          "Local tourist taxes, paid at some guesthouses",
+          "Single room supplement",
+          "Travel insurance",
+        ],
+        "fitness": "For fit, regular walkers. Eleven walking days in a row of 15–23 km, 4–7 hours each. The Algarve half has more climbs and descents into valleys and coves, and soft sand all the way. Consider adding a rest day; ask us when you book.",
+      },
+    ],
+    "why": [
+      ("Rooms Booked, Bags Moved", "Every night is a private room with breakfast, and your bag is waiting when you arrive. You walk with just a day pack."),
+      ("Door to Door", "We pick you up at Lisbon or Faro airport and drive you back at the end. No buses or timetables to work out."),
+      ("A Spring and Autumn Escape", "Mild weather, wildflowers and empty beaches in the months when the Alps are still snowed in."),
+    ],
+    "extra_faqs": [
+      ("Which walk should I choose?", "The Alentejo Coast is the best start: three walking days on the most famous part of the trail. The Algarve Coast is six walking days with more varied scenery, from wild surf beaches to Cape St. Vincent and the sheltered south coast. The Full Trail is eleven walking days from Porto Covo to Lagos, for people who want the whole coast."),
+      ("Which meals are included?", "Breakfast every morning. Lunches and dinners are not included: every stop is a village or town with cafés and seafood restaurants, and you'll pass a café or shop on most days to pick up lunch. We send you our favourite places to eat."),
+      ("How do the airport transfers work?", "A private driver meets you at Lisbon or Faro airport and takes you to the start, then picks you up at the finish and takes you to the airport, or to a hotel in Lisbon or the Algarve. If you haven't booked flights yet, tick the box when you book and send us your flight times later."),
+      ("Is this a hut-to-hut trip?", "No. You stay in guesthouses and small hotels with private rooms and your own bathroom, not mountain huts. Your luggage is moved for you each day, so you carry only a day pack."),
+      ("How hard is the walking?", "There is little climbing, but much of the trail is soft sand, which is slower and more tiring than it looks. Allow approx. 4 km an hour, and wear trail shoes or light boots. Gaiters help."),
+    ],
+    "included_faq": "See the full list under What's Included above, which changes with the walk you pick. In short: every night booked in a guesthouse or small hotel with breakfast, your luggage moved each day, private airport transfers, route notes and GPX files, and a 24/7 support line. Flights, lunches, dinners and travel insurance are not included.",
+    "fitness": "Fitness requirements vary by walk. See each walk's details above.",
+    "loop_note": "The faint line is the whole trail, from Porto Covo to Lagos.",
+    "map_fit": "route",  # zoom to each walk's own stretch (owner, 2026-12-21)
+    "dates": [],
+    "route": [[37.8527,-8.7930,"Porto Covo"],[37.8330,-8.7920,"Ilha do Pessegueiro"],[37.7800,-8.8020,"Praia do Malhão"],[37.7240,-8.7830,"Vila Nova de Milfontes"],
+              [37.6510,-8.7960,"Almograve"],[37.5980,-8.8160,"Cabo Sardão"],[37.5250,-8.7860,"Zambujeira do Mar"],[37.4720,-8.7930,"Azenha do Mar"],
+              [37.4320,-8.7700,"Odeceixe"],[37.3560,-8.8050,"Rogil"],[37.3180,-8.8030,"Aljezur"],[37.2940,-8.8660,"Praia da Arrifana"],
+              [37.1910,-8.9040,"Carrapateira"],[37.1700,-8.9020,"Praia do Amado"],[37.0830,-8.9120,"Vila do Bispo"],[37.0230,-8.9960,"Cabo de São Vicente"],
+              [37.0090,-8.9400,"Sagres"],[37.0650,-8.8240,"Salema"],[37.0870,-8.7300,"Praia da Luz"],[37.1020,-8.6730,"Lagos"]],
+  },
+  {
     "slug": "swiss-via-alpina", "type": "unguided",
     "name": "Swiss Alps: Via Alpina", "subtitle": "Hut to Hut Beneath the Jungfrau",
     "nav": "Switzerland | Via Alpina", "navsub": "4 days · Hut-to-hut backpacking",
@@ -962,3 +1154,102 @@ TRIPS = [
     "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
   },
 ]
+
+
+# Getting there (owner, 2026-12-21): a one-line "fly in / out" sentence for each
+# overview, plus a Getting There section on each trip page. Travel times are
+# approximate. "airports" are (name, note), best first; "travel" is (heading, text).
+GETTING_THERE = {
+    "peru-huayhuash": {
+        "fly": "Fly in and out of Lima (LIM); the trip starts and ends in Huaraz, a scenic bus ride or short domestic flight from the capital.",
+        "airports": [
+            ("Lima (LIM)", "Peru's main international airport, with direct flights from the US and Europe. This is the one to book."),
+            ("Huaraz (ATA)", "A small airport near Huaraz with limited domestic flights from Lima. Handy when it runs, but not daily."),
+        ],
+        "travel": [
+            ("Lima to Huaraz", "Comfortable long-distance buses run day and night from Lima to Huaraz (approx. 8 hours). Many guests take the overnight bus, or spend a night in Lima first."),
+            ("Arrive early", "Huaraz sits at approx. 3,050 m. On the 5- and 8-day treks we recommend the acclimatization add-on, or arriving a few days early to adjust; the 14-day trek includes it."),
+        ],
+    },
+    "ecuador-mountaineering": {
+        "fly": "Fly in and out of Quito (UIO); every version starts and ends in Quito, with transport to the mountains and back included.",
+        "airports": [
+            ("Quito (UIO)", "Ecuador's main gateway for the highlands, approx. 45–60 minutes from the city, with direct flights from several US hubs."),
+            ("Guayaquil (GYE)", "On the coast. Sometimes cheaper from abroad, with a short domestic flight (approx. 45 minutes) up to Quito."),
+        ],
+        "travel": [
+            ("In Quito", "Plan to arrive at least a day before the start. Quito sits at approx. 2,850 m, so a day or two in the city is a gentle first step for acclimatization."),
+            ("Getting around", "Transport from Quito to the mountains and back is included. Transport elsewhere in Ecuador can be arranged."),
+        ],
+    },
+    "dolomites-multisport": {
+        "fly": "Fly in and out of Venice (VCE); private transfers to the mountains and back are included.",
+        "airports": [
+            ("Venice Marco Polo (VCE)", "The start and end of the trip, with direct flights from the US and across Europe."),
+            ("Treviso (TSF)", "A smaller airport near Venice, popular with budget airlines. We can meet you here too."),
+        ],
+        "travel": [
+            ("Transfers", "Private transfers between Venice and the Dolomites (approx. 2.5 hours) are included, along with all ground transport during the trip."),
+        ],
+    },
+    "dolomites-hut-to-hut": {
+        "fly": "For the Vajolet Towers loop, fly in and out of Verona (VRN), Venice (VCE) or Innsbruck (INN); the trek starts and ends in Vigo di Fassa in the Val di Fassa.",
+        "airports": [
+            ("Verona (VRN)", "Approx. 2 hours by car to Vigo di Fassa, or by train to Bolzano and bus up the valley."),
+            ("Venice Marco Polo (VCE)", "Approx. 3 hours by car. The most international flights, and the closest airport to the end of Alta Via 1."),
+            ("Innsbruck (INN)", "Approx. 2 hours by car over the Brenner Pass. Good for Alta Via 2, which starts in Bressanone."),
+            ("Munich (MUC)", "Approx. 4 hours by car or train. A big hub that can be cheaper from the US."),
+        ],
+        "travel": [
+            ("Vajolet Towers", "Take the train to Bolzano, then the regular bus up to Vigo di Fassa (approx. 1 hour 15 minutes). The loop finishes in Mazzin, a 10-minute bus ride back to Vigo."),
+            ("Alta Via 1 and 2", "Alta Via 1 starts at Lago di Braies (train to Dobbiaco, then bus) and finishes in Belluno, approx. 1.5–2 hours from Venice. Alta Via 2 starts in Bressanone on the Brenner railway and finishes in Feltre, with trains to Venice and Padua."),
+        ],
+    },
+    "morocco-surf-safari": {
+        "fly": "Fly in and out of Agadir (AGA), where you pick up your vehicle and boards at the airport.",
+        "airports": [
+            ("Agadir (AGA)", "The start and end of the trip. Direct flights from many European cities, and connections from the US through Casablanca or Europe."),
+            ("Marrakech (RAK)", "More flights and often cheaper, approx. 3–3.5 hours by road from Agadir."),
+        ],
+        "travel": [
+            ("On arrival", "Collect your vehicle and boards at Agadir airport and drive approx. 30 minutes to Taghazout for your first night."),
+        ],
+    },
+    "balkans-bikepacking": {
+        "fly": "Fly in and out of Sarajevo (SJJ); airport transfers on arrival and departure are included.",
+        "airports": [
+            ("Sarajevo (SJJ)", "The start and end of the loop, usually reached with one connection through a major European hub."),
+            ("Dubrovnik (DBV)", "More flights in summer. Approx. 5 hours by road from Sarajevo, so best if you want a few days on the coast first."),
+        ],
+        "travel": [
+            ("Transfers", "We meet you at Sarajevo airport and take you back at the end. Your bike is built or fitted on arrival day."),
+        ],
+    },
+    "picos-de-europa": {
+        "fly": "Fly in and out of Asturias Airport (OVD), approx. 1 hour 15 minutes from Cangas de Onís, the nearest town to the Lagos de Covadonga where every loop starts and ends.",
+        "airports": [
+            ("Asturias (OVD)", "The closest airport, approx. 1 hour 15 minutes by car to Cangas de Onís. Flights from Madrid, Barcelona, London and other European cities."),
+            ("Santander (SDR)", "Approx. 1 hour 45 minutes to 2 hours by car. A good backup, with budget flights from the UK and Europe."),
+            ("Bilbao (BIO)", "Approx. 3 hours by car, with the most international flights in northern Spain."),
+            ("Madrid (MAD)", "Where most US travellers arrive. Connect to Asturias with a short flight, or take the train to Oviedo (approx. 3.5 hours)."),
+        ],
+        "travel": [
+            ("To Cangas de Onís", "Drive, or take the bus from Asturias Airport via Oviedo (approx. 2–2.5 hours with the change). Cangas de Onís has the hotels, shops and bus links, so it's the best base before and after the trek."),
+            ("Up to the lakes", "In summer the road to the Lagos de Covadonga is closed to private cars, so take the shuttle bus from Cangas de Onís (approx. 45 minutes)."),
+        ],
+    },
+    "swiss-via-alpina": {
+        "fly": "Fly in and out of Zurich (ZRH) or Geneva (GVA); Swiss trains take you to Lauterbrunnen at the start and home from Kandersteg at the end.",
+        "airports": [
+            ("Zurich (ZRH)", "The best choice: direct flights from the US and a train station inside the airport. Approx. 2.5 hours by train to Lauterbrunnen."),
+            ("Geneva (GVA)", "Approx. 3–3.5 hours by train to Lauterbrunnen, and a little closer to Kandersteg for the trip home."),
+            ("Basel (BSL)", "Approx. 2.5–3 hours by train, with budget flights from across Europe."),
+        ],
+        "travel": [
+            ("To the start", "Take the train to Interlaken Ost, then the short mountain train to Lauterbrunnen (approx. 20 minutes)."),
+            ("From the finish", "Trains leave Kandersteg every hour, via Spiez to Bern, Zurich and Geneva."),
+        ],
+    },
+}
+for _t in TRIPS:
+    _t["getting_there"] = GETTING_THERE.get(_t["slug"])
