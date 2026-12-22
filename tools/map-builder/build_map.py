@@ -34,7 +34,8 @@ import terrain  # noqa: E402
 MAP_DIR = os.path.join(ROOT, "app", "assets", "map", "ContourMap.bundle")
 PLACEHOLDER = "{MAP}"
 
-# Trip areas: bbox is west, south, east, north. osm is the Geofabrik extract that covers it.
+# Trip areas: bbox is west, south, east, north. osm is the Geofabrik extract that covers it (or a list of extracts,
+# joined together, where the area crosses a regional border).
 AREAS = {
     "swiss-via-alpina": {
         "name": "Via Alpina, Bernese Oberland",
@@ -45,6 +46,13 @@ AREAS = {
         "name": "Vajolet Towers, Catinaccio / Rosengarten",
         "bbox": [11.50, 46.36, 11.85, 46.56],
         "osm": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
+    },
+    "picos-de-europa": {  # shared by the three Anillo de Picos loops
+        "name": "Picos de Europa, Western and Central Massifs",
+        "bbox": [-5.10, 43.11, -4.74, 43.32],
+        "osm": ["https://download.geofabrik.de/europe/spain/asturias-latest.osm.pbf",
+                "https://download.geofabrik.de/europe/spain/castilla-y-leon-latest.osm.pbf",
+                "https://download.geofabrik.de/europe/spain/cantabria-latest.osm.pbf"],
     },
 }
 
@@ -77,12 +85,18 @@ def build(area_id, data_dir, base_url, skip_download=False):
     os.makedirs(layers_dir, exist_ok=True)
 
     # 1. OpenStreetMap: cut out the area and sort it into map layers.
-    pbf = os.path.join(src, os.path.basename(area["osm"]))
-    if not os.path.exists(pbf) and not skip_download:
-        print("downloading", area["osm"])
-        urllib.request.urlretrieve(area["osm"], pbf)
+    urls = [area["osm"]] if isinstance(area["osm"], str) else area["osm"]
     cut = os.path.join(work, "area.osm.pbf")
-    run("osmium", "extract", "-b", ",".join(map(str, bbox)), "-s", "smart", pbf, "-o", cut, "--overwrite")
+    cuts = []
+    for i, url in enumerate(urls):
+        pbf = os.path.join(src, os.path.basename(url))
+        if not os.path.exists(pbf) and not skip_download:
+            print("downloading", url)
+            urllib.request.urlretrieve(url, pbf)
+        cuts.append(cut if len(urls) == 1 else os.path.join(work, f"area-{i}.osm.pbf"))
+        run("osmium", "extract", "-b", ",".join(map(str, bbox)), "-s", "smart", pbf, "-o", cuts[-1], "--overwrite")
+    if len(cuts) > 1:
+        run("osmium", "merge", *cuts, "-o", cut, "--overwrite")
     cfg = os.path.join(work, "export.json")
     with open(cfg, "w") as f:
         json.dump({"attributes": {"type": False, "id": False}, "linear_tags": True, "area_tags": True}, f)

@@ -5,6 +5,7 @@
 - trips/swiss-via-alpina.json: the full Via Alpina trip sheet and route, from tools/trip-sheets/.
 - trips/vajolet-loop.json: the 4-day Vajolet loop (content_vajolet_loop.py, vajolet-loop/route.json).
 - trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
+- trips/picos-de-europa-<loop>.json and stops/picos-de-europa-<loop>.json: the three Anillo de Picos loops (content_picos.py).
 
 Run from the repo root: python3 -I tools/app-data/export.py
 """
@@ -191,7 +192,8 @@ def vajolet(module="content_vajolet", slug="dolomites-hut-to-hut", subtitle="Hut
         "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
         "packing": [{"heading": h, "items": items} for h, items in c.PACKING],
         "safety": c.SAFETY, "contact": c.CONTACT, "disclaimer": c.DISCLAIMER,
-        "emergency": {"rescue": "112", "rescueName": "Emergency and mountain rescue (Italy)", "europe": "112",
+        **({"loop": True} if getattr(c, "GPX_LOOP", False) else {}),
+        "emergency": {**getattr(c, "EMERGENCY", {"rescue": "112", "rescueName": "Emergency and mountain rescue (Italy)", "europe": "112"}),
                       "support": c.SUPPORT_PHONE, "line24": c.EMERGENCY_PHONE},
     }
 
@@ -212,6 +214,15 @@ def main():
         json.dump(vl, f, ensure_ascii=False)
     print("loop route points:", [len(d["route"]) for d in vl["days"]], [p["name"] for p in vl["points"]])
     print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
+    for loop in ("lakes", "vindio", "grand"):
+        module, slug = f"content_picos_{loop}", f"picos-de-europa-{loop}"
+        c = load("tools/trip-sheets", module)
+        with open(os.path.join(OUT, "stops", f"{slug}.json"), "w", encoding="utf-8") as f:
+            f.write("[\n" + ",\n".join(" " + json.dumps(s, ensure_ascii=False) for s in c.STOPS) + "\n]\n")
+        pt = vajolet(module, slug, c.APP_SUBTITLE)
+        with open(os.path.join(OUT, "trips", f"{slug}.json"), "w", encoding="utf-8") as f:
+            json.dump(pt, f, ensure_ascii=False)
+        print(slug, "route points:", [len(d["route"]) for d in pt["days"]])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+[
+ {"day": 1, "kind": "sight", "name": "Lago Enol", "lat": 43.2716, "lon": -4.9925, "km": 1.2, "text": "The larger of the two glacial lakes of Covadonga, with the first view of the peaks behind. Go early: the lakeshore is busy by late morning."},
+ {"day": 1, "kind": "sight", "name": "Mirador de Ordiales", "lat": 43.22429, "lon": -5.01204, "km": 11.3, "text": "A balcony at 1,750 m with a drop of nearly 1,000 m to the Angón valley. Pedro Pidal, who helped create Spain's first national park here, is buried beside the viewpoint. Keep back from the edge."},
+ {"day": 2, "kind": "sight", "name": "Vega Huerta", "lat": 43.19187, "lon": -4.96068, "km": 8.2, "text": "A high green hollow beneath the huge south face of Peña Santa de Castilla (2,596 m), with a spring nearby and a tiny unstaffed shelter for emergencies."},
+ {"day": 3, "kind": "food", "name": "Lunch in Posada de Valdeón", "lat": 43.15147, "lon": -4.91896, "km": 9.8, "text": "The main village of the valley, with bars, a small shop and shady squares. Valdeón is known for its strong blue cheese."},
+ {"day": 4, "kind": "sight", "name": "Puente Bolín", "lat": 43.22722, "lon": -4.89469, "km": 2.1, "text": "A footbridge across the deepest part of the Cares Gorge, close to where the Canal de Trea begins."},
+ {"day": 5, "kind": "sight", "name": "Jultayu viewpoint (side trip)", "lat": 43.22698, "lon": -4.91954, "km": 0.2, "text": "From Refugio de Vega de Ario, a marked path climbs to the Jultayu (1,939 m), almost 1,500 m straight above Caín and the Cares Gorge. Approx. 5.5 km and +500 m there and back, approx. 2 hours. Only in clear weather."},
+ {"day": 5, "kind": "sight", "name": "Lago de la Ercina", "lat": 43.2685, "lon": -4.98, "km": 6.0, "text": "The shallow lake below the last descent, with cows on the shore and the peaks behind. A good place to take your boots off; there's no swimming in the lakes, which are protected."}
+]
