@@ -972,9 +972,346 @@
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-card.jpg",
   "hero": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
-  "gallery": [],
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-hut-path-sm.jpg",
+    "alt": "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-refuge-dusk-sm.jpg",
+    "alt": "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-stone-barns-sm.jpg",
+    "alt": "Old stone barns with red tile roofs beside a track, below a steep limestone crag"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-urriellu-sm.jpg",
+    "alt": "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-enol-cow-sm.jpg",
+    "alt": "A brown cow grazing on the shore of Lago Enol below a limestone peak"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-meadow-cows-sm.jpg",
+    "alt": "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
+    "alt": "Lago Enol in the Picos de Europa"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/picos-de-europa",
   "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa"
+ },
+ {
+  "slug": "portugal-fishermens-trail",
+  "type": "unguided",
+  "name": "Fishermen's Trail",
+  "subtitle": "Inn to inn along Portugal's wild Atlantic coast",
+  "price": "$950",
+  "price_confirmed": false,
+  "duration": "6 to 13 Days",
+  "difficulty": 2,
+  "summary": "Cliff-top paths, empty beaches and whitewashed fishing villages: walk Portugal's Atlantic coast inn to inn, with your bags moved and airport transfers included.",
+  "overview": "The Fishermen's Trail follows the paths that local fishermen cut along the cliffs of Portugal's southwest coast, the wildest stretch of shoreline in southern Europe. You walk on sandy tracks above the Atlantic, drop down to coves and long empty beaches, and finish each day in a whitewashed village with a seafood restaurant and a comfortable room waiting. It is inn to inn, not hut to hut: every night is a private room in a guesthouse or small hotel with breakfast, your bag travels ahead by van, and we pick you up at the airport and drive you back at the end. The trail is at its best in spring and autumn, when the Alps are still snowed in.",
+  "why": [
+   [
+    "Rooms Booked, Bags Moved",
+    "Every night is a private room with breakfast, and your bag is waiting when you arrive. You walk with just a day pack."
+   ],
+   [
+    "Door to Door",
+    "We pick you up at Lisbon or Faro airport and drive you back at the end. No buses or timetables to work out."
+   ],
+   [
+    "A Spring and Autumn Escape",
+    "Mild weather, wildflowers and empty beaches in the months when the Alps are still snowed in."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "6 to 13 Days"
+   ],
+   [
+    "Group size",
+    "Your Group (2–6 recommended)"
+   ],
+   [
+    "Start / finish",
+    "Lisbon or Faro airport (private transfers included)"
+   ],
+   [
+    "Accommodation",
+    "Guesthouses and small hotels, private rooms, breakfast included"
+   ],
+   [
+    "Activities",
+    "Coastal walking • Sea cliffs • Beaches • Fishing villages"
+   ],
+   [
+    "Highest point",
+    "approx. 150 m"
+   ]
+  ],
+  "fitness": "Fitness requirements vary by walk. See each walk's details above.",
+  "itinerary": [],
+  "included": [],
+  "excluded": [],
+  "variants": [
+   {
+    "key": "alentejo",
+    "label": "Alentejo Coast · 6 Days",
+    "name": "Porto Covo to Odeceixe",
+    "blurb": "The classic stretch: four walking days from the fishing village of Porto Covo to Odeceixe, past the storks' nests of Cabo Sardão.",
+    "duration": "6 Days / 5 Nights",
+    "price": "$950",
+    "difficulty": 2,
+    "max_elev": "approx. 100 m",
+    "accommodation": "Guesthouses and small hotels in Porto Covo, Vila Nova de Milfontes, Almograve, Zambujeira do Mar and Odeceixe, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Porto Covo",
+      "meta": "Private transfer · approx. 2 hours from Lisbon",
+      "text": "We meet you at Lisbon airport (or Faro) and drive you to Porto Covo, a whitewashed fishing village on a little harbour. If you have energy, walk south along the cliffs at sunset towards the Ilha do Pessegueiro and its old fort."
+     },
+     {
+      "title": "Porto Covo to Vila Nova de Milfontes",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "The first full day sets the pattern: sandy tracks along the cliff edge, rocky coves, and long stretches of soft sand past Praia do Malhão. Finish in Milfontes, a lively little town on the mouth of the Mira river."
+     },
+     {
+      "title": "Vila Nova de Milfontes to Almograve",
+      "meta": "Approx. 16 km · approx. 4–5 hours",
+      "text": "Cross the Mira by the road bridge (or the small seasonal boat), then follow dunes and dark schist cliffs to the quiet village of Almograve. A shorter day, with time for a swim."
+     },
+     {
+      "title": "Almograve to Zambujeira do Mar",
+      "meta": "Approx. 22 km · approx. 6–7 hours",
+      "text": "The longest and finest day. Pass the fishing harbour of Lapa de Pombas and the lighthouse at Cabo Sardão, where white storks nest on the sea stacks, the only place in the world they do. Finish in Zambujeira, perched above its beach."
+     },
+     {
+      "title": "Zambujeira do Mar to Odeceixe",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Walk past the tiny fishing port of Entrada da Barca and the cove at Azenha do Mar, then turn inland along the Seixe river to Odeceixe, the first village in the Algarve."
+     },
+     {
+      "title": "Odeceixe and transfer home",
+      "meta": "Private transfer · approx. 1 hour 45 minutes to Faro, approx. 3 hours to Lisbon",
+      "text": "Spend the morning on Odeceixe beach, where the river meets the sea, then we drive you to Faro or Lisbon airport, or to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "5 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Odeceixe to Lisbon or Faro airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-alentejo"
+   },
+   {
+    "key": "northern",
+    "label": "Northern Half · 7 Days",
+    "name": "Porto Covo to Aljezur",
+    "blurb": "The Alentejo Coast plus a day into the Algarve, over the hills from Odeceixe to the castle town of Aljezur.",
+    "duration": "7 Days / 6 Nights",
+    "price": "$1,095",
+    "difficulty": 2,
+    "max_elev": "approx. 120 m",
+    "accommodation": "Guesthouses and small hotels from Porto Covo to Aljezur, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Porto Covo",
+      "meta": "Private transfer · approx. 2 hours from Lisbon",
+      "text": "We meet you at Lisbon airport (or Faro) and drive you to the fishing village of Porto Covo. An optional sunset walk heads south towards the Ilha do Pessegueiro."
+     },
+     {
+      "title": "Porto Covo to Vila Nova de Milfontes",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Cliff-top tracks, coves and long sandy stretches past Praia do Malhão to Milfontes on the Mira river."
+     },
+     {
+      "title": "Vila Nova de Milfontes to Almograve",
+      "meta": "Approx. 16 km · approx. 4–5 hours",
+      "text": "Cross the Mira, then follow dunes and dark cliffs to the village of Almograve. A shorter day, with time for a swim."
+     },
+     {
+      "title": "Almograve to Zambujeira do Mar",
+      "meta": "Approx. 22 km · approx. 6–7 hours",
+      "text": "Past the lighthouse at Cabo Sardão, where white storks nest on the sea stacks, to Zambujeira above its beach."
+     },
+     {
+      "title": "Zambujeira do Mar to Odeceixe",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Through the fishing coves of Entrada da Barca and Azenha do Mar, then along the Seixe river to Odeceixe, the first village in the Algarve."
+     },
+     {
+      "title": "Odeceixe to Aljezur",
+      "meta": "Approx. 23 km · approx. 6 hours",
+      "text": "Climb out of the Seixe valley and follow the coast past Rogil and its beaches, then turn inland to Aljezur, with the ruins of a Moorish castle above the town."
+     },
+     {
+      "title": "Transfer home",
+      "meta": "Private transfer · approx. 1.5 hours to Faro, approx. 3 hours to Lisbon",
+      "text": "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "6 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Aljezur to Lisbon or Faro airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-northern"
+   },
+   {
+    "key": "full",
+    "label": "Full Trail · 13 Days",
+    "name": "Porto Covo to Lagos",
+    "blurb": "The whole trail: the Alentejo cliffs, the wild west coast of the Algarve, Cape St. Vincent and the sheltered south coast to Lagos.",
+    "duration": "13 Days / 12 Nights",
+    "price": "$1,850",
+    "difficulty": 3,
+    "max_elev": "approx. 150 m",
+    "accommodation": "Guesthouses and small hotels from Porto Covo to Lagos, private rooms with breakfast",
+    "itinerary": [
+     {
+      "title": "Airport pickup and transfer to Porto Covo",
+      "meta": "Private transfer · approx. 2 hours from Lisbon",
+      "text": "We meet you at Lisbon airport (or Faro) and drive you to the fishing village of Porto Covo."
+     },
+     {
+      "title": "Porto Covo to Vila Nova de Milfontes",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Cliff-top tracks, coves and long sandy stretches to Milfontes on the Mira river."
+     },
+     {
+      "title": "Vila Nova de Milfontes to Almograve",
+      "meta": "Approx. 16 km · approx. 4–5 hours",
+      "text": "Dunes and dark cliffs to the village of Almograve."
+     },
+     {
+      "title": "Almograve to Zambujeira do Mar",
+      "meta": "Approx. 22 km · approx. 6–7 hours",
+      "text": "Past the storks' nests on the sea stacks at Cabo Sardão to Zambujeira."
+     },
+     {
+      "title": "Zambujeira do Mar to Odeceixe",
+      "meta": "Approx. 19 km · approx. 5–6 hours",
+      "text": "Through small fishing coves, then along the Seixe river into the Algarve."
+     },
+     {
+      "title": "Odeceixe to Aljezur",
+      "meta": "Approx. 23 km · approx. 6 hours",
+      "text": "Over the hills and along the coast past Rogil to the castle town of Aljezur."
+     },
+     {
+      "title": "Aljezur to Praia da Arrifana",
+      "meta": "Approx. 19 km · approx. 5 hours",
+      "text": "Back to the sea at Monte Clérigo, then high cliffs to the surf beach and old fortress of Arrifana."
+     },
+     {
+      "title": "Praia da Arrifana to Carrapateira",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "A wild, empty stretch of cliffs, pine woods and sandy tracks to the village of Carrapateira above Bordeira beach."
+     },
+     {
+      "title": "Carrapateira to Vila do Bispo",
+      "meta": "Approx. 15 km · approx. 4–5 hours",
+      "text": "Around the Pontal headland, down to the surf beach at Praia do Amado, then up onto the high plateau to Vila do Bispo."
+     },
+     {
+      "title": "Vila do Bispo to Sagres via Cape St. Vincent",
+      "meta": "Approx. 21 km · approx. 5–6 hours",
+      "text": "Walk the cliff edge to Cabo de São Vicente, the southwest tip of mainland Europe, then along the cliffs to Sagres and its fortress."
+     },
+     {
+      "title": "Sagres to Salema",
+      "meta": "Approx. 20 km · approx. 5–6 hours",
+      "text": "Onto the gentler south coast: the beach at Martinhal and the sheltered coves of Zavial and Ingrina, to the fishing village of Salema."
+     },
+     {
+      "title": "Salema to Lagos",
+      "meta": "Approx. 22.5 km · approx. 6 hours",
+      "text": "Past the ruined fort at Almádena, the village of Burgau and Praia da Luz, then over the dark headland of Rocha Negra to finish in the old town of Lagos. Celebrate with dinner by the harbour."
+     },
+     {
+      "title": "Transfer home",
+      "meta": "Private transfer · approx. 1 hour to Faro, approx. 3 hours to Lisbon",
+      "text": "After breakfast we drive you to Faro or Lisbon airport, or on to wherever you're heading next."
+     }
+    ],
+    "included": [
+     "12 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
+     "Breakfast every morning",
+     "Luggage transfer every walking day (one bag per person)",
+     "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "24/7 support line while you're on the trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights",
+     "Lunches and dinners (every stop has restaurants), snacks and drinks",
+     "Local tourist taxes, paid at some guesthouses",
+     "Single room supplement",
+     "Travel insurance"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-full"
+   }
+  ],
+  "faqs": [
+   [
+    "Which walk should I choose?",
+    "The Alentejo Coast is the best start: four walking days on the most famous part of the trail. The Northern Half adds a day into the Algarve. The Full Trail is eleven walking days to Lagos, for people who want the whole coast."
+   ],
+   [
+    "Which meals are included?",
+    "Breakfast every morning. Lunches and dinners are not included: every stop is a village or town with cafés and seafood restaurants, and you'll pass a café or shop on most days to pick up lunch. We send you our favourite places to eat."
+   ],
+   [
+    "How do the airport transfers work?",
+    "A private driver meets you at Lisbon or Faro airport and takes you to Porto Covo, then picks you up at the finish and takes you to the airport, or to a hotel in Lisbon or the Algarve. If you haven't booked flights yet, tick the box when you book and send us your flight times later."
+   ],
+   [
+    "Is this a hut-to-hut trip?",
+    "No. You stay in guesthouses and small hotels with private rooms and your own bathroom, not mountain huts. Your luggage is moved for you each day, so you carry only a day pack."
+   ],
+   [
+    "How hard is the walking?",
+    "There is little climbing, but much of the trail is soft sand, which is slower and more tiring than it looks. Allow approx. 4 km an hour, and wear trail shoes or light boots. Gaiters help."
+   ]
+  ],
+  "image": null,
+  "hero": null,
+  "gallery": [],
+  "url": "https://contour-expeditions.com/trips/portugal-fishermens-trail",
+  "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail"
  },
  {
   "slug": "peru-huayhuash",

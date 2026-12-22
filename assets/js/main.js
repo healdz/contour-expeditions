@@ -243,6 +243,20 @@
       noCalInput.required = show;
     };
 
+    // Airport pickup and drop-off, for trips that include transfers. "No flights yet" skips the places for now.
+    var syncTransfers = function () {
+      bookingForm.querySelectorAll(".transfer-field").forEach(function (box) {
+        var show = !!tripField.value && box.getAttribute("data-trips").split(" ").indexOf(tripField.value) !== -1;
+        var later = box.querySelector(".transfer-later input");
+        var places = box.querySelector(".transfer-places");
+        box.hidden = !show;
+        later.disabled = !show;
+        if (!show) later.checked = false;
+        places.hidden = !show || later.checked;
+        places.querySelectorAll("input, select").forEach(function (x) { x.disabled = places.hidden; });
+      });
+    };
+
     // Name fields for everyone else in the group
     var syncOthers = function () {
       var g = groupInfo();
@@ -299,6 +313,7 @@
       row(dl, "Dates", dates);
       row(dl, "Travellers", g.large ? "7 or more" : g.n + (g.n === 1 ? " person" : " people"));
       row(dl, "Trip price", money(t.price) + " per person");
+      if (t.transfers) row(dl, "Airport transfers", "Included");
       var per = t.price;
       if (t.addon && addonOn()) {
         row(dl, t.addon.name, "+" + money(t.addon.price) + " per person");
@@ -348,7 +363,7 @@
       });
     };
 
-    var sync = function () { syncNoCal(); syncOthers(); syncSummary(); syncNotReady(); };
+    var sync = function () { syncNoCal(); syncTransfers(); syncOthers(); syncSummary(); syncNotReady(); };
     bookingForm.addEventListener("change", sync);
     bookingForm.addEventListener("input", sync);
 

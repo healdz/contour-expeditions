@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8a96"/><stop offset="1" stop-color="#e6eef0"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+<circle cx="969" cy="220" r="70" fill="#fff" fill-opacity="0.55"/>
+<polygon points="0,1000 0,420 89,386 197,287 347,167 424,150 548,150 690,150 812,150 935,169 1046,150 1135,218 1284,157 1396,150 1504,210 1600,150 1600,1000" fill="#2c3d42" fill-opacity="0.45"/><polygon points="0,1000 0,550 68,525 176,441 243,406 391,316 534,320 620,338 698,361 827,457 949,501 1027,597 1161,588 1295,670 1391,682 1505,603 1600,625 1600,1000" fill="#2c3d42" fill-opacity="0.7"/><polygon points="0,1000 0,700 128,732 277,708 419,766 543,786 642,728 769,691 913,619 1037,689 1166,642 1257,710 1354,684 1448,606 1540,585 1600,651 1600,1000" fill="#2c3d42" fill-opacity="1"/>
+<text x="1560" y="964" text-anchor="end" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#fff" fill-opacity="0.7">PHOTO PLACEHOLDER · FISHERMEN&#x27;S TRAIL</text>
+</svg>
