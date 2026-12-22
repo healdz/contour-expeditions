@@ -16,7 +16,7 @@ DOC = os.environ.get("CE_DOC", "/tmp/ce-doc-vajolet-loop")
 ROUTE_FILE = os.path.join(_HERE, "vajolet-loop", "route.json")
 SLUG = "vajolet-loop"
 
-TITLE = "Dolomites: Vajolet Towers Loop"
+TITLE = "Dolomites: Vajolet Towers"
 SUBTITLE = "Four-Day Hut to Hut in the Catinaccio  ·  Vigo di Fassa → Vigo di Fassa"
 HEADER = "CONTOUR EXPEDITIONS  ·  DOLOMITES: VAJOLET TOWERS LOOP TRIP SHEET"
 LEAD = ("Four days around the Catinaccio (Rosengarten), over high passes beneath the famous Vajolet Towers, with nights in "
