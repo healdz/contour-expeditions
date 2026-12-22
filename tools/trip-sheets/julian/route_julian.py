@@ -9,7 +9,8 @@ model in ~/contour-maps-data/slovenia-julian-alps):
 Each hut is snapped to the OpenStreetMap hut of that name (tourism=alpine_hut or wilderness_hut) when one is found
 near the approximate point below; other places snap to the nearest trail. The line is a shortest path on the trails,
 with harder grades (sac_scale) made dearer so the route keeps to the normal hut paths. The summit leg from Dom Planika
-is the via ferrata to Triglav and back, so via ferratas are allowed (at a cost) on every leg.
+is the via ferrata to Triglav and back, so via ferratas are allowed (at a cost) on every leg. Faint paths (trail_visibility) cost more too: without that, Day 1
+leaves the signed Voje trail for a barely visible short cut.
 
 Heights: Copernicus 30 m model, smoothed. Walking time: 4 km/h on the flat + 400 m/h up + 800 m/h down, larger part
 plus half the smaller (the Swiss hiking formula style used for the other trips).
@@ -29,21 +30,23 @@ DATA = os.path.expanduser("~/contour-maps-data/slovenia-julian-alps")
 
 # Approximate points (lat, lon) and, for huts, the name to look for in OpenStreetMap.
 P = {
-    "Stara Fužina": ((46.2905, 13.8915), None),
-    "Vodnikov dom": ((46.3627, 13.8622), "vodnikov dom"),
-    "Dom Planika": ((46.3740, 13.8420), "planika"),
-    "Triglav": ((46.37833, 13.83667), None),
-    "Tržaška koča na Doliču": ((46.3690, 13.8160), "dolic"),
-    "Hribarice": ((46.3480, 13.8050), None),
-    "Koča pri Triglavskih jezerih": ((46.3320, 13.7700), "triglavskih jezerih"),
-    "Dom na Komni": ((46.2950, 13.7530), "komni"),
-    "Savica waterfall": ((46.2893, 13.7942), None),
-    "Ribčev Laz": ((46.2780, 13.8880), None),
+    "Stara Fužina": ((46.28793, 13.89366), None),
+    "Mostnica falls": ((46.32928, 13.87829), None),  # the hut by the falls: keeps Day 1 in the Voje valley
+    "Vodnikov dom": ((46.35590, 13.86125), "vodnikov dom"),
+    "Dom Planika": ((46.37132, 13.84602), "planika"),
+    "Mali Triglav": ((46.37697, 13.84295), None),  # keeps the summit leg on the normal ridge route
+    "Triglav": ((46.37830, 13.83658), None),
+    "Tržaška koča na Doliču": ((46.36480, 13.81940), "dolic"),
+    "Hribarice": ((46.35507, 13.81590), None),  # Sedlo Hribarice
+    "Koča pri Triglavskih jezerih": ((46.31885, 13.77905), "triglavskih jezerih"),
+    "Dom na Komni": ((46.28446, 13.77333), "komni"),
+    "Savica waterfall": ((46.28969, 13.79920), None),  # the hut and bus stop below the falls
+    "Ribčev Laz": ((46.27663, 13.88882), None),
 }
 SUMMIT = [  # days: places shown, waypoints
-    (["Stara Fužina", "Vodnikov dom"], ["Stara Fužina", "Vodnikov dom"]),
+    (["Stara Fužina", "Vodnikov dom"], ["Stara Fužina", "Mostnica falls", "Vodnikov dom"]),
     (["Vodnikov dom", "Dom Planika"], ["Vodnikov dom", "Dom Planika"]),
-    (["Dom Planika", "Triglav", "Dom Planika", "Tržaška koča na Doliču"], ["Dom Planika", "Triglav", "Dom Planika", "Tržaška koča na Doliču"]),
+    (["Dom Planika", "Triglav", "Dom Planika", "Tržaška koča na Doliču"], ["Dom Planika", "Mali Triglav", "Triglav", "Mali Triglav", "Dom Planika", "Tržaška koča na Doliču"]),
     (["Tržaška koča na Doliču", "Hribarice", "Koča pri Triglavskih jezerih"], ["Tržaška koča na Doliču", "Hribarice", "Koča pri Triglavskih jezerih"]),
     (["Koča pri Triglavskih jezerih", "Dom na Komni"], ["Koča pri Triglavskih jezerih", "Dom na Komni"]),
     (["Dom na Komni", "Savica waterfall", "Ribčev Laz"], ["Dom na Komni", "Savica waterfall", "Ribčev Laz"]),
@@ -51,6 +54,10 @@ SUMMIT = [  # days: places shown, waypoints
 TREKS = {"summit": SUMMIT}
 W = {"demanding_mountain_hiking": 1.1, "alpine_hiking": 1.3, "demanding_alpine_hiking": 2.5, "difficult_alpine_hiking": 4}
 VIA_FERRATA = 3
+ROAD = {"secondary": 3, "tertiary": 3, "unclassified": 1.3}  # keep to the paths where there is one (the lake shore on Day 6)
+
+
+VISIBILITY = {"bad": 3, "horrible": 5, "no": 5}  # stay off faint paths, even when they are shorter
 
 
 def dist(a, b):
@@ -69,13 +76,15 @@ with open(os.path.join(DATA, "area.geojsonseq"), encoding="utf-8") as _f:
         _x = json.loads(_l.lstrip("\x1e"))
         _t, _g = _x["properties"], _x["geometry"]
         if _t.get("tourism") in ("alpine_hut", "wilderness_hut"):
-            c = _g["coordinates"] if _g["type"] == "Point" else (_g["coordinates"][0][0] if _g["type"] == "Polygon" else None)
+            c = _g["coordinates"]
+            while isinstance(c[0], list):  # huts drawn as building outlines: take the first corner
+                c = c[0]
             if c:
                 HUTS.append((plain(_t.get("name")), (c[1], c[0])))
         hw = _t.get("highway")
         if _g["type"] != "LineString" or hw in (None, "proposed", "construction", "motorway", "trunk", "primary"):
             continue
-        w = VIA_FERRATA if hw == "via_ferrata" else W.get(_t.get("sac_scale"), 1)
+        w = VIA_FERRATA if hw == "via_ferrata" else W.get(_t.get("sac_scale"), ROAD.get(hw, 1)) * VISIBILITY.get(_t.get("trail_visibility"), 1)
         _c = [(la, lo) for lo, la in _g["coordinates"]]
         for _a, _b in zip(_c, _c[1:]):
             G[_a].append((_b, w))

@@ -275,3 +275,9 @@ Optional trip fields:
 - Full-route stage figures on the website give pass heights only; distances and ascent per stage are still to confirm (a trip sheet would need them).
 - `price_confirmed` now works per version (picker "Sample" tag, Dates & Prices tag, checkout "Sample price").
 - Owner (2026-12-21): no grey line of the other versions on the maps (`no_loop` on each version) for Via Alpina and Julian Alps. Fishermen's Trail still shows the faint full trail.
+
+### Julian Alps in the app (Triglav Summit, 6 days; 2026-12-21, DRAFT, nobody has checked it on the ground)
+- Map area `slovenia-julian-alps` (11 MB), route `tools/trip-sheets/julian/route-summit.json` made by `route_julian.py`, text in `content_julian.py`, app slug `slovenia-julian-alps-summit`. Traced total 50 km, approx. +2,900 / -2,900 m.
+- The tracer makes faint paths (OpenStreetMap `trail_visibility` bad or horrible) dearer: without that, Day 1 left the signed Voje trail for a barely visible short cut.
+- The website's Day 3 (-1,180 m) and Day 6 (approx. 10 km) don't match the trace (-700 m; 14 km, all the way along the lake to Ribčev Laz). To fix or confirm.
+- The two longer Via Alpina versions have no app map yet (owner: not yet).
