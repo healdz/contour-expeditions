@@ -702,7 +702,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
         table_attrs = f' data-trip="{variant["value"]}"'
         calendar = hut_calendar(t, variant) if has_calendar(variant) else ""
         addon = ""
-        price, deposit, sample = variant["price"], variant["deposit"], True
+        price, deposit, sample = variant["price"], variant["deposit"], not variant.get("price_confirmed")
     else:
         rows = "".join(f'''
               <tr>
@@ -821,7 +821,7 @@ def picker_html(t):
             <span class="trek-blurb">{e(v["blurb"])}</span>
             <span class="trek-tags">{tags}</span>
             {"" if not t.get("addon") else '<span class="trek-addon">' + ("Optional acclimatization add-on: " + t["addon"]["price"] + " per person" if v.get("addon") else "Acclimatization days included") + "</span>"}
-            <span class="trek-price">From {v["price"]} <small>USD per person</small> <span class="todo">Sample</span></span>
+            <span class="trek-price">From {v["price"]} <small>USD per person</small>{"" if v.get("price_confirmed") else ' <span class="todo">Sample</span>'}</span>
           </button>'''
     return f'''    <section class="section" id="choose-trek" aria-labelledby="pick-h">
       <div class="container">
@@ -1486,7 +1486,7 @@ def checkout_catalog(root=""):
             out[value] = {
                 "name": t["name"], "label": v["label"] if v else "", "duration": tv.get("duration", ""),
                 "nights": nights, "price": _usd(tv["price"]), "deposit": _usd(tv["deposit"]),
-                "confirmed": bool(t.get("price_confirmed")), "img": img(t, root, "thumb"), "cal": cal,
+                "confirmed": bool((v or t).get("price_confirmed")), "img": img(t, root, "thumb"), "cal": cal,
                 "transfers": bool(t.get("transfers")),
                 "addon": {"name": ad["name"], "days": ad["days"], "price": _usd(ad["price"])} if ad and v and v.get("addon") else None,
             }
