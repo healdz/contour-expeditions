@@ -812,9 +812,30 @@
   ],
   "variants": [],
   "faqs": [],
-  "image": null,
-  "hero": null,
-  "gallery": [],
+  "image": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-card.jpg",
+  "hero": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
+    "alt": "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-blue-boats-sm.jpg",
+    "alt": "Blue fishing boats pulled up on the beach below the white houses of Taghazout"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-surf-shop-sm.jpg",
+    "alt": "Surfboards stacked outside a surf shop in a sunny Taghazout alley"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-imsouane-sm.jpg",
+    "alt": "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-anchor-point-sm.jpg",
+    "alt": "Surfers on a long green wave at Anchor Point, Taghazout"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/morocco-surf-safari",
   "book": "https://contour-expeditions.com/reserve?trip=morocco-surf-safari"
  },
@@ -958,9 +979,34 @@
   ],
   "variants": [],
   "faqs": [],
-  "image": null,
-  "hero": null,
-  "gallery": [],
+  "image": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-card.jpg",
+  "hero": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking.jpg",
+    "alt": "Morning mist over Black Lake in Durmitor National Park, with a rocky peak above the pine forest"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-mostar-sm.jpg",
+    "alt": "The Old Bridge arching over the green Neretva river in Mostar"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-kotor-town-sm.jpg",
+    "alt": "The red roofs of Kotor's old town beside the bay, seen from above"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-kotor-church-sm.jpg",
+    "alt": "A stone church tower above the town and the Bay of Kotor"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-durmitor-sm.jpg",
+    "alt": "Open green pastures below a rocky ridge in Durmitor, Montenegro"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/balkans-bikepacking-tara-bridge-sm.jpg",
+    "alt": "The tall concrete arches of the Đurđevića Tara Bridge above a forested canyon"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/balkans-bikepacking",
   "book": "https://contour-expeditions.com/reserve?trip=balkans-bikepacking"
  },
@@ -2530,9 +2576,30 @@
   ],
   "variants": [],
   "faqs": [],
-  "image": null,
-  "hero": null,
-  "gallery": [],
+  "image": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-card.jpg",
+  "hero": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport.jpg",
+    "alt": "Pink fireweed in front of the three rock towers of Tre Cime di Lavaredo"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-ferrata-view-sm.jpg",
+    "alt": "A climber in a helmet looking out from a rock opening at the north faces of the Tre Cime di Lavaredo"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-seceda-sm.jpg",
+    "alt": "The jagged Seceda ridge above a slope of yellow and blue wildflowers"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-cable-route-sm.jpg",
+    "alt": "Climbers in helmets following a steel cable up a steep limestone face"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-towers-dusk-sm.jpg",
+    "alt": "Tre Cime di Lavaredo in the last light of the day"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/dolomites-multisport",
   "book": "https://contour-expeditions.com/reserve?trip=dolomites-multisport"
  }

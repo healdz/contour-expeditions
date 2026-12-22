@@ -416,6 +416,21 @@ TRIPS = [
     "activities": "Hiking • Via ferrata • Road & e-bike • Rock climbing",
     "price": "$3,900", "deposit": "$500",
     "colors": ("#8a7a6a", "#efe6dc", "#3a3129"),
+    "image": "dolomites-multisport.jpg", "thumb": "dolomites-multisport-card.jpg", "hero_pos": "50% 40%",
+    "alt": "Pink fireweed in front of the three rock towers of Tre Cime di Lavaredo",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Michael Hutter (main), Powrock Mountain Guides (ferrata-view), Daniela Kokina (seceda), Frantisek Duris (cable-route, place not stated), Bob van Aubel (towers-dusk).
+    "photos": {
+      "overview": ("ferrata-view", "A climber in a helmet looking out from a rock opening at the north faces of the Tre Cime di Lavaredo"),
+      "itinerary": ("towers-dusk", "Tre Cime di Lavaredo in the last light of the day"),
+      "included": ("seceda", "The jagged Seceda ridge above a slope of yellow and blue wildflowers"),
+    },
+    "gallery": [
+      ("", "Pink fireweed in front of the three rock towers of Tre Cime di Lavaredo"),
+      ("ferrata-view", "A climber in a helmet looking out from a rock opening at the north faces of the Tre Cime di Lavaredo"),
+      ("seceda", "The jagged Seceda ridge above a slope of yellow and blue wildflowers"),
+      ("cable-route", "Climbers in helmets following a steel cable up a steep limestone face"),
+      ("towers-dusk", "Tre Cime di Lavaredo in the last light of the day"),
+    ],
     "card": "A week of variety in the Dolomites: hiking, WWI via ferratas, the Sella Ronda by bike, and an intro to alpine rock.",
     "overview": "The Dolomites are made for mixing it up. Based in Cortina d'Ampezzo and Val Gardena, this trip pairs the classic hike around Tre Cime di Lavaredo with via ferratas through First World War tunnels, a night in a mountain rifugio at 2,752 m, a bike loop over the four passes of the Sella Ronda, and a guided introduction to Dolomite limestone. Evenings are spent eating South Tyrolean and Ladin food in boutique alpine hotels.",
     "itinerary": [
@@ -647,6 +662,21 @@ TRIPS = [
     "activities": "Surfing • Yoga • Hammam • Medina wandering",
     "price": "$1,450", "deposit": "$300",
     "colors": ("#b88b5e", "#f4e5cf", "#4a3524"),
+    "image": "morocco-surf-safari.jpg", "thumb": "morocco-surf-safari-card.jpg", "hero_pos": "80% 60%",
+    "alt": "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Jarno Colijn (main, anchor-point), Louis Hansel (blue-boats), Chloe Boulos (surf-shop), olas surfmorocco (imsouane).
+    "photos": {
+      "overview": ("blue-boats", "Blue fishing boats pulled up on the beach below the white houses of Taghazout"),
+      "itinerary": ("imsouane", "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"),
+      "included": ("surf-shop", "Surfboards stacked outside a surf shop in a sunny Taghazout alley"),
+    },
+    "gallery": [
+      ("", "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave"),
+      ("blue-boats", "Blue fishing boats pulled up on the beach below the white houses of Taghazout"),
+      ("surf-shop", "Surfboards stacked outside a surf shop in a sunny Taghazout alley"),
+      ("imsouane", "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"),
+      ("anchor-point", "Surfers on a long green wave at Anchor Point, Taghazout"),
+    ],
     "card": "Point breaks, desert light, and mint tea: a self-drive surf road trip from Essaouira to Sidi Ifni.",
     "overview": "Morocco's Atlantic coast is lined with long right-hand point breaks, quiet beach breaks, and fishing villages where the surf culture runs deep. Pick up your van and boards in Agadir, then follow our spot guide north to Imsouane and Essaouira and south to the red-cliff beaches of Mirleft and Sidi Ifni. We pre-book surf guesthouses and riads, send daily forecast notes, and set you up with a local surf guide on day two so you know which spots work on which swell.",
     "itinerary": [
@@ -696,6 +726,22 @@ TRIPS = [
     "activities": "Gravel & road bikepacking • Canyons • Old towns",
     "price": "$1,750", "deposit": "$300",
     "colors": ("#5f7a5d", "#e1e9df", "#26331f"),
+    "image": "balkans-bikepacking.jpg", "thumb": "balkans-bikepacking-card.jpg", "hero_pos": "50% 45%",
+    "alt": "Morning mist over Black Lake in Durmitor National Park, with a rocky peak above the pine forest",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Shant Dem (main), Ilse (mostar), Faruk Kaymak (kotor-town), Radik Sitdikov (kotor-church), Monika Guzikowska (durmitor), Uliana Sova (tara-bridge).
+    "photos": {
+      "overview": ("mostar", "The Old Bridge arching over the green Neretva river in Mostar"),
+      "itinerary": ("durmitor", "Open green pastures below a rocky ridge in Durmitor, Montenegro"),
+      "included": ("kotor-church", "A stone church tower above the town and the Bay of Kotor"),
+    },
+    "gallery": [
+      ("", "Morning mist over Black Lake in Durmitor National Park, with a rocky peak above the pine forest"),
+      ("mostar", "The Old Bridge arching over the green Neretva river in Mostar"),
+      ("kotor-town", "The red roofs of Kotor's old town beside the bay, seen from above"),
+      ("kotor-church", "A stone church tower above the town and the Bay of Kotor"),
+      ("durmitor", "Open green pastures below a rocky ridge in Durmitor, Montenegro"),
+      ("tara-bridge", "The tall concrete arches of the Đurđevića Tara Bridge above a forested canyon"),
+    ],
     "card": "A ~700 km gravel loop through Bosnia & Herzegovina and Montenegro, from Mostar's old bridge to Durmitor's high plateau.",
     "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide tested GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
     "itinerary": [
