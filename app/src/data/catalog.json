@@ -972,7 +972,36 @@
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-card.jpg",
   "hero": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
-  "gallery": [],
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-hut-path-sm.jpg",
+    "alt": "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-refuge-dusk-sm.jpg",
+    "alt": "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-stone-barns-sm.jpg",
+    "alt": "Old stone barns with red tile roofs beside a track, below a steep limestone crag"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-urriellu-sm.jpg",
+    "alt": "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-enol-cow-sm.jpg",
+    "alt": "A brown cow grazing on the shore of Lago Enol below a limestone peak"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-meadow-cows-sm.jpg",
+    "alt": "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
+    "alt": "Lago Enol in the Picos de Europa"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/picos-de-europa",
   "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa"
  },
