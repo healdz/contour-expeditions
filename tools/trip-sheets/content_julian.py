@@ -33,8 +33,8 @@ DAYS = [
         ("Terrain", ["Steep, rocky mountain path with a few short cabled sections. Snow can lie here into July."]),
         ("Food and water", ["Order lunch at the hut. Water is scarce at Planika: buy bottled water there and use it sparingly."])]),
     dict(title="Triglav at sunrise, then to Tržaška koča na Doliču", time="6–7 h", stops=["aljaz"], sections=[
-        ("The route", ["Leave Planika before first light with a head torch. The route climbs to the Triglavski dom saddle and then up the via ferrata along the summit ridge to Triglav (2,864 m) and the Aljaž tower, in time for sunrise.",
-                       "Come back down the same way to Planika for breakfast and your bags, then traverse below the west side of the mountain to Tržaška koča at the Dolič saddle (2,151 m)."]),
+        ("The route", ["Leave Planika before first light with a head torch. The route climbs straight up from the hut to the ridge at Mali Triglav, then follows the via ferrata along the exposed summit ridge to Triglav (2,864 m) and the Aljaž tower, in time for sunrise.",
+                       "Come back down the same way to Planika for breakfast and your bags, then traverse below the south side of the mountain to Tržaška koča at the Dolič saddle (2,151 m)."]),
         ("Terrain", ["The summit route is a via ferrata: steel cables and pegs on an exposed ridge with big drops on both sides. Wear a harness, via ferrata lanyard and helmet, and clip in. You must be sure-footed and comfortable with heights. The traverse to Dolič is a rough mountain path with scree."]),
         ("When not to go", ["Don't climb in thunderstorms, rain, strong wind or when the cables are icy: lightning strikes the summit ridge often. If the weather is doubtful, skip the summit and walk straight to Dolič (approx. 2 hours). Ask the hut staff the evening before, and call us if you're unsure."]),
         ("Food and water", ["Breakfast at Planika after the summit. Carry 1.5 litres and snacks for the climb."])]),
@@ -52,7 +52,7 @@ DAYS = [
         ("The route", ["Descend the old military mule track in dozens of zigzags to the Savica hut, with a short side path to the Savica waterfall.",
                        "Walk along the lake shore to Ribčev Laz at the eastern end of Lake Bohinj, where the trek ends. Swim in the lake to celebrate."]),
         ("Terrain", ["A well-made zigzag track, then a lakeside path. Approx. 1,000 m of descent: use poles and take it steady."]),
-        ("Finishing up", ["Buses run along the lake between Ukanc, Ribčev Laz and Stara Fužina in summer if you'd rather ride the last part."])]),
+        ("Finishing up", ["The lakeside walk from the Savica hut to Ribčev Laz is approx. 4 km. Buses run along the lake between Ukanc, Ribčev Laz and Stara Fužina in summer if you'd rather ride it."])]),
 ]
 TREKS = {
     "summit": dict(name="Triglav Summit", price="$1,095",

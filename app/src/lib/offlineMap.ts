@@ -18,6 +18,7 @@ const BUNDLED: Record<string, object> = {
   "portugal-fishermens-trail-alentejo": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
   "portugal-fishermens-trail-algarve": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
   "portugal-fishermens-trail-full": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
+  "slovenia-julian-alps-summit": require("../../assets/map/ContourMap.bundle/slovenia-julian-alps/style.json"),
 };
 
 // Trips without a built-in map yet use a hosted style, saved for offline use with the button on the Map tab.
