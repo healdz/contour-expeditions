@@ -838,7 +838,7 @@
       var loop = el.getAttribute("data-loop");
       var loopLatLngs = loop ? JSON.parse(loop) : null;
 
-      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") ? 0.5 : 1 });
+      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") || el.hasAttribute("data-fit") ? 0.25 : 1 });
       L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
         maxZoom: 17,
         attribution:
@@ -864,7 +864,8 @@
           .bindTooltip(p[2], { className: "route-label", direction: "top", offset: [0, -6] });
       });
 
-      var bounds = L.latLngBounds(loopLatLngs || latlngs);
+      // data-fit="route": zoom to this version's own stretch, not the whole trail
+      var bounds = L.latLngBounds(el.getAttribute("data-fit") === "route" ? latlngs : (loopLatLngs || latlngs));
       // data-focus="[lat, lng, r]": frame a whole mountain (r degrees around it) instead of only the route
       var focus = el.getAttribute("data-focus");
       if (focus) {

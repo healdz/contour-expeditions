@@ -24,7 +24,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 53
+VER = 54
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -592,7 +592,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       <div class="container">
         <span class="label">The Route</span>
         <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
-        <div class="route-map" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
+        <div class="route-map{" route-map-tall" if t.get("map_fit") == "route" else ""}" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""}{' data-fit="route"' if t.get("map_fit") == "route" else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
         <p class="map-note">Route shown is approximate and for illustration only.{(" " + t.get("loop_note", "The faint line is the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
       </div>
     </section>
@@ -779,13 +779,6 @@ def getting_there(t, root):
         return ""
     airports = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in g["airports"])
     travel = "".join(f'<h3>{e(h)}</h3><p>{e(x)}</p>' for h, x in g["travel"])
-    # Trips with transfers included (e.g. Fishermen's Trail) say so and link to booking instead of the contact form
-    c_title, c_text, c_link, c_to = g.get("callout") or (
-        "Interested in having us help arrange transportation?",
-        "Airport transfers, trains, buses or a private driver: tell us your travel plans and we'll help you get to the start and home again.",
-        "Please reach out →", "contact")
-    href = (f'{root}reserve.html?trip={t["slug"]}#booking-form' if c_to == "reserve"
-            else f'{root}contact.html?trip={t["slug"]}&amp;help=transport#contact-form')
     return f'''    <section class="section" id="getting-there" aria-labelledby="getting-there-h">
       <div class="container">
         <span class="label">Travel</span>
@@ -794,11 +787,11 @@ def getting_there(t, root):
           <div><h3>Where to Fly</h3><ul class="airport-list">{airports}</ul></div>
           <div>{travel}</div>
         </div>
-        <a class="addon-callout addon-callout-link transport-callout" href="{href}">
+        <a class="addon-callout addon-callout-link transport-callout" href="{root}contact.html?trip={t["slug"]}&amp;help=transport#contact-form">
           <span class="label">Transport</span>
-          <h3>{e(c_title)}</h3>
-          <p>{e(c_text)}</p>
-          <span class="text-link">{e(c_link)}</span>
+          <h3>Interested in having us help arrange transportation?</h3>
+          <p>Airport transfers, trains, buses or a private driver: tell us your travel plans and we'll help you get to the start and home again.</p>
+          <span class="text-link">Please reach out →</span>
         </a>
       </div>
     </section>

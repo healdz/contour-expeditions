@@ -350,6 +350,7 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
   height: 440px; border: 1.5px solid var(--ink); border-radius: var(--radius);
   background: var(--wash); z-index: 0;
 }
+.route-map-tall { height: min(640px, 75vh); }
 .map-note { font-size: 0.82rem; color: var(--slate-light); margin-top: 0.6rem; }
 
 /* Itinerary + FAQ accordions (native <details>) */
