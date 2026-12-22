@@ -184,6 +184,70 @@ export const BOOKINGS: Booking[] = [
     notes: "This is a sample booking for testing the app. Guesthouses, codes and transfer times are placeholders. Airport pickup on Day 1 and drop-off on Day 5 are included.",
   },
   {
+    // Test code for the Julian Alps, Triglav Summit trek (6 days). Hut codes and times are placeholders.
+    code: "JA-DEMO",
+    trip: "slovenia-julian-alps-summit",
+    tripName: "Julian Alps: Triglav Summit",
+    guest: "Sample Guest",
+    groupSize: 2,
+    start: "2027-07-19",
+    end: "2027-07-24",
+    sample: true,
+    huts: [
+      {
+        hut: "Vodnikov dom na Velem polju",
+        night: "2027-07-19",
+        code: "SAMPLE-VOD-1122",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 6:30 pm (half board: dinner and breakfast)"],
+          ["Pay at the hut", "Drinks, lunches and extras; bring euros in cash"],
+        ],
+      },
+      {
+        hut: "Dom Planika pod Triglavom",
+        night: "2027-07-20",
+        code: "SAMPLE-PLA-3344",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 6:30 pm (half board: dinner and breakfast)"],
+          ["Pay at the hut", "Drinks, lunches and extras; bring euros in cash"],
+        ],
+      },
+      {
+        hut: "Tržaška koča na Doliču",
+        night: "2027-07-21",
+        code: "SAMPLE-DOL-5566",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 6:30 pm (half board: dinner and breakfast)"],
+          ["Pay at the hut", "Drinks, lunches and extras; bring euros in cash"],
+        ],
+      },
+      {
+        hut: "Koča pri Triglavskih jezerih",
+        night: "2027-07-22",
+        code: "SAMPLE-TJE-7788",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 6:30 pm (half board: dinner and breakfast)"],
+          ["Pay at the hut", "Drinks, lunches and extras; bring euros in cash"],
+        ],
+      },
+      {
+        hut: "Dom na Komni",
+        night: "2027-07-23",
+        code: "SAMPLE-KOM-9900",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 6:30 pm (half board: dinner and breakfast)"],
+          ["Pay at the hut", "Drinks, lunches and extras; bring euros in cash"],
+        ],
+      },
+    ],
+    notes: "This is a sample booking for testing the app. Hut codes and times are placeholders. The summit day needs via ferrata kit (harness, lanyard, helmet).",
+  },
+  {
     code: "VA-PAST",
     trip: "swiss-via-alpina",
     tripName: "Swiss Alps: Via Alpina",

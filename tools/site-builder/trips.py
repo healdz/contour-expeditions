@@ -1264,7 +1264,7 @@ TRIPS = [
           ("Below Triglav to Dolič", "Hut approx. 2,151 m · approx. 6 km · approx. +750 m / −420 m · 4 hours", "Climb to Dom Planika at approx. 2,400 m, the highest point of the trek, then traverse around the flank of Triglav on a rocky path with metal pegs and cables on the exposed bits, to the hut at the Dolič saddle."),
           ("Across Hribarice to the Triglav Lakes", "Hut approx. 1,685 m · approx. 8 km · approx. +250 m / −720 m · 3–4 hours", "Cross the stark, stony Hribarice plateau, a moonscape of white limestone, then descend into the Valley of the Seven Triglav Lakes to the hut by the lowest lake."),
           ("Triglav Lakes to Dom na Komni", "Hut approx. 1,520 m · approx. 8 km · approx. +300 m / −450 m · 3 hours", "A shorter day across the Komna plateau, with time to explore the First World War trenches and shelters, and to sit on the hut terrace looking across to the Bohinj mountains."),
-          ("Komna to Lake Bohinj", "Approx. 10 km · approx. −1,000 m · 3–4 hours", "Zigzag down the old mule track to the Savica waterfall, then follow the lake shore to Ribčev Laz for a celebratory swim."),
+          ("Komna to Lake Bohinj", "Approx. 14 km · approx. −1,000 m · 4 hours", "Zigzag down the old mule track to the Savica waterfall, then follow the lake shore to Ribčev Laz for a celebratory swim."),
         ],
         "included": [
           "All four huts booked for you, with half board (breakfast and dinner)",
@@ -1299,10 +1299,10 @@ TRIPS = [
         "itinerary": [
           ("Lake Bohinj to Vodnikov dom", "Hut approx. 1,817 m · approx. 13 km · approx. +1,350 m · 5–6 hours", "From Stara Fužina up the Voje gorge and through forest to the Velo polje pastures and Vodnikov dom, below the south face of Triglav."),
           ("Up to Dom Planika", "Hut approx. 2,401 m · approx. 2.5 km · approx. +600 m · 2 hours", "A short climb to Dom Planika, the highest hut on the trek, leaving the afternoon to rest, acclimatize and watch the light on Triglav."),
-          ("Triglav at sunrise, then to Dolič", "Summit 2,864 m · approx. +470 m / −1,180 m · 6–7 hours", "Set off before dawn on the via ferrata to the summit of Triglav and its little Aljaž tower, with all of Slovenia below. Back at Planika for breakfast, then traverse around the mountain to the hut at the Dolič saddle."),
+          ("Triglav at sunrise, then to Dolič", "Summit 2,864 m · approx. 6 km · approx. +450 m / −700 m · 6–7 hours", "Set off before dawn on the via ferrata to the summit of Triglav and its little Aljaž tower, with all of Slovenia below. Back at Planika for breakfast, then traverse around the mountain to the hut at the Dolič saddle."),
           ("Across Hribarice to the Triglav Lakes", "Hut approx. 1,685 m · approx. 8 km · approx. +250 m / −720 m · 3–4 hours", "Cross the white limestone plateau of Hribarice and descend into the Valley of the Seven Triglav Lakes."),
           ("Triglav Lakes to Dom na Komni", "Hut approx. 1,520 m · approx. 8 km · 3 hours", "An easy day across the Komna plateau and its First World War remains, with a long afternoon on the hut terrace."),
-          ("Komna to Lake Bohinj", "Approx. 10 km · approx. −1,000 m · 3–4 hours", "Down the old mule track to the Savica waterfall and along the lake to Ribčev Laz."),
+          ("Komna to Lake Bohinj", "Approx. 14 km · approx. −1,000 m · 4 hours", "Down the old mule track to the Savica waterfall and along the lake to Ribčev Laz."),
         ],
         "included": [
           "All five huts booked for you, with half board (breakfast and dinner)",

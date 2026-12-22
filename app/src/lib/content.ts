@@ -7,6 +7,7 @@ import picosVindio from "../data/trips/picos-de-europa-vindio.json";
 import ftAlentejo from "../data/trips/portugal-fishermens-trail-alentejo.json";
 import ftAlgarve from "../data/trips/portugal-fishermens-trail-algarve.json";
 import ftFull from "../data/trips/portugal-fishermens-trail-full.json";
+import jaSummit from "../data/trips/slovenia-julian-alps-summit.json";
 import viaAlpina from "../data/trips/swiss-via-alpina.json";
 import type { CatalogTrip, TripContent } from "./types";
 
@@ -24,6 +25,7 @@ const contents: Record<string, TripContent> = {
   "portugal-fishermens-trail-alentejo": ftAlentejo as unknown as TripContent,
   "portugal-fishermens-trail-algarve": ftAlgarve as unknown as TripContent,
   "portugal-fishermens-trail-full": ftFull as unknown as TripContent,
+  "slovenia-julian-alps-summit": jaSummit as unknown as TripContent,
 };
 
 export function tripContent(slug: string): TripContent | undefined {
@@ -43,6 +45,7 @@ const localPhotos: Record<string, number> = {
   "portugal-fishermens-trail-alentejo": require("../../assets/trips/portugal-fishermens-trail.jpg"),
   "portugal-fishermens-trail-algarve": require("../../assets/trips/portugal-fishermens-trail.jpg"),
   "portugal-fishermens-trail-full": require("../../assets/trips/portugal-fishermens-trail.jpg"),
+  "slovenia-julian-alps-summit": require("../../assets/trips/slovenia-julian-alps.jpg"),
 };
 
 export function tripPhoto(slug: string): { uri: string } | number | undefined {
