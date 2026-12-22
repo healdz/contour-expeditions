@@ -1314,6 +1314,249 @@
   "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail"
  },
  {
+  "slug": "slovenia-julian-alps",
+  "type": "unguided",
+  "name": "Julian Alps Hut to Hut",
+  "subtitle": "Triglav National Park, Slovenia",
+  "price": "$595",
+  "price_confirmed": false,
+  "duration": "3 to 6 Days",
+  "difficulty": 3,
+  "summary": "Turquoise lakes, white limestone peaks and friendly mountain huts: walk hut to hut through Slovenia's Triglav National Park from Lake Bohinj, with every night booked for you.",
+  "overview": "The Julian Alps are the wild limestone corner of the Alps where Slovenia meets Italy, and Triglav National Park is their heart. From the shores of Lake Bohinj, trails climb through beech forest and high pastures to a chain of staffed mountain huts, where dinner and a bunk wait each night. Walk past the Valley of the Seven Triglav Lakes, cross high karst plateaus scattered with First World War remains, and look up at Triglav, Slovenia's highest peak and national symbol. Pick the three-day Seven Lakes loop, the five-day traverse around Triglav, or the six-day version that climbs to the summit.",
+  "why": [
+   [
+    "Huts Booked for You",
+    "Slovenian huts book by email and phone, often in Slovenian, and the best ones fill up in summer. We secure every night before you set off."
+   ],
+   [
+    "Lakes, Limestone and History",
+    "Turquoise lakes, white karst plateaus and the trenches of the Isonzo front, all in one small national park."
+   ],
+   [
+    "Never Truly Alone",
+    "GPX tracks, route notes, and a 24/7 support line mean help is always one call away."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "3 to 6 Days"
+   ],
+   [
+    "Group size",
+    "Your Group (2–6 recommended)"
+   ],
+   [
+    "Start / finish",
+    "Lake Bohinj (round trip)"
+   ],
+   [
+    "Accommodation",
+    "Slovenian Alpine Club mountain huts, half board (breakfast and dinner)"
+   ],
+   [
+    "Activities",
+    "Hut-to-hut trekking • Alpine lakes • Limestone peaks"
+   ],
+   [
+    "Highest point",
+    "2,864 m"
+   ]
+  ],
+  "fitness": "Fitness requirements vary by trek. See each trek's details above.",
+  "itinerary": [],
+  "included": [],
+  "excluded": [],
+  "variants": [
+   {
+    "key": "lakes",
+    "label": "Seven Lakes · 3 Days",
+    "name": "Seven Lakes Loop",
+    "blurb": "Two hut nights: up past the Savica waterfall to the Komna plateau and the Valley of the Seven Triglav Lakes, then down by the Black Lake.",
+    "duration": "3 Days / 2 Nights",
+    "price": "$595",
+    "difficulty": 3,
+    "max_elev": "1,685 m",
+    "accommodation": "Dom na Komni and Koča pri Triglavskih jezerih, half board (breakfast and dinner)",
+    "itinerary": [
+     {
+      "title": "Lake Bohinj to Dom na Komni",
+      "meta": "Hut approx. 1,520 m · approx. 6 km · approx. +870 m · 3–3.5 hours",
+      "text": "Start at the head of Lake Bohinj by the Savica waterfall, Slovenia's most famous. A well-built mule track zigzags up the steep wall above the lake to the Komna plateau and Dom na Komni, a big, welcoming hut with views across the valley."
+     },
+     {
+      "title": "Komna to the Triglav Lakes",
+      "meta": "Hut approx. 1,685 m · approx. 8 km · approx. +450 m / −300 m · 3–4 hours",
+      "text": "Cross the rolling Komna plateau, scattered with First World War trenches and shelters from the Isonzo front, then climb gently to Koča pri Triglavskih jezerih beside the lowest of the Seven Lakes. In the afternoon, walk up the valley past the lakes towards the upper basin."
+     },
+     {
+      "title": "Down by the Black Lake to Bohinj",
+      "meta": "Approx. 7 km · approx. −1,050 m · 3 hours",
+      "text": "Descend through larch woods past Črno jezero, the Black Lake, then down a steep, rocky path with steps and cables in places back to the Savica waterfall. Finish with a swim in Lake Bohinj."
+     }
+    ],
+    "included": [
+     "Both huts booked for you, 2 nights with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Lake Bohinj",
+     "Hotel nights before or after the trek (we can book them)",
+     "Lunches, snacks and drinks",
+     "Luggage transfer (no road reaches the huts, so you carry your own pack)",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=slovenia-julian-alps-lakes"
+   },
+   {
+    "key": "traverse",
+    "label": "Triglav Traverse · 5 Days",
+    "name": "Around Triglav",
+    "blurb": "The classic circuit: four high huts around Triglav, from the Velo polje pastures over the Hribarice plateau to the Seven Lakes and Komna.",
+    "duration": "5 Days / 4 Nights",
+    "price": "$895",
+    "difficulty": 4,
+    "max_elev": "2,401 m",
+    "accommodation": "Vodnikov dom, Tržaška koča na Doliču, Koča pri Triglavskih jezerih and Dom na Komni, half board (breakfast and dinner)",
+    "itinerary": [
+     {
+      "title": "Lake Bohinj to Vodnikov dom",
+      "meta": "Hut approx. 1,817 m · approx. 13 km · approx. +1,350 m · 5–6 hours",
+      "text": "Start in the old village of Stara Fužina and walk up the Voje gorge and through forest to the high pastures of Velo polje, with its shepherds' huts and cheese dairy. Vodnikov dom sits at the head of the pasture, right below the south face of Triglav."
+     },
+     {
+      "title": "Below Triglav to Dolič",
+      "meta": "Hut approx. 2,151 m · approx. 6 km · approx. +750 m / −420 m · 4 hours",
+      "text": "Climb to Dom Planika at approx. 2,400 m, the highest point of the trek, then traverse around the flank of Triglav on a rocky path with metal pegs and cables on the exposed bits, to the hut at the Dolič saddle."
+     },
+     {
+      "title": "Across Hribarice to the Triglav Lakes",
+      "meta": "Hut approx. 1,685 m · approx. 8 km · approx. +250 m / −720 m · 3–4 hours",
+      "text": "Cross the stark, stony Hribarice plateau, a moonscape of white limestone, then descend into the Valley of the Seven Triglav Lakes to the hut by the lowest lake."
+     },
+     {
+      "title": "Triglav Lakes to Dom na Komni",
+      "meta": "Hut approx. 1,520 m · approx. 8 km · approx. +300 m / −450 m · 3 hours",
+      "text": "A shorter day across the Komna plateau, with time to explore the First World War trenches and shelters, and to sit on the hut terrace looking across to the Bohinj mountains."
+     },
+     {
+      "title": "Komna to Lake Bohinj",
+      "meta": "Approx. 10 km · approx. −1,000 m · 3–4 hours",
+      "text": "Zigzag down the old mule track to the Savica waterfall, then follow the lake shore to Ribčev Laz for a celebratory swim."
+     }
+    ],
+    "included": [
+     "All four huts booked for you, with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (see our guided trips if you'd like one)",
+     "Flights and travel to Lake Bohinj",
+     "Hotel nights before or after the trek (we can book them)",
+     "Lunches, snacks and drinks",
+     "Luggage transfer (no road reaches the huts, so you carry your own pack)",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=slovenia-julian-alps-traverse"
+   },
+   {
+    "key": "summit",
+    "label": "Triglav Summit · 6 Days",
+    "name": "Traverse and Summit",
+    "blurb": "The Triglav Traverse plus a night at Dom Planika, the highest hut, and a sunrise climb of Triglav (2,864 m) on a via ferrata.",
+    "duration": "6 Days / 5 Nights",
+    "price": "$1,095",
+    "difficulty": 5,
+    "max_elev": "2,864 m",
+    "accommodation": "Vodnikov dom, Dom Planika, Tržaška koča na Doliču, Koča pri Triglavskih jezerih and Dom na Komni, half board (breakfast and dinner)",
+    "itinerary": [
+     {
+      "title": "Lake Bohinj to Vodnikov dom",
+      "meta": "Hut approx. 1,817 m · approx. 13 km · approx. +1,350 m · 5–6 hours",
+      "text": "From Stara Fužina up the Voje gorge and through forest to the Velo polje pastures and Vodnikov dom, below the south face of Triglav."
+     },
+     {
+      "title": "Up to Dom Planika",
+      "meta": "Hut approx. 2,401 m · approx. 2.5 km · approx. +600 m · 2 hours",
+      "text": "A short climb to Dom Planika, the highest hut on the trek, leaving the afternoon to rest, acclimatize and watch the light on Triglav."
+     },
+     {
+      "title": "Triglav at sunrise, then to Dolič",
+      "meta": "Summit 2,864 m · approx. +470 m / −1,180 m · 6–7 hours",
+      "text": "Set off before dawn on the via ferrata to the summit of Triglav and its little Aljaž tower, with all of Slovenia below. Back at Planika for breakfast, then traverse around the mountain to the hut at the Dolič saddle."
+     },
+     {
+      "title": "Across Hribarice to the Triglav Lakes",
+      "meta": "Hut approx. 1,685 m · approx. 8 km · approx. +250 m / −720 m · 3–4 hours",
+      "text": "Cross the white limestone plateau of Hribarice and descend into the Valley of the Seven Triglav Lakes."
+     },
+     {
+      "title": "Triglav Lakes to Dom na Komni",
+      "meta": "Hut approx. 1,520 m · approx. 8 km · 3 hours",
+      "text": "An easy day across the Komna plateau and its First World War remains, with a long afternoon on the hut terrace."
+     },
+     {
+      "title": "Komna to Lake Bohinj",
+      "meta": "Approx. 10 km · approx. −1,000 m · 3–4 hours",
+      "text": "Down the old mule track to the Savica waterfall and along the lake to Ribčev Laz."
+     }
+    ],
+    "included": [
+     "All five huts booked for you, with half board (breakfast and dinner)",
+     "Detailed route notes and GPX files for every day, including the summit route",
+     "Offline map app set-up and pre-trip video briefing",
+     "Packing list and hut etiquette guide",
+     "24/7 emergency support line while you're on trail"
+    ],
+    "excluded": [
+     "A guide (an experienced local partner guide for the summit day can be added; ask us)",
+     "Via ferrata kit: harness, via ferrata lanyard and helmet (we can arrange rental)",
+     "Flights and travel to Lake Bohinj",
+     "Hotel nights before or after the trek (we can book them)",
+     "Lunches, snacks and drinks",
+     "Luggage transfer (no road reaches the huts, so you carry your own pack)",
+     "Travel insurance with mountain rescue cover"
+    ],
+    "book": "https://contour-expeditions.com/reserve?trip=slovenia-julian-alps-summit"
+   }
+  ],
+  "faqs": [
+   [
+    "Which trek should I choose?",
+    "The Seven Lakes Loop is the best start: three days, two hut nights and no exposed sections. The Triglav Traverse is the classic five-day circuit for experienced hikers, with some cabled sections. The Triglav Summit trek adds the climb to Slovenia's highest peak on a via ferrata."
+   ],
+   [
+    "What does half board mean?",
+    "Half board means breakfast and dinner are included at every hut you stay in. Lunches, snacks and drinks are not included; huts sell soup, stews and drinks during the day, and some only take cash in euros."
+   ],
+   [
+    "What are the huts like?",
+    "Staffed mountain huts run by Slovenian Alpine Club sections, with shared rooms or dorms, blankets and pillows. Sleeping bags aren't allowed: bring a sleeping-bag liner, a head torch and spare shoes for inside. Water can be scarce at the highest huts."
+   ],
+   [
+    "Can my luggage be moved between huts?",
+    "No. No road reaches the huts, so you carry your own pack, usually 8–10 kg. We can store a bag at your hotel in Bohinj while you're on the trail."
+   ],
+   [
+    "When is the best time to go?",
+    "July to mid-September, when every hut is open. The lower huts open from late June. Snow can linger on the high paths into July, and afternoon thunderstorms are common in summer, so start early."
+   ]
+  ],
+  "image": null,
+  "hero": null,
+  "gallery": [],
+  "url": "https://contour-expeditions.com/trips/slovenia-julian-alps",
+  "book": "https://contour-expeditions.com/reserve?trip=slovenia-julian-alps"
+ },
+ {
   "slug": "peru-huayhuash",
   "type": "guided",
   "name": "Peruvian Trekking",

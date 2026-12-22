@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7f86"/><stop offset="1" stop-color="#e8edef"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+<circle cx="1067" cy="220" r="70" fill="#fff" fill-opacity="0.55"/>
+<polygon points="0,1000 0,420 119,450 213,354 359,224 483,215 620,150 750,265 899,150 1007,150 1124,269 1238,179 1328,150 1404,152 1539,150 1600,150 1600,1000" fill="#2d3a3f" fill-opacity="0.45"/><polygon points="0,1000 0,550 155,634 252,570 340,619 453,703 611,652 697,630 800,697 885,742 945,824 1012,909 1134,832 1224,815 1298,916 1358,834 1492,768 1577,732 1600,652 1600,1000" fill="#2d3a3f" fill-opacity="0.7"/><polygon points="0,1000 0,700 62,700 195,700 280,686 390,634 547,566 681,507 818,543 883,469 1014,499 1093,541 1247,624 1311,560 1461,544 1551,487 1600,410 1600,1000" fill="#2d3a3f" fill-opacity="1"/>
+<text x="1560" y="964" text-anchor="end" font-family="Arial, sans-serif" font-size="22" letter-spacing="4" fill="#fff" fill-opacity="0.7">PHOTO PLACEHOLDER · JULIAN ALPS HUT TO HUT</text>
+</svg>
