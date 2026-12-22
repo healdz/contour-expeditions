@@ -1161,7 +1161,7 @@ TRIPS = [
 # approximate. "airports" are (name, note), best first; "travel" is (heading, text).
 GETTING_THERE = {
     "peru-huayhuash": {
-        "fly": "Fly in and out of Lima (LIM); the trip starts and ends in Huaraz, a scenic bus ride or short domestic flight from the capital.",
+        "fly": "We'd recommend flying in and out of Lima (LIM); from there, Huaraz, where the trip starts and ends, is a scenic bus ride or a short domestic flight away.",
         "airports": [
             ("Lima (LIM)", "Peru's main international airport, with direct flights from the US and Europe. This is the one to book."),
             ("Huaraz (ATA)", "A small airport near Huaraz with limited domestic flights from Lima. Handy when it runs, but not daily."),
@@ -1172,7 +1172,7 @@ GETTING_THERE = {
         ],
     },
     "ecuador-mountaineering": {
-        "fly": "Fly in and out of Quito (UIO); every version starts and ends in Quito, with transport to the mountains and back included.",
+        "fly": "We'd recommend flying in and out of Quito (UIO), where every version starts and ends; we'll take care of the drive to the mountains and back.",
         "airports": [
             ("Quito (UIO)", "Ecuador's main gateway for the highlands, approx. 45–60 minutes from the city, with direct flights from several US hubs."),
             ("Guayaquil (GYE)", "On the coast. Sometimes cheaper from abroad, with a short domestic flight (approx. 45 minutes) up to Quito."),
@@ -1183,7 +1183,7 @@ GETTING_THERE = {
         ],
     },
     "dolomites-multisport": {
-        "fly": "Fly in and out of Venice (VCE); private transfers to the mountains and back are included.",
+        "fly": "We'd recommend flying in and out of Venice (VCE); we'll take care of the transfers to the mountains and back.",
         "airports": [
             ("Venice Marco Polo (VCE)", "The start and end of the trip, with direct flights from the US and across Europe."),
             ("Treviso (TSF)", "A smaller airport near Venice, popular with budget airlines. We can meet you here too."),
@@ -1193,7 +1193,7 @@ GETTING_THERE = {
         ],
     },
     "dolomites-hut-to-hut": {
-        "fly": "For the Vajolet Towers loop, fly in and out of Verona (VRN), Venice (VCE) or Innsbruck (INN); the trek starts and ends in Vigo di Fassa in the Val di Fassa.",
+        "fly": "For the Vajolet Towers loop, we'd recommend flying into Verona (VRN), Venice (VCE) or Innsbruck (INN), then heading to Vigo di Fassa in the Val di Fassa, where the trek starts and ends.",
         "airports": [
             ("Verona (VRN)", "Approx. 2 hours by car to Vigo di Fassa, or by train to Bolzano and bus up the valley."),
             ("Venice Marco Polo (VCE)", "Approx. 3 hours by car. The most international flights, and the closest airport to the end of Alta Via 1."),
@@ -1206,7 +1206,7 @@ GETTING_THERE = {
         ],
     },
     "morocco-surf-safari": {
-        "fly": "Fly in and out of Agadir (AGA), where you pick up your vehicle and boards at the airport.",
+        "fly": "We'd recommend flying in and out of Agadir (AGA), where you'll pick up your vehicle and boards right at the airport.",
         "airports": [
             ("Agadir (AGA)", "The start and end of the trip. Direct flights from many European cities, and connections from the US through Casablanca or Europe."),
             ("Marrakech (RAK)", "More flights and often cheaper, approx. 3–3.5 hours by road from Agadir."),
@@ -1216,7 +1216,7 @@ GETTING_THERE = {
         ],
     },
     "balkans-bikepacking": {
-        "fly": "Fly in and out of Sarajevo (SJJ); airport transfers on arrival and departure are included.",
+        "fly": "We'd recommend flying in and out of Sarajevo (SJJ); we'll meet you with an airport transfer on arrival and departure.",
         "airports": [
             ("Sarajevo (SJJ)", "The start and end of the loop, usually reached with one connection through a major European hub."),
             ("Dubrovnik (DBV)", "More flights in summer. Approx. 5 hours by road from Sarajevo, so best if you want a few days on the coast first."),
@@ -1226,7 +1226,7 @@ GETTING_THERE = {
         ],
     },
     "picos-de-europa": {
-        "fly": "Fly in and out of Asturias Airport (OVD), approx. 1 hour 15 minutes from Cangas de Onís, the nearest town to the Lagos de Covadonga where every loop starts and ends.",
+        "fly": "We'd recommend flying into Asturias Airport (OVD), approx. 1 hour 15 minutes from Cangas de Onís, the nearest town to the Lagos de Covadonga, where every loop starts and ends.",
         "airports": [
             ("Asturias (OVD)", "The closest airport, approx. 1 hour 15 minutes by car to Cangas de Onís. Flights from Madrid, Barcelona, London and other European cities."),
             ("Santander (SDR)", "Approx. 1 hour 45 minutes to 2 hours by car. A good backup, with budget flights from the UK and Europe."),
@@ -1239,7 +1239,7 @@ GETTING_THERE = {
         ],
     },
     "swiss-via-alpina": {
-        "fly": "Fly in and out of Zurich (ZRH) or Geneva (GVA); Swiss trains take you to Lauterbrunnen at the start and home from Kandersteg at the end.",
+        "fly": "We'd recommend flying in and out of Zurich (ZRH) or Geneva (GVA); Swiss trains will take you to Lauterbrunnen at the start and home from Kandersteg at the end.",
         "airports": [
             ("Zurich (ZRH)", "The best choice: direct flights from the US and a train station inside the airport. Approx. 2.5 hours by train to Lauterbrunnen."),
             ("Geneva (GVA)", "Approx. 3–3.5 hours by train to Lauterbrunnen, and a little closer to Kandersteg for the trip home."),
