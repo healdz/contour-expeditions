@@ -1,50 +1,5 @@
 import type { Booking } from "./types";
 
-// The Vajolet Towers trip is the website's 4-day route from Vigo di Fassa, first night at Rifugio Roda di Vael
-// (owner, 2026-12-21). The old 3-day route from Nova Levante is no longer offered. Rifugio codes and times are placeholders.
-const VAJOLET_DEMO: Omit<Booking, "code"> = {
-  trip: "vajolet-loop",
-  tripName: "Dolomites: Vajolet Towers Loop",
-  guest: "Sample Guest",
-  groupSize: 2,
-  start: "2027-08-10",
-  end: "2027-08-13",
-  sample: true,
-  huts: [
-    {
-      hut: "Rifugio Roda di Vael",
-      night: "2027-08-10",
-      code: "SAMPLE-RDV-8642",
-      details: [
-        ["Check-in", "From approx. 2 pm"],
-        ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
-        ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
-      ],
-    },
-    {
-      hut: "Rifugio Vajolet",
-      night: "2027-08-11",
-      code: "SAMPLE-VAJ-2468",
-      details: [
-        ["Check-in", "From approx. 2 pm"],
-        ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
-        ["Pay at the rifugio", "Drinks, showers and extras; bring some euros in cash"],
-      ],
-    },
-    {
-      hut: "Rifugio Antermoia",
-      night: "2027-08-12",
-      code: "SAMPLE-ANT-1357",
-      details: [
-        ["Check-in", "From approx. 2 pm"],
-        ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
-        ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
-      ],
-    },
-  ],
-  notes: "This is a sample booking for testing the app. Rifugio codes and times are placeholders.",
-};
-
 // Bookings the app knows about, looked up by trip code.
 // For now Claude adds each guest's booking here when Zane sends the details;
 // later this moves online (see "Automating bookings" on the to-do list).
@@ -93,8 +48,50 @@ export const BOOKINGS: Booking[] = [
     ],
     notes: "This is a sample booking for testing the app. Hut codes and times are placeholders.",
   },
-  { code: "VT-DEMO", ...VAJOLET_DEMO },
-  { code: "VL-DEMO", ...VAJOLET_DEMO }, // same trip; kept so phones with this code still work
+  {
+    // Test code for the 4-day Vajolet Towers loop from Vigo di Fassa (owner, 2026-12-21). Rifugio codes and times are placeholders.
+    code: "VT-DEMO",
+    trip: "vajolet-loop",
+    tripName: "Dolomites: Vajolet Towers",
+    guest: "Sample Guest",
+    groupSize: 2,
+    start: "2027-08-10",
+    end: "2027-08-13",
+    sample: true,
+    huts: [
+      {
+        hut: "Rifugio Roda di Vael",
+        night: "2027-08-10",
+        code: "SAMPLE-RDV-8642",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
+        ],
+      },
+      {
+        hut: "Rifugio Vajolet",
+        night: "2027-08-11",
+        code: "SAMPLE-VAJ-2468",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks, showers and extras; bring some euros in cash"],
+        ],
+      },
+      {
+        hut: "Rifugio Antermoia",
+        night: "2027-08-12",
+        code: "SAMPLE-ANT-1357",
+        details: [
+          ["Check-in", "From approx. 2 pm"],
+          ["Dinner", "Approx. 7 pm (half board: dinner and breakfast)"],
+          ["Pay at the rifugio", "Drinks and extras; bring some euros in cash"],
+        ],
+      },
+    ],
+    notes: "This is a sample booking for testing the app. Rifugio codes and times are placeholders.",
+  },
   {
     // Test code for the Anillo de Picos, Lakes Loop. Refuge codes and times are placeholders. The other two loops are
     // also in the app: use trip "picos-de-europa-vindio" or "picos-de-europa-grand" for a real booking.

@@ -242,7 +242,7 @@ TRIPS = [
     "accommodation": "High camp & mountain refuge",
     "activities": "Glacier travel • Summit climbs • High camp",
     "price": "$750", "deposit": "$200",
-    "image": "ecuador-mountaineering.jpg", "hero_pos": "50% 47%",
+    "image": "ecuador-mountaineering.jpg", "thumb": "ecuador-mountaineering-card.jpg", "hero_pos": "50% 47%",
     "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp",
     "photos": {
       "overview": ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo", "42% 50%"),
