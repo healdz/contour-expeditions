@@ -13,17 +13,17 @@ HUTS = {"Vodnikov dom": "Vodnikov dom na Velem polju, 1,817 m", "Dom Planika": "
         "Dom na Komni": "Dom na Komni, 1,520 m"}
 # Notable stops: kind, name, lat, lon, text.
 STOP = {
-    "voje": ("sight", "Mostnica gorge", 46.2985, 13.8905, "Just above Stara Fužina the Mostnica stream has cut a narrow gorge with clear green pools and a natural stone arch. A short, worthwhile look before the long climb (small entry fee in summer)."),
-    "velopolje": ("sight", "Velo polje", 46.3580, 13.8650, "A wide high pasture with shepherds' huts, with the south face of Triglav filling the view. Cows and their bells for company."),
-    "aljaz": ("sight", "Aljaž tower on Triglav", 46.37833, 13.83667, "The little metal shelter on the summit of Triglav (2,864 m), put up in 1895 by the priest Jakob Aljaž, who bought the summit for one florin. Slovenians say you're only truly Slovenian once you've stood here."),
-    "hribarice": ("sight", "Hribarice plateau", 46.3480, 13.8050, "A bare, white limestone plateau at approx. 2,350 m, cracked into grooves and sinkholes. In mist it's easy to lose the way: follow the red-and-white marks closely."),
-    "dvojno": ("swim", "Dvojno jezero", 46.3320, 13.7710, "The 'Double Lake' beside the hut, the largest of the Seven Triglav Lakes. Swimming isn't allowed (the park protects the lakes), but the shore is a lovely place to rest."),
-    "komna": ("sight", "Komna plateau", 46.2960, 13.7560, "A wooded karst plateau that was a supply area behind the Isonzo front in the First World War. Old mule tracks, trenches and stone shelters are still easy to see."),
-    "savica": ("sight", "Savica waterfall (side trip)", 46.2893, 13.7942, "Slovenia's most famous waterfall, a 78 m fall into a green pool. From the path down from Komna, a short side path with steps leads to the viewpoint (entry fee, not included)."),
+    "voje": ("sight", "Mostnica gorge", 46.29277, 13.88891, "Just above Stara Fužina the Mostnica stream has cut a narrow gorge with clear green pools and a natural stone arch. A short, worthwhile look before the long climb (small entry fee in summer)."),
+    "velopolje": ("sight", "Velo polje (side trip)", 46.35759, 13.85404, "A wide high pasture with shepherds' huts, a short walk down from Vodnikov dom, with the south face of Triglav filling the view. Cows and their bells for company."),
+    "aljaz": ("sight", "Aljaž tower on Triglav", 46.37830, 13.83658, "The little metal shelter on the summit of Triglav (2,864 m), put up in 1895 by the priest Jakob Aljaž, who bought the summit for one florin. Slovenians say you're only truly Slovenian once you've stood here."),
+    "hribarice": ("sight", "Hribarice plateau", 46.35507, 13.81590, "A bare, white limestone plateau at approx. 2,350 m, cracked into grooves and sinkholes. In mist it's easy to lose the way: follow the red-and-white marks closely."),
+    "dvojno": ("swim", "Dvojno jezero", 46.31720, 13.77840, "The 'Double Lake' beside the hut, the largest of the Seven Triglav Lakes. Swimming isn't allowed (the park protects the lakes), but the shore is a lovely place to rest."),
+    "komna": ("sight", "Komna plateau", 46.29517, 13.76741, "A wooded karst plateau that was a supply area behind the Isonzo front in the First World War. Old mule tracks, trenches and stone shelters are still easy to see."),
+    "savica": ("sight", "Savica waterfall (side trip)", 46.29266, 13.79732, "Slovenia's most famous waterfall, a 78 m fall into a green pool. From the path down from Komna, a short side path with steps leads to the viewpoint (entry fee, not included)."),
 }
 DAYS = [
     dict(title="Lake Bohinj to Vodnikov dom", time="5–6 h", stops=["voje", "velopolje"], sections=[
-        ("The route", ["From Stara Fužina, above the eastern end of Lake Bohinj, walk up the Voje valley beside the Mostnica stream, then climb through beech and spruce forest to the high pasture of Velo polje.",
+        ("The route", ["From Stara Fužina, above the eastern end of Lake Bohinj, walk up the Voje valley beside the Mostnica stream, then climb through beech and spruce forest to the edge of the high pasture of Velo polje.",
                        "Vodnikov dom (1,817 m) sits on a shoulder above the pasture, right below the south face of Triglav."]),
         ("Terrain", ["Forest track, then a well-made mountain path, steady rather than steep. A long climb: approx. 1,300 m up."]),
         ("Food and water", ["Buy lunch in Bohinj before you start. There's water at the start and at the hut; carry 1.5–2 litres."])]),
