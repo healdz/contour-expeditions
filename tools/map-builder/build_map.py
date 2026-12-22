@@ -54,6 +54,11 @@ AREAS = {
                 "https://download.geofabrik.de/europe/spain/castilla-y-leon-latest.osm.pbf",
                 "https://download.geofabrik.de/europe/spain/cantabria-latest.osm.pbf"],
     },
+    "portugal-fishermens-trail": {  # shared by the three Fishermen's Trail walks (Porto Covo to Lagos)
+        "name": "Fishermen's Trail, Alentejo and Algarve Coast",
+        "bbox": [-9.03, 36.98, -8.64, 37.89],
+        "osm": "https://download.geofabrik.de/europe/portugal-latest.osm.pbf",
+    },
 }
 
 APP_FONTS = os.path.join(ROOT, "app", "node_modules", "@expo-google-fonts")

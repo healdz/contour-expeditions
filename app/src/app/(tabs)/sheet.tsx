@@ -34,7 +34,7 @@ export default function TripSheet() {
     <View style={{ flex: 1 }}>
       <View style={st.chips}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <Chips options={SECTIONS} value={section} onChange={pick} />
+          <Chips options={SECTIONS.map((o) => (o.key === "getting" && trip.gettingLabel ? { ...o, label: trip.gettingLabel } : o.key === "safety" && trip.safetyLabel ? { ...o, label: trip.safetyLabel } : o))} value={section} onChange={pick} />
         </ScrollView>
       </View>
       <ScrollView ref={scroll} contentContainerStyle={st.page}>

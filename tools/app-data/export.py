@@ -6,6 +6,7 @@
 - trips/vajolet-loop.json: the 4-day Vajolet loop (content_vajolet_loop.py, vajolet-loop/route.json).
 - trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
 - trips/picos-de-europa-<loop>.json and stops/picos-de-europa-<loop>.json: the three Anillo de Picos loops (content_picos.py).
+- trips/portugal-fishermens-trail-<walk>.json and stops/...: the three Fishermen's Trail walks (content_fishermens.py).
 
 Run from the repo root: python3 -I tools/app-data/export.py
 """
@@ -190,6 +191,8 @@ def vajolet(module="content_vajolet", slug="dolomites-hut-to-hut", subtitle="Hut
         "glance": c.GLANCE, "overview": c.OVERVIEW_ROWS, "days": days, "points": points,
         "before": c.BEFORE, "after": c.AFTER,
         "getting": [{"heading": h, "paragraphs": p} for h, p in c.GETTING],
+        **({"gettingLabel": c.GETTING_LABEL} if getattr(c, "GETTING_LABEL", None) else {}),
+        **({"safetyLabel": c.SAFETY_LABEL} if getattr(c, "SAFETY_LABEL", None) else {}),
         "packing": [{"heading": h, "items": items} for h, items in c.PACKING],
         "safety": c.SAFETY, "contact": c.CONTACT, "disclaimer": c.DISCLAIMER,
         **({"loop": True} if getattr(c, "GPX_LOOP", False) else {}),
@@ -214,8 +217,8 @@ def main():
         json.dump(vl, f, ensure_ascii=False)
     print("loop route points:", [len(d["route"]) for d in vl["days"]], [p["name"] for p in vl["points"]])
     print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
-    for loop in ("lakes", "vindio", "grand"):
-        module, slug = f"content_picos_{loop}", f"picos-de-europa-{loop}"
+    for module, slug in [(f"content_picos_{k}", f"picos-de-europa-{k}") for k in ("lakes", "vindio", "grand")] + \
+            [(f"content_fishermens_{k}", f"portugal-fishermens-trail-{k}") for k in ("alentejo", "algarve", "full")]:
         c = load("tools/trip-sheets", module)
         with open(os.path.join(OUT, "stops", f"{slug}.json"), "w", encoding="utf-8") as f:
             f.write("[\n" + ",\n".join(" " + json.dumps(s, ensure_ascii=False) for s in c.STOPS) + "\n]\n")

@@ -91,7 +91,7 @@ export default function MyTrips() {
         />
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Button title="Add trip" onPress={add} />
-        <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers, 3 days), VL-DEMO (Vajolet Towers, 4-day loop), PE-DEMO (Picos de Europa) and VA-PAST (past trip).</Text>
+        <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers, 3 days), VL-DEMO (Vajolet Towers, 4-day loop), PE-DEMO (Picos de Europa), FT-DEMO (Fishermen's Trail) and VA-PAST (past trip).</Text>
       </Card>
     </ScrollView>
   );
@@ -133,7 +133,7 @@ function Overview({ b, onDetails }: { b: Booking; onDetails: () => void }) {
           <Fact label="Dates" value={dateRange(b)} />
           <Fact label="Travellers" value={`${b.groupSize} ${b.groupSize === 1 ? "person" : "people"}`} />
           {glance["Duration"] ? <Fact label="Length" value={glance["Duration"]} /> : null}
-          {nights ? <Fact label="Huts booked" value={`${nights} of ${nights} nights, half board`} /> : null}
+          {nights ? (b.inns ? <Fact label="Rooms booked" value={`${nights} of ${nights} nights, breakfast included`} /> : <Fact label="Huts booked" value={`${nights} of ${nights} nights, half board`} />) : null}
         </View>
         {trip?.days.length ? (
           <Text style={st.route}>{[trip.days[0].stops[0], ...trip.days.map((d) => d.stops[d.stops.length - 1])].join("  →  ")}</Text>
@@ -180,7 +180,7 @@ function TripDetail({ b, onClose, onRemove }: { b: Booking; onClose: () => void;
           ["Trip code", b.code],
         ]}
       />
-      {b.huts.length ? <H3 style={{ marginTop: 14 }}>Hut reservations</H3> : null}
+      {b.huts.length ? <H3 style={{ marginTop: 14 }}>{b.inns ? "Guesthouse reservations" : "Hut reservations"}</H3> : null}
       {b.huts.map((h) => (
         <View key={h.hut} style={st.hut}>
           <Text style={st.hutName}>{h.hut}</Text>

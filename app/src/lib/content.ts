@@ -4,6 +4,9 @@ import vajoletLoop from "../data/trips/vajolet-loop.json";
 import picosGrand from "../data/trips/picos-de-europa-grand.json";
 import picosLakes from "../data/trips/picos-de-europa-lakes.json";
 import picosVindio from "../data/trips/picos-de-europa-vindio.json";
+import ftAlentejo from "../data/trips/portugal-fishermens-trail-alentejo.json";
+import ftAlgarve from "../data/trips/portugal-fishermens-trail-algarve.json";
+import ftFull from "../data/trips/portugal-fishermens-trail-full.json";
 import viaAlpina from "../data/trips/swiss-via-alpina.json";
 import type { CatalogTrip, TripContent } from "./types";
 
@@ -18,6 +21,9 @@ const contents: Record<string, TripContent> = {
   "picos-de-europa-lakes": picosLakes as unknown as TripContent,
   "picos-de-europa-vindio": picosVindio as unknown as TripContent,
   "picos-de-europa-grand": picosGrand as unknown as TripContent,
+  "portugal-fishermens-trail-alentejo": ftAlentejo as unknown as TripContent,
+  "portugal-fishermens-trail-algarve": ftAlgarve as unknown as TripContent,
+  "portugal-fishermens-trail-full": ftFull as unknown as TripContent,
 };
 
 export function tripContent(slug: string): TripContent | undefined {
@@ -33,6 +39,10 @@ const localPhotos: Record<string, number> = {
   "picos-de-europa-lakes": require("../../assets/trips/picos-de-europa.jpg"),
   "picos-de-europa-vindio": require("../../assets/trips/picos-de-europa.jpg"),
   "picos-de-europa-grand": require("../../assets/trips/picos-de-europa.jpg"),
+  // Placeholder drawing until there are Fishermen's Trail photos.
+  "portugal-fishermens-trail-alentejo": require("../../assets/trips/portugal-fishermens-trail.jpg"),
+  "portugal-fishermens-trail-algarve": require("../../assets/trips/portugal-fishermens-trail.jpg"),
+  "portugal-fishermens-trail-full": require("../../assets/trips/portugal-fishermens-trail.jpg"),
 };
 
 export function tripPhoto(slug: string): { uri: string } | number | undefined {

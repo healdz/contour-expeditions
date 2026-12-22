@@ -162,6 +162,62 @@ export const BOOKINGS: Booking[] = [
     notes: "This is a sample booking for testing the app. Refuge codes and times are placeholders.",
   },
   {
+    // Test code for the Fishermen's Trail, Alentejo Coast. Guesthouse names, codes and times are placeholders. The other two
+    // walks are also in the app: use trip "portugal-fishermens-trail-algarve" or "portugal-fishermens-trail-full".
+    code: "FT-DEMO",
+    trip: "portugal-fishermens-trail-alentejo",
+    tripName: "Fishermen's Trail: Alentejo Coast",
+    guest: "Sample Guest",
+    groupSize: 2,
+    start: "2027-04-12",
+    end: "2027-04-16",
+    sample: true,
+    inns: true,
+    huts: [
+      {
+        hut: "Guesthouse in Vila Nova de Milfontes",
+        night: "2027-04-12",
+        code: "SAMPLE-MIL-2468",
+        details: [
+          ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
+          ["Breakfast", "Included, usually from approx. 8 am"],
+          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
+        ],
+      },
+      {
+        hut: "Guesthouse in Almograve",
+        night: "2027-04-13",
+        code: "SAMPLE-ALM-1357",
+        details: [
+          ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
+          ["Breakfast", "Included, usually from approx. 8 am"],
+          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
+        ],
+      },
+      {
+        hut: "Guesthouse in Zambujeira do Mar",
+        night: "2027-04-14",
+        code: "SAMPLE-ZAM-8642",
+        details: [
+          ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
+          ["Breakfast", "Included, usually from approx. 8 am"],
+          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
+        ],
+      },
+      {
+        hut: "Guesthouse in Odeceixe",
+        night: "2027-04-15",
+        code: "SAMPLE-ODX-7531",
+        details: [
+          ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
+          ["Breakfast", "Included, usually from approx. 8 am"],
+          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
+        ],
+      },
+    ],
+    notes: "This is a sample booking for testing the app. Guesthouses, codes and transfer times are placeholders. Airport pickup on Day 1 and drop-off on Day 5 are included.",
+  },
+  {
     code: "VA-PAST",
     trip: "swiss-via-alpina",
     tripName: "Swiss Alps: Via Alpina",

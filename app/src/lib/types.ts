@@ -26,8 +26,10 @@ export type TripContent = {
   before: Pair[];
   after: Pair[];
   getting: Section[];
+  gettingLabel?: string; // tab name for "getting", when it isn't "Getting there" (inn-to-inn trips with transfers)
   packing: { heading: string; items: string[] }[];
   safety: Pair[];
+  safetyLabel?: string; // tab name for "safety", when it isn't "Safety & huts"
   contact: Pair[];
   disclaimer: string;
   emergency: { rescue: string; rescueName?: string; europe: string; support: string; line24: string };
@@ -95,4 +97,5 @@ export type Booking = {
   huts: HutBooking[];
   notes?: string;
   sample?: boolean;
+  inns?: boolean; // guesthouses with breakfast rather than mountain huts (the huts list holds the guesthouses)
 };

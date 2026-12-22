@@ -1,0 +1,15 @@
+[
+ {"day": 2, "kind": "sight", "name": "Ilha do Pessegueiro", "lat": 37.833, "lon": -8.792, "km": 2.8, "text": "A small island just offshore with the ruins of a 16th-century fort, and a second fort on the mainland opposite. A good first rest on the beach."},
+ {"day": 2, "kind": "food", "name": "Vila Nova de Milfontes", "lat": 37.724, "lon": -8.783, "km": 16.4, "text": "The town at the mouth of the Mira river, with the most restaurants on the Alentejo coast. Try grilled fish or a seafood rice by the river."},
+ {"day": 4, "kind": "food", "name": "Lapa de Pombas", "lat": 37.626, "lon": -8.809, "km": 4.4, "text": "A tiny fishing harbour cut into the cliffs, with a café above it in season. A good coffee stop early in the day."},
+ {"day": 4, "kind": "sight", "name": "Storks at Cabo Sardão", "lat": 37.5975, "lon": -8.8155, "km": 8.8, "text": "White storks nest on the sea stacks below the lighthouse, the only place in the world where they nest on sea cliffs. Watch from the path; don't go near the edge. Nesting is from February to July."},
+ {"day": 5, "kind": "food", "name": "Lunch at Azenha do Mar", "lat": 37.472, "lon": -8.793, "km": 8.2, "text": "A cove with a little fishing harbour and a well-known seafood restaurant: the only lunch stop of the day."},
+ {"day": 5, "kind": "swim", "name": "Odeceixe beach", "lat": 37.441, "lon": -8.798, "km": 15.8, "text": "Where the Seixe river meets the sea: swim in the calm river on the inside of the bend if the Atlantic is rough."},
+ {"day": 7, "kind": "sight", "name": "Arrifana fortress", "lat": 37.2945, "lon": -8.87, "km": 17.4, "text": "The ruined 17th-century fort on the headland above Arrifana beach, with a view along the whole surf coast."},
+ {"day": 9, "kind": "sight", "name": "Pontal da Carrapateira", "lat": 37.195, "lon": -8.915, "km": 0.0, "text": "A cliff-top loop around the headland, with the dunes of Bordeira beach on one side and the surf of Amado on the other."},
+ {"day": 10, "kind": "sight", "name": "Cabo de São Vicente", "lat": 37.023, "lon": -8.996, "km": 12.5, "text": "The southwest tip of mainland Europe, 75 m above the sea, with a lighthouse and stalls selling coffee and the 'last sausage before America'. Windy and busy at sunset."},
+ {"day": 10, "kind": "sight", "name": "Sagres fortress", "lat": 37.001, "lon": -8.948, "km": 19.0, "text": "The great walled fortress on the Sagres headland, linked to Prince Henry the Navigator. Allow an hour (entry fee, not included)."},
+ {"day": 11, "kind": "swim", "name": "Praia do Zavial", "lat": 37.049, "lon": -8.879, "km": 8.9, "text": "A sheltered cove on the south coast, warmer and calmer than the west. Seasonal café."},
+ {"day": 12, "kind": "food", "name": "Lunch in Burgau", "lat": 37.072, "lon": -8.774, "km": 6.0, "text": "A fishing village tumbling down to its beach, with several cafés and restaurants."},
+ {"day": 12, "kind": "sight", "name": "Rocha Negra", "lat": 37.089, "lon": -8.713, "km": 13.0, "text": "The dark volcanic headland above Praia da Luz, the last climb of the trail, with Lagos bay ahead."}
+]
