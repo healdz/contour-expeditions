@@ -143,7 +143,7 @@ function Overview({ b, onDetails }: { b: Booking; onDetails: () => void }) {
           <Quick icon="book-open" label="Trip sheet" onPress={() => router.navigate("/sheet")} />
           <Quick icon="check-square" label={total ? `Packing ${packed}/${total}` : "Packing"} onPress={() => router.navigate("/packing")} />
         </View>
-        <Button title="Booking details & hut codes" variant="outline" onPress={onDetails} />
+        <Button title={b.inns ? "Booking details & room codes" : "Booking details & hut codes"} variant="outline" onPress={onDetails} />
       </View>
     </View>
   );

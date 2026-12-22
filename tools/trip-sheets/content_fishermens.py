@@ -125,7 +125,7 @@ def build(key):
     km = sum(r["km"] for r in route)
     up, down = (sum(r[k] for r in route) for k in ("ascent_filtered", "down_filtered"))
     days, stops = [], []
-    rows = [("1", f"Airport → {first} (private transfer)", "—", "—", "by car", f"Guesthouse in {NIGHT[first]}")]
+    rows = [("1", f"Airport → {first} (private transfer)", "—", "—", "", f"Guesthouse in {NIGHT[first]}")]
     for r in route:
         n, d = r["day"], DAYS[V["days"][r["day"] - 2]]
         end = r["names"][-1]

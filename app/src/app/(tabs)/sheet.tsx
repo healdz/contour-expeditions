@@ -6,12 +6,12 @@ import { Card, Chips, H2, H3, P, Rows, Tag } from "../../components/ui";
 import { tripContent } from "../../lib/content";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
-import type { TripContent } from "../../lib/types";
+import type { TripContent, TripDay } from "../../lib/types";
 
-// The trip sheet, split into the same sections as the PDF (owner's order, 2026-12-17).
+// The trip sheet, split into the same sections as the PDF (owner's order, 2026-12-17). Since 2026-12-22 (owner) the
+// day-by-day itinerary is inside the Summary, under each day of the overview, instead of a tab of its own.
 const SECTIONS = [
   { key: "summary", label: "Summary" },
-  { key: "days", label: "Day by day" },
   { key: "before", label: "Before & after" },
   { key: "getting", label: "Getting there" },
   { key: "safety", label: "Safety & huts" },
@@ -34,12 +34,11 @@ export default function TripSheet() {
     <View style={{ flex: 1 }}>
       <View style={st.chips}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <Chips options={SECTIONS.map((o) => (o.key === "getting" && trip.gettingLabel ? { ...o, label: trip.gettingLabel } : o.key === "safety" && trip.safetyLabel ? { ...o, label: trip.safetyLabel } : o))} value={section} onChange={pick} />
+          <Chips options={SECTIONS.map((o) => (o.key === "getting" && trip.gettingLabel ? { ...o, label: trip.gettingLabel } : o.key === "safety" && trip.safetyLabel ? { ...o, label: trip.safetyLabel } : o))} value={section} onChange={pick} large />
         </ScrollView>
       </View>
       <ScrollView ref={scroll} contentContainerStyle={st.page}>
         {section === "summary" && <Summary trip={trip} />}
-        {section === "days" && <Days trip={trip} />}
         {section === "before" && <BeforeAfter trip={trip} />}
         {section === "getting" && trip.getting.map((g) => (
           <Card key={g.heading}>
@@ -63,44 +62,38 @@ function Summary({ trip }: { trip: TripContent }) {
         <H3>At a glance</H3>
         <Rows rows={trip.glance} />
       </Card>
-      <Card>
-        <H3>Itinerary overview</H3>
-        {trip.overview.map(([n, route, dist, updown, time, night], i) => (
-          <View key={n} style={[st.ov, i > 0 && st.ovLine]}>
-            <View style={[st.dayDot, { backgroundColor: dayColors[i % dayColors.length] }]}>
-              <Text style={st.dayDotText}>{n}</Text>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={st.ovRoute}>{route}</Text>
-              <Text style={st.ovMeta}>
-                {dist} · {updown} · {time.replace("\n", " ")}
-              </Text>
-              <Text style={st.ovMeta}>Overnight: {night.replace("\n", ", ")}</Text>
-            </View>
-          </View>
-        ))}
-      </Card>
+      <H2>Day by day</H2>
+      {trip.overview.map(([n, route, dist, updown, time, night], i) => {
+        const day = trip.days.find((d) => `${d.n}` === n);
+        const color = dayColors[Math.max(0, trip.days.findIndex((d) => `${d.n}` === n)) % dayColors.length];
+        if (day) return <DayCard key={n} d={day} color={color} />;
+        // Rows without a walking day: an airport transfer, or the totals.
+        return (
+          <Card key={n || `total-${i}`} style={n ? undefined : { backgroundColor: colors.mist }}>
+            {n ? <Tag>{`Day ${n}`}</Tag> : <Tag>Total</Tag>}
+            <Text style={st.ovRoute}>{route}</Text>
+            <Text style={st.ovMeta}>{[dist, updown, time.replace("\n", " ")].filter((x) => x && x !== "—").join(" · ")}</Text>
+            {night && night !== "—" ? <Text style={st.ovMeta}>{n ? "Overnight: " : ""}{night.replace("\n", ", ")}</Text> : null}
+          </Card>
+        );
+      })}
     </>
   );
 }
 
-function Days({ trip }: { trip: TripContent }) {
+function DayCard({ d, color }: { d: TripDay; color: string }) {
   return (
-    <>
-      {trip.days.map((d, i) => (
-        <Card key={d.n} style={{ borderLeftWidth: 4, borderLeftColor: dayColors[i % dayColors.length] }}>
-          <Tag color={dayColors[i % dayColors.length]}>{`Day ${d.n}`}</Tag>
-          <H2 style={{ marginTop: 0 }}>{d.title}</H2>
-          <Rows rows={d.stats} />
-          {d.sections.map((s) => (
-            <View key={s.heading} style={{ marginTop: 12 }}>
-              <H3>{s.heading}</H3>
-              {s.paragraphs.map((p, j) => <P key={j}>{p}</P>)}
-            </View>
-          ))}
-        </Card>
+    <Card style={{ borderLeftWidth: 4, borderLeftColor: color }}>
+      <Tag color={color}>{`Day ${d.n}`}</Tag>
+      <H2 style={{ marginTop: 0 }}>{d.title}</H2>
+      <Rows rows={d.stats} />
+      {d.sections.map((sec) => (
+        <View key={sec.heading} style={{ marginTop: 12 }}>
+          <H3>{sec.heading}</H3>
+          {sec.paragraphs.map((p, j) => <P key={j}>{p}</P>)}
+        </View>
       ))}
-    </>
+    </Card>
   );
 }
 
