@@ -925,6 +925,21 @@ TRIPS = [
     "activities": "Coastal walking • Sea cliffs • Beaches • Fishing villages",
     "price": "$875", "deposit": "$200",
     "colors": ("#5f8a96", "#e6eef0", "#2c3d42"),
+    "image": "portugal-fishermens-trail.jpg", "thumb": "portugal-fishermens-trail-card.jpg", "hero_pos": "50% 60%",
+    "alt": "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Bernd Dittrich (main, river-mouth, sea-cliff), Mo (cliffs-surf, place not stated), Eduardo Cruz (long-beach, exact beach not stated).
+    "photos": {
+      "overview": ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
+      "itinerary": ("river-mouth", "A river curling around a wide sandbar to the sea at Odeceixe, with the white village houses on the hill"),
+      "included": ("sea-cliff", "A tall sea cliff of folded, layered rock near Zambujeira do Mar, with yellow flowers in the foreground"),
+    },
+    "gallery": [
+      ("", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
+      ("river-mouth", "A river curling around a wide sandbar to the sea at Odeceixe, with the white village houses on the hill"),
+      ("sea-cliff", "A tall sea cliff of folded, layered rock near Zambujeira do Mar, with yellow flowers in the foreground"),
+      ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
+      ("long-beach", "Waves rolling onto a long, empty sandy beach below dark hills, seen from the air"),
+    ],
     "card": "Cliff-top paths, empty beaches and whitewashed fishing villages: walk Portugal's Atlantic coast inn to inn, with your bags moved and airport transfers included.",
     "overview": "The Fishermen's Trail follows the paths that local fishermen cut along the cliffs of Portugal's southwest coast, the wildest stretch of shoreline in southern Europe. You walk on sandy tracks above the Atlantic, drop down to coves and long empty beaches, and finish each day in a whitewashed village with a seafood restaurant and a comfortable room waiting. It is inn to inn, not hut to hut: every night is a private room in a guesthouse or small hotel with breakfast, your bag travels ahead by van, and we pick you up at the airport and drive you back at the end. The trail is at its best in spring and autumn, when the Alps are still snowed in.",
     "picker": {
@@ -1105,6 +1120,20 @@ TRIPS = [
     "activities": "Hut-to-hut trekking • Alpine lakes • Limestone peaks",
     "price": "$595", "deposit": "$200",
     "colors": ("#6d7f86", "#e8edef", "#2d3a3f"),
+    "image": "slovenia-julian-alps.jpg", "thumb": "slovenia-julian-alps-card.jpg", "hero_pos": "50% 60%",
+    "alt": "A small green lake in a wooded limestone valley seen from a rocky ridge, with the high karst plateau of Triglav National Park beyond",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Ales Krivec (main, triglav-ridge), Csaba Veres (hut), Bram van Geerenstein (ridge-hiker, taken near Debela peč, not on our route).
+    "photos": {
+      "overview": ("triglav-ridge", "A grassy ridge in low sun beneath the grey walls of Triglav"),
+      "itinerary": ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
+      "included": ("hut", "A shingled mountain hut on bare limestone slopes, with cloud drifting over the peak behind"),
+    },
+    "gallery": [
+      ("", "A small green lake in a wooded limestone valley seen from a rocky ridge, with the high karst plateau of Triglav National Park beyond"),
+      ("triglav-ridge", "A grassy ridge in low sun beneath the grey walls of Triglav"),
+      ("hut", "A shingled mountain hut on bare limestone slopes, with cloud drifting over the peak behind"),
+      ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
+    ],
     "card": "Turquoise lakes, white limestone peaks and friendly mountain huts: walk hut to hut through Slovenia's Triglav National Park from Lake Bohinj, with every night booked for you.",
     "overview": "The Julian Alps are the wild limestone corner of the Alps where Slovenia meets Italy, and Triglav National Park is their heart. From the shores of Lake Bohinj, trails climb through beech forest and high pastures to a chain of staffed mountain huts, where dinner and a bunk wait each night. Walk past the Valley of the Seven Triglav Lakes, cross high karst plateaus scattered with First World War remains, and look up at Triglav, Slovenia's highest peak and national symbol. Pick the three-day Seven Lakes loop, the five-day traverse around Triglav, or the six-day version that climbs to the summit.",
     "picker": {

@@ -372,9 +372,14 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
 .accordion .content { padding: 0 0.5rem 1.25rem; color: var(--slate); max-width: 760px; }
 .accordion .content p:last-child { margin: 0; }
 .itinerary .content { padding-left: calc(4.5rem + 1.75rem); }
+/* Beside a side photo the column is narrow: share it between title and figures instead of squeezing the title */
+@media (min-width: 641px) {
+  .media-split-wide .accordion summary .title { flex: 1 1 0; }
+  .media-split-wide .accordion summary .meta { flex: 0 1 45%; white-space: normal; text-align: right; }
+}
 @media (max-width: 640px) {
   .accordion summary { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
-  .accordion summary .meta { order: 3; width: 100%; }
+  .accordion summary .meta { order: 3; width: 100%; white-space: normal; }
   .itinerary .content { padding-left: 0.5rem; }
 }
 
