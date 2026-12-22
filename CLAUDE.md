@@ -192,7 +192,7 @@ Optional trip fields:
 
 ### Ecuador versions (`variants` in `trips.py`)
 - Same system as Huayhuash (`picker`, `variants`, `addon`), with its wording set in the trip dict (`picker.noun`, `picker.eyebrow`, `addon.place`, `addon.callout_extra`, `included_faq`, `loop_note`, `max_group`). Keys: `chimborazo` (default, high camp ~5,300 m), `cotopaxi` (José Rivas refuge ~4,860 m, no high camp exists), `combined` (6 days, Cotopaxi first). Select values `ecuador-mountaineering-<key>`.
-- Optional add-on on all three: "Highland Acclimatization", 2 days, +$250 pp (placeholder): Riobamba night plus a ~4,000 m lodge night with hikes toward 5,000 m.
+- Optional add-on on all three: "Highland Acclimatization", 4 days (owner, 2026-12-21; was 2), +$550 pp (placeholder): Riobamba night, then three nights at a ~4,000 m lodge with a big hike toward 5,000 m and a skills/briefing day. Shows the owner's line "We see greatly improved chances of summit success with a proper acclimatization plan."
 - Format agreed with the owner: small groups, max 1 guide per 2 climbers on summit days (larger parties split into teams); trips start and end in Quito with transport included; transport elsewhere in Ecuador can be arranged; fit beginners welcome. Max group in the calendar is 4 (`max_group`).
 - Departures are sample dates (`_ECU` in `trips.py`) from a partner's published Chimborazo list, shown as 2027 (the partner page labels them 2027). It lists no places left, so each shows 4. Cotopaxi reuses them; the combined trip is shifted 4 days earlier. Replace with confirmed dates.
 - **Same content rule as Peru: never name or link to the partner organizations.** Keep all copy original. No photos yet (placeholder image).
