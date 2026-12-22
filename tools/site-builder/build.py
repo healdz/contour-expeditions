@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
 import payments
+from trip_stats import stats_for
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -24,7 +25,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 54
+VER = 55
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -533,6 +534,69 @@ def booking_options(t, v, root):
     return out
 
 
+def _num(x):
+    return f"{x:,.1f}".rstrip("0").rstrip(".") if isinstance(x, float) else f"{x:,}"
+
+
+def _dist(km):
+    return f'{_num(round(km * 0.621371, 1) if km < 20 else round(km * 0.621371))} mi <small>({_num(km)} km)</small>'
+
+
+def _gain(m):
+    return f'+{round(m * 3.28084, -1):,.0f} ft <small>(+{m:,} m)</small>'
+
+
+def _elev(text):
+    """'2,840 m' or 'approx. 150 m' -> feet first, metres beside; anything else unchanged."""
+    import re
+    m = re.match(r"^(approx\. )?([\d,]+) m$", str(text).strip())
+    if not m:
+        return e(text)
+    metres = int(m.group(2).replace(",", ""))
+    return f'{"approx. " if m.group(1) else ""}{round(metres * 3.28084, -1):,.0f} ft <small>({metres:,} m)</small>'
+
+
+def trip_stats(t):
+    """'Trip at a Glance' stats panel at the top of the itinerary (data in trip_stats.py)."""
+    st = stats_for(t, t if t.get("variants") else None)
+    if not st:
+        return ""
+    items = []
+    if st.get("km"):
+        items.append(("Total Distance", _dist(st["km"])))
+    if st.get("gain"):
+        items.append(("Elevation Gain", _gain(st["gain"])))
+    if st.get("longest"):
+        day, km, gain, note = st["longest"]
+        bits = ([f"{_num(round(km * 0.621371, 1))} mi"] if km else []) + ([f"+{round(gain * 3.28084, -1):,.0f} ft"] if gain else [])
+        items.append(("Longest Day", (" · ".join(bits) or f"Day {day}") + f'<span class="stat-note">Day {day}: {e(note)}</span>'))
+    items += list(st.get("extra", []))
+    if st.get("daily"):
+        items.append(("Each Day", e(st["daily"])))
+    items.append(("High Point", _elev(t["max_elev"])))
+    items.append(("Difficulty", difficulty(t["difficulty"])))
+    if st.get("sleep"):
+        items.append(("Accommodation", e(st["sleep"])))
+    if st.get("terrain"):
+        items.append(("Terrain", e(st["terrain"])))
+    cells = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in items)
+    note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
+    return f'''<div class="trip-stats">
+          <dl>{cells}</dl>
+          <p class="trip-stats-note">{note}</p>
+        </div>
+        '''
+
+
+def transport_line(t, root):
+    """One line under the itinerary: how to get there, and a link to ask us to arrange transport."""
+    g = t.get("getting_there")
+    if not g:
+        return ""
+    return (f'\n        <p class="itin-transport"><strong>Getting there:</strong> {e(g["fly"])} '
+            f'<a class="text-link" href="{root}contact.html?trip={t.get("value") or t["slug"]}&amp;help=transport#contact-form">Request transportation →</a></p>')
+
+
 def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     """Glance, route map, itinerary and included sections for a trip (or for one trek version)."""
     guided = t["type"] == "guided"
@@ -601,11 +665,11 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       <div class="container">
         <span class="label">Day by Day</span>
         <h2 id="itin-h{sfx}">{head if head else "Trip "}<em>Itinerary</em></h2>
-        {itin_note}<div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
+        {trip_stats(t)}{itin_note}<div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
         <div class="accordion itinerary">
 {itin}
         </div>{side_photo(t, root, "itinerary") if "itinerary" in photos else ""}
-        </div>
+        </div>{transport_line(t, root)}
       </div>
     </section>
 
@@ -772,33 +836,6 @@ def picker_html(t):
     </section>'''
 
 
-def getting_there(t, root):
-    """Getting There section: airports, onward travel, and a link to ask us to arrange transport."""
-    g = t.get("getting_there")
-    if not g:
-        return ""
-    airports = "".join(f'<li><strong>{e(n)}</strong><span>{e(d)}</span></li>' for n, d in g["airports"])
-    travel = "".join(f'<h3>{e(h)}</h3><p>{e(x)}</p>' for h, x in g["travel"])
-    return f'''    <section class="section" id="getting-there" aria-labelledby="getting-there-h">
-      <div class="container">
-        <span class="label">Travel</span>
-        <h2 id="getting-there-h">Getting <em>There</em></h2>
-        <div class="grid grid-2 getting-there">
-          <div><h3>Where to Fly</h3><ul class="airport-list">{airports}</ul></div>
-          <div>{travel}</div>
-        </div>
-        <a class="addon-callout addon-callout-link transport-callout" href="{root}contact.html?trip={t["slug"]}&amp;help=transport#contact-form">
-          <span class="label">Transport</span>
-          <h3>Interested in having us help arrange transportation?</h3>
-          <p>Airport transfers, trains, buses or a private driver: tell us your travel plans and we'll help you get to the start and home again.</p>
-          <span class="text-link">Please reach out →</span>
-        </a>
-      </div>
-    </section>
-
-'''
-
-
 def hero_photos_btn(t, root):
     """A "View photos" button on a trip hero that opens the photo viewer (trips with real photos only)."""
     if not t.get("image"):
@@ -887,7 +924,7 @@ def build_trip(t):
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div>
           <span class="label">Overview</span>
-          <p class="overview">{e(t["overview"])}</p>{f'\n          <p class="overview fly-note">{e(t["getting_there"]["fly"])} <a class="text-link" href="#getting-there">Getting there →</a></p>' if t.get("getting_there") else ""}
+          <p class="overview">{e(t["overview"])}</p>
         </div>{side_photo(t, root, "overview") if "overview" in photos else ""}
       </div>
     </section>
@@ -902,7 +939,7 @@ def build_trip(t):
       </div>
     </section>
 
-{getting_there(t, root)}{dates_html}
+{dates_html}
 
     <section class="section" aria-labelledby="faq-h">
       <div class="container narrow">
