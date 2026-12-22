@@ -97,14 +97,14 @@ export function Rows({ rows }: { rows: [string, string][] }) {
   );
 }
 
-export function Chips({ options, value, onChange, large }: { options: { key: string; label: string }[]; value: string; onChange: (k: string) => void; large?: boolean }) {
+export function Chips({ options, value, onChange }: { options: { key: string; label: string }[]; value: string; onChange: (k: string) => void }) {
   return (
-    <View style={[s.chips, large && s.chipsLarge]}>
+    <View style={s.chips}>
       {options.map((o) => {
         const on = o.key === value;
         return (
-          <Pressable key={o.key} onPress={() => onChange(o.key)} style={[s.chip, large && s.chipLarge, on && s.chipOn]}>
-            <Text style={[s.chipText, large && s.chipTextLarge, on && s.chipTextOn]}>{o.label}</Text>
+          <Pressable key={o.key} onPress={() => onChange(o.key)} style={[s.chip, on && s.chipOn]}>
+            <Text style={[s.chipText, on && s.chipTextOn]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -131,8 +131,4 @@ export const s = StyleSheet.create({
   chipOn: { backgroundColor: colors.ink, borderColor: colors.ink },
   chipText: { fontFamily: fonts.bodyMedium, fontSize: 13, color: colors.ink },
   chipTextOn: { color: "#fff" },
-  // Bigger tabs (trip sheet sections, owner 2026-12-22: easier to see).
-  chipsLarge: { flexWrap: "nowrap", gap: 10 },
-  chipLarge: { paddingVertical: 10, paddingHorizontal: 18, borderRadius: 24, borderWidth: 1.5 },
-  chipTextLarge: { fontFamily: fonts.heading, fontSize: 16, letterSpacing: 0.8, textTransform: "uppercase" },
 });
