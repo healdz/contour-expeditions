@@ -60,6 +60,11 @@ AREAS = {
         "bbox": [-9.03, 36.98, -8.64, 37.89],
         "osm": "https://download.geofabrik.de/europe/portugal-latest.osm.pbf",
     },
+    "slovenia-julian-alps": {  # Triglav National Park: the Julian Alps treks from Lake Bohinj
+        "name": "Julian Alps, Triglav National Park",
+        "bbox": [13.70, 46.25, 13.95, 46.41],
+        "osm": "https://download.geofabrik.de/europe/slovenia-latest.osm.pbf",
+    },
 }
 
 APP_FONTS = os.path.join(ROOT, "app", "node_modules", "@expo-google-fonts")

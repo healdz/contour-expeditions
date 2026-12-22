@@ -7,6 +7,7 @@
 - trips/dolomites-hut-to-hut.json: the Vajolet Towers trip sheet and route (content_vajolet.py, vajolet/route.json).
 - trips/picos-de-europa-<loop>.json and stops/picos-de-europa-<loop>.json: the three Anillo de Picos loops (content_picos.py).
 - trips/portugal-fishermens-trail-<walk>.json and stops/...: the three Fishermen's Trail walks (content_fishermens.py).
+- trips/slovenia-julian-alps-<trek>.json and stops/...: the Julian Alps treks (content_julian.py), once julian/route-<trek>.json exists.
 
 Run from the repo root: python3 -I tools/app-data/export.py
 """
@@ -218,7 +219,11 @@ def main():
     print("loop route points:", [len(d["route"]) for d in vl["days"]], [p["name"] for p in vl["points"]])
     print("vajolet route points:", [len(d["route"]) for d in vt["days"]])
     for module, slug in [(f"content_picos_{k}", f"picos-de-europa-{k}") for k in ("lakes", "vindio", "grand")] + \
-            [(f"content_fishermens_{k}", f"portugal-fishermens-trail-{k}") for k in ("alentejo", "algarve", "full")]:
+            [(f"content_fishermens_{k}", f"portugal-fishermens-trail-{k}") for k in ("alentejo", "algarve", "full")] + \
+            [(f"content_julian_{k}", f"slovenia-julian-alps-{k}") for k in ("summit",)]:
+        if module.startswith("content_julian") and not os.path.exists(os.path.join(ROOT, "tools", "trip-sheets", "julian", f"route-{slug.rsplit('-', 1)[1]}.json")):
+            print(slug, "skipped: no route yet (run julian/route_julian.py on the Mac)")
+            continue
         c = load("tools/trip-sheets", module)
         with open(os.path.join(OUT, "stops", f"{slug}.json"), "w", encoding="utf-8") as f:
             f.write("[\n" + ",\n".join(" " + json.dumps(s, ensure_ascii=False) for s in c.STOPS) + "\n]\n")

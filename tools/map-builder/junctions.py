@@ -26,10 +26,12 @@ ROUTES = {"swiss-via-alpina": os.path.join(ROOT, "tools", "trip-sheets", "route.
           "dolomites-hut-to-hut": os.path.join(ROOT, "tools", "trip-sheets", "vajolet", "route.json"),
           "vajolet-loop": os.path.join(ROOT, "tools", "trip-sheets", "vajolet-loop", "route.json"),
           **{f"picos-de-europa-{k}": os.path.join(ROOT, "tools", "trip-sheets", "picos", f"route-{k}.json") for k in ("lakes", "vindio", "grand")},
-          **{f"portugal-fishermens-trail-{k}": os.path.join(ROOT, "tools", "trip-sheets", "fishermens", f"route-{k}.json") for k in ("alentejo", "algarve", "full")}}
+          **{f"portugal-fishermens-trail-{k}": os.path.join(ROOT, "tools", "trip-sheets", "fishermens", f"route-{k}.json") for k in ("alentejo", "algarve", "full")},
+          **{f"slovenia-julian-alps-{k}": os.path.join(ROOT, "tools", "trip-sheets", "julian", f"route-{k}.json") for k in ("summit",)}}
 MAP_AREA = {"vajolet-loop": "dolomites-hut-to-hut",  # trips that share another trip's map area
             **{f"picos-de-europa-{k}": "picos-de-europa" for k in ("lakes", "vindio", "grand")},
-            **{f"portugal-fishermens-trail-{k}": "portugal-fishermens-trail" for k in ("alentejo", "algarve", "full")}}
+            **{f"portugal-fishermens-trail-{k}": "portugal-fishermens-trail" for k in ("alentejo", "algarve", "full")},
+            **{f"slovenia-julian-alps-{k}": "slovenia-julian-alps" for k in ("summit",)}}
 TRIP = os.path.join(ROOT, "app", "src", "data", "trips", "{}.json")
 OUT = os.path.join(ROOT, "app", "src", "data", "junctions", "{}.json")
 
@@ -107,8 +109,9 @@ def side_word(delta):
 # Italian trails (CAI/SAT) all use red-and-white paint marks and white signposts, whatever the grade.
 ITALY = {"dolomites-hut-to-hut", "vajolet-loop"}
 SPAIN = {"picos-de-europa-lakes", "picos-de-europa-vindio", "picos-de-europa-grand"}  # patchy paint marks, and cairns on the high limestone
+SLOVENIA = {"slovenia-julian-alps-summit"}  # Knafelc marks: a red circle with a white centre
 PORTUGAL = {"portugal-fishermens-trail-alentejo", "portugal-fishermens-trail-algarve", "portugal-fishermens-trail-full"}  # Fishermen's Trail: blue-and-green paint stripes
-STYLE = {"it": False, "es": False, "pt": False}  # set in main()
+STYLE = {"it": False, "es": False, "pt": False, "si": False}  # set in main()
 END_GAP = {"it": 300, "ch": 60}  # metres before a day's end where a junction is just the hut's own doorstep
 
 MARKS = {"T1": "yellow trail signs", "hiking": "yellow trail signs",
@@ -289,8 +292,10 @@ def junctions_for_day(day, route, places, ways, posts, pj):
                      else "signposts and paint marks")
         if STYLE["pt"]:
             marks = "blue-and-green stripes of the Fishermen's Trail"
+        if STYLE["si"] and marks:
+            marks = "red-and-white circle marks"
         where = f" at {j['here']}" if j["here"] and not j["post"] else ""
-        sign = f"At the {'' if STYLE['it'] or STYLE['es'] or STYLE['pt'] else 'yellow '}signpost “{j['post'][2]}”" + (f" ({int(float(j['post'][3])):,} m)" if j["post"][3] else "") if j["post"] else f"At the junction{where}"
+        sign = f"At the {'' if STYLE['it'] or STYLE['es'] or STYLE['pt'] or STYLE['si'] else 'yellow '}signpost “{j['post'][2]}”" + (f" ({int(float(j['post'][3])):,} m)" if j["post"][3] else "") if j["post"] else f"At the junction{where}"
         if j["turn"] == "straight":
             first = f"{sign}, continue straight on along the {what} toward {j['next']}."
         else:
@@ -318,7 +323,7 @@ def main():
     ap.add_argument("area", choices=sorted(ROUTES))
     ap.add_argument("--data", default=os.path.expanduser("~/contour-maps-data"))
     a = ap.parse_args()
-    STYLE["it"], STYLE["es"], STYLE["pt"] = a.area in ITALY, a.area in SPAIN, a.area in PORTUGAL
+    STYLE["it"], STYLE["es"], STYLE["pt"], STYLE["si"] = a.area in ITALY, a.area in SPAIN, a.area in PORTUGAL, a.area in SLOVENIA
     global PER_DAY
     PER_DAY = PER_DAY_TRIP.get(a.area, PER_DAY)
     routes = json.load(open(ROUTES[a.area], encoding="utf-8"))
