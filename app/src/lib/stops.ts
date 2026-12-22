@@ -9,6 +9,9 @@ const STOPS: Record<string, Stop[]> = {
   "picos-de-europa-lakes": require("../data/stops/picos-de-europa-lakes.json"),
   "picos-de-europa-vindio": require("../data/stops/picos-de-europa-vindio.json"),
   "picos-de-europa-grand": require("../data/stops/picos-de-europa-grand.json"),
+  "portugal-fishermens-trail-alentejo": require("../data/stops/portugal-fishermens-trail-alentejo.json"),
+  "portugal-fishermens-trail-algarve": require("../data/stops/portugal-fishermens-trail-algarve.json"),
+  "portugal-fishermens-trail-full": require("../data/stops/portugal-fishermens-trail-full.json"),
 };
 
 export const stopsFor = (slug: string): Stop[] => STOPS[slug] ?? [];

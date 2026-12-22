@@ -1,0 +1,9 @@
+[
+ {"day": 2, "kind": "sight", "name": "Arrifana fortress", "lat": 37.2945, "lon": -8.87, "km": 17.4, "text": "The ruined 17th-century fort on the headland above Arrifana beach, with a view along the whole surf coast."},
+ {"day": 4, "kind": "sight", "name": "Pontal da Carrapateira", "lat": 37.195, "lon": -8.915, "km": 0.0, "text": "A cliff-top loop around the headland, with the dunes of Bordeira beach on one side and the surf of Amado on the other."},
+ {"day": 5, "kind": "sight", "name": "Cabo de São Vicente", "lat": 37.023, "lon": -8.996, "km": 12.5, "text": "The southwest tip of mainland Europe, 75 m above the sea, with a lighthouse and stalls selling coffee and the 'last sausage before America'. Windy and busy at sunset."},
+ {"day": 5, "kind": "sight", "name": "Sagres fortress", "lat": 37.001, "lon": -8.948, "km": 19.0, "text": "The great walled fortress on the Sagres headland, linked to Prince Henry the Navigator. Allow an hour (entry fee, not included)."},
+ {"day": 6, "kind": "swim", "name": "Praia do Zavial", "lat": 37.049, "lon": -8.879, "km": 8.9, "text": "A sheltered cove on the south coast, warmer and calmer than the west. Seasonal café."},
+ {"day": 7, "kind": "food", "name": "Lunch in Burgau", "lat": 37.072, "lon": -8.774, "km": 6.0, "text": "A fishing village tumbling down to its beach, with several cafés and restaurants."},
+ {"day": 7, "kind": "sight", "name": "Rocha Negra", "lat": 37.089, "lon": -8.713, "km": 13.0, "text": "The dark volcanic headland above Praia da Luz, the last climb of the trail, with Lagos bay ahead."}
+]

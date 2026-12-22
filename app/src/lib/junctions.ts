@@ -20,6 +20,9 @@ const JUNCTIONS: Record<string, Junction[]> = {
   "picos-de-europa-lakes": require("../data/junctions/picos-de-europa-lakes.json"),
   "picos-de-europa-vindio": require("../data/junctions/picos-de-europa-vindio.json"),
   "picos-de-europa-grand": require("../data/junctions/picos-de-europa-grand.json"),
+  "portugal-fishermens-trail-alentejo": require("../data/junctions/portugal-fishermens-trail-alentejo.json"),
+  "portugal-fishermens-trail-algarve": require("../data/junctions/portugal-fishermens-trail-algarve.json"),
+  "portugal-fishermens-trail-full": require("../data/junctions/portugal-fishermens-trail-full.json"),
 };
 
 export const junctionsFor = (slug: string): Junction[] => JUNCTIONS[slug] ?? [];

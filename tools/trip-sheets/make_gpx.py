@@ -62,7 +62,7 @@ def main(out):
             if s_["day"] == n:
                 pts.append(wpt(s_["lat"], s_["lon"], nearest(c, s_["lat"], s_["lon"])[2], s_["name"], f"Day {n}, approx. {s_['km']:.1f} km. {s_['text']}",
                                STOP_SYM.get(s_["kind"], "Waypoint")))
-        last = n == len(days)
+        last = d is days[-1]
         if last and (d.get("lift") or {}).get("after"):
             break  # a loop: the last day ends with the ride back down to the start, already marked
         if last and getattr(content, "GPX_LOOP", False):
