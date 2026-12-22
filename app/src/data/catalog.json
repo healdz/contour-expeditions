@@ -2460,7 +2460,40 @@
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-card.jpg",
   "hero": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering.jpg",
-  "gallery": [],
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-chimborazo-sm.jpg",
+    "alt": "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-summit-light-sm.jpg",
+    "alt": "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-condor-cocha-sm.jpg",
+    "alt": "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-cotopaxi-sunrise-sm.jpg",
+    "alt": "Sunrise on the snow-covered cone of Cotopaxi"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-cotopaxi-steps-sm.jpg",
+    "alt": "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-cotopaxi-llamas-sm.jpg",
+    "alt": "Llamas grazing on the green plain below Cotopaxi"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-above-clouds-sm.jpg",
+    "alt": "The snow-capped top of a volcano rising above a sea of clouds"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering.jpg",
+    "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp"
+   }
+  ],
   "url": "https://contour-expeditions.com/trips/ecuador-mountaineering",
   "book": "https://contour-expeditions.com/reserve?trip=ecuador-mountaineering"
  },

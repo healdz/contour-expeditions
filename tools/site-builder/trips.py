@@ -246,7 +246,20 @@ TRIPS = [
     "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp",
     "photos": {
       "overview": ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo", "42% 50%"),
+      "itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"),
+      "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"),
     },
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Robinson Recalde (summit-light), Florian Delée (condor-cocha), Sasha Valle (cotopaxi-sunrise), Alain Bonnardeaux (cotopaxi-steps), Mauricio Muñoz (cotopaxi-llamas), Jean Woloszczyk (above-clouds, tagged Cotopaxi, place not stated). The hero and chimborazo photos are the owner's.
+    "gallery": [
+      ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo"),
+      ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"),
+      ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"),
+      ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"),
+      ("cotopaxi-steps", "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind"),
+      ("cotopaxi-llamas", "Llamas grazing on the green plain below Cotopaxi"),
+      ("above-clouds", "The snow-capped top of a volcano rising above a sea of clouds"),
+      ("", "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp"),
+    ],
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both: glaciated summits above 5,800 m, with a night at high camp on Chimborazo.",
     "overview": "Ecuador's Avenue of the Volcanoes holds two of the world's great beginner-friendly high peaks. Cotopaxi (5,897 m) is a perfect cone of ice and one of the highest active volcanoes on Earth. Chimborazo (6,263 m) is the summit farthest from the centre of the Earth. Every climb is fully supported by experienced local partner guides, with equipment, permits, meals on the mountain and transport from Quito all arranged. No technical experience is needed, just good fitness and a willingness to start in the dark: you climb through the night to reach the summit at sunrise.",
@@ -277,6 +290,7 @@ TRIPS = [
     "variants": [
       {
         "key": "chimborazo", "alias": ["chimborazo-2-day", "chimborazo-climb", "2-day"], "value": "ecuador-mountaineering-chimborazo",
+        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water")},
         "label": "Chimborazo · 2 Days", "name": "Chimborazo Climb", "head": "Chimborazo Climb ",
         "blurb": "Sleep at high camp (approx. 5,300 m) and climb Ecuador's highest peak at sunrise, 6,263 m.",
         "tags": ["High camp", "Summit 6,263 m"],
@@ -313,6 +327,7 @@ TRIPS = [
       },
       {
         "key": "cotopaxi", "alias": ["cotopaxi-2-day", "cotopaxi-climb"], "value": "ecuador-mountaineering-cotopaxi",
+        "photos": {"itinerary": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"), "included": ("cotopaxi-steps", "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind")},
         "label": "Cotopaxi · 2 Days", "name": "Cotopaxi Climb", "head": "Cotopaxi Climb ",
         "blurb": "Climb one of the highest active volcanoes on Earth, 5,897 m, from the José Rivas refuge.",
         "tags": ["Mountain refuge", "Summit 5,897 m"],
@@ -349,6 +364,7 @@ TRIPS = [
       },
       {
         "key": "combined", "alias": ["both", "cotopaxi-chimborazo", "6-day"], "value": "ecuador-mountaineering-combined",
+        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi")},
         "label": "Cotopaxi & Chimborazo · 6 Days", "name": "Two Volcanoes", "head": "Two-Volcano Climb ",
         "blurb": "Cotopaxi first, then Chimborazo from high camp, with a rest day at a mountain lodge to adapt between them.",
         "tags": ["Two summits", "Lodge rest day"],

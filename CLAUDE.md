@@ -134,7 +134,7 @@ Optional trip fields:
 - **Cropping:** card crops are adjusted with an inline `object-position` style.
 - **Photo source folder:** the owner keeps full-size photos in `~/Desktop/Contour Expeditions Trip Sheets/` on their Mac (connect it with "Add folder"). Non-trip pages use: `guided-trips-hero`, `unguided-trips-hero`, `customize-hero`, `customize-planning` (ski gondola), `about-hero-flags` (prayer flags, 2026-12-17; the old cow photo moved to the Via Alpina gallery as `swiss-via-alpina-cow`), `about-story-ridge` (three climbers on a ridge above glaciers, 2026-12-17), all in `assets/img/photos/`. Still unused from that folder (good candidates for trip pages): Peru Huayhuash shots `_DSD7003`, `_DSD7539`-style lakes and peaks, a rafting shot (`47a8ce25...`), `DSC_0025` (lit camp tent at night), `DSC_0561` (black-and-white coast), `DSC_0966` (sea arch, portrait), `IMG_6562` (night sky over clouds).
 - **Founder photo (2026-12-20):** `about-zane.jpg` (owner's summit photo, IMG_7254, 4:5). The Ecuador trip card uses the Chimborazo photo (owner, 2026-12-21); no trip uses a placeholder drawing any more.
-- **Stock photos (2026-12-21):** use Unsplash free photos only (never Unsplash+, which is paid). The licence allows commercial use without credit; photographers are noted in a comment above each trip's `photos` in `trips.py`. Check the location on each photo's page, and don't name a place in alt text unless the page states it. Used on Julian Alps, Fishermen's Trail, Morocco, Balkans and Dolomites Multisport. The owner picks before anything goes on the site.
+- **Stock photos (2026-12-21):** use Unsplash free photos only (never Unsplash+, which is paid). The licence allows commercial use without credit; photographers are noted in a comment above each trip's `photos` in `trips.py`. Check the location on each photo's page, and don't name a place in alt text unless the page states it. Used on Julian Alps, Fishermen's Trail, Morocco, Balkans, Dolomites Multisport and Ecuador (six of its eight gallery photos; the high-camp dusk and pink Chimborazo ones came from the owner). The owner picks before anything goes on the site.
 
 ## Client trip sheets (`tools/trip-sheets/`)
 - **Output:** the Via Alpina trip sheet is a Word file (for Google Docs) and a PDF, saved in `~/Desktop/Contour Expeditions Trip Sheets/`.
@@ -197,6 +197,7 @@ Optional trip fields:
 - Format agreed with the owner: small groups, max 1 guide per 2 climbers on summit days (larger parties split into teams); trips start and end in Quito with transport included; transport elsewhere in Ecuador can be arranged; fit beginners welcome. Max group in the calendar is 4 (`max_group`).
 - Departures are sample dates (`_ECU` in `trips.py`) from a partner's published Chimborazo list, shown as 2027 (the partner page labels them 2027). It lists no places left, so each shows 4. Cotopaxi reuses them; the combined trip is shifted 4 days earlier. Replace with confirmed dates.
 - **Same content rule as Peru: never name or link to the partner organizations.** Keep all copy original.
+- Photos (2026-12-21): each climb has its own `photos` (itinerary, included) so the pictures match the volcano; the overview photo and the gallery are shared.
 - The "Don't see your dates?" note sits under every calendar, in the date pop-up, and on the booking page.
 
 ## Guides and trip leaders
