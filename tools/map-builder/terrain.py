@@ -6,6 +6,7 @@ import json
 import math
 import os
 import subprocess
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -28,7 +29,13 @@ def fetch_dem(bbox, src_dir):
             if not os.path.exists(out):
                 url = COP30.format(ns=ns, lat=abs(lat), ew=ew, lon=abs(lon))
                 print("downloading", url)
-                urllib.request.urlretrieve(url, out)
+                try:
+                    urllib.request.urlretrieve(url, out)
+                except urllib.error.HTTPError as err:
+                    if err.code != 404:
+                        raise
+                    print("  no such tile: open sea, counted as 0 m")
+                    continue
             paths.append(out)
     return paths
 

@@ -14,6 +14,10 @@ const BUNDLED: Record<string, object> = {
   "picos-de-europa-lakes": require("../../assets/map/ContourMap.bundle/picos-de-europa/style.json"),
   "picos-de-europa-vindio": require("../../assets/map/ContourMap.bundle/picos-de-europa/style.json"),
   "picos-de-europa-grand": require("../../assets/map/ContourMap.bundle/picos-de-europa/style.json"),
+  // The three Fishermen's Trail walks share one map area.
+  "portugal-fishermens-trail-alentejo": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
+  "portugal-fishermens-trail-algarve": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
+  "portugal-fishermens-trail-full": require("../../assets/map/ContourMap.bundle/portugal-fishermens-trail/style.json"),
 };
 
 // Trips without a built-in map yet use a hosted style, saved for offline use with the button on the Map tab.

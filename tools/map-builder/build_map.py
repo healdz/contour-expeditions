@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 
 import glyphs  # noqa: E402
 import osm_layers  # noqa: E402
+import sea  # noqa: E402
 import style  # noqa: E402
 import terrain  # noqa: E402
 
@@ -108,6 +109,7 @@ def build(area_id, data_dir, base_url, skip_download=False):
     seq = os.path.join(work, "area.geojsonseq")
     run("osmium", "export", cut, "-f", "geojsonseq", "-c", cfg, "-o", seq, "--overwrite")
     print("OSM layers:", osm_layers.split(seq, layers_dir))
+    print("sea pieces:", sea.sea(seq, bbox, layers_dir))
 
     # 2. Elevation: contours as a vector layer, plus elevation tiles for hill shading.
     dem = terrain.dem_vrt(terrain.fetch_dem(bbox, src), work)

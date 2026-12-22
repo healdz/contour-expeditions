@@ -53,6 +53,8 @@ def style(base, glyphs, bounds, name):
          "paint": {"fill-color": "#e2ddd4"}},
         {"id": "forest", "type": "fill", "source": v, "source-layer": "landcover", "filter": kind("forest"),
          "paint": {"fill-color": "#a8c796", "fill-opacity": z(9, 0.8, 13, 0.95)}},  # deeper green, like the cycle map
+        {"id": "beach", "type": "fill", "source": v, "source-layer": "landcover", "filter": kind("beach"),
+         "paint": {"fill-color": "#f3e3b3"}},
         {"id": "hillshade", "type": "hillshade", "source": "dem",
          # Light from the north, so south-facing slopes are shaded (as on the cycle map); fixed to the map, not the screen.
          "paint": {"hillshade-shadow-color": "#5b544c", "hillshade-highlight-color": "rgba(255,255,255,0.55)",

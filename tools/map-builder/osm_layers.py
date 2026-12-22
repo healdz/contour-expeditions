@@ -62,6 +62,8 @@ def classify(f):
             yield "landcover", g, {"kind": "forest"}, 9
         elif nat in ("scree", "shingle"):
             yield "landcover", g, {"kind": "scree"}, 11
+        elif nat in ("beach", "sand"):
+            yield "landcover", g, {"kind": "beach"}, 10
         elif nat == "bare_rock":
             yield "landcover", g, {"kind": "rock"}, 11
         elif nat in ("grassland", "heath") or lu in ("meadow", "grass"):

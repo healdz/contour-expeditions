@@ -8,9 +8,8 @@ Two ways of tracing:
 - On the owner's Mac, after tools/map-builder/build_map.py portugal-fishermens-trail (it leaves the OpenStreetMap
   extract and the height model in ~/contour-maps-data/portugal-fishermens-trail):
     ~/contour-maps-data/.venv/bin/python tools/trip-sheets/fishermens/route_fishermens.py
-  The route follows the ways of the Fishermen's Trail relations in OpenStreetMap ("Trilho dos Pescadores"): a shortest
-  path between the day's waypoints in which ways of the trail cost 1 and every other path or road costs 4, so the
-  line keeps to the marked trail and only leaves it where the trail has a gap in the map data. Heights: Copernicus.
+  Every stage of the trail is its own relation in OpenStreetMap ("Rota Vicentina - Trilho dos Pescadores"), one
+  line, and each day follows its stage from end to end. The waypoints below are not used. Heights: Copernicus.
 - Anywhere else (no extract): BRouter's hiking-mountain profile through the same waypoints, with BRouter's heights.
   This is a provisional line: it can cut inland where the trail runs along the beach or the cliff edge.
     python3 tools/trip-sheets/fishermens/route_fishermens.py --brouter
@@ -31,7 +30,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.expanduser("~/contour-maps-data/portugal-fishermens-trail")
 
-# Villages where the nights are, and points the trail passes (lat, lon). Approximate centres; the line snaps to the trail.
+# Villages where the nights are, and points the trail passes (lat, lon). Approximate centres; used by BRouter only.
 P = {
     "Porto Covo": (37.8527, -8.7930),
     "Ilha do Pessegueiro": (37.8330, -8.7905),
@@ -107,72 +106,94 @@ def brouter(pts):
 
 
 # --- OpenStreetMap trail (on the Mac)
-def trail_way_ids(pbf):
-    """Ids of the ways in the Fishermen's Trail relations of the extract."""
+# Each stage of the trail is its own relation in OpenStreetMap, found by its "from" tag. The last day is two stages.
+STAGES = {2: ["porto covo"], 3: ["vila nova de milfontes"], 4: ["almograve"], 5: ["zambujeira do mar"], 6: ["odeceixe"],
+          7: ["aljezur"], 8: ["arrifana"], 9: ["carrapateira"], 10: ["vila do bispo"], 11: ["sagres"], 12: ["salema", "luz"]}
+
+
+def stage_ways(pbf):
+    """{stage's "from" place: ids of its ways} for the Fishermen's Trail stages in the extract."""
     rels = os.path.join(DATA, "hiking-relations.opl")
     subprocess.run(["osmium", "tags-filter", "-R", pbf, "r/route=hiking", "-f", "opl", "-o", rels, "--overwrite"], check=True)
-    ids = set()
+    out = {}
     for line in open(rels, encoding="utf-8"):
         if not line.startswith("r"):
             continue
-        tags = re.search(r" T(\S*)", line)
-        t = re.sub(r"%([0-9a-f]+)%", lambda m: chr(int(m.group(1), 16)), tags.group(1) if tags else "").lower()
-        if "pescador" in t or "fishermen" in t:
+        raw = re.search(r" T(\S*)", line)
+        tags = dict(kv.split("=", 1) for kv in raw.group(1).split(",") if "=" in kv) if raw else {}
+        tags = {k: re.sub(r"%([0-9a-f]+)%", lambda m: chr(int(m.group(1), 16)), v).lower() for k, v in tags.items()}
+        if "trilho dos pescadores" in tags.get("name", "") and "from" in tags:
             mem = re.search(r" M(\S*)", line)
-            ids |= {int(m) for m in re.findall(r"w(\d+)@", mem.group(1) if mem else "")}
-            print("trail relation:", line.split()[0], t[:120])
-    return ids
+            out[tags["from"]] = {int(m) for m in re.findall(r"w(\d+)@", mem.group(1) if mem else "")}
+    return out
 
 
-def load_graph():
+def load_ways():
+    """Coordinates (lat, lon) of every road and path in the extract, by way id, and the ways of each stage."""
     pbf = os.path.join(DATA, "area.osm.pbf")
-    trail = trail_way_ids(pbf)
-    if not trail:
-        raise SystemExit("No Fishermen's Trail relation found in the extract")
+    stages = stage_ways(pbf)
+    missing = [x for names in STAGES.values() for x in names if x not in stages]
+    if missing:
+        raise SystemExit(f"No Fishermen's Trail relation in the extract for the stages from: {missing}")
     seq = os.path.join(DATA, "ways-with-ids.geojsonseq")
     subprocess.run(["osmium", "export", pbf, "-f", "geojsonseq", "--add-unique-id=type_id", "--geometry-types=linestring",
                     "-o", seq, "--overwrite"], check=True)
-    G = collections.defaultdict(list)
-    on = 0
+    on_trail = set().union(*(stages[x] for names in STAGES.values() for x in names))
+    ways = {}
     with open(seq, encoding="utf-8") as f:
         for line in f:
             x = json.loads(line.lstrip("\x1e"))
-            t = x["properties"]
-            if t.get("highway") in (None, "proposed", "construction", "motorway", "trunk"):
-                continue
-            wid = int(str(x.get("id", "w0"))[1:] or 0)
-            w = 1.0 if wid in trail else 4.0
-            on += wid in trail
-            c = [(la, lo) for lo, la in x["geometry"]["coordinates"]]
-            for a, b in zip(c, c[1:]):
-                G[a].append((b, w))
-                G[b].append((a, w))
-    print(f"{len(G)} nodes, {on} trail ways")
-    return G
+            wid = int(str(x["id"])[1:])
+            if wid in on_trail or x["properties"].get("highway") not in (None, "proposed", "construction", "motorway", "trunk"):
+                ways[wid] = [(la, lo) for lo, la in x["geometry"]["coordinates"]]
+    return ways, stages
 
 
-def osm_route(G, pts):
-    nodes = list(G)
-    out = []
-    for a, b in zip(pts, pts[1:]):
-        s, e = (min(nodes, key=lambda n: dist(n, p)) for p in (a, b))
-        best, prev, q = {s: 0}, {}, [(0, s)]
-        while q:
-            x, n = heapq.heappop(q)
-            if n == e:
-                break
-            if x > best[n]:
-                continue
-            for m, w in G[n]:
-                c = x + dist(n, m) * w
-                if c < best.get(m, 1e18):
-                    best[m], prev[m] = c, n
-                    heapq.heappush(q, (c, m))
-        leg = [e]
-        while leg[-1] != s:
-            leg.append(prev[leg[-1]])
-        out += leg[::-1][1 if out else 0:]
-    return out
+def shortest(G, s, e):
+    best, prev, q = {s: 0}, {}, [(0, s)]
+    while q:
+        x, n = heapq.heappop(q)
+        if n == e:
+            break
+        if x > best[n]:
+            continue
+        for m, w in G[n]:
+            c = x + dist(n, m) * w
+            if c < best.get(m, 1e18):
+                best[m], prev[m] = c, n
+                heapq.heappush(q, (c, m))
+    leg = [e]
+    while leg[-1] != s:
+        leg.append(prev[leg[-1]])
+    return leg[::-1]
+
+
+def osm_route(ways, ids, start, finish):
+    """The stage from its end nearest `start` to its end nearest `finish`. Other paths cost 50 times as much, so they
+    only bridge gaps in the relation. A spur of the stage (Cabo de São Vicente) is walked out and back."""
+    G, ends = collections.defaultdict(list), collections.Counter()
+    for wid, c in ways.items():
+        w = 1.0 if wid in ids else 50.0
+        if wid in ids:
+            ends[c[0]] += 1
+            ends[c[-1]] += 1
+        for a, b in zip(c, c[1:]):
+            G[a].append((b, w))
+            G[b].append((a, w))
+    loose = [n for n, k in ends.items() if k == 1]
+    s = min(loose, key=lambda n: dist(n, start))
+    e = min((n for n in loose if n != s), key=lambda n: dist(n, finish))
+    leg = shortest(G, s, e)
+    for tip in loose:
+        i = min(range(len(leg)), key=lambda k: dist(leg[k], tip))
+        if dist(leg[i], tip) > 30:
+            leg = shortest(G, s, tip) + shortest(G, tip, e)[1:]
+            print(f"  spur out and back to {tip[0]:.4f}, {tip[1]:.4f}")
+    length = sum(dist(a, b) for a, b in zip(leg, leg[1:]))
+    whole = sum(dist(a, b) for w in ids if w in ways for a, b in zip(ways[w], ways[w][1:]))
+    if abs(length - whole) > 0.03 * whole:
+        print(f"  check: line {length / 1000:.1f} km, but the stage's ways add up to {whole / 1000:.1f} km")
+    return leg
 
 
 def dem_height():
@@ -231,13 +252,20 @@ def hours(km, up, down):
 
 if __name__ == "__main__":
     use_osm = "--brouter" not in sys.argv and os.path.exists(os.path.join(DATA, "area.osm.pbf"))
-    G = load_graph() if use_osm else None
+    ways, stages = load_ways() if use_osm else (None, None)
     height = dem_height() if use_osm else None
     print("tracing with", "OpenStreetMap trail ways" if use_osm else "BRouter (provisional)")
     traced = {}
     for n, names, way in DAYS:
         pts = [P[x] for x in way]
-        line = osm_route(G, pts) if use_osm else brouter(pts)
+        if use_osm:
+            line = []
+            for i, x in enumerate(STAGES[n]):
+                start = line[-1] if line else traced[n - 1]["coords"][-1] if n - 1 in traced else pts[0]
+                leg = osm_route(ways, stages[x], start, pts[-1] if i == len(STAGES[n]) - 1 else P["Praia da Luz"])
+                line += leg[1:] if line and line[-1] == leg[0] else leg
+        else:
+            line = brouter(pts)
         coords, km = with_heights(line, height)
         up, down = climbs(coords)
         traced[n] = {"day": n, "names": names, "km": round(km, 2), "ascent_filtered": round(up), "down_filtered": round(down),
