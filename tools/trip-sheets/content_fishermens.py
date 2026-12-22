@@ -25,7 +25,7 @@ STOP = {
     "azenha": ("food", "Lunch at Azenha do Mar", 37.4720, -8.7930, "A cove with a little fishing harbour and a well-known seafood restaurant: the only lunch stop of the day."),
     "odeceixe": ("swim", "Odeceixe beach", 37.4410, -8.7980, "Where the Seixe river meets the sea: swim in the calm river on the inside of the bend if the Atlantic is rough."),
     "arrifana": ("sight", "Arrifana fortress", 37.2945, -8.8700, "The ruined 17th-century fort on the headland above Arrifana beach, with a view along the whole surf coast."),
-    "bordeira": ("sight", "Pontal da Carrapateira", 37.1950, -8.9150, "A cliff-top loop around the headland, with the dunes of Bordeira beach on one side and the surf of Amado on the other."),
+    "bordeira": ("sight", "Pontal da Carrapateira (detour)", 37.1950, -8.9150, "An optional cliff-top loop around the headland west of Carrapateira, with the dunes of Bordeira beach on one side and the surf of Amado on the other. The marked trail doesn't go round it: allow approx. 1–1.5 hours extra."),
     "vicente": ("sight", "Cabo de São Vicente", 37.0230, -8.9960, "The southwest tip of mainland Europe, 75 m above the sea, with a lighthouse and stalls selling coffee and the 'last sausage before America'. Windy and busy at sunset."),
     "sagres": ("sight", "Sagres fortress", 37.0010, -8.9480, "The great walled fortress on the Sagres headland, linked to Prince Henry the Navigator. Allow an hour (entry fee, not included)."),
     "zavial": ("swim", "Praia do Zavial", 37.0490, -8.8790, "A sheltered cove on the south coast, warmer and calmer than the west. Seasonal café."),
@@ -70,12 +70,13 @@ DAYS = {
         ("Food and water", ["Cafés at Monte Clérigo in season. Carry 2 litres of water."])]),
     8: dict(title="Praia da Arrifana to Carrapateira", time="5–6 h", stops=[], sections=[
         ("The route", ["The wildest stretch of the trail: empty cliffs, pine woods and sandy tracks with almost no buildings, past the beaches of Vale Figueiras.",
-                       "The day ends above the great beach of Bordeira at the village of Carrapateira."]),
+                       "Just before Carrapateira the trail crosses the Bordeira river behind the great beach of Bordeira, then climbs to the village."]),
+        ("Crossing the Bordeira river", ["After rain or at high tide the river can be too deep to wade. Don't try to cross if it's above your knees or flowing fast: follow the road round to Carrapateira instead (it adds approx. 2 km). Ask at your guesthouse in Arrifana the evening before, or call us."]),
         ("Terrain", ["Sandy tracks, a few steep descents to river mouths and back up. Little shade."]),
         ("Food and water", ["No cafés on the way: buy lunch in Arrifana the day before and carry 2.5 litres of water."])]),
     9: dict(title="Carrapateira to Vila do Bispo", time="4–5 h", stops=["bordeira"], sections=[
-        ("The route", ["Walk the cliff path around the Pontal headland and down to the surf beach at Praia do Amado.",
-                       "Then climb onto the high plateau and cross open heath to Vila do Bispo, a farming town above the coast."]),
+        ("The route", ["From Carrapateira the trail heads south to the surf beach at Praia do Amado. With time and energy, first walk the optional loop around the Pontal headland west of the village (approx. 1–1.5 hours extra; the marked trail doesn't go round it).",
+                       "From Amado, climb onto the high plateau and cross open heath to Vila do Bispo, a farming town above the coast."]),
         ("Terrain", ["Cliff paths, then farm tracks across the plateau. One steady climb from Amado."]),
         ("Food and water", ["Cafés at Praia do Amado in season. Carry 1.5 litres of water."])]),
     10: dict(title="Vila do Bispo to Sagres via Cape St. Vincent", time="5–6 h", stops=["vicente", "sagres"], sections=[
