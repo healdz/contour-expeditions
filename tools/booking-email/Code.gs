@@ -176,10 +176,11 @@ function buildEmail(b, today) {
       subject: 'We have your booking: ' + t.short + ', ' + longDate(b.start),
       heading: 'Your Payment Is on Its Way',
       hello: b.first,
-      intro: ['Thank you for booking with us. Your bank payment has started, and it can take up to 4 business days to clear.',
-        'We\'ll email you and start confirming all the details of your trip as soon as we receive your ' + what + '. We don\'t need anything from you. Your payment is processing through our payment partner, Stripe.'],
+      intro: ['Thank you for booking with us. Your bank payment is processing through our payment partner, Stripe, and it can take up to 4 business days to clear.',
+        // Don't say the dates are held: huts are only booked once the money has cleared (Terms, section 5).
+        'While we wait, we\'ve noted your dates and will finalize all of your reservation details as soon as we receive the full ' + what + '. We don\'t need anything from you, and we\'ll reach out with a confirmation email once we receive the full ' + what + ' and are able to proceed with booking the reservation.'],
       rows: rows, steps: [],
-      after: ['Once we receive the full ' + what + ', we\'ll send you another confirmation email to confirm the booking. Please reach out if you have any questions in the meantime.']
+      after: ['Please reach out if you have any questions in the meantime.']
     });
   }
 
