@@ -889,6 +889,7 @@ a.addon-callout-link .text-link { display: inline-block; }
 @media (max-width: 640px) { .hero .hero-photos { position: static; margin: 0 0 1rem; } }
 
 /* Airport transfers in the checkout (trips that include them, e.g. Fishermen's Trail) */
+.transfer-field[hidden] { display: none; }
 .transfer-field { display: grid; gap: 0.9rem; }
 .transfer-field .step-sub { margin: 0.25rem 0 0; display: flex; align-items: center; gap: 0.6rem; }
 .included-tag { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--forest); padding: 0.15rem 0.5rem; border-radius: 3px; }

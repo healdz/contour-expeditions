@@ -536,8 +536,9 @@ TRIPS = [
         "price": "$850", "deposit": "$200", "nights": 3, "short": "the Vajolet Towers trek",
         # Live hut beds, refreshed every 6 hours by tools/dolomites_availability.py (.github/workflows/hut-availability.yml).
         "availability": {"data": "/assets/data/huts/dolomites-hut-to-hut-vajolet.json",
-                         "nights": 3, "short": "the Vajolet Towers trek", "season": "June through early October"},
-        "dates": [("Jun – early Oct 2027: flexible start on any day all three huts have beds", "$850 USD per person", "available"),
+                         "nights": 3, "short": "the Vajolet Towers trek", "season": "June* through early October",
+                         "note": "* We'll check trail conditions before you go to make sure everything is open."},
+        "dates": [("Jun* – early Oct 2027: flexible start on any day all three huts have beds", "$850 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Vigo di Fassa", "Ciampedie", "Rif. Roda di Vael", "Kölner Hütte", "Passo delle Coronelle", "Rif. Vajolet", "Passo Principe", "Passo d'Antermoia", "Rif. Antermoia", "Passo Dona", "Mazzin"],
         "no_loop": True,
