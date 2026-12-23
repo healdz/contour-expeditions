@@ -184,7 +184,7 @@ def build(key):
             ("Highest point", f"Approx. {_near(hi, 10)} m: sea cliffs, no mountains"), ("Difficulty", V["difficulty"]),
             ("Season", "March to June and September to November are best; July and August are hot and busy"),
             ("Accommodation", "Private rooms with their own bathroom in guesthouses and small hotels, breakfast included. Lunches and dinners are not included: every village has restaurants"),
-            ("Luggage", "One bag per person moved to your next guesthouse every walking day"),
+            ("Luggage", "Moved to your next guesthouse every walking day"),
             ("Group size", "2–6 people recommended"), ("Bookings", "Every night, your bags and your transfers are booked by Contour Expeditions; confirmations are sent before you travel"),
             ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
         ],
@@ -192,7 +192,7 @@ def build(key):
         GETTING=[
             ("Your airport pickup", [f"Your driver meets you at arrivals at Lisbon or Faro airport (or at your Lisbon hotel) and drives you to {first}: {V['transfer']}. Send us your flight details when you have them, and we'll confirm the meeting time."]),
             ("Your drop-off", [f"On the last morning, after breakfast, your driver collects you in {last} and takes you to Faro or Lisbon airport, or to a hotel in Lisbon or the Algarve. Book flights that leave after early afternoon if you fly from Lisbon."]),
-            ("Your bags", ["Leave your bag at reception by 9 am each walking day, labelled with your name and your next guesthouse. It is waiting when you arrive. One medium bag per person, up to approx. 20 kg."]),
+            ("Your bags", ["Your luggage is moved to your next guesthouse every walking day and is waiting when you arrive. We'll send you the details before you travel."]),
             ("Day pack", ["You carry only what you need for the day: water, lunch, a layer, sun protection and your phone."]),
         ],
         PACKING=[
