@@ -1253,16 +1253,16 @@
   "hero": "https://contour-expeditions.com/assets/img/photos/picos-de-europa.jpg",
   "gallery": [
    {
-    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-hut-path-sm.jpg",
-    "alt": "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-stone-barn-sm.jpg",
+    "alt": "A stone barn with a red tile roof in a green valley between limestone peaks"
    },
    {
-    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-refuge-dusk-sm.jpg",
-    "alt": "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-peaks-dawn-sm.jpg",
+    "alt": "Limestone peaks catching the light through low cloud above dark green meadows"
    },
    {
-    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-stone-barns-sm.jpg",
-    "alt": "Old stone barns with red tile roofs beside a track, below a steep limestone crag"
+    "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-trail-hikers-sm.jpg",
+    "alt": "Two hikers on a rocky trail through autumn woodland near Bulnes in the Picos de Europa"
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/picos-de-europa-urriellu-sm.jpg",
@@ -1746,7 +1746,7 @@
      },
      {
       "title": "Komna to Lake Bohinj",
-      "meta": "Approx. 10 km · approx. −1,000 m · 3–4 hours",
+      "meta": "Approx. 14 km · approx. −1,000 m · 4 hours",
       "text": "Zigzag down the old mule track to the Savica waterfall, then follow the lake shore to Ribčev Laz for a celebratory swim."
      }
     ],
@@ -1790,7 +1790,7 @@
      },
      {
       "title": "Triglav at sunrise, then to Dolič",
-      "meta": "Summit 2,864 m · approx. +470 m / −1,180 m · 6–7 hours",
+      "meta": "Summit 2,864 m · approx. 6 km · approx. +450 m / −700 m · 6–7 hours",
       "text": "Set off before dawn on the via ferrata to the summit of Triglav and its little Aljaž tower, with all of Slovenia below. Back at Planika for breakfast, then traverse around the mountain to the hut at the Dolič saddle."
      },
      {
@@ -1805,7 +1805,7 @@
      },
      {
       "title": "Komna to Lake Bohinj",
-      "meta": "Approx. 10 km · approx. −1,000 m · 3–4 hours",
+      "meta": "Approx. 14 km · approx. −1,000 m · 4 hours",
       "text": "Down the old mule track to the Savica waterfall and along the lake to Ribčev Laz."
      }
     ],
@@ -2463,7 +2463,7 @@
   "gallery": [
    {
     "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-chimborazo-sm.jpg",
-    "alt": "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo"
+    "alt": "Chimborazo, streaked with snow, rising above patchwork farmland"
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-summit-light-sm.jpg",

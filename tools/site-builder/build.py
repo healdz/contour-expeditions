@@ -331,6 +331,8 @@ def photo(t, root, key, size="sm"):
     name = t["slug"] + (f"-{key}" if key else "")
     if not key:
         return f"{root}assets/img/photos/{t['image']}"
+    if size != "sm" and not os.path.exists(os.path.join(SITE, "assets/img/photos", name + ".jpg")):
+        size = "sm"  # no full-size file for this photo: the viewer opens the smaller one
     return f"{root}assets/img/photos/{name}{'-sm' if size == 'sm' else ''}.jpg"
 
 
@@ -1015,7 +1017,7 @@ def build_home():
             <img src="assets/img/photos/home-unguided.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">
             <span class="num">02 · UNGUIDED</span>
             <h3>Unguided Adventures</h3>
-            <p>Our tested routes, bookings, and GPX tracks, with 24/7 support. You set the pace.</p>
+            <p>Our routes, bookings, and GPX tracks, with 24/7 support. You set the pace.</p>
             <span class="text-link">View unguided trips →</span>
           </a>
           <a class="path-card" href="customize.html">
@@ -1050,8 +1052,8 @@ def build_home():
           <h2 id="approach-h">Less Logistics. <em>More Altitude.</em></h2>
         </div>
         <div class="grid grid-3 numbered">
-          <div class="item"><h3>Routes We Know</h3><p>Every trip is scouted and refined on the ground, with local partners who live in the mountains we visit.</p></div>
-          <div class="item"><h3>Safety Built In</h3><p>Experienced local guides, acclimatization schedules, satellite communication, and a 24/7 support line on every trip.</p></div>
+          <div class="item"><h3>Planned Day by Day</h3><p>You get a day-by-day plan before you go, so you know where you're heading and where you'll sleep each night.</p></div>
+          <div class="item"><h3>Safety Built In</h3><p>Experienced local guides and acclimatization options on guided trips, and a 24/7 support line on every trip.</p></div>
           <div class="item"><h3>Small Footprint</h3><p>Small groups, locally owned lodging, and fair wages for the arrieros, guides, and hosts who make it possible.</p></div>
         </div>
       </div>
@@ -1060,10 +1062,7 @@ def build_home():
     <section class="section section-wash">
       <div class="container">
         <div class="testimonial">
-          <!-- TODO: replace with a real guest testimonial -->
-          <span class="label">Field Notes</span>
-          <blockquote>“Every detail was handled, so all we had to think about was the next pass. The Huayhuash ruined every other trek for me — in the best way.”</blockquote>
-          <cite>— Guest name, Huayhuash 2026 <span class="todo">Placeholder</span></cite>
+          <!-- Guest quotes go here once real guests give them (with permission). Never a placeholder. -->
           <div class="stats">
             <div><strong>{len(TRIPS)}</strong><span>Signature Routes</span></div>
             <div><strong>7</strong><span>Countries</span></div>
