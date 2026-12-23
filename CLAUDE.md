@@ -25,7 +25,7 @@ Read this whole file before making changes. Last updated 2026-11-25.
 
 - **Never remove the custom domain in GitHub → Settings → Pages.** Removing it deletes `CNAME`, which makes the site return 404, and it restarts HTTPS certificate issuance. If the domain shows a GitHub 404 page, check that `CNAME` exists on `main`.
 - **The owner's work computer (zheald@amplify.com network) blocks the site.** The filter's category is "insufficient-content". On that network `curl`, WebFetch and the browser all fail. To verify the live site, use `https://r.jina.ai/https://contour-expeditions.com/...` with header `X-No-Cache: true`, or check https://raw.githubusercontent.com/healdz/contour-expeditions/main/....
-- **Git commits use the author `Zane <zheald@amplify.com>`.** The owner approved this. Pushing works as `zheald-amplify`, which is a collaborator on the repo. Other devices log in with different accounts.
+- **Git commits use the author `Zane <75866733+healdz@users.noreply.github.com>`** (owner, 2026-12-22), for author and committer. This is GitHub's private address for the owner's personal account (`healdz`). Never use the Amplify work email, and don't put the owner's Gmail in commits, because the repo is public. On the Mac, set it for this repo before committing: `git config user.name Zane` and `git config user.email 75866733+healdz@users.noreply.github.com`. Older commits keep the work email. The Mac last pushed as `zheald-amplify`, a collaborator on the repo; other devices log in with different accounts.
 - Pull first (`git pull --rebase origin main`). GitHub sometimes commits to `main` itself, for example "Create CNAME".
 - **Do not link to hut websites or hut-reservation.org anywhere on the site.** The owner asked for this explicitly.
 - Your Bash shell is zsh. Never name a shell variable `path`, because that overwrites `$PATH`.
@@ -133,8 +133,8 @@ Optional trip fields:
   4. Rebuild and check a screenshot.
 - **Cropping:** card crops are adjusted with an inline `object-position` style.
 - **Photo source folder:** the owner keeps full-size photos in `~/Desktop/Contour Expeditions Trip Sheets/` on their Mac (connect it with "Add folder"). Non-trip pages use: `guided-trips-hero`, `unguided-trips-hero`, `customize-hero`, `customize-planning` (ski gondola), `about-hero-flags` (prayer flags, 2026-12-17; the old cow photo moved to the Via Alpina gallery as `swiss-via-alpina-cow`), `about-story-ridge` (three climbers on a ridge above glaciers, 2026-12-17), all in `assets/img/photos/`. Still unused from that folder (good candidates for trip pages): Peru Huayhuash shots `_DSD7003`, `_DSD7539`-style lakes and peaks, a rafting shot (`47a8ce25...`), `DSC_0025` (lit camp tent at night), `DSC_0561` (black-and-white coast), `DSC_0966` (sea arch, portrait), `IMG_6562` (night sky over clouds).
-- **Founder photo (2026-12-20):** `about-zane.jpg` (owner's summit photo, IMG_7254, 4:5). The Ecuador trip card uses the Chimborazo photo (owner, 2026-12-21); no trip uses a placeholder drawing any more.
-- **Stock photos (2026-12-21):** use Unsplash free photos only (never Unsplash+, which is paid). The licence allows commercial use without credit; photographers are noted in a comment above each trip's `photos` in `trips.py`. Check the location on each photo's page, and don't name a place in alt text unless the page states it. Used on Julian Alps, Fishermen's Trail, Morocco, Balkans, Dolomites Multisport and Ecuador (six of its eight gallery photos; the high-camp dusk and pink Chimborazo ones came from the owner). The owner picks before anything goes on the site.
+- **Founder photo (2026-12-20):** `about-zane.jpg` (owner's summit photo, IMG_7254, 4:5). The Ecuador trip card uses the Chimborazo photo (owner, 2026-12-21; an Unsplash one since 2026-12-22); no trip uses a placeholder drawing any more.
+- **Stock photos (2026-12-21):** use Unsplash free photos only (never Unsplash+, which is paid). The licence allows commercial use without credit; photographers are noted in a comment above each trip's `photos` in `trips.py`. Check the location on each photo's page, and don't name a place in alt text unless the page states it. Used on Julian Alps, Fishermen's Trail, Morocco, Balkans, Dolomites Multisport and Ecuador (seven of its eight gallery photos; the high-camp dusk hero came from the owner) and Anillo de Picos (three gallery photos). The owner picks before anything goes on the site. On 2026-12-22 four photos of unconfirmed origin (Chimborazo, and three on Picos) were replaced with Unsplash ones, which the owner left to Claude to choose. Never publish a photo whose source isn't confirmed.
 
 ## Client trip sheets (`tools/trip-sheets/`)
 - **Output:** the Via Alpina trip sheet is a Word file (for Google Docs) and a PDF, saved in `~/Desktop/Contour Expeditions Trip Sheets/`.
@@ -176,9 +176,9 @@ Optional trip fields:
 - **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere on the website. The trip sheet shows it as the 24/7 emergency line (owner, 2026-12-17).
 
 ## Waiting on the owner (open to-dos)
-- **The full to-do list (owner, 2026-12-21): two copies, always kept in sync.** The Google Sheet "Contour Expeditions: launch to-do list" in the owner's Google Drive (ID `1G_3eeCP4-XoApoE9iChwsejxze4cLC9mq3TOu6JqLd0`, recreated 2026-12-21 (evening); older copies are renamed "OLD ... safe to delete") and `notes/Contour Expeditions to-do list.xlsx` in the project folder. Whenever a task is added, finished or changed, update both. With only the Drive connector (no Sheets editor), edit the .xlsx, upload it as a new Sheet and rename the old one, or ask the owner to use File → Import → Replace in the Sheet. Keep task IDs (T###); new tasks go at the bottom. Not kept in this public repo.
+- **The to-do list (owner, 2026-12-22): one list only.** It is the Google Sheet "Contour Expeditions: launch to-do list" in the owner's Google Drive (ID `1aHWH9VAG3yor6b7M_1geKnffkOlhmIA2r316XXng8WQ`). Never make a replacement Sheet, and don't update the old spreadsheet copy in the project folder. Editing needs the Google Sheets connector; until it is connected, tell the owner which tasks need changing. Keep task IDs (T###); new tasks go at the bottom. Not kept in this public repo.
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
-- **Testimonials:** real ones to replace the placeholder on the home page.
+- **Testimonials:** the placeholder guest quote was removed from the home page on 2026-12-22 (owner). Add real ones, with permission, when guests give them. Never publish a placeholder quote, or say routes are scouted or tested unless the owner confirms it.
 - **Content for the other six trips:** real prices, dates and photos.
 - **Google:** submit the sitemap and request indexing in Search Console, and set up a Google Business Profile.
 - **Trip sheets** for the other trips.
@@ -200,11 +200,17 @@ Optional trip fields:
 - Photos (2026-12-21): each climb has its own `photos` (itinerary, included) so the pictures match the volcano; the overview photo and the gallery are shared.
 - The "Don't see your dates?" note sits under every calendar, in the date pop-up, and on the booking page.
 
+## Sales and marketing (framework drafted 2026-12-22, waiting on the owner)
+- The framework is a private Claude Doc ("Contour Expeditions sales and marketing framework") with a Word copy in the project folder (`sales-marketing/`). It holds costs and targets, so keep it out of this public repo.
+- Don't promote any trip until insurance, seller-of-travel rules and live payments are sorted.
+- People who send a site form must not be added to a newsletter: the forms say their details are only used to reply and plan the trip. A newsletter needs its own sign-up box.
+
 ## Guides and trip leaders
 - **Contour has no guides or trip leaders of its own.** All guiding is done by partner organizations. Never write "Contour trip leader", "our guides" or "founded by guides"; say "experienced local partner guides". Don't claim specific certifications (IFMGA etc.) unless the owner confirms them.
 
 ## Working preferences
-- Make changes, test locally with screenshots, then commit and push. The owner expects changes to be published unless they say otherwise; they once said "I don't want to publish yet" about logo experiments, and that applies only when said.
+- **Facts first (owner, 2026-12-22):** before building a new trip, or changing a trip's route, nights or price, write a one-page brief (route, nights, price, what's included, season) and get the owner's OK. Then update the website, app, trip sheet and route files together.
+- **Publishing (owner, 2026-12-22):** test locally with screenshots, then publish wording, layout and photo changes the owner asks for without checking again. Show a preview and wait for the owner's OK before publishing new trips, prices, legal text, payment changes, safety claims, or photos whose source isn't confirmed. Merge internal notes and trip sheet files yourself.
 - End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Explain things in plain language and give exact click paths for GitHub, Wix and Google steps.
 - The owner can't see the live site from their work network. Use their phone, or the reader proxy above, to confirm changes are live.
@@ -236,7 +242,7 @@ Optional trip fields:
 ### Anillo de Picos versions (`variants` in `trips.py`, added 2026-12-19)
 - Same picker system as Dolomites, no add-on. Keys: `lakes` (default), `vindio`, `grand`; select values `picos-de-europa-<key>`. All loops start and end at Lagos de Covadonga (bus from Cangas de Onís).
 - Live refuge calendar on all three loops (2026-12-19): the refuges share one booking system, reservarefugios.com. `tools/picos_availability.py OUT_DIR` reads its public JSON feed (`https://reservas.reservarefugios.com/calendar/<id>/<year>/<month>`: per date `is_open` and `services.Pernocta.quantity_available`; ids Vegarredonda 5, Vega de Ario 6, Vegabaño 8, Urriellu 4) and writes `assets/data/huts/picos-de-europa-<key>.json`. Dates not open for booking show as "available" (owner, 2026-12-19; the central booking system opens each January, around 20 Jan in 2026); guesthouse nights (Caín, Bulnes, Poncebos) are null with "we confirm it when you book". Runs in `hut-availability.yml`; keeps the last files if the feed fails. The owner's booking sheet is the Claude Doc "Anillo de Picos: booking sheet".
-- **Photos (2026-12-20):** the owner has none, so the hero, card and three side photos are freely licensed Wikimedia Commons images (public domain and CC BY-SA). Their credits are required: `credits` in `trips.py`, rendered by `photo_credits()` as a small line above the closing CTA. Replace with the owner's own photos when they have them, and drop the credits then.
+- **Photos (2026-12-20):** the owner has none. Three are from Unsplash (`trail-hikers`, `peaks-dawn`, `stone-barn`, 2026-12-22); the hero, card and the others are freely licensed Wikimedia Commons images (public domain and CC BY-SA). Their credits are required: `credits` in `trips.py`, rendered by `photo_credits()` as a small line above the closing CTA. Replace with the owner's own photos when they have them, and drop the credits then.
 - The Horcados Rojos descent (Cabaña Verónica to Urriellu) lost its handrail, so the Grand Ring reaches Urriellu from Bulnes instead. Never link refuge websites on the site.
 
 ## Policies and agreements (drafted 2026-12-19, published 2026-12-20)

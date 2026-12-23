@@ -245,13 +245,13 @@ TRIPS = [
     "image": "ecuador-mountaineering.jpg", "thumb": "ecuador-mountaineering-card.jpg", "hero_pos": "50% 47%",
     "alt": "Purple and pink dusk sky over a sea of clouds, with a tent silhouetted at high camp",
     "photos": {
-      "overview": ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo", "42% 50%"),
+      "overview": ("chimborazo", "Chimborazo, streaked with snow, rising above patchwork farmland", "50% 50%"),
       "itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"),
       "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"),
     },
-    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Robinson Recalde (summit-light), Florian Delée (condor-cocha), Sasha Valle (cotopaxi-sunrise), Alain Bonnardeaux (cotopaxi-steps), Mauricio Muñoz (cotopaxi-llamas), Jean Woloszczyk (above-clouds, tagged Cotopaxi, place not stated). The hero and chimborazo photos are the owner's.
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Robinson Recalde (summit-light), Florian Delée (condor-cocha), Sasha Valle (cotopaxi-sunrise), Alain Bonnardeaux (cotopaxi-steps), Mauricio Muñoz (cotopaxi-llamas), Jean Woloszczyk (above-clouds, tagged Cotopaxi, place not stated). Jorge Orozco (chimborazo and the trip card, 1fM_hvPSf0U; chosen by Claude at the owner's request 2026-12-22, replacing a photo of unconfirmed origin). The hero is the owner's.
     "gallery": [
-      ("chimborazo", "The glaciated summit of Chimborazo glowing pink and red at sunset above the dark páramo"),
+      ("chimborazo", "Chimborazo, streaked with snow, rising above patchwork farmland"),
       ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"),
       ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"),
       ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"),
@@ -812,20 +812,21 @@ TRIPS = [
     "colors": ("#6f7f6a", "#e7ece4", "#2f3a2c"),
     "image": "picos-de-europa.jpg", "thumb": "picos-de-europa-card.jpg", "hero_pos": "50% 55%",
     "photos": {
-      "overview": ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
+      "overview": ("stone-barn", "A stone barn with a red tile roof in a green valley between limestone peaks", "32% 50%"),
       "itinerary": ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
-      "included": ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
+      "included": ("peaks-dawn", "Limestone peaks catching the light through low cloud above dark green meadows"),
     },
     "gallery": [
-      ("hut-path", "A grassy path leading to a stone mountain refuge with a dark slate roof beneath grey limestone peaks"),
-      ("refuge-dusk", "A small stone refuge on a high pasture as the last light turns the limestone peaks pink"),
-      ("stone-barns", "Old stone barns with red tile roofs beside a track, below a steep limestone crag"),
+      ("stone-barn", "A stone barn with a red tile roof in a green valley between limestone peaks"),
+      ("peaks-dawn", "Limestone peaks catching the light through low cloud above dark green meadows"),
+      ("trail-hikers", "Two hikers on a rocky trail through autumn woodland near Bulnes in the Picos de Europa"),
       ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
       ("enol-cow", "A brown cow grazing on the shore of Lago Enol below a limestone peak"),
       ("meadow-cows", "Cattle resting on a green meadow above the Lagos de Covadonga, with limestone peaks beyond"),
       ("", "Lago Enol in the Picos de Europa"),
     ],
-    # Photos from Wikimedia Commons (owner has none yet, 2026-12-20). Attribution required: keep these credits.
+    # From Unsplash (chosen by Claude at the owner's request, 2026-12-22; free licence, no credit required): Vitalii Kyktov (trail-hikers, sXvSdAbVsUA, near Bulnes), Elisa Kerschbaumer (peaks-dawn, 1I47E6LlGTA, place not stated), Javier Rincón (stone-barn, lSwy-mj3h4M, place not stated).
+    # The rest are from Wikimedia Commons (owner has none yet, 2026-12-20). Attribution required: keep these credits.
     "credits": [
       ("Lago Enol", "Fabianb82", "Public domain", "https://commons.wikimedia.org/wiki/File:LagoEnol.JPG", None),
       ("Cow at Lago Enol", "Wamba Wambez", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lago_Enol_-_panoramio_(1).jpg", "https://creativecommons.org/licenses/by-sa/3.0/"),
