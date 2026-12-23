@@ -25,7 +25,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 58
+VER = 59
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -416,6 +416,8 @@ def hut_calendar(t, v=None):
     else:
         head = 'Check Hut <em>Availability</em>'
         note = f"The huts on this route are open from <strong>{av.get('season', 'June through September')}</strong>. A start date is available when each hut has beds for your group on consecutive nights."
+        if av.get("note"):
+            note += f'</p>\n          <p class="hut-cal-note">{e(av["note"])}'
         body = cal_body()
     return f'''
         <div class="hut-cal" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
@@ -439,6 +441,8 @@ def date_fields(t, v=None):
         body = cal_body("No departure", "Fully booked")
     else:
         note = f'Huts are open {av.get("season", "June through September")}. This trip is {days} days / {av["nights"]} nights, so the end date is set from your start date.'
+        if av.get("note"):
+            note += f'</p>\n              <p class="date-fields-note">{e(av["note"])}'
         body = cal_body()
     return f'''
             <div class="date-fields" data-trip="{slug}" data-trip-short="{e(av["short"])}" hidden>
