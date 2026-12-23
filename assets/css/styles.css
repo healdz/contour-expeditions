@@ -813,6 +813,17 @@ a.addon-callout-link .text-link { display: inline-block; }
 .nocal-field[hidden], .other-travellers[hidden] { display: none; }
 .other-travellers, .other-travellers-list { display: grid; gap: 1rem; }
 .pay-plan-box { padding: 1rem 1.2rem; background: var(--wash); border-left: 3px solid var(--forest); border-radius: var(--radius); }
+.pay-choice { display: grid; gap: 0.7rem; }
+.pay-choice[hidden] { display: none; }
+.pay-choice .step-sub { margin-bottom: 0.1rem; }
+.pay-choice-option { display: flex; align-items: flex-start; gap: 0.8rem; margin: 0; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; cursor: pointer; font-family: var(--font-body); font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.pay-choice-option input { width: auto; flex: none; margin: 0.3rem 0 0; accent-color: var(--forest); }
+.pay-choice-option:has(input:checked) { border-color: var(--forest); box-shadow: inset 3px 0 0 var(--forest); background: var(--wash); }
+.pay-choice-option:focus-within { outline: 2px solid var(--forest); outline-offset: 2px; }
+.pay-choice-body { flex: 1; display: grid; gap: 0.25rem; }
+.pay-choice-head { display: flex; justify-content: space-between; gap: 1rem; }
+.pay-choice-text { font-size: 0.93rem; font-weight: 400; color: var(--slate); }
+.pay-plan:empty + .pay-plan-custom { margin-top: 0; }
 .pay-plan-custom { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--slate); }
 .pay-plan-box p { margin: 0; }
 .pay-plan-box p + p { margin-top: 0.35rem; font-size: 0.93rem; color: var(--slate); }

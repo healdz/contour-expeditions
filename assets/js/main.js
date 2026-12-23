@@ -156,7 +156,11 @@
     var startDate = new Date(start + "T00:00:00");
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var daysAway = Math.round((startDate - today) / 86400000);
-    var kind = daysAway > trip.balance_days ? "deposit" : "full";
+    // More than balance_days away, guests choose: deposit now, or the full price today (owner, 2026-12-23)
+    var early = daysAway > trip.balance_days;
+    var choice = early && !!trip.links.full[String(group)];
+    var picked = form.querySelector(".pay-choice input:checked");
+    var kind = !early || (choice && picked && picked.getAttribute("data-kind") === "full") ? "full" : "deposit";
     var base = trip.links[kind][String(group)];
     if (!base) return null;
     var money = function (n) { return "$" + n.toLocaleString("en-US"); };
@@ -165,10 +169,16 @@
     var ref = tripSel.value + "_" + start + "_g" + group;
     var email = (form.querySelector('[name="email"]') || {}).value || "";
     var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+    var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
+    var options = choice ? {
+      deposit: { amount: money(trip.deposit * group), text: "The balance of " + money(trip.balance * group) + " is charged to the same card or bank account on " +
+        due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + "." },
+      full: { amount: money(trip.price * group), text: "The full price of your trip, with no balance to pay later." }
+    } : null;
     if (kind === "deposit") {
-      var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
       return {
         kind: "deposit",
+        options: options,
         ref: ref,
         url: url,
         amount: money(trip.deposit * group) + " deposit",
@@ -181,12 +191,13 @@
     }
     return {
       kind: "full",
+      options: options,
       ref: ref,
       url: url,
       amount: money(trip.price * group) + " in full",
       button: "Pay " + money(trip.price * group) + " →",
-      summary: trip.name + " for " + who + ", starting " + when + ". Your trip starts within " + trip.balance_days +
-        " days, so the full " + money(trip.price) + " per person (" + money(trip.price * group) + ") is due now.",
+      summary: trip.name + " for " + who + ", starting " + when + ". " + (early ? "The full " : "Your trip starts within " + trip.balance_days +
+        " days, so the full ") + money(trip.price) + " per person (" + money(trip.price * group) + ") is " + (early ? "paid today, with no balance to pay later." : "due now."),
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
     };
   }
@@ -296,6 +307,16 @@
       var plan = bookingForm.querySelector(".pay-plan");
       dl.innerHTML = ""; plan.innerHTML = ""; note.textContent = "";
       var pay = payFor(bookingForm);
+      var choiceBox = bookingForm.querySelector(".pay-choice");
+      var options = pay && pay.options;
+      choiceBox.hidden = !options;
+      choiceBox.querySelectorAll("input").forEach(function (r) {
+        r.disabled = !options; // kept out of the booking email when there is nothing to choose
+        if (!options) return;
+        var o = options[r.getAttribute("data-kind")], label = r.closest("label");
+        label.querySelector(".pay-choice-amount").textContent = o.amount;
+        label.querySelector(".pay-choice-text").textContent = o.text;
+      });
       if (!t) {
         img.hidden = true;
         summary.querySelector(".summary-name").textContent = "Choose a trip";
@@ -349,7 +370,7 @@
         bookingForm.querySelector(".pay-note").textContent = "";
       }
       h.appendChild(p1); h.appendChild(p2);
-      plan.appendChild(h);
+      if (!options) plan.appendChild(h); // the two choices say it all
     };
 
     // "Not ready to book yet?" carries the trip, group and date over to Ask About a Trip

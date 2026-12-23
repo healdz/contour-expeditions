@@ -5,7 +5,8 @@ How it works (set up 2026-12-18):
   so the guest can't change the number of people at checkout.
 - "deposit" links charge DEPOSIT per person and save the card for later (off-session).
   The daily job tools/stripe_balances.py charges the BALANCE per person BALANCE_DAYS before the start.
-- "full" links charge the full price, used when the start date is BALANCE_DAYS days away or less.
+- "full" links charge the full price, used when the start date is BALANCE_DAYS days away or less,
+  or when the guest chooses to pay in full on the last booking step (owner, 2026-12-23).
 - The reserve page passes trip, start date and group to Stripe as client_reference_id,
   e.g. "swiss-via-alpina_2027-07-12_g2". The balance job reads the start date from it.
 

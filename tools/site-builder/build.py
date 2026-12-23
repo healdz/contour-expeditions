@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 65
+VER = 66
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1651,6 +1651,11 @@ def build_checkout():
             </fieldset>
             <fieldset class="checkout-step" data-step="3" hidden>
               <legend><h2 class="step-title" tabindex="-1">Billing</h2></legend>
+              <div class="pay-choice" role="radiogroup" aria-labelledby="pay-choice-title" hidden>
+                <h3 class="step-sub" id="pay-choice-title">How much would you like to pay today?</h3>
+                <label class="pay-choice-option"><input type="radio" name="payment option" value="Deposit today, balance later" data-kind="deposit" checked disabled><span class="pay-choice-body"><span class="pay-choice-head"><strong>Pay the deposit</strong><strong class="pay-choice-amount"></strong></span><span class="pay-choice-text"></span></span></label>
+                <label class="pay-choice-option"><input type="radio" name="payment option" value="Full price today" data-kind="full" disabled><span class="pay-choice-body"><span class="pay-choice-head"><strong>Pay in full</strong><strong class="pay-choice-amount"></strong></span><span class="pay-choice-text"></span></span></label>
+              </div>
               <div class="pay-plan" aria-live="polite"></div>
               <p class="pay-plan-custom">Not ready to book today? <a class="text-link" href="customize.html" target="_blank" rel="noopener">Let's work together</a> to make this your dream trip.</p>
               <h3 class="step-sub">Billing address</h3>
