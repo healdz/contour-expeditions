@@ -6,7 +6,7 @@ Emails each guest from Contour's own Google account after they pay on the websit
 - **Bank payment still clearing:** a short note, then the email above once the money arrives.
 - **Anything that doesn't add up** (no start date, unexpected amount): an email to info@ only, so Zane can write to the guest.
 
-It works even if the guest closes the page after paying. It can send email but can't read the inbox, and the Stripe key can only read checkouts. Not installed yet (2026-12-23): waiting on Zane's OK of the wording.
+It works even if the guest closes the page after paying. It can send email but can't read the inbox, and the Stripe key can only read checkouts. Not installed yet (2026-12-23): wording edited by Zane, waiting on the setup below.
 
 ## Set it up (Zane, about 10 minutes, on a computer)
 
@@ -31,5 +31,6 @@ The email offers a different card or paying early. The automatic charge always u
 
 - `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing a price, deposit or trip, and ask Zane to paste the new `Code.gs`: the copy in Google doesn't update itself.
 - Keep the wording in line with the booking received page, the Terms (3 business days, 45-day balance) and the cancellation policy (90 days).
+- Sender (owner, 2026-12-23): the "From" address is the Google account that runs the script (zane@), with info@ in the sign-off and as the reply address. Zane may move to bookings@ later: create the address first, then change `OWNER` (sign-off, replies, copies and alerts). A different "From" needs `GmailApp` and full Gmail access, or a bookings@ account running the script.
 - A new payable trip needs an entry in `TRIPS`.
 - Google Workspace allows 1,500 recipients a day; the script needs far less than its daily running time.
