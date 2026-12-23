@@ -487,7 +487,7 @@ TRIPS = [
   {
     "slug": "dolomites-hut-to-hut", "type": "unguided",
     "name": "Dolomites Hut to Hut", "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
-    "short_trek_faqs": True,  # see SHORT_TREK_FAQS in build.py (owner, 2026-12-23)
+    "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Italy | Dolomites Hut to Hut", "navsub": "3 to 13 days · Self-guided trekking",
     "coords": "46.45°N 11.63°E", "max_elev": "2,770 m",
     "duration": "4 to 13 Days", "group": "Your Group (2–8 recommended)", "difficulty": 2,
@@ -803,6 +803,7 @@ TRIPS = [
   },
   {
     "slug": "picos-de-europa", "type": "unguided",
+    "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Anillo de Picos", "subtitle": "Refuge to refuge through the Picos de Europa",
     "nav": "Spain | Anillo de Picos", "navsub": "3 to 8 days · Self-guided trekking",
     "coords": "43.23°N 4.92°W", "max_elev": "2,133 m",
@@ -869,8 +870,8 @@ TRIPS = [
         "included": [
           "Both refuges booked for you, 2 nights with half board (breakfast and dinner)",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
-          "Packing list and refuge etiquette guide",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a refuge etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -907,8 +908,8 @@ TRIPS = [
         "included": [
           "All four nights booked for you: three refuges with half board (breakfast and dinner) and a guesthouse in Caín",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
-          "Packing list and refuge etiquette guide",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a refuge etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -948,8 +949,8 @@ TRIPS = [
         "included": [
           "All seven nights booked for you: refuges with half board (breakfast and dinner) and guesthouses in Caín, Bulnes and Poncebos",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
-          "Packing list and refuge etiquette guide",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a refuge etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -983,6 +984,8 @@ TRIPS = [
   },
   {
     "slug": "portugal-fishermens-trail", "type": "unguided",
+    "solo_faq": "Yes, though we recommend at least two people for safety. You'll have a private room every night, so a single room supplement applies. We confirm the amount with you before you pay anything.",
+    "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Fishermen's Trail", "subtitle": "Inn to inn along Portugal's wild Atlantic coast",
     "nav": "Portugal | Fishermen's Trail", "navsub": "5 to 13 days · Self-guided coastal walking",
     "coords": "37.52°N 8.78°W", "max_elev": "approx. 150 m",
@@ -1050,7 +1053,8 @@ TRIPS = [
           "Luggage transfer every walking day",
           "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app",
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
@@ -1092,7 +1096,8 @@ TRIPS = [
           "Luggage transfer every walking day",
           "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app",
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
@@ -1139,7 +1144,8 @@ TRIPS = [
           "Luggage transfer every walking day",
           "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app",
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
@@ -1178,6 +1184,7 @@ TRIPS = [
   },
   {
     "slug": "slovenia-julian-alps", "type": "unguided",
+    "app_faq": "On the Triglav Summit trek, the",  # which versions are in the Contour app (support answer)
     "name": "Julian Alps Hut to Hut", "subtitle": "Triglav National Park, Slovenia",
     "nav": "Slovenia | Julian Alps", "navsub": "3 to 6 days · Hut-to-hut trekking",
     "coords": "46.36°N 13.84°E", "max_elev": "2,864 m",
@@ -1235,7 +1242,7 @@ TRIPS = [
         "included": [
           "Both huts booked for you, 2 nights with half board (breakfast and dinner)",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
+          "Offline map app set-up",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
@@ -1272,7 +1279,7 @@ TRIPS = [
         "included": [
           "All four huts booked for you, with half board (breakfast and dinner)",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
+          "Offline map app set-up",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
@@ -1310,8 +1317,8 @@ TRIPS = [
         "included": [
           "All five huts booked for you, with half board (breakfast and dinner)",
           "Detailed route notes and GPX files for every day, including the summit route",
-          "Offline map app set-up and pre-trip video briefing",
-          "Packing list and hut etiquette guide",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -1349,7 +1356,7 @@ TRIPS = [
   {
     "slug": "swiss-via-alpina", "type": "unguided",
     "name": "Swiss Alps: Via Alpina", "subtitle": "Hut to Hut Beneath the Jungfrau",
-    "short_trek_faqs": True,  # see SHORT_TREK_FAQS in build.py (owner, 2026-12-23)
+    "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
     "coords": "46.53°N 7.82°E", "max_elev": "2,840 m",
     "duration": "4 to 23 Days", "group": "Your Group (2–6 recommended)", "difficulty": 4,

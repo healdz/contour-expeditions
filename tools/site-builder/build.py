@@ -852,15 +852,6 @@ def hero_photos_btn(t, root):
 '''
 
 
-# Answers for the Via Alpina and Dolomites pages (owner, 2026-12-23): no extra cost for solo guests on the 4-day treks,
-# no video briefing, no daily check-in call, and no time limit on the welcome pack. The planning call stays.
-SHORT_TREK_FAQS = {
-    "Can I do this trip solo?": "Yes, though we recommend at least two people for safety. On the 4-day trek there's no extra cost for going solo: you pay the same price per person.",
-    "What support do I get on the trip?": "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. On the 4-day trek, the Contour app (launching for the 2027 season) also shows your GPS route and live location on an offline map. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes.",
-    "What happens after I book?": "You'll receive a welcome pack with your packing list, travel logistics, and recommended training, followed by a planning call with our team about 8 weeks before departure.",
-}
-
-
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -869,8 +860,8 @@ def build_trip(t):
     faqs = [
         ("How fit do I need to be?", t["fitness"]),
         ("Can I join solo?" if guided else "Can I do this trip solo?",
-         "Absolutely — most of our guests travel solo. We pair solo travellers into shared rooms or tents, or you can add a single supplement." if guided
-         else "Yes, though we recommend at least two people for safety and cost. Solo travellers pay a single supplement for accommodation, and we schedule an extra check-in call each day."),
+         "Absolutely. There's no extra cost for joining solo: we pair solo travellers in shared rooms or tents. If you'd rather have your own, you can add a single supplement." if guided
+         else t.get("solo_faq", "Yes, though we recommend at least two people for safety. There's no extra cost for going solo: you pay the same price per person.")),
     ]
     if variants:
         ex = t["extra_faqs"]
@@ -882,14 +873,12 @@ def build_trip(t):
     else:
         faqs.append(("What's included in the trip?", "See the full list under What's Included above. In short: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + ". Flights and travel insurance are not included."))
     if not guided:
-        faqs.append(("What support do I get on the trip?", "You'll have a pre-trip video briefing, GPX tracks and route notes, and a 24/7 support line that connects to our team. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes."))
+        app = f"{t['app_faq']} Contour app (launching for the 2027 season) also shows your GPS route and live location on an offline map. " if t.get("app_faq") else ""
+        faqs.append(("What support do I get on the trip?", "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. " + app + "We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes."))
     faqs += [
-        ("What happens after I book?", "You'll receive a welcome pack with packing list, travel logistics, and recommended training within 48 hours, followed by a planning call with our team about 8 weeks before departure."),
+        ("What happens after I book?", "You'll receive a welcome pack with your packing list, travel logistics, and recommended training, followed by a planning call with our team about 8 weeks before departure."),
         ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and you can move to new dates once, free, if you ask at least 46 days before. Full details are in our Cancellation and Refund Policy."),
     ]
-    if t.get("short_trek_faqs"):
-        assert set(SHORT_TREK_FAQS) <= {q for q, _ in faqs}
-        faqs = [(q, SHORT_TREK_FAQS.get(q, a)) for q, a in faqs]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
             <div class="content"><p>{e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>')}</p></div>
