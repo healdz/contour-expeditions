@@ -1369,7 +1369,7 @@ TRIPS = [
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
     "card": "Hut to hut through the Bernese Oberland over two high passes in four days, a week from Meiringen beneath the Eiger, or the whole Via Alpina from Liechtenstein to Lake Geneva.",
-    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps with dinner and a bed waiting at the end of each day.",
+    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day.",
     # History checked 2026-12-23: cipra.org ("Via Alpina: 20 years"), en.wikipedia.org (Via Alpina, Alpine Pass Route), myswitzerland.com
     "overview_more": [
         "Given its size, the Via Alpina offers several different lengths and difficulties. You can walk the most dramatic stretch of the Bernese Oberland in four days, spend six days beneath the Wetterhorn and the Eiger, or cross the whole country in 23. Pick your trek below. We book every night and hand you the route.",
