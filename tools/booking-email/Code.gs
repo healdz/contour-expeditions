@@ -178,7 +178,7 @@ function buildEmail(b, today) {
       heading: 'Your Payment Is on Its Way',
       hello: b.first,
       intro: ['Thank you for booking with us. Your bank payment has started, and it can take up to 4 business days to clear.',
-        'We\'ll email you when it arrives, and then confirm all the details of your trip. You don\'t need to do anything unless your bank or Stripe asks you to confirm the payment.'],
+        'We\'ll email you and start confirming all the details of your trip as soon as we receive your ' + what + '. You don\'t need to do anything unless your bank or Stripe asks you to confirm the payment.'],
       rows: rows, steps: [],
       after: ['Your trip isn\'t confirmed yet, so please wait for our confirmation before you book flights.']
     });
