@@ -51,6 +51,35 @@ PAYMENTS = {
             "live": {"deposit": {}, "full": {}},
         },
     },
+    # Test links for 1-6 people (7+ sends a request). Sandbox products: trip prod_VrbQCGav7Igsw8, deposit prod_VrbQMsTDtqadOi.
+    "dolomites-hut-to-hut-vajolet": {
+        "name": "Vajolet Towers",
+        "price": 850,
+        "deposit": 200,
+        "balance": 650,
+        "balance_days": 45,
+        "links": {
+            "test": {
+                "deposit": {
+                    1: "https://book.stripe.com/test_9B6eVd9255cl7pM8xPds40i",
+                    2: "https://book.stripe.com/test_dRmdR9empbAJbG23dvds40j",
+                    3: "https://book.stripe.com/test_4gM14n2DHawF9xUg0hds40k",
+                    4: "https://book.stripe.com/test_28E00j92534dfWi8xPds40l",
+                    5: "https://book.stripe.com/test_7sY9ATempawF6lI8xPds40m",
+                    6: "https://book.stripe.com/test_eVqfZh5PT34deSe5lDds40n",
+                },
+                "full": {
+                    1: "https://book.stripe.com/test_6oU5kD2DH48h25s9BTds40o",
+                    2: "https://book.stripe.com/test_6oU7sL7Y10W539wbK1ds40p",
+                    3: "https://book.stripe.com/test_3cI28remp2095hEcO5ds40q",
+                    4: "https://book.stripe.com/test_00w9ATa697kt4dAbK1ds40r",
+                    5: "https://book.stripe.com/test_cNi14n0vz48h11o3dvds40s",
+                    6: "https://book.stripe.com/test_4gM14n9259sBaBYbK1ds40t",
+                },
+            },
+            "live": {"deposit": {}, "full": {}},
+        },
+    },
 }
 
 

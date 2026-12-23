@@ -533,7 +533,7 @@ TRIPS = [
         "start_end": "Vigo di Fassa (round trip, Val di Fassa)",
         "accommodation": "Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia, half board (breakfast and dinner)",
         "activities": "Hut-to-hut trekking • Mountain passes • Alpine lake",
-        "price": "$850", "deposit": "$200", "nights": 3, "short": "the Vajolet Towers trek",
+        "price": "$850", "deposit": "$200", "price_confirmed": True, "nights": 3, "short": "the Vajolet Towers trek",
         # Live hut beds, refreshed every 6 hours by tools/dolomites_availability.py (.github/workflows/hut-availability.yml).
         "availability": {"data": "/assets/data/huts/dolomites-hut-to-hut-vajolet.json",
                          "nights": 3, "short": "the Vajolet Towers trek", "season": "June through early October"},
