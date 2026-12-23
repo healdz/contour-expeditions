@@ -39,7 +39,7 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 ## 5. Huts, refuges and availability
 
 - The availability calendars on our website are a guide, updated from the huts' own booking systems. Beds are only reserved once we book them after your deposit.
-- We aim to confirm every hut within 7 days of your deposit. If a hut's booking season has not opened yet, we book as soon as it opens.
+- We aim to confirm every hut within 3 business days of your deposit, or of the day it clears if you pay from a bank account. If a hut's booking season has not opened yet, we book as soon as it opens.
 - If we cannot confirm every night of your trip, we offer the closest available dates or a full refund of everything you paid.
 - Huts are shared mountain accommodation, usually dormitories. Room types, meals and facilities are set by each hut.
 
