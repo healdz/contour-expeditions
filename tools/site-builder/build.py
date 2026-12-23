@@ -331,6 +331,8 @@ def photo(t, root, key, size="sm"):
     name = t["slug"] + (f"-{key}" if key else "")
     if not key:
         return f"{root}assets/img/photos/{t['image']}"
+    if size != "sm" and not os.path.exists(os.path.join(SITE, "assets/img/photos", name + ".jpg")):
+        size = "sm"  # no full-size file for this photo: the viewer opens the smaller one
     return f"{root}assets/img/photos/{name}{'-sm' if size == 'sm' else ''}.jpg"
 
 
