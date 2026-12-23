@@ -432,8 +432,10 @@ def hut_calendar(t, v=None):
         </div>'''
 
 
-def date_fields(t, v=None):
-    """Start/end date fields for the reservation form, with a pop-up availability calendar."""
+def date_fields(t, v=None, checkout=False):
+    """Start/end date fields for the booking and enquiry forms, with a pop-up availability calendar.
+
+    The checkout has no message box on this step, so its "Don't see your dates?" lines link to the contact form (owner, 2026-12-23)."""
     av = departure_av(v) if v else t["availability"]
     slug = v["value"] if v else t["slug"]
     days = av["nights"] + 1
@@ -445,6 +447,12 @@ def date_fields(t, v=None):
         if av.get("note"):
             note += f'</p>\n              <p class="date-fields-note">{e(av["note"])}'
         body = cal_body()
+    if checkout:
+        ask = f'<a class="text-link" href="contact.html?trip={slug}#contact-form">Tell us when you&#39;re looking to go</a> and we may be able to help.'
+        ask_dialog = ask
+    else:
+        ask = "Tell us when you're looking to go in your message and we may be able to help."
+        ask_dialog = "Close this and tell us when you'd like to go in your message. We may be able to help."
     return f'''
             <div class="date-fields" data-trip="{slug}" data-trip-short="{e(av["short"])}" hidden>
               <div class="form-row">
@@ -454,7 +462,7 @@ def date_fields(t, v=None):
                   <input class="date-input" id="f-end-{slug}" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
               </div>
               <p class="date-fields-note">{note}</p>
-              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <p class="date-fields-note">Don't see your dates? {ask}</p>
               <dialog class="date-dialog" aria-labelledby="dd-title-{slug}">
                 <div class="hut-cal hut-cal-picker" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
                   <div class="hut-cal-head">
@@ -462,7 +470,7 @@ def date_fields(t, v=None):
                     <button type="button" class="date-dialog-close" aria-label="Close">×</button>
                   </div>{body}
                   <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
-                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <p class="cal-help">Don't see your dates? {ask_dialog}</p>
                   <div class="date-dialog-actions">
                     <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
                     <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
@@ -1455,8 +1463,8 @@ def transfer_fields():
     return out
 
 
-def calendar_fields():
-    return "".join(date_fields(t) for t in TRIPS if t.get("availability")) + "".join(date_fields(t, v) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))
+def calendar_fields(checkout=False):
+    return "".join(date_fields(t, checkout=checkout) for t in TRIPS if t.get("availability")) + "".join(date_fields(t, v, checkout) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))
 
 
 def build_contact(kind="contact"):
@@ -1591,7 +1599,7 @@ def build_checkout():
               <div class="field"><label for="f-group">Number of travellers</label>
                 <select id="f-group" name="group size">{groups}</select>
                 <p class="date-fields-note group-large-note" hidden>For more than 6 people we confirm availability before taking any payment. Continue to send us your booking request.</p></div>
-              {calendar_fields()}
+              {calendar_fields(checkout=True)}
               <div class="field nocal-field" data-trips="{nocal}" hidden><label for="f-pref-date">Preferred start date <span class="req">*</span></label>
                 <input id="f-pref-date" name="preferred start date" type="date" disabled>
                 <p class="date-fields-note">Scheduled dates for this trip aren't published yet. Choose when you'd like to go and we'll confirm.</p></div>
