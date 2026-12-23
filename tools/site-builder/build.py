@@ -606,7 +606,7 @@ def transport_line(t, root):
 
 
 def trip_blocks(t, root, photos, sfx="", main_anchor=True):
-    """Glance, route map, itinerary and included sections for a trip (or for one trek version)."""
+    """Glance, itinerary, route map and included sections for a trip (or for one trek version)."""
     guided = t["type"] == "guided"
     head = t.get("head", "")
     itin = "\n".join(f'''          <details>
@@ -659,16 +659,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
       </div>
     </section>
 
-    <section class="section section-panel" aria-labelledby="map-h{sfx}">
-      <div class="container">
-        <span class="label">The Route</span>
-        <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
-        <div class="route-map{" route-map-tall" if t.get("map_fit") == "route" else ""}" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""}{' data-fit="route"' if t.get("map_fit") == "route" else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
-        <p class="map-note">Route shown is approximate and for illustration only.{(" " + t.get("loop_note", "The faint line is the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
-      </div>
-    </section>
-
-    <section class="section"{itin_id} aria-labelledby="itin-h{sfx}">
+    <section class="section section-panel"{itin_id} aria-labelledby="itin-h{sfx}">
       <div class="container">
         <span class="label">Day by Day</span>
         <h2 id="itin-h{sfx}">{head if head else "Trip "}<em>Itinerary</em></h2>
@@ -677,6 +668,15 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
 {itin}
         </div>{side_photo(t, root, "itinerary") if "itinerary" in photos else ""}
         </div>{transport_line(t, root)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="map-h{sfx}">
+      <div class="container">
+        <span class="label">The Route</span>
+        <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
+        <div class="route-map{" route-map-tall" if t.get("map_fit") == "route" else ""}" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""}{' data-fit="route"' if t.get("map_fit") == "route" else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
+        <p class="map-note">Route shown is approximate and for illustration only.{(" " + t.get("loop_note", "The faint line is the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
       </div>
     </section>
 
@@ -958,7 +958,7 @@ def build_trip(t):
       </div>
     </section>
 
-{gallery(t, root) if t.get("gallery") else ""}{photo_credits(t)}{cta("Ready for Your Next <em>Expedition</em>?", "Spots are limited — reserve yours or reach out with questions.", "#dates-prices", "Reserve My Spot")}'''
+{gallery(t, root) if t.get("gallery") else ""}{photo_credits(t)}{cta("Still Have <em>Questions</em>?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}'''
 
     leaflet_css = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">'
     leaflet_js = '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>'
