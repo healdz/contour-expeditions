@@ -189,7 +189,7 @@ function buildEmail(b, today) {
     ['Your welcome pack', 'Your packing list and travel details. We\'ll also ask each traveler for travel insurance details, a medical form and a signed waiver.'],
     ['Planning call', (today < addDays(b.start, -56) ? 'About 8 weeks before you go' : 'Before you go') + ', we talk through the route, your gear and any questions.']
   ];
-  var after = ['If we can\'t confirm every night for your dates, we\'ll offer you the closest dates that work or refund everything you\'ve paid.'];
+  var after = [];
   if (!full) after.push('The balance is charged automatically to the card or bank account you booked with.' +
     (today < addDays(chargeDay, -7) ? ' We\'ll email you a reminder about a week before.' : ''));
   if (today <= refundDay) after.push('Plans change. You can cancel for a full refund up to and including ' + longDate(refundDay) + '.');
