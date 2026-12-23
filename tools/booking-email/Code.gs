@@ -15,7 +15,9 @@
  */
 
 var SENDER = 'bookings@contour-expeditions.com'; // guests see and reply to this one; must be under "Send mail as" in Gmail
-var OWNER = 'info@contour-expeditions.com';      // gets the copies, the alerts and the test emails
+// Gets the copies, the alerts and the test emails. Must be the account's main address: Gmail keeps mail you send
+// to your own alias (like info@) out of the inbox, so an alert would only show in Sent.
+var OWNER = 'zane@contour-expeditions.com';
 var PHONE = '+1 (970) 279-3439';
 var SITE = 'https://contour-expeditions.com';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear

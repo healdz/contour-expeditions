@@ -4,13 +4,13 @@ Emails each guest from Contour's own Google account after they pay on the websit
 
 - **Card, or a bank payment that has cleared:** "We have your deposit" (or "payment", when paid in full).
 - **Bank payment still clearing:** a short note, then the email above once the money arrives.
-- **Anything that doesn't add up** (no start date, unexpected amount): an email to info@ only, so Zane can write to the guest.
+- **Anything that doesn't add up** (no start date, unexpected amount): an email to zane@ only, so Zane can write to the guest.
 
 It works even if the guest closes the page after paying. It can send email but can't read the inbox, and the Stripe key can only read checkouts. Not installed yet (2026-12-23): wording edited by Zane, waiting on the setup below.
 
 ## Set it up (Zane, about 10 minutes, on a computer)
 
-Start with Stripe's **test** key. With a test key, every email goes to info@ and never to a guest.
+Start with Stripe's **test** key. With a test key, every email goes to zane@ and never to a guest.
 
 1. **Sender address.** In Gmail (signed in as zane@contour-expeditions.com), click the gear, **See all settings**, **Accounts**. Next to **Send mail as**, check that bookings@contour-expeditions.com is listed. If it isn't, click **Add another email address** and add it. Without this, emails show zane@ as the sender.
 2. **Stripe key.** In the Stripe sandbox, open https://dashboard.stripe.com/test/apikeys, click **Create secret key**, choose **custom permissions**, name it `Booking emails`, set **Checkout Sessions** to **Read** and leave everything else at **None**. Click **Create key** and copy it (it is shown once and starts with `rk_test_`).
@@ -19,10 +19,10 @@ Start with Stripe's **test** key. With a test key, every email goes to info@ and
    - Tick **Show "appsscript.json" manifest file in editor**.
    - Under **Script Properties**, click **Add script property**. Property: `STRIPE_KEY`. Value: the key. Save. Don't paste the key anywhere else, including chat.
    - Go back to the **Editor** (`< >` on the left), open `appsscript.json`, replace everything in it with this project's `appsscript.json`, and save. This lets the script send email without being able to read the inbox.
-5. **See the emails.** Open `Code.gs` in the editor, pick `sendSamples` next to **Run** and click **Run**. Google asks for permission the first time. Six samples arrive at info@. Check that they come from bookings@.
-6. **Switch it on.** Pick `turnOn` and click **Run**. Then make a test booking; the email arrives at info@ within about 5 minutes, titled `[TEST]`.
+5. **See the emails.** Open `Code.gs` in the editor, pick `sendSamples` next to **Run** and click **Run**. Google asks for permission the first time. Six samples arrive at zane@. Check that they come from bookings@. If they aren't in the inbox, look in **Sent**.
+6. **Switch it on.** Pick `turnOn` and click **Run**. Then make a test booking; the email arrives at zane@ within about 5 minutes, titled `[TEST]`.
 
-**Going live:** make the same key in the live account (starts with `rk_live_`), replace the `STRIPE_KEY` value, and run `turnOn` again. From then on emails go to guests, with a copy to info@. **To stop:** run `turnOff`.
+**Going live:** make the same key in the live account (starts with `rk_live_`), replace the `STRIPE_KEY` value, and run `turnOn` again. From then on emails go to guests, with a copy to zane@. **To stop:** run `turnOff`.
 
 ## When a guest replies about the balance
 
@@ -35,6 +35,6 @@ The email offers a different card or paying early. The automatic charge always u
 
 - `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing a price, deposit or trip, and ask Zane to paste the new `Code.gs`: the copy in Google doesn't update itself.
 - Keep the wording in line with the booking received page, the Terms (3 business days, 45-day balance) and the cancellation policy (90 days).
-- Sender (owner, 2026-12-23): guests see bookings@ as the sender, in the sign-off and as the reply address (`SENDER`). Copies, alerts and test emails go to info@ (`OWNER`). It uses the Gmail advanced service with the send-only permission in `appsscript.json`; `GmailApp` would need full access to the inbox.
+- Sender (owner, 2026-12-23): guests see bookings@ as the sender, in the sign-off and as the reply address (`SENDER`). Copies, alerts and test emails go to zane@ (`OWNER`), not info@: Gmail doesn't put mail you send to your own alias in the inbox. It uses the Gmail advanced service with the send-only permission in `appsscript.json`; `GmailApp` would need full access to the inbox.
 - A new payable trip needs an entry in `TRIPS`.
 - Google Workspace allows 1,500 recipients a day; the script needs far less than its daily running time.

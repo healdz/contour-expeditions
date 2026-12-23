@@ -55,7 +55,7 @@ const tests = {
     sessions = [booking()]; run(); run(); run();
     assert.equal(mails.length, 1);
     const m = mails[0];
-    assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'info@contour-expeditions.com'); assert.equal(m.replyTo, 'bookings@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>');
+    assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'zane@contour-expeditions.com'); assert.equal(m.replyTo, 'bookings@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>');
     assert.equal(m.subject, 'We have your deposit: Via Alpina, July 12, 2027');
     for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Thank you for booking the 4-Day Via Alpina Trek. We have your deposit', 'Swiss Via Alpina, Hut to Hut (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
   },
@@ -79,18 +79,18 @@ const tests = {
   },
   'bank payment that never clears: Zane is told once'() {
     sessions = [booking({ raw: { payment_status: 'unpaid' } })]; run(); now += 9 * DAY; run(); run();
-    assert.equal(mails.length, 2); assert.equal(mails[1].to, 'info@contour-expeditions.com'); assert(mails[1].text.includes('hasn\'t cleared'));
+    assert.equal(mails.length, 2); assert.equal(mails[1].to, 'zane@contour-expeditions.com'); assert(mails[1].text.includes('hasn\'t cleared'));
   },
   'test key: nothing reaches the guest'() {
     reset('rk_test_x'); sessions = [booking()]; run();
-    assert.equal(mails[0].to, 'info@contour-expeditions.com'); assert(mails[0].subject.startsWith('[TEST]')); assert(!mails[0].bcc);
+    assert.equal(mails[0].to, 'zane@contour-expeditions.com'); assert(mails[0].subject.startsWith('[TEST]')); assert(!mails[0].bcc);
   },
   'anything odd goes to Zane, not the guest'() {
     sessions = [booking({ raw: { client_reference_id: null } }), booking({ start: '2027-02-30' }), booking({ raw: { amount_total: 100 } }),
       booking({ trip: 'other' }), booking({ start: '2026-07-12' }), booking({ raw: { client_reference_id: 'swiss-via-alpina_2027-07-12_g5' } }), booking({ raw: { currency: 'eur' } }),
       booking({ raw: { customer_details: { name: 'Zoë\r\nBcc: x@evil.com', email: 'a@b.com, c@d.com' } } })];
     run(); run();
-    assert.equal(mails.length, 8); assert(mails.every(m => !m.bcc && m.to === 'info@contour-expeditions.com' && m.text.includes('NOT been emailed')));
+    assert.equal(mails.length, 8); assert(mails.every(m => !m.bcc && m.to === 'zane@contour-expeditions.com' && m.text.includes('NOT been emailed')));
   },
   'other Stripe payments and bookings from before it was switched on are ignored'() {
     sessions = [booking({ raw: { metadata: {} } }), booking({ raw: { created: now - 2 * DAY } })]; run(); assert.equal(mails.length, 0);
@@ -104,7 +104,7 @@ const tests = {
     const f = env.firstName;
     assert.deepEqual([f('zoë Li'), f("O'Neil X"), f('<b>x</b>'), f('evil.com hi'), f(''), f(null)], ['Zoë', "O'Neil", '', '', '', '']);
   },
-  'samples go to Zane only'() { env.sendSamples(); assert.equal(mails.length, 6); assert(mails.every(m => m.to === 'info@contour-expeditions.com')); },
+  'samples go to Zane only'() { env.sendSamples(); assert.equal(mails.length, 6); assert(mails.every(m => m.to === 'zane@contour-expeditions.com')); },
 };
 let bad = 0;
 for (const [name, fn] of Object.entries(tests)) {
