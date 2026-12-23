@@ -14,7 +14,8 @@
  * Setup steps: README.md in this folder. Prices must match tools/site-builder/payments.py (test.js checks).
  */
 
-var OWNER = 'info@contour-expeditions.com';
+var SENDER = 'bookings@contour-expeditions.com'; // guests see and reply to this one; must be under "Send mail as" in Gmail
+var OWNER = 'info@contour-expeditions.com';      // gets the copies, the alerts and the test emails
 var PHONE = '+1 (970) 279-3439';
 var SITE = 'https://contour-expeditions.com';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
@@ -139,7 +140,7 @@ function once(props, id, value, before, action) {
 function readBooking(s, today) {
   var meta = s.metadata, guest = s.customer_details || {}, trip = TRIPS[meta.trip];
   if (!trip) return { problem: 'This trip isn\'t set up in the booking email script (' + meta.trip + ').' };
-  if (!guest.email) return { problem: 'There is no email address on this booking.' };
+  if (!/^[^\s@,;:<>"]+@[^\s@,;:<>"]+$/.test(guest.email || '')) return { problem: 'There is no usable email address on this booking.' };
   var ref = /^(.+)_(\d{4}-\d{2}-\d{2})_g(\d+)$/.exec(s.client_reference_id || '');
   if (!ref || !isDate(ref[2])) return { problem: 'The start date is missing from this booking.' };
   var group = Number(meta.group);
@@ -158,6 +159,7 @@ function readBooking(s, today) {
 /** Returns {subject, html, text}. */
 function buildEmail(b, today) {
   var t = b.trip, full = b.kind === 'full';
+  var trek = 'the ' + t.days + '-Day ' + t.short + ' Trek';
   var what = full ? 'payment' : 'deposit';
   var dates = longDate(b.start) + ' to ' + longDate(addDays(b.start, t.days - 1));
   var balance = b.group * (t.price - t.deposit);
@@ -176,7 +178,7 @@ function buildEmail(b, today) {
       subject: 'We have your booking: ' + t.short + ', ' + longDate(b.start),
       heading: 'Your Payment Is on Its Way',
       hello: b.first,
-      intro: ['Thank you for booking with us. Your bank payment is processing through our payment partner, Stripe, and it can take up to 4 business days to clear.',
+      intro: ['Thank you for booking ' + trek + '. Your bank payment is processing through our payment partner, Stripe, and it can take up to 4 business days to clear.',
         // Don't say the dates are held: huts are only booked once the money has cleared (Terms, section 5).
         'While we wait, we\'ve noted your dates and will finalize all of your reservation details as soon as we receive the full ' + what + '. We don\'t need anything from you, and we\'ll reach out with a confirmation email once we receive the full ' + what + ' and are able to proceed with booking the reservation.'],
       rows: rows, steps: [],
@@ -204,7 +206,7 @@ function buildEmail(b, today) {
     subject: 'We have your ' + what + ': ' + t.short + ', ' + longDate(b.start),
     heading: 'Let the Adventures Begin',
     hello: b.first,
-    intro: [(b.bank ? 'Good news: your bank payment has cleared, and we have your ' : 'Thank you for booking with us. We have your ') +
+    intro: ['Thank you for booking ' + trek + '. ' + (b.bank ? 'Your bank payment has cleared, so we have your ' : 'We have your ') +
       (full ? 'full payment' : 'deposit') + ', and now we\'ll confirm all the details of your trip.'],
     rows: rows, steps: steps, after: after
   });
@@ -241,11 +243,11 @@ function layout(m) {
 
   var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, ['RESERVATION DETAILS\n' + m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
     m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
-    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + OWNER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SENDER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
 }
 
-/** Zane's Gmail signature (logo and links) with the info@ address, without the name line that sits above it. Stacks on narrow phones. */
+/** Zane's Gmail signature (logo and links) with the bookings@ address, without the name line that sits above it. Stacks on narrow phones. */
 function signature() {
   var dot = ' <span style="color:#c8553d;">&middot;</span> ', plain = 'style="color:#1f2326;text-decoration:none;"';
   return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1f2326;margin:0 0 12px;">' +
@@ -253,26 +255,37 @@ function signature() {
     '/assets/img/email-signature.png" width="180" height="62" alt="Contour Expeditions" style="display:block;border:0;width:180px;height:62px;"></a></div>' +
     '<div style="display:inline-block;vertical-align:middle;margin:0 0 12px;padding:6px 0 6px 16px;border-left:2px solid #c8553d;">' +
     '<a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" ' + plain + '>' + PHONE + '</a><br>' +
-    '<a href="mailto:' + OWNER + '" ' + plain + '>' + OWNER + '</a><br>' +
+    '<a href="mailto:' + SENDER + '" ' + plain + '>' + SENDER + '</a><br>' +
     '<a href="' + SITE + '" style="color:#c8553d;text-decoration:none;font-weight:bold;">contour-expeditions.com</a>' + dot +
     '<span style="color:#5c656b;">Golden, Colorado</span></div></div>';
 }
 
 /* ---------- Helpers ---------- */
 
-/** MailApp can only send, so the script never gets access to read the inbox. copy: also send OWNER a copy. */
+/**
+ * Sends through the Gmail service with permission to send only (see appsscript.json), so the script can't read the inbox.
+ * copy: also send OWNER a copy. Gmail uses the account's own address if SENDER isn't set up under "Send mail as".
+ */
 function send(to, subject, mail, copy) {
-  var options = { name: 'Zane at Contour Expeditions', replyTo: OWNER, htmlBody: mail.html };
-  if (copy) options.bcc = OWNER;
-  MailApp.sendEmail(to, subject, mail.text, options);
+  var edge = 'contour-' + Utilities.getUuid(), headers = [
+    'From: Zane at Contour Expeditions <' + SENDER + '>', 'To: ' + to, 'Reply-To: ' + SENDER,
+    'Subject: =?UTF-8?B?' + Utilities.base64Encode(subject, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0',
+    'Content-Type: multipart/alternative; boundary="' + edge + '"'];
+  if (copy) headers.push('Bcc: ' + OWNER);
+  var part = function (type, body) {
+    return '--' + edge + '\r\nContent-Type: ' + type + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' +
+      Utilities.base64Encode(body, Utilities.Charset.UTF_8).replace(/.{76}/g, '$&\r\n') + '\r\n';
+  };
+  var raw = headers.join('\r\n') + '\r\n\r\n' + part('text/plain', mail.text) + (mail.html ? part('text/html', mail.html) : '') + '--' + edge + '--';
+  Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(raw, Utilities.Charset.UTF_8) }, 'me');
 }
 
 function tellOwner(s, message) {
   var guest = s.customer_details || {};
-  MailApp.sendEmail(OWNER, 'Check this booking: ' + (guest.name || guest.email || 'unknown guest'), message + '\n\n' + [
+  send(OWNER, 'Check this booking: ' + (guest.name || guest.email || 'unknown guest'), { text: message + '\n\n' + [
     'Name: ' + (guest.name || ''), 'Email: ' + (guest.email || ''), 'Phone: ' + (guest.phone || ''),
     'Amount: ' + (s.amount_total / 100) + ' ' + s.currency, 'Booking: ' + (s.client_reference_id || 'no reference'),
-    'Stripe: ' + (s.payment_intent || s.id)].join('\n'));
+    'Stripe: ' + (s.payment_intent || s.id)].join('\n') }, false);
 }
 
 /** All completed checkouts created since a time, newest first. */

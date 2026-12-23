@@ -5,16 +5,25 @@ const { execFileSync } = require('child_process');
 
 const DAY = 86400;
 let now = Date.parse('2027-01-10T18:00:00Z') / 1000;
-let mails, store, sessions, failSend, stripeCode;
+let n = 0, mails, store, sessions, failSend, stripeCode;
 class FakeDate extends Date { constructor(...a) { a.length ? super(...a) : super(now * 1000); } static now() { return now * 1000; } }
+/** Reads a sent email back with Python's own mail parser. */
+const readMail = raw => {
+  const py = 'import sys,json,base64,email,email.policy as p;m=email.message_from_bytes(base64.urlsafe_b64decode(sys.stdin.read()),policy=p.default);b=lambda t:(lambda x:x and x.get_content())(m.get_body((t,)));print(json.dumps(dict(from_=m["From"],to=m["To"],bcc=m["Bcc"],replyTo=m["Reply-To"],subject=m["Subject"],text=b("plain"),htmlBody=b("html"),defects=len(m.defects))))';
+  const m = JSON.parse(execFileSync('python3', ['-c', py], { input: raw, encoding: 'utf8' }));
+  assert.equal(m.defects, 0);
+  return m;
+};
 const env = {
   Date: FakeDate, console: { log() {} },
   PropertiesService: { getScriptProperties: () => ({
     getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
-  Utilities: { formatDate: d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(d) },
-  MailApp: { sendEmail: (to, subject, text, o = {}) => { if (failSend) throw new Error('mail down'); mails.push({ to, subject, text, ...o }); } },
+  Utilities: { Charset: { UTF_8: 'utf8' }, getUuid: () => 'x' + ++n, base64Encode: s => Buffer.from(s, 'utf8').toString('base64'),
+    base64EncodeWebSafe: s => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_'),
+    formatDate: d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(d) },
+  Gmail: { Users: { Messages: { send: (m, me) => { assert.equal(me, 'me'); if (failSend) throw new Error('mail down'); mails.push(readMail(m.raw)); } } } },
   UrlFetchApp: { fetch: url => {
     const q = new URL(url).searchParams, since = +q.get('created[gte]'), after = q.get('starting_after');
     let list = sessions.filter(s => s.created >= since);
@@ -27,7 +36,6 @@ vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 
 const reset = (key = 'rk_live_x') => { mails = []; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; };
-let n = 0;
 const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
@@ -47,13 +55,13 @@ const tests = {
     sessions = [booking()]; run(); run(); run();
     assert.equal(mails.length, 1);
     const m = mails[0];
-    assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'info@contour-expeditions.com'); assert.equal(m.replyTo, 'info@contour-expeditions.com');
+    assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'info@contour-expeditions.com'); assert.equal(m.replyTo, 'bookings@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>');
     assert.equal(m.subject, 'We have your deposit: Via Alpina, July 12, 2027');
-    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Swiss Via Alpina, Hut to Hut (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
+    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Thank you for booking the 4-Day Via Alpina Trek. We have your deposit', 'Swiss Via Alpina, Hut to Hut (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
   },
   'Vajolet, 3 people'() {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 })]; run();
-    for (const x of ['Vajolet Towers', '$600 paid', '$1,767, charged', 'rifugios']) assert(mails[0].text.includes(x), x);
+    for (const x of ['the 4-Day Vajolet Towers Trek', '$600 paid', '$1,767, charged', 'rifugios']) assert(mails[0].text.includes(x), x);
   },
   'full payment close to the start: no balance, no free-cancel date'() {
     sessions = [booking({ kind: 'full', start: '2027-02-12' })]; run();
@@ -79,9 +87,10 @@ const tests = {
   },
   'anything odd goes to Zane, not the guest'() {
     sessions = [booking({ raw: { client_reference_id: null } }), booking({ start: '2027-02-30' }), booking({ raw: { amount_total: 100 } }),
-      booking({ trip: 'other' }), booking({ start: '2026-07-12' }), booking({ raw: { client_reference_id: 'swiss-via-alpina_2027-07-12_g5' } }), booking({ raw: { currency: 'eur' } })];
+      booking({ trip: 'other' }), booking({ start: '2026-07-12' }), booking({ raw: { client_reference_id: 'swiss-via-alpina_2027-07-12_g5' } }), booking({ raw: { currency: 'eur' } }),
+      booking({ raw: { customer_details: { name: 'Zoë\r\nBcc: x@evil.com', email: 'a@b.com, c@d.com' } } })];
     run(); run();
-    assert.equal(mails.length, 7); assert(mails.every(m => m.to === 'info@contour-expeditions.com' && m.text.includes('NOT been emailed')));
+    assert.equal(mails.length, 8); assert(mails.every(m => !m.bcc && m.to === 'info@contour-expeditions.com' && m.text.includes('NOT been emailed')));
   },
   'other Stripe payments and bookings from before it was switched on are ignored'() {
     sessions = [booking({ raw: { metadata: {} } }), booking({ raw: { created: now - 2 * DAY } })]; run(); assert.equal(mails.length, 0);
