@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 64
+VER = 65
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -135,7 +135,7 @@ def nav(root, active):
     <div class="container">
       <a class="brand" href="{root}index.html" aria-label="Contour Expeditions home">
         {LOGO_H}
-        <span class="brand-name">Contour<small>Expeditions</small></span>
+        <img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="">
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -174,7 +174,7 @@ def footer(root):
       <div class="footer-index" aria-label="Expedition index">{tiles}</div>
       <div class="footer-grid">
         <div>
-          <a class="brand" href="{root}index.html">{LOGO_F}<span class="brand-name">Contour<small>Expeditions</small></span></a>
+          <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
           <p class="footer-tagline">Guided expeditions, self-guided adventures, and custom trips for people who read maps for fun.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}

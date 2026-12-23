@@ -126,9 +126,8 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
-.brand svg { width: 48px; height: 48px; flex: none; }
-.brand-name { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.16em; line-height: 1; font-size: 1.31rem; }
-.brand-name small { display: block; font-size: 0.78rem; letter-spacing: 0.32em; color: var(--slate-light); margin-top: 0.3em; }
+.brand svg { width: 53px; height: 53px; flex: none; }
+.brand-name { width: 110px; height: auto; flex: none; }
 
 .nav-toggle {
   display: none;
