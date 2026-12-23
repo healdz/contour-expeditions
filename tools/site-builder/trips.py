@@ -556,7 +556,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and transport to the Val di Fassa",
           "The local bus back to Vigo (approx. 10 minutes)",
           "Lunches, snacks and drinks",
@@ -597,7 +597,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and transport to Braies and from Belluno",
           "Lunches, snacks and drinks",
           "Travel insurance with mountain rescue cover",
@@ -641,7 +641,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and transport to Bressanone and from Feltre",
           "Via ferrata kit (harness, lanyard and helmet), available to rent",
           "Lunches, snacks and drinks",
@@ -872,7 +872,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and travel to Cangas de Onís",
           "The bus between Cangas de Onís and the lakes",
           "Lunches, snacks and drinks",
@@ -910,7 +910,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and travel to Cangas de Onís",
           "The bus between Cangas de Onís and the lakes",
           "Lunches, snacks and drinks, and dinner in Caín",
@@ -951,7 +951,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and travel to Cangas de Onís",
           "The bus between Cangas de Onís and the lakes, and the Bulnes funicular",
           "Lunches, snacks and drinks, and dinners at guesthouses",
@@ -1052,7 +1052,7 @@ TRIPS = [
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
@@ -1094,7 +1094,7 @@ TRIPS = [
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
@@ -1141,7 +1141,7 @@ TRIPS = [
           "24/7 support line while you're on the trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
@@ -1238,7 +1238,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and travel to Lake Bohinj",
           "Hotel nights before or after the trek (we can book them)",
           "Lunches, snacks and drinks",
@@ -1275,7 +1275,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (see our guided trips if you'd like one)",
+          "A guide (see our Guided Expeditions if you'd like one)",
           "Flights and travel to Lake Bohinj",
           "Hotel nights before or after the trek (we can book them)",
           "Lunches, snacks and drinks",

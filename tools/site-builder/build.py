@@ -25,7 +25,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 56
+VER = 57
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -141,8 +141,8 @@ def nav(root, active):
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul>
-          {dd("guided", "Guided Expeditions", GUIDED, "guided-trips.html", "All guided trips")}
-          {dd("unguided", "Unguided Adventures", UNGUIDED, "unguided-trips.html", "All unguided trips")}
+          {dd("unguided", "Unguided Adventures", UNGUIDED, "unguided-trips.html", "All Unguided Adventures")}
+          {dd("guided", "Guided Expeditions", GUIDED, "guided-trips.html", "All Guided Expeditions")}
           {link("customize", "customize.html", "Customize Your Adventure")}
           {link("about", "about.html", "About")}
           {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
@@ -164,7 +164,7 @@ def socials():
 
 
 def footer(root):
-    tiles = "".join(f'<a href="{root}trips/{t["slug"]}.html"><img src="{img(t, root, "thumb")}" alt="" loading="lazy"><span>{e(t["name"])}</span></a>' for t in TRIPS)
+    tiles = "".join(f'<a href="{root}trips/{t["slug"]}.html"><img src="{img(t, root, "thumb")}" alt="" loading="lazy"><span>{e(t["name"])}</span></a>' for t in UNGUIDED + GUIDED)
     tiles += f'<a class="tile-custom" href="{root}customize.html"><img src="{root}assets/img/photos/home-customize-peak.jpg" alt="" loading="lazy"><span>Customize Your Adventure</span></a>'
     g = "".join(f'<li><a href="{root}trips/{t["slug"]}.html">{e(t["name"])}</a></li>' for t in GUIDED)
     u = "".join(f'<li><a href="{root}trips/{t["slug"]}.html">{e(t["name"])}</a></li>' for t in UNGUIDED)
@@ -179,12 +179,12 @@ def footer(root):
           {socials()}
         </div>
         <div>
-          <h4>Guided</h4>
-          <ul>{g}</ul>
+          <h4>Unguided Adventures</h4>
+          <ul>{u}</ul>
         </div>
         <div>
-          <h4>Unguided</h4>
-          <ul>{u}</ul>
+          <h4>Guided Expeditions</h4>
+          <ul>{g}</ul>
         </div>
         <div>
           <h4>Explore</h4>
@@ -308,12 +308,12 @@ def variant_card(t, key, root, heading, image=None):
 # Home page "Signature Routes" (owner, 2026-12-16): two Huayhuash versions, Chimborazo,
 # Via Alpina, Morocco and Dolomites Hut to Hut. (slug, version key or None, card heading, card photo)
 FEATURED = [
+    ("swiss-via-alpina", None, None, None),
+    ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
+    ("morocco-surf-safari", None, None, None),
     ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
     ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
     ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "ecuador-mountaineering-chimborazo-sm.jpg"),
-    ("swiss-via-alpina", None, None, None),
-    ("morocco-surf-safari", None, None, None),
-    ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
 ]
 
 
@@ -1003,22 +1003,22 @@ def build_home():
         <div class="section-head center">
           <span class="label">Choose Your Route</span>
           <h2 id="ways-h">Three Ways to <em>Explore</em></h2>
-          <p class="lead">Travel with experienced local guides, go it alone with our planning behind you, or design an expedition from a blank map.</p>
+          <p class="lead">Go it alone with our planning behind you, travel with experienced local guides, or design an expedition from a blank map.</p>
         </div>
         <div class="grid grid-3">
-          <a class="path-card" href="guided-trips.html">
-            <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
-            <span class="num">01 · GUIDED</span>
-            <h3>Guided Expeditions</h3>
-            <p>Small groups led by experienced local partner guides. Permits, logistics, and safety handled.</p>
-            <span class="text-link">View guided trips →</span>
-          </a>
           <a class="path-card" href="unguided-trips.html">
             <img src="assets/img/photos/home-unguided.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">
-            <span class="num">02 · UNGUIDED</span>
+            <span class="num">01 · UNGUIDED</span>
             <h3>Unguided Adventures</h3>
             <p>Our routes, bookings, and GPX tracks, with 24/7 support. You set the pace.</p>
-            <span class="text-link">View unguided trips →</span>
+            <span class="text-link">View Unguided Adventures →</span>
+          </a>
+          <a class="path-card" href="guided-trips.html">
+            <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
+            <span class="num">02 · GUIDED</span>
+            <h3>Guided Expeditions</h3>
+            <p>Small groups led by experienced local partner guides. Permits, logistics, and safety handled.</p>
+            <span class="text-link">View Guided Expeditions →</span>
           </a>
           <a class="path-card" href="customize.html">
             <img style="object-position: 45% 40%" src="assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy">
@@ -1053,7 +1053,7 @@ def build_home():
         </div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>Planned Day by Day</h3><p>You get a day-by-day plan before you go, so you know where you're heading and where you'll sleep each night.</p></div>
-          <div class="item"><h3>Safety Built In</h3><p>Experienced local guides and acclimatization options on guided trips, and a 24/7 support line on every trip.</p></div>
+          <div class="item"><h3>Safety Built In</h3><p>Experienced local guides and acclimatization options on Guided Expeditions, and a 24/7 support line on every trip.</p></div>
           <div class="item"><h3>Small Footprint</h3><p>Small groups, locally owned lodging, and fair wages for the arrieros, guides, and hosts who make it possible.</p></div>
         </div>
       </div>
@@ -1106,11 +1106,11 @@ APP_FEATURES = [
 
 def app_section():
     shots = [("app-my-trips", "The My Trips screen of the Contour app, showing a Via Alpina booking with dates, huts booked and the route"),
-             ("app-packing", "The Packing screen of the Contour app, with a lunch and snacks checklist for each day"),
-             ("app-trip-sheet", "The Trip Sheet screen of the Contour app, showing the Via Alpina at a glance")]
+             ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the walker's position and the day's elevation profile below"),
+             ("app-packing", "The Packing screen of the Contour app, with a lunch and snacks checklist for each day")]
     phones = "".join(f'<figure class="phone"><img src="assets/img/photos/{n}.jpg" alt="{a}" width="390" height="844" loading="lazy"></figure>' for n, a in shots)
     feats = "".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in APP_FEATURES)
-    return f'''    <section class="section section-panel app-feature" id="app">
+    return f'''    <section class="section app-feature" id="app">
       <div class="container">
         <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip, <em>In Your Pocket</em></h2>
           <p class="lead">Every self-guided trip comes with the Contour Expeditions app for iPhone. Enter the trip code we send you before you travel, and your whole trip is there. It keeps working when the signal doesn't.</p></div>
@@ -1122,7 +1122,16 @@ def app_section():
           <a href="assets/img/photos/app-map-vajolet.jpg" target="_blank" rel="noopener"><img src="assets/img/photos/app-map-vajolet.jpg" alt="Topographic map of the Vajolet Towers loop in the Dolomites, with the red route line, the three rifugios, the passes and the cable car from Vigo di Fassa" width="1800" height="1200" loading="lazy"></a>
           <figcaption>The Vajolet Towers loop on the map we draw for the app and trip sheet: your route, huts, passes and coffee stops, with the terrain shaded in.</figcaption>
         </figure>
-        <p class="app-note">Launching for the 2027 season. Prefer paper? Every trip still comes with a printable trip sheet.</p>
+        <div class="app-stores">
+          <!-- TODO: replace both href="#app" with the real store links when the app is live (to-do T168) -->
+          <a class="store-badge" href="#app" data-todo="app-store-link" aria-label="Download on the App Store (coming soon)">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.49 2.57-1.23z"/></svg>
+            <span><small>Download on the</small>App Store</span></a>
+          <a class="store-badge" href="#app" data-todo="google-play-link" aria-label="Get it on Google Play (coming soon)">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.24c.9.52.9 1.8 0 2.32z"/><path fill="#4285f4" d="M16.8 8.6 13.4 12 3.6 2.2c.3-.17.68-.2 1.02 0z"/><path fill="#ea4335" d="M16.8 15.4 4.62 21.8c-.34.2-.72.17-1.02 0L13.4 12z"/></svg>
+            <span><small>Get it on</small>Google Play</span></a>
+        </div>
+        <p class="app-note">Launching for the 2027 season: the store links will work once the app is live. Prefer paper? Every trip still comes with a printable trip sheet.</p>
       </div>
     </section>
 '''
@@ -1135,19 +1144,20 @@ def build_listing(kind):
         points = [("Local Partner Guides", "Every trek and climb is led by experienced guides from the local partner organizations we work with."),
                   ("Small Groups", "Never more than 10 guests, and tighter ratios on summit days."),
                   ("All-Inclusive Logistics", "From the airport to the high camp, everything is arranged for you.")]
-        other = ("unguided-trips.html", "Prefer to go independently? See our unguided trips →")
+        other = ("unguided-trips.html", "Prefer to go independently? See our Unguided Adventures →")
     else:
-        title, h1, intro = "Unguided Trips", "Unguided <em>Trips</em>", "Our self-guided adventures give you the freedom to travel at your own pace, with all the hard planning done. We book accommodation, provide GPX routes and notes, and stay on call 24/7 while you're out there."
+        title, h1, intro = "Unguided Adventures", "Unguided <em>Adventures</em>", "Our self-guided adventures give you the freedom to travel at your own pace, with all the hard planning done. We book accommodation, provide GPX routes and notes, and stay on call 24/7 while you're out there."
         points = [("Routes Mapped Out", "Every trip comes with GPX tracks and detailed daily notes, so you can see each day before you set off."),
                   ("Bookings Handled", "Huts, guesthouses, rentals, and transfers are booked before you leave home."),
                   ("24/7 Support", "A real person on the end of the line if plans change or something goes wrong.")]
-        other = ("guided-trips.html", "Want a guide by your side? See our guided trips →")
+        other = ("guided-trips.html", "Want a guide by your side? See our Guided Expeditions →")
     cards = "".join(trip_card(t, "") for t in trips) + custom_card("")
     if kind == "guided":
         hero_img = '<img style="object-position: 50% 55%" src="assets/img/photos/guided-expeditions-hero.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" fetchpriority="high">'
     else:
         hero_img = '<img style="object-position: 50% 35%" src="assets/img/photos/swiss-via-alpina-ridges.jpg" alt="Green ridges and a small alpine lake below the Eiger, Mönch and Jungfrau on the Via Alpina" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)
+    app_jump = '<p class="app-jump"><a class="text-link" href="#app">Curious about the Contour app? Skip ahead to see how it works ↓</a></p>'
     body = f'''    <section class="hero hero-small">
       {hero_img}
       <div class="container">
@@ -1157,20 +1167,20 @@ def build_listing(kind):
       </div>
     </section>
 
-    <section class="section section-panel">
+    <section class="section" aria-labelledby="expect-h">
       <div class="container">
-        <div class="section-head"><p class="lead">{intro}</p></div>
-        <div class="grid grid-3">
-          {cards}
-        </div>
+        <div class="section-head"><span class="label">How It Works</span><h2 id="expect-h">What to <em>Expect</em></h2>
+          <p class="lead">{intro}</p>{app_jump if kind == "unguided" else ""}</div>
+        <div class="grid grid-3 numbered">{pts}</div>
       </div>
     </section>
 
-{app_section() if kind == "unguided" else ""}
-    <section class="section">
+    <section class="section section-panel" id="trips" aria-labelledby="trips-h">
       <div class="container">
-        <div class="section-head"><span class="label">How It Works</span><h2>What to <em>Expect</em></h2></div>
-        <div class="grid grid-3 numbered">{pts}</div>
+        <div class="section-head"><span class="label">{"Choose Your Expedition" if kind == "guided" else "Choose Your Adventure"}</span><h2 id="trips-h">{"Guided <em>Expeditions</em>" if kind == "guided" else "Unguided <em>Adventures</em>"}</h2></div>
+        <div class="grid grid-3">
+          {cards}
+        </div>
         <p style="margin-top:2rem"><a class="text-link" href="{other[0]}">{other[1]}</a></p>
         <a class="question-box" href="contact.html">
           <div><h3>Have a Question?</h3><p>Not sure which trip is right for you? Ask us anything.</p></div>
@@ -1179,6 +1189,7 @@ def build_listing(kind):
       </div>
     </section>
 
+{app_section() if kind == "unguided" else ""}
 {cta("Don't See Your Dream <em>Trip</em>?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
     page(f"{kind}-trips.html", title, intro, kind, body)
 
@@ -1291,7 +1302,7 @@ def build_about():
           <h2>Shaped by the <em>Lines</em></h2>
           <p class="lead">Contour lines show you the shape of the land before you ever set foot on it. That's how we approach every trip: understand the terrain, plan with care, then go and experience it fully.</p>
           <p>Contour Expeditions is a small company based in {BASE_CITY}. It grew out of years of planning trips for friends: high passes in the Andes, hut-to-hut routes in the Alps, and bikepacking loops through the Balkans.</p>
-          <p>Guided trips are led by experienced local partner guides who know their mountains best. Self-guided adventures are planned and supported by Contour, and custom trips are built around your own line on the map.</p>
+          <p>Guided Expeditions are led by experienced local partner guides who know their mountains best. Unguided Adventures are planned and supported by Contour, and custom trips are built around your own line on the map.</p>
         </div>
         <img style="aspect-ratio: 4 / 5; object-position: 50% 62%" src="assets/img/photos/about-story-ridge.jpg" alt="Three climbers on a rocky ridge look out over glaciers and jagged peaks in early morning light" loading="lazy">
       </div>
@@ -1304,7 +1315,7 @@ def build_about():
           <li><h3>A Real Person to Talk To</h3><p>Your questions go to Zane, the founder, from your first email to the end of your trip. No call centre.</p></li>
           <li><h3>Bookings Done for You</h3><p>We book the huts, refuges and lodging before you leave home, and send you every reservation code.</p></li>
           <li><h3>Our Own Trip App</h3><p>Offline maps, daily route notes and your bookings on your phone. <a class="text-link" href="unguided-trips.html#app">See the app →</a></p></li>
-          <li><h3>Help Around the Clock</h3><p>A 24/7 support line on self-guided trips, and experienced local partner guides on guided ones.</p></li>
+          <li><h3>Help Around the Clock</h3><p>A 24/7 support line on Unguided Adventures, and experienced local partner guides on Guided Expeditions.</p></li>
         </ul>
       </div>
     </section>

@@ -894,3 +894,11 @@ a.addon-callout-link .text-link { display: inline-block; }
 .included-tag { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--forest); padding: 0.15rem 0.5rem; border-radius: 3px; }
 .transfer-places { display: grid; gap: 0.9rem; }
 .transfer-places[hidden] { display: none; }
+
+/* App store badges (placeholders until the app is live) and the jump link to the app section */
+.app-stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2.5rem; }
+.store-badge { display: inline-flex; align-items: center; gap: 0.6rem; min-width: 172px; padding: 0.55rem 1.1rem; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; line-height: 1.1; }
+.store-badge span { font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+.store-badge small { display: block; font-size: 0.68rem; font-weight: 500; opacity: 0.85; }
+.store-badge:hover, .store-badge:focus-visible { background: #000; color: #fff; }
+.app-jump { margin: 1rem 0 0; }
