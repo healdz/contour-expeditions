@@ -8,12 +8,12 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.contourexpeditions.app",
+      "bundleIdentifier": "com.contourexpeditions.guide",
       "supportsTablet": false,
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Shows where you are on your route map, even without phone signal."
       },
-      "appleTeamId": "D7744CDTM9"
+      "appleTeamId": "FH34WY8H52"
     },
     "android": {
       "package": "com.contourexpeditions.app",

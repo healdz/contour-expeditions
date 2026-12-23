@@ -20,7 +20,7 @@ Branding matches the website: colours and fonts in `src/lib/theme.ts`, the logo 
 - Web preview for screenshots: `EXPO_OFFLINE=1 npx expo export --platform web --output-dir /tmp/app-web` and serve that folder.
 
 ## Install on Zane's iPhone (free, no Apple Developer account)
-Set up once on 2026-12-17 (Xcode 27, free "Personal Team" D7744CDTM9, saved as `ios.appleTeamId` in `app.json`; Developer Mode is on and the developer app is trusted on the iPhone).
+Set up on 2026-12-17 and moved to the owner's personal Apple ID on 2026-12-22 (Xcode 27, free "Personal Team" FH34WY8H52, app ID `com.contourexpeditions.guide`; the team is saved as `ios.appleTeamId` in `app.json`; Developer Mode is on and the developer app is trusted on the iPhone).
 
 To install or refresh: plug the iPhone in, unlock it, then from `app/` run `./scripts/install-iphone.sh`. It regenerates `ios/`, builds Release with `xcodebuild` and installs with `devicectl`.
 - Free installs stop opening after **7 days**; run the script again to refresh (the app's saved data is kept).
