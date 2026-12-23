@@ -169,6 +169,7 @@
       var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
       return {
         kind: "deposit",
+        ref: ref,
         url: url,
         amount: money(trip.deposit * group) + " deposit",
         button: "Pay " + money(trip.deposit * group) + " Deposit →",
@@ -180,6 +181,7 @@
     }
     return {
       kind: "full",
+      ref: ref,
       url: url,
       amount: money(trip.price * group) + " in full",
       button: "Pay " + money(trip.price * group) + " →",
@@ -453,6 +455,25 @@
     el.hidden = doneKind === "deposit" || doneKind === "full" ? k !== doneKind : k !== "";
   });
 
+  /* ---------- "NEW BOOKING" email ----------
+     Stripe sends guests to /booking-confirmed after checkout. The details they entered are
+     emailed to info@ once more, marked as booked, then removed from the browser. */
+  (function () {
+    if (!document.querySelector(".pay-done") || !new URLSearchParams(window.location.search).get("session_id")) return;
+    var booking = null;
+    try {
+      booking = JSON.parse(sessionStorage.getItem("ce-booking"));
+      sessionStorage.removeItem("ce-booking"); // a page refresh doesn't send it twice
+    } catch (err) { return; }
+    if (!booking) return;
+    var fd = new FormData();
+    booking.fields.forEach(function (f) { fd.append(f[0], f[1]); });
+    fd.set("subject", fd.get("subject").replace(/^Online booking started \(paying .*?\)/, "NEW BOOKING (" + booking.amount + ")"));
+    fd.set("payment status", "Checkout finished: " + booking.amount + ". Cards are charged right away. Bank payments take up to 4 business days to clear, so check Stripe before booking huts.");
+    fetch(booking.url, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
+      .catch(function (err) { console.error("Booking email failed:", err); });
+  })();
+
   /* ---------- Forms ----------
      All three forms (contact, reserve, customize) are emailed to info@ by Web3Forms
      (web3forms.com), sent in the background. */
@@ -490,9 +511,21 @@
       var pay = payFor(form);
       if (pay) {
         fd.set("subject", fd.get("subject").replace("Booking request", "Online booking started (paying " + pay.amount + ")"));
+        fd.set("stripe reference", pay.ref);
+        fd.set("payment status", "Not paid yet. The guest was sent to the payment page. A \"NEW BOOKING\" email follows if they finish.");
+        // Keep the details in this tab, so the confirmation page can send the "NEW BOOKING" email
+        try {
+          var saved = [];
+          fd.forEach(function (value, key) { saved.push([key, String(value)]); });
+          sessionStorage.setItem("ce-booking", JSON.stringify({ url: form.action, amount: pay.amount, fields: saved }));
+        } catch (err) { /* storage blocked: the first email and Stripe still have the booking */ }
+        // Leave once the email is on its way (or after 4 seconds, so a slow send never blocks paying)
+        var left = false;
+        var go = function () { if (!left) { left = true; window.location.href = pay.url; } };
         fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
-          .catch(function (err) { console.error("Form send failed:", err); });
-        window.location.href = pay.url;
+          .catch(function (err) { console.error("Form send failed:", err); })
+          .then(go);
+        setTimeout(go, 4000);
         return;
       }
       var panel = done();
