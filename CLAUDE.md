@@ -176,7 +176,7 @@ Optional trip fields:
 - **Phone:** `+1 (970) 279-3439`, a Google Voice number for calls (set 2026-12-17; `PHONE` in `build.py`). It appears in the footer, the contact page (tel link), JSON-LD `telephone`, and as the trip sheet's 24/7 support line. No "text us" link (owner). **WhatsApp:** the contact page links to the owner's original number via wa.me only (`WHATSAPP_TEL`); don't show that number as text anywhere on the website. The trip sheet shows it as the 24/7 emergency line (owner, 2026-12-17).
 
 ## Waiting on the owner (open to-dos)
-- **The full to-do list (owner, 2026-12-21): two copies, always kept in sync.** The Google Sheet "Contour Expeditions: launch to-do list" in the owner's Google Drive (ID `1G_3eeCP4-XoApoE9iChwsejxze4cLC9mq3TOu6JqLd0`, recreated 2026-12-21 (evening); older copies are renamed "OLD ... safe to delete") and `notes/Contour Expeditions to-do list.xlsx` in the project folder. Whenever a task is added, finished or changed, update both. With only the Drive connector (no Sheets editor), edit the .xlsx, upload it as a new Sheet and rename the old one, or ask the owner to use File → Import → Replace in the Sheet. Keep task IDs (T###); new tasks go at the bottom. Not kept in this public repo.
+- **The full to-do list (owner, 2026-12-21): two copies, always kept in sync.** The Google Sheet "Contour Expeditions: launch to-do list" in the owner's Google Drive (ID `1aHWH9VAG3yor6b7M_1geKnffkOlhmIA2r316XXng8WQ`, recreated 2026-12-22; older copies are renamed "OLD ... safe to delete") and `notes/Contour Expeditions to-do list.xlsx` in the project folder. Whenever a task is added, finished or changed, update both. With only the Drive connector (no Sheets editor), edit the .xlsx, upload it as a new Sheet and rename the old one, or ask the owner to use File → Import → Replace in the Sheet. Keep task IDs (T###); new tasks go at the bottom. Not kept in this public repo.
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
 - **Testimonials:** real ones to replace the placeholder on the home page.
 - **Content for the other six trips:** real prices, dates and photos.
@@ -199,6 +199,11 @@ Optional trip fields:
 - **Same content rule as Peru: never name or link to the partner organizations.** Keep all copy original.
 - Photos (2026-12-21): each climb has its own `photos` (itinerary, included) so the pictures match the volcano; the overview photo and the gallery are shared.
 - The "Don't see your dates?" note sits under every calendar, in the date pop-up, and on the booking page.
+
+## Sales and marketing (framework drafted 2026-12-22, waiting on the owner)
+- The framework is a private Claude Doc ("Contour Expeditions sales and marketing framework") with a Word copy in the project folder (`sales-marketing/`). It holds costs and targets, so keep it out of this public repo.
+- Don't promote any trip until insurance, seller-of-travel rules and live payments are sorted, and the placeholder guest quote is off the home page.
+- People who send a site form must not be added to a newsletter: the forms say their details are only used to reply and plan the trip. A newsletter needs its own sign-up box.
 
 ## Guides and trip leaders
 - **Contour has no guides or trip leaders of its own.** All guiding is done by partner organizations. Never write "Contour trip leader", "our guides" or "founded by guides"; say "experienced local partner guides". Don't claim specific certifications (IFMGA etc.) unless the owner confirms them.
