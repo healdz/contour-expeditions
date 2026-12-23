@@ -180,7 +180,7 @@ function buildEmail(b, today) {
       intro: ['Thank you for booking with us. Your bank payment has started, and it can take up to 4 business days to clear.',
         'We\'ll email you and start confirming all the details of your trip as soon as we receive your ' + what + '. We don\'t need anything from you. Your payment is processing through our payment partner, Stripe.'],
       rows: rows, steps: [],
-      after: ['Your trip isn\'t confirmed yet, so please wait for our confirmation before you book flights.']
+      after: ['Once we receive the full ' + what + ', we\'ll send you another confirmation email to confirm the booking. Please reach out if you have any questions in the meantime.']
     });
   }
 
