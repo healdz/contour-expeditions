@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
 import payments
 from trip_stats import stats_for
+from trip_summaries import SUMMARIES
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -630,10 +631,12 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
         ad = t["addon_info"]
         extra += (f'\n            <p class="addon-note"><strong>Optional add-on:</strong> {e(ad["name"])} '
                   f'({ad["days"]} days, {ad["price"]}). <a class="text-link" href="{root}reserve.html?trip={t["value"]}&amp;addon=1#booking-form">Add it when you reserve →</a></p>')
+    summary = SUMMARIES[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
     contact = f'{root}contact.html?trip={t["value"] if t.get("value") else t["slug"]}#contact-form'
     return f'''    <section class="section" aria-labelledby="glance-h{sfx}">
       <div class="container">
         <h2 id="glance-h{sfx}">{head}At a <em>Glance</em></h2>
+        <p class="overview">{e(summary)}</p>
         <div class="glance">
           <div class="legend">
             <dl>
