@@ -197,7 +197,7 @@ function buildEmail(b, today) {
     after.push('If you\'d like to pay the remainder with a different card, or pay the full amount earlier, please respond to this email and we\'ll get everything set.');
   }
   if (today <= refundDay) after.push('Plans change. You can cancel for a full refund up to and including ' + longDate(refundDay) + '.');
-  after.push('Is anything above wrong, or is there something we should know, such as an allergy? Just reply to this email.');
+  after.push('Please reach out with any questions you may have by replying to this email. In the meantime, we\'ll get to work building this trip for you.');
 
   return layout({
     subject: 'We have your ' + what + ': ' + t.short + ', ' + longDate(b.start),
