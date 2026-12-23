@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 62
+VER = 63
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -697,7 +697,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
 
 
 def pay_facts(t, price, deposit, root):
-    """"How Payment Works" beside the calendar (owner, 2026-12-23: balance the two columns). Mirrors the Terms and the cancellation policy."""
+    """"How Payment Works" on every trip (owner, 2026-12-23): under the prices beside a calendar, or beside the prices when there is none. Mirrors the Terms and the cancellation policy."""
     due = 60 if t["type"] == "guided" else 45
     rows = [("To book", f"{deposit} deposit per person."),
             ("Balance", f"The rest is due {due} days before your start date."),
@@ -746,7 +746,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
       <div class="container">
         <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{' <span class="todo">Sample dates</span>' if sample else ""}</h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
-        <div class="{"dates-layout" if calendar else ""}">
+        <div class="dates-layout{"" if calendar else " dates-layout-plain"}">
         <div class="dates-main">
         <div class="table-wrap">
           <table class="dates-table"{table_attrs}>
@@ -759,7 +759,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
           <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
         </div>
-        </div>{calendar}
+        </div>{calendar or chr(10) + pay_facts(t, price, deposit, root).rstrip()}
         </div>
       </div>
     </section>'''
@@ -900,7 +900,7 @@ def build_trip(t):
         faqs.append(("What support do I get on the trip?", "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. " + app + "We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes."))
     faqs += [
         ("What happens after I book?", "You'll receive a welcome pack with your packing list, travel logistics, and recommended training, followed by a planning call with our team about 8 weeks before departure."),
-        ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and you can move to new dates once, free, if you ask at least 46 days before. Full details are in our Cancellation and Refund Policy."),
+        ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and if something comes up, we'll work with you to move your dates as availability allows. Full details are in our Cancellation and Refund Policy."),
     ]
     # A version can answer a question its own way (v["faqs"]): only the picked version's answer shows
     own = [q for q, _ in faqs if variants and any(q in v.get("faqs", {}) for v in variants)]

@@ -607,6 +607,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 @media (min-width: 1061px) {
   .dates-layout .dates-table th, .dates-layout .dates-table td { padding: 0.9rem 0.85rem; }
   .dates-layout .dates-table td { font-size: 0.95rem; }
+  .dates-layout-plain > .pay-facts { margin-top: 0; }
   .dates-layout .pay-facts { flex: 1; display: flex; flex-direction: column; }
   .dates-layout .pay-facts dl { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   /* The calendar grows to match the left column */
