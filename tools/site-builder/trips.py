@@ -1045,7 +1045,7 @@ TRIPS = [
         "included": [
           "4 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
           "Breakfast every morning",
-          "Luggage transfer every walking day (one bag per person)",
+          "Luggage transfer every walking day",
           "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
           "Detailed route notes and GPX files for every day",
           "Offline map app set-up and pre-trip video briefing",
@@ -1087,7 +1087,7 @@ TRIPS = [
         "included": [
           "7 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
           "Breakfast every morning",
-          "Luggage transfer every walking day (one bag per person)",
+          "Luggage transfer every walking day",
           "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
           "Detailed route notes and GPX files for every day",
           "Offline map app set-up and pre-trip video briefing",
@@ -1134,7 +1134,7 @@ TRIPS = [
         "included": [
           "12 nights in hand-picked guesthouses and small hotels, private rooms with their own bathroom",
           "Breakfast every morning",
-          "Luggage transfer every walking day (one bag per person)",
+          "Luggage transfer every walking day",
           "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
           "Detailed route notes and GPX files for every day",
           "Offline map app set-up and pre-trip video briefing",
