@@ -4,7 +4,8 @@
 For every completed Stripe Checkout deposit (Payment Link metadata kind=deposit):
   - read trip, start date and group from client_reference_id ("<trip>_<YYYY-MM-DD>_g<N>"),
   - once today >= start date - balance_days (45), create an invoice for balance x group,
-    charged straight away to the card saved at checkout.
+    charged straight away to the card or bank account saved at checkout.
+Bank payments (ACH) take up to 4 business days: a deposit still clearing is waited for, a failed one is reported.
 Skips a booking when its deposit was fully refunded (cancelled) or a balance invoice already exists.
 Set the customer's metadata "start_date" (YYYY-MM-DD) in the Stripe Dashboard to fix or add a start date,
 or "balance" = "skip" to never charge that customer's balance automatically.
@@ -101,6 +102,12 @@ def existing_balance_invoice(customer, session_id):
     return None
 
 
+def still_clearing(inv):
+    """True while a bank payment for this invoice is on its way (up to 4 business days)."""
+    pi = inv.get("payment_intent")
+    return bool(pi) and call("GET", f"payment_intents/{pi}").get("status") == "processing"
+
+
 def main():
     if not KEY:
         sys.exit("STRIPE_SECRET_KEY is not set")
@@ -135,6 +142,10 @@ def main():
         latest = call("GET", f"payment_intents/{pi['id']}", {"expand": ["latest_charge"]}).get("latest_charge") or {}
         if latest.get("refunded"):
             continue  # deposit fully refunded: booking cancelled
+        if pi.get("status") != "succeeded":
+            if pi.get("status") != "processing":  # bank payment bounced, or was never verified
+                problems.append(f"{s['id']} ({who}): the deposit has not been paid ({pi.get('status')}). Don't book the huts yet.")
+            continue
         due = start - datetime.timedelta(days=cfg["balance_days"])
         amount = cfg["balance"] * group * 100
         label = f"{cfg['name']}, {group} {'person' if group == 1 else 'people'}, starting {start:%d %b %Y}"
@@ -146,7 +157,7 @@ def main():
             continue  # trip already started; handle by hand
         inv = existing_balance_invoice(customer_id, s["id"])
         if inv:
-            if inv["status"] == "open":
+            if inv["status"] == "open" and not still_clearing(inv):
                 problems.append(f"{who}: balance invoice {inv['id']} is still unpaid ({label}). Pay link: {inv.get('hosted_invoice_url')}")
             continue
         pm = pi.get("payment_method")
@@ -156,7 +167,7 @@ def main():
         try:
             inv = call("POST", "invoices", {
                 "customer": customer_id, "collection_method": "charge_automatically", "auto_advance": True,
-                "default_payment_method": pm, "currency": "usd", "pending_invoice_items_behavior": "exclude",
+                "default_payment_method": pm, "payment_settings": {"payment_method_types": ["card", "us_bank_account"]}, "currency": "usd", "pending_invoice_items_behavior": "exclude",
                 "description": f"Balance for your {cfg['name']} trip starting {start:%d %B %Y}.",
                 "footer": "Contour Expeditions LLC · info@contour-expeditions.com · +1 (970) 279-3439",
                 "metadata": {"deposit_session": s["id"], "trip": trip, "start_date": start.isoformat(),
@@ -168,7 +179,8 @@ def main():
             }, idem=f"balance-item-{s['id']}")
             inv = call("POST", f"invoices/{inv['id']}/finalize", idem=f"balance-final-{s['id']}")
             inv = call("POST", f"invoices/{inv['id']}/pay", {"off_session": True})
-            lines.append(f"Charged {money(amount)} to {who} ({label}): invoice {inv['id']} {inv['status']}")
+            verb = "Started a bank payment of" if inv["status"] == "open" else "Charged"
+            lines.append(f"{verb} {money(amount)} to {who} ({label}): invoice {inv['id']} {inv['status']}")
         except StripeError as err:
             problems.append(f"{who}: balance of {money(amount)} NOT charged ({label}): {err}")
 

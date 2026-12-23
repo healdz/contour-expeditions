@@ -174,7 +174,7 @@
         button: "Pay " + money(trip.deposit * group) + " Deposit →",
         summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
           money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
-          " is charged to the same card on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
+          " is charged to the same card or bank account on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
         note: "Secure checkout by Stripe. Your deposit is refunded in full if we can't confirm all of the huts for your dates."
       };
     }
@@ -336,7 +336,7 @@
         p1.innerHTML = "<strong>" + (pay.kind === "deposit" ? "Pay a deposit today" : "Pay in full today") + "</strong>";
         p2.textContent = pay.summary;
         submitBtn.textContent = pay.button;
-        bookingForm.querySelector(".pay-note").textContent = pay.note + " You'll enter your card on the next page.";
+        bookingForm.querySelector(".pay-note").textContent = pay.note + " You'll enter your card or bank details on the next page.";
       } else {
         p1.innerHTML = "<strong>No payment today</strong>";
         p2.textContent = g.large

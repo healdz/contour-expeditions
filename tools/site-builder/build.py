@@ -26,14 +26,14 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 59
+VER = 60
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
-    "terms": "December 20, 2026",
+    "terms": "December 23, 2026",
     "cancellation-policy": "December 20, 2026",
     "privacy": "December 21, 2026",
 }
@@ -1663,10 +1663,10 @@ def build_booking_confirmed():
       <div class="container narrow">
         <span class="label">Booking received</span>
         <h1>You're on the <em>Map</em></h1>
-        <p class="lead pay-done" data-kind="deposit" hidden>Thank you! Your deposit is received and your card is saved for the balance, which is charged automatically 45 days before your start date. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your deposit is refunded in full.</p>
-        <p class="lead pay-done" data-kind="full" hidden>Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your payment is refunded in full.</p>
-        <p class="lead pay-done" data-kind="" >Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet.</p>
-        <p>A receipt is on its way to your inbox. Questions? Email <a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a> or call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+        <p class="lead pay-done" data-kind="deposit" hidden>Thank you! We have your booking, and your card or bank account is saved for the balance, which is charged automatically 45 days before your start date. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your deposit is refunded in full.</p>
+        <p class="lead pay-done" data-kind="full" hidden>Thank you! We have your booking. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your payment is refunded in full.</p>
+        <p class="lead pay-done" data-kind="" >Thank you! We have your booking. We'll book the huts and email your confirmation and trip sheet.</p>
+        <p>Paid from a bank account? It can take up to 4 business days to clear, and we book the huts once it does. Questions? Email <a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a> or call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
       </div>
     </section>
 

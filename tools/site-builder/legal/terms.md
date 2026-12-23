@@ -26,12 +26,13 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 
 | Trip type | Deposit at booking | Balance | How the balance is paid |
 | --- | --- | --- | --- |
-| Self-guided trips | As shown on the trip page (for example $200 per person) | 45 days before the start date | Charged automatically to the card you used for the deposit |
+| Self-guided trips | As shown on the trip page (for example $200 per person) | 45 days before the start date | Charged automatically to the card or bank account you used for the deposit |
 | Guided trips | As shown on the trip page | 60 days before the start date | Payment link sent by email |
 
 - Bookings made after the balance date are paid in full at booking.
-- By paying a deposit online, you authorize us to charge the saved card for the balance on the balance date. We email a reminder about 7 days before.
-- You can change the card on file by contacting us before the balance date.
+- By paying a deposit online, you authorize us to charge the saved card or bank account for the balance on the balance date. We email a reminder about 7 days before.
+- You can change the card or bank account on file by contacting us before the balance date.
+- Payments from a US bank account can take up to 4 business days to clear. We book your huts once your payment clears.
 - If a balance payment fails, we email a secure payment link. If the balance is still unpaid 7 days after that email, we may cancel the booking, and our Cancellation and Refund Policy applies.
 - "Flexible payments" on our trip pages means this: a small deposit to book and the balance later. Ask us if you would like to pay the balance in instalments before the due date.
 
