@@ -369,7 +369,7 @@
   "duration": "4 to 13 Days",
   "difficulty": 2,
   "summary": "Three self-guided hut-to-hut routes: a four-day loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
-  "overview": "The Dolomites are made for walking from hut to hut. Waymarked trails link a chain of mountain rifugi, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. Choose a short adventure among the Vajolet Towers in the Catinaccio (Rosengarten) group, or one of the two great Alta Via traverses. We book every rifugio for you, provide route notes and GPX tracks, and stay on call while you walk it independently.",
+  "overview": "The Dolomites are made for walking from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. Choose a short adventure among the Vajolet Towers in the Catinaccio (Rosengarten) group, or one of the two great Alta Via traverses. We book every rifugio for you, provide route notes and GPX tracks, and stay on call while you walk it independently.",
   "why": [
    [
     "The Hard Part, Done",
@@ -399,7 +399,7 @@
    ],
    [
     "Accommodation",
-    "Mountain rifugi, half board (breakfast and dinner)"
+    "Mountain rifugios, half board (breakfast and dinner)"
    ],
    [
     "Activities",
@@ -429,26 +429,26 @@
      {
       "title": "Vigo di Fassa to Rifugio Roda di Vael",
       "meta": "Rifugio Roda di Vael approx. 2,280 m · approx. 2 hours",
-      "text": "Take the cable car from Vigo di Fassa up to Ciampedie and follow a balcony path through larch woods and meadows to Rifugio Roda di Vael, with the Marmolada and the Latemar across the valley. An easy first afternoon to settle into hut life. Half board: dinner tonight and breakfast tomorrow."
+      "text": "Take the cable car from Vigo di Fassa up to Ciampedie and follow a balcony path through larch woods and meadows to Rifugio Roda di Vael, with the Marmolada and the Latemar across the valley.\n\nAn easy first afternoon to settle into hut life. Half board: dinner tonight and breakfast tomorrow, plus wine and cocktails available for purchase to close out the day."
      },
      {
       "title": "Over the Coronelle pass to Rifugio Vajolet",
       "meta": "High point approx. 2,630 m · approx. 4–5 hours",
-      "text": "Pass the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for a coffee on its terrace. A steep, rocky climb with cables in places leads to Passo delle Coronelle, then loose scree takes you down the far side to Rifugio Vajolet. With energy to spare, walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow."
+      "text": "After breakfast, hike past the Christomannos eagle monument and follow the path along the foot of the Catinaccio cliffs to the Kölner Hütte for an Italian espresso on its terrace. A steep, rocky climb with cables in places then leads you up and over the Passo delle Coronelle, before descending loose scree on the far side to Rifugio Vajolet.\n\nWith energy to spare, drop your bags for the night and walk on up toward Rifugio Re Alberto for a close look at the Vajolet Towers before dinner. Half board: dinner tonight and breakfast tomorrow, plus wine or cocktails available for purchase to watch the sunset over the Rosengarten."
      },
      {
       "title": "Over the passes to Rifugio Antermoia",
       "meta": "High point Passo d'Antermoia approx. 2,770 m · approx. 3–4 hours",
-      "text": "Climb a rocky valley to Passo Principe, then on to Passo d'Antermoia, the high point of the trip (approx. 5 km, +550 m). Descend through a wild stony basin to the turquoise Lago d'Antermoia and the rifugio on its shore. Half board: dinner tonight and breakfast tomorrow."
+      "text": "Climb a rocky valley to Passo Principe, where you can stop for a mid-morning coffee on a beautiful mountain terrace, then on to Passo d'Antermoia, the high point of the trip (2,770 m). Descend through a wild stony basin to the turquoise Lago d'Antermoia and the rifugio on its shore.\n\nIf you're feeling up to it, take a short walk from the hut to a grassy overlook for a view of the Sassolungo and Piz Boè. Half board: dinner tonight and breakfast tomorrow, plus wine or cocktails available for purchase."
      },
      {
       "title": "Passo Dona and down to the valley",
       "meta": "Descent to approx. 1,400 m · approx. 3–4 hours",
-      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa, approx. 10 minutes up the valley."
+      "text": "A short climb to Passo Dona opens up views of the Sassolungo, the Sella and the Marmolada. Follow grassy ridges and meadows down to Mazzin in the Val di Fassa, and take the local bus back to Vigo di Fassa, approx. 10 minutes down the valley."
      }
     ],
     "included": [
-     "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
+     "All three rifugios booked for you, 3 nights with half board (breakfast and dinner)",
      "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
      "Detailed route notes and GPX files for every day",
      "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
@@ -459,7 +459,8 @@
      "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and transport to the Val di Fassa",
      "The local bus back to Vigo (approx. 10 minutes)",
-     "Lunches, snacks and drinks",
+     "Lunches and snacks",
+     "Drinks (available to buy at each hut)",
      "Travel insurance with mountain rescue cover"
     ],
     "book": "https://contour-expeditions.com/reserve?trip=dolomites-hut-to-hut-vajolet"
@@ -473,7 +474,7 @@
     "price": "$1,650",
     "difficulty": 3,
     "max_elev": "2,752 m",
-    "accommodation": "Mountain rifugi, half board (breakfast and dinner) • 1 hotel night",
+    "accommodation": "Mountain rifugios, half board (breakfast and dinner) • 1 hotel night",
     "itinerary": [
      {
       "title": "Arrive at Lago di Braies",
@@ -522,7 +523,7 @@
      }
     ],
     "included": [
-     "All rifugi booked for you, with half board (breakfast and dinner)",
+     "All rifugios booked for you, with half board (breakfast and dinner)",
      "First-night hotel at Lago di Braies",
      "Detailed route notes and GPX files for every stage",
      "Offline map app set-up",
@@ -546,7 +547,7 @@
     "price": "$2,350",
     "difficulty": 4,
     "max_elev": "3,152 m",
-    "accommodation": "Mountain rifugi, half board (breakfast and dinner) • 1 hotel night",
+    "accommodation": "Mountain rifugios, half board (breakfast and dinner) • 1 hotel night",
     "itinerary": [
      {
       "title": "Arrive in Bressanone",
@@ -615,7 +616,7 @@
      }
     ],
     "included": [
-     "All rifugi booked for you, with half board (breakfast and dinner)",
+     "All rifugios booked for you, with half board (breakfast and dinner)",
      "First-night hotel in Bressanone",
      "Detailed route notes and GPX files for every stage",
      "Offline map app set-up",
@@ -639,7 +640,7 @@
    ],
    [
     "What does half board mean?",
-    "Half board means breakfast and dinner are included at every rifugio you stay in. Dinner is usually a hearty multi-course meal, and breakfast is served before you set off. Lunches, snacks and drinks are not included, and most rifugi sell packed lunches."
+    "Half board means breakfast and dinner are included at every rifugio you stay in. Dinner is usually a hearty multi-course meal, and breakfast is served before you set off. Lunches, snacks and drinks are not included, and most rifugios sell packed lunches."
    ],
    [
     "Do I need via ferrata experience?",
@@ -667,7 +668,7 @@
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-signpost-sm.jpg",
-    "alt": "Red-and-white trail signposts pointing to rifugi and passes"
+    "alt": "Red-and-white trail signposts pointing to rifugios and passes"
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-sunset-pair-sm.jpg",

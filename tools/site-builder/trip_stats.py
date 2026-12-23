@@ -27,11 +27,11 @@ STATS = {
     # Figures from the Vajolet Towers loop trip sheet (content_vajolet_loop.py)
     "dolomites-hut-to-hut/vajolet": dict(
         km=25, gain=1950, longest=(2, 9.5, 900, "Over the Coronelle pass"),
-        daily="2–5 hours", sleep="Rifugi, half board", terrain="Rocky mountain trails, cables in places"),
+        daily="2–5 hours", sleep="Rifugios, half board", terrain="Rocky mountain trails, cables in places"),
     "dolomites-hut-to-hut/alta-via-1": dict(
-        km=120, longest=None, daily="5–7 hours", sleep="Rifugi, half board", terrain="Well-marked mountain trails", estimate=True),
+        km=120, longest=None, daily="5–7 hours", sleep="Rifugios, half board", terrain="Well-marked mountain trails", estimate=True),
     "dolomites-hut-to-hut/alta-via-2": dict(
-        km=160, longest=None, daily="6–8 hours", sleep="Rifugi, half board", terrain="Rough, exposed trails with via ferrata sections", estimate=True),
+        km=160, longest=None, daily="6–8 hours", sleep="Rifugios, half board", terrain="Rough, exposed trails with via ferrata sections", estimate=True),
 
     # Figures from the Picos trip sheets (content_picos_*.py)
     "picos-de-europa/lakes": dict(
