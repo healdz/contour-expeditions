@@ -49,7 +49,7 @@ const tests = {
     const m = mails[0];
     assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'info@contour-expeditions.com'); assert.equal(m.replyTo, 'info@contour-expeditions.com');
     assert.equal(m.subject, 'We have your deposit: Via Alpina, July 12, 2027');
-    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
+    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Swiss Via Alpina, Hut to Hut (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
   },
   'Vajolet, 3 people'() {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 })]; run();

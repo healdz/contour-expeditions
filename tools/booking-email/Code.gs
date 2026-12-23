@@ -165,7 +165,7 @@ function buildEmail(b, today) {
   var chargeDay = addDays(b.start, -BALANCE_DAYS), refundDay = addDays(b.start, -FULL_REFUND_DAYS);
 
   var rows = [
-    ['Trip', t.name],
+    ['Trip', t.name + ' (' + t.days + ' days / ' + (t.days - 1) + ' nights)'],
     ['Dates', dates],
     ['Travelers', String(b.group)],
     [full ? 'Paid in full' : 'Deposit', money(b.amount) + (b.cleared ? (full ? '' : ' paid') : ', clearing from your bank')]
