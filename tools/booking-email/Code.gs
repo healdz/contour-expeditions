@@ -222,7 +222,8 @@ function layout(m) {
     '<img src="' + SITE + '/assets/img/email-signature.png" width="200" alt="Contour Expeditions" style="display:block;border:0;width:200px;height:auto;margin:0 0 24px;">' +
     '<h1 style="' + head + 'font-size:28px;line-height:1.2;margin:0 0 18px;">' + esc(m.heading) + '</h1>' +
     p(m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,') + m.intro.map(p).join('') +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #d5d9dc;">' +
+    '<h2 style="' + head + 'font-size:19px;margin:24px 0 10px;">Reservation Details</h2>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-top:1px solid #d5d9dc;">' +
     m.rows.map(function (r) {
       return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
         '</td><td valign="top" style="' + font + 'font-size:15px;color:#1f2326;font-weight:600;padding:10px 0;border-bottom:1px solid #d5d9dc;">' + esc(r[1]) + '</td></tr>';
@@ -238,7 +239,7 @@ function layout(m) {
     links.map(function (l) { return '<a href="' + SITE + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
     '<br>You\'re getting this email because you booked a trip at contour-expeditions.com. Your payment receipt comes separately from Stripe.</td></tr></table></td></tr></table></body></html>';
 
-  var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, [m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
+  var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, ['RESERVATION DETAILS\n' + m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
     m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
     ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + OWNER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
