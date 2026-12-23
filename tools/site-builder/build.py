@@ -702,7 +702,7 @@ def pay_facts(t, price, deposit, root):
     rows = [("To book", f"{deposit} deposit per person."),
             ("Balance", f"The rest is due {due} days before your start date."),
             ("If you cancel", f'Full refund 90 or more days before you start. After that, see our <a href="{root}cancellation-policy.html">cancellation policy</a>.'),
-            ("Change of dates", "Move your trip once for free, up to 46 days before you start, if the new dates are available.")]
+            ("Change of dates", "If something comes up, we'll work with you to move your dates as availability allows, or push your trip to a future year.")]
     items = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
     return f'''        <div class="pay-facts">
           <h3>How Payment <em>Works</em></h3>
