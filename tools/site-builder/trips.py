@@ -759,7 +759,7 @@ TRIPS = [
       ("tara-bridge", "The tall concrete arches of the Đurđevića Tara Bridge above a forested canyon"),
     ],
     "card": "A ~700 km gravel loop through Bosnia & Herzegovina and Montenegro, from Mostar's old bridge to Durmitor's high plateau.",
-    "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide tested GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
+    "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
     "itinerary": [
       ("Arrive in Sarajevo", "", "Airport transfer, bike build or rental fitting, and an evening briefing in the old town."),
       ("Sarajevo to Konjic", "65 km · +1,100 m", "Climb over the foothills of Bjelašnica and descend to the Neretva."),
