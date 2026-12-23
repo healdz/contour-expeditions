@@ -25,7 +25,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 57
+VER = 58
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -177,6 +177,8 @@ def footer(root):
           <p class="footer-tagline">Guided expeditions, self-guided adventures, and custom trips for people who read maps for fun.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
+          <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
+          {store_badges(root, "footer-stores")}
         </div>
         <div>
           <h4>Unguided Adventures</h4>
@@ -1059,6 +1061,19 @@ def build_home():
       </div>
     </section>
 
+    <section class="section section-panel home-app" aria-labelledby="home-app-h">
+      <div class="container home-app-grid">
+        <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
+        <div>
+          <span class="label">The Contour App</span>
+          <h2 id="home-app-h">Your Trip, <em>In Your Pocket</em></h2>
+          <p class="lead">Every Unguided Adventure comes with our app: offline topo maps with your live position, day-by-day elevation profiles, route notes, your bookings and help in one tap. It keeps working when the signal doesn't.</p>
+          <p><a class="btn" href="unguided-trips.html#app">See How the App Works →</a></p>
+          {store_badges("", "app-stores app-stores-left")}
+        </div>
+      </div>
+    </section>
+
     <section class="section section-wash">
       <div class="container">
         <div class="testimonial">
@@ -1104,6 +1119,18 @@ APP_FEATURES = [
 ]
 
 
+STORE_APPLE = '''<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.49 2.57-1.23z"/></svg>'''
+STORE_GPLAY = '''<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.24c.9.52.9 1.8 0 2.32z"/><path fill="#4285f4" d="M16.8 8.6 13.4 12 3.6 2.2c.3-.17.68-.2 1.02 0z"/><path fill="#ea4335" d="M16.8 15.4 4.62 21.8c-.34.2-.72.17-1.02 0L13.4 12z"/></svg>'''
+
+
+def store_badges(root, cls, href="unguided-trips.html#app"):
+    """App Store and Google Play badges. Placeholders until the app is live (to-do T168): both point at the app section."""
+    h = f"{root}{href}" if not href.startswith("#") else href
+    return (f'<div class="{cls}"><!-- TODO: real store links when the app is live (T168) -->'
+            f'<a class="store-badge" href="{h}" data-todo="app-store-link" aria-label="Download on the App Store (coming soon)">{STORE_APPLE}<span><small>Download on the</small>App Store</span></a>'
+            f'<a class="store-badge" href="{h}" data-todo="google-play-link" aria-label="Get it on Google Play (coming soon)">{STORE_GPLAY}<span><small>Get it on</small>Google Play</span></a></div>')
+
+
 def app_section():
     shots = [("app-my-trips", "The My Trips screen of the Contour app, showing a Via Alpina booking with dates, huts booked and the route"),
              ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the walker's position and the day's elevation profile below"),
@@ -1122,15 +1149,7 @@ def app_section():
           <a href="assets/img/photos/app-map-vajolet.jpg" target="_blank" rel="noopener"><img src="assets/img/photos/app-map-vajolet.jpg" alt="Topographic map of the Vajolet Towers loop in the Dolomites, with the red route line, the three rifugios, the passes and the cable car from Vigo di Fassa" width="1800" height="1200" loading="lazy"></a>
           <figcaption>The Vajolet Towers loop on the map we draw for the app and trip sheet: your route, huts, passes and coffee stops, with the terrain shaded in.</figcaption>
         </figure>
-        <div class="app-stores">
-          <!-- TODO: replace both href="#app" with the real store links when the app is live (to-do T168) -->
-          <a class="store-badge" href="#app" data-todo="app-store-link" aria-label="Download on the App Store (coming soon)">
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.93.58-2.55 1.31-.56.65-1.05 1.69-.92 2.69.97.07 1.96-.49 2.57-1.23z"/></svg>
-            <span><small>Download on the</small>App Store</span></a>
-          <a class="store-badge" href="#app" data-todo="google-play-link" aria-label="Get it on Google Play (coming soon)">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#fbbc04" d="m16.8 15.4-3.4-3.4 3.4-3.4 3.9 2.24c.9.52.9 1.8 0 2.32z"/><path fill="#4285f4" d="M16.8 8.6 13.4 12 3.6 2.2c.3-.17.68-.2 1.02 0z"/><path fill="#ea4335" d="M16.8 15.4 4.62 21.8c-.34.2-.72.17-1.02 0L13.4 12z"/></svg>
-            <span><small>Get it on</small>Google Play</span></a>
-        </div>
+        {store_badges("", "app-stores", "#app")}
         <p class="app-note">Launching for the 2027 season: the store links will work once the app is live. Prefer paper? Every trip still comes with a printable trip sheet.</p>
       </div>
     </section>
