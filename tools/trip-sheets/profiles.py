@@ -15,11 +15,13 @@ if len(sys.argv) > 1:
     YMIN, YMAX, XMAX = pr["ymin"], pr["ymax"], pr["xmax"]
     marks = {int(k): [(i, n) for i, n in v] for k, v in pr["marks"].items()}
     OFFICIAL = pr["official"]
+    STEP = pr.get("step", 500)  # height between grid lines, metres
     mid_pts = {p[0]: (p[1], p[2]) for p in cfg["pts"]}
+    mid_pts.update(pr.get("places", {}))  # places named on the profile but not on the map
 else:
     OUTDIR = "/tmp/ce-doc"
     route = json.load(open("/tmp/ce-doc/route.json"))
-    YMIN, YMAX, XMAX = 750, 3000, 14.5
+    YMIN, YMAX, XMAX, STEP = 750, 3000, 14.5, 500
     marks = {1: [(0, "Lauterbrunnen"), (None, "Mürren"), (-1, "Rotstockhütte")],
              2: [(0, "Rotstockhütte"), (None, "Sefinenfurgge"), (-1, "Gspaltenhornhütte")],
              3: [(0, "Gspaltenhornhütte"), (None, "Hohtürli"), (-1, "Blüemlisalphütte")],
@@ -46,7 +48,7 @@ for d in route:
     line = " ".join(f"{x(k):.1f},{y(e):.1f}" for k, e in zip(dist, sm))
     area = f"M{x(0):.1f},{y(YMIN):.1f} L" + line.replace(" ", " L") + f" L{x(dist[-1]):.1f},{y(YMIN):.1f} Z"
     g = []
-    for m in range((YMIN // 500 + 1) * 500, YMAX + 1, 500):
+    for m in range((YMIN // STEP + 1) * STEP, YMAX + 1, STEP):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{y(m):.1f}" y2="{y(m):.1f}" stroke="{GRID}" stroke-width="1"/>'
                  f'<text x="{L-10}" y="{y(m)+4:.1f}" text-anchor="end" font-size="14" fill="{MUTED}">{m:,} m</text>')
     for k in range(0, int(XMAX) + 1, 2):

@@ -5,6 +5,14 @@ _c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the tri
 globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
 STOPS = globals().get("STOPS", [])
 LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
+# Wording and layout a trip can change in its content module (the defaults suit the hut-to-hut treks).
+CONFIRM_NOTE = globals().get("CONFIRM_NOTE", "Your GPX route file and hut booking confirmations are sent separately.")
+MAP_LEGEND = globals().get("MAP_LEGEND", "Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops.")
+PACK_LEAD = globals().get("PACK_LEAD", "Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.")
+TRIP_NOUN = globals().get("TRIP_NOUN", "trek")
+DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and have no page of their own
+COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
+MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
@@ -28,51 +36,52 @@ def build_parts(pages):
 {lbl("Self-Guided Trip Sheet")}
 <h1 class="title">{e(TITLE)}</h1>
 <p class="sub">{e(SUBTITLE)}</p>
-<img class="hero" src="file://{COVER}">
+<img class="hero"{f' style="height:{COVER_H}in"' if COVER_H else ""} src="file://{COVER}">
 <h2>Contents</h2>
 <ol class="toc">{toc_rows}{toc_days}</ol>
-<p class="note">Your GPX route file and hut booking confirmations are sent separately. General support: {e(SUPPORT_PHONE)} · 24/7 emergency line: {e(EMERGENCY_PHONE)}.</p>
+<p class="note">{e(CONFIRM_NOTE)} General support: {e(SUPPORT_PHONE)} · 24/7 emergency line: {e(EMERGENCY_PHONE)}.</p>
 </section>""")
     rows = "".join("<tr" + (' class="total"' if i == len(OVERVIEW_ROWS) - 1 else "") + ">" + "".join(f"<td>{e(v).replace(chr(10), '<br>')}</td>" for v in r) + "</tr>" for i, r in enumerate(OVERVIEW_ROWS))
-    summ = "".join(f'<li><strong>Day {d["n"]}: {e(d["title"])}.</strong> {e(d["sections"][0][1][0].split(". ")[0])}.</li>' for d in DAYS)
+    summ = "".join(f'<li><strong>Day {d["n"]}: {e(d["title"])}.</strong> {e(d["sections"][0][1][0].split(". ")[0].rstrip("."))}.</li>' for d in DAYS)
     parts.append(f"""<section class="page" id="summary">{MARK("summary")}
 {lbl("Section " + str(num("summary")))}<h1>{e(heading("summary"))}</h1>
 <h2 style="margin-top:4px">At a Glance</h2>{kv_table(GLANCE)}
 <h2 style="break-before:page;margin-top:0">High-Level Itinerary</h2>
 <p class="lead">{e(LEAD)}</p>
-<table class="grid"><thead><tr><th>Day</th><th>Route</th><th>Distance</th><th>Ascent / descent</th><th>Walking time</th><th>Overnight</th></tr></thead><tbody>{rows}</tbody></table>
+<table class="grid{" tight" if len(OVERVIEW_ROWS) > 7 else ""}"><thead><tr><th>Day</th><th>Route</th><th>Distance</th><th>Ascent / descent</th><th>Walking time</th><th>Overnight</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>Route Summary</h2><ul>{summ}</ul>
 <p class="disclaimer">{e(DISCLAIMER)}</p>
 </section>""")
-    parts.append(f"""<section class="page map" id="map">{MARK("map")}
+    parts.append(f"""<section class="page {"map-tall" if MAP_PORTRAIT else "map"}" id="map">{MARK("map")}
 {lbl("Section " + str(num("map")))}<h1 style="font-size:18pt;margin-bottom:6px">{e(heading("map"))}</h1>
 <img class="mapimg" src="file://{DOC}/map.jpg">
-<p class="caption">Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
+<p class="caption">{e(MAP_LEGEND)} {e(LIFT_NOTE)}{e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
 </section>""")
     bl = lambda rows: "<ul>" + "".join(f"<li><strong>{e(k)}.</strong> {e(v)}</li>" for k, v in rows) + "</ul>"
     parts.append(f'<section class="page" id="before-after">{MARK("before-after")}{lbl("Section " + str(num("before-after")))}<h1>{e(heading("before-after"))}</h1><h2>{e(BEFORE_TITLE)}</h2>{bl(BEFORE)}<h2>{e(AFTER_TITLE)}</h2>{bl(AFTER)}</section>')
     parts.append(f'<section class="page" id="getting">{MARK("getting")}' + lbl("Section " + str(num("getting"))) + f"<h1>{e(heading('getting'))}</h1>" +
                  "".join(f"<h3>{e(h)}</h3>" + "".join(f"<p>{e(t)}</p>" for t in ps) for h, ps in GETTING) + "</section>")
     pack = "".join(f'<div class="pgroup"><h3>{e(h)}</h3><ul class="check">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul></div>" for h, items in PACKING)
-    parts.append(f'<section class="page" id="packing">{MARK("packing")}{lbl("Section " + str(num("packing")))}<h1>{e(heading("packing"))}</h1><p class="lead">Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.</p><div class="pack">{pack}</div></section>')
+    parts.append(f'<section class="page" id="packing">{MARK("packing")}{lbl("Section " + str(num("packing")))}<h1>{e(heading("packing"))}</h1><p class="lead">{e(PACK_LEAD)}</p><div class="pack">{pack}</div></section>')
     saf = "".join(f"<h3>{e(k)}</h3><p>{ph(v)}</p>" for k, v in SAFETY)
     parts.append(f'<section class="page" id="safety">{MARK("safety")}{lbl("Section " + str(num("safety")))}<h1>{e(heading("safety"))}</h1>{saf}<h2>Contact Contour Expeditions</h2>{kv_table(CONTACT)}<p class="disclaimer">{e(DISCLAIMER)}</p></section>')
     for i, d in enumerate(DAYS):
         stats = "".join(f"<div><span>{e(k)}</span><strong>{e(v)}</strong></div>" for k, v in d["stats"])
         secs = "".join(f"<h3>{e(h)}</h3>" + "".join(f"<p>{e(t)}</p>" for t in ps) for h, ps in day_sections(d))
         top = '<span id="days"></span>' if i == 0 else ""
+        note = f'<p class="lead">{e(DAYS_NOTE)}</p>' if i == 0 and DAYS_NOTE else ""
         sec_label = (heading("days") + "  ·  ") if i == 0 else ""
         parts.append(f"""<section class="page" id="day-{d["n"]}">{top}{MARK("day-" + str(d["n"]))}
 {lbl(sec_label + "Day " + str(d["n"]))}<h1>{e(d["title"])}</h1>
-<div class="stats">{stats}</div>
-<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)}</p>
+{note}<div class="stats">{stats}</div>
+<img class="daymap" src="file://{DOC}/daymap-{d["n"]}.jpg"><p class="caption">Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the {e(TRIP_NOUN)} is dashed grey. Red circles: notable stops. {e(LIFT_NOTE)}{e(MAP_CREDIT)}</p>
 <img class="profile" src="file://{DOC}/profile-{d["n"]}.png"><p class="caption">{e(PROFILE_NOTE)}</p>
 {secs}</section>""")
     return parts
 
 css = """
 @page { size: letter; margin: 0.65in 0.75in 0.7in;
-  @top-left { content: HEADER; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .12em; color: #7b858e; }
+  @top-left { content: "__HEADER__"; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .12em; color: #7b858e; }
   @bottom-right { content: "contour-expeditions.com  ·  Page " counter(page); font: 7.5pt Inter, sans-serif; color: #7b858e; } }
 @page mappage { size: letter landscape; margin: 0.45in 0.5in; }
 body { font: 10pt/1.5 Inter, sans-serif; color: #1f2326; margin: 0; }
@@ -91,16 +100,18 @@ table { border-collapse: collapse; width: 100%; }
 .kv th, .kv td { border: 1px solid #d4d8dc; padding: 5px 9px; }
 .grid th { background: #1f2326; color: #fff; font: 500 8pt Oswald, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-align: left; padding: 7px 8px; }
 .grid td { border-bottom: 1px solid #d4d8dc; padding: 8px; vertical-align: top; font-size: 9.5pt; }
+.grid.tight td { padding: 5px 8px; } .grid.tight td:nth-child(3), .grid.tight td:nth-child(4), .grid.tight td:nth-child(5) { white-space: nowrap; }
 .grid tr.total td { background: #f3f5f6; font-weight: 600; }
 ul { padding-left: 18px; margin: 0 0 8px; } li { margin-bottom: 5px; }
 .note, .caption, .disclaimer { color: #7b858e; font-size: 8.5pt; } .note { margin-top: 10px; } .disclaimer { font-style: italic; margin-top: 16px; }
 .mapimg { display: block; margin: 0 auto 4px; max-width: 100%; max-height: 6.35in; border: 1.5px solid #1f2326; border-radius: 3px; }
+.map-tall .mapimg { max-height: 8.3in; }
 .stats { display: flex; border: 1px solid #d4d8dc; margin: 4px 0 10px; }
 .stats div { flex: 1; padding: 6px 9px; border-right: 1px solid #d4d8dc; } .stats div:last-child { border-right: 0; }
 .stats span { display: block; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #4a535b; }
 .stats strong { font-size: 10pt; }
 .profile { width: 100%; }
-.daymap { width: 100%; border: 1.5px solid #1f2326; border-radius: 3px; display: block; }
+.daymap { width: 100%; box-sizing: border-box; border: 1.5px solid #1f2326; border-radius: 3px; display: block; }
 h3 { break-after: avoid; }
 .pack { columns: 2; column-gap: 28px; } .pgroup { break-inside: avoid; }
 .check { list-style: none; padding: 0; } .check li { padding-left: 20px; position: relative; margin-bottom: 3px; font-size: 9.5pt; }

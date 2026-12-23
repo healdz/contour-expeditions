@@ -1,0 +1,1048 @@
+{
+ "area": "portugal-fishermens-trail",
+ "route": "fishermens/route-full.json",
+ "stops": "../../app/src/data/stops/portugal-fishermens-trail-full.json",
+ "skipStops": [
+  "Vila Nova de Milfontes"
+ ],
+ "hide": [
+  "Arrifana",
+  "Sagres",
+  "Zavial",
+  "Burgau",
+  "Pessegueiro",
+  "Azenha",
+  "Cabo de S",
+  "Luz"
+ ],
+ "fit": {
+  "pad": {
+   "top": 95,
+   "left": 90,
+   "right": 90,
+   "bottom": 60
+  },
+  "east": -8.64,
+  "sea": [
+   -9.03,
+   36.98,
+   37.89,
+   -8.796
+  ]
+ },
+ "pts": [
+  [
+   "Porto Covo",
+   37.851817,
+   -8.791269,
+   "start",
+   "Start · Night 1"
+  ],
+  [
+   "Praia do Malhão",
+   37.780062,
+   -8.800914,
+   "pass",
+   ""
+  ],
+  [
+   "Vila Nova de Milfontes",
+   37.725986,
+   -8.780156,
+   "hut",
+   "Night 2"
+  ],
+  [
+   "Almograve",
+   37.652945,
+   -8.792689,
+   "hut",
+   "Night 3"
+  ],
+  [
+   "Zambujeira do Mar",
+   37.524822,
+   -8.786504,
+   "hut",
+   "Night 4"
+  ],
+  [
+   "Odeceixe",
+   37.434254,
+   -8.769276,
+   "hut",
+   "Night 5"
+  ],
+  [
+   "Rogil",
+   37.369427,
+   -8.800481,
+   "pass",
+   ""
+  ],
+  [
+   "Aljezur",
+   37.316544,
+   -8.80361,
+   "hut",
+   "Night 6"
+  ],
+  [
+   "Monte Clérigo",
+   37.339546,
+   -8.852723,
+   "pass",
+   ""
+  ],
+  [
+   "Praia da Arrifana",
+   37.295732,
+   -8.865729,
+   "hut",
+   "Night 7"
+  ],
+  [
+   "Carrapateira",
+   37.183364,
+   -8.895331,
+   "hut",
+   "Night 8"
+  ],
+  [
+   "Praia do Amado",
+   37.170044,
+   -8.902118,
+   "pass",
+   ""
+  ],
+  [
+   "Vila do Bispo",
+   37.082948,
+   -8.909607,
+   "hut",
+   "Night 9"
+  ],
+  [
+   "Sagres",
+   37.007854,
+   -8.940439,
+   "hut",
+   "Night 10"
+  ],
+  [
+   "Salema",
+   37.065531,
+   -8.824939,
+   "hut",
+   "Night 11"
+  ],
+  [
+   "Praia da Luz",
+   37.085777,
+   -8.730646,
+   "pass",
+   ""
+  ],
+  [
+   "Lagos",
+   37.108769,
+   -8.671711,
+   "start",
+   "Night 12 · Finish"
+  ]
+ ],
+ "full": {
+  "panels": [
+   {
+    "title": "Fishermen's Trail · North",
+    "sub": "Porto Covo → Odeceixe · Days 2–5",
+    "size": [
+     600,
+     1000
+    ],
+    "days": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "names": [
+     "Porto Covo",
+     "Praia do Malhão",
+     "Vila Nova de Milfontes",
+     "Vila Nova de Milfontes",
+     "Almograve",
+     "Almograve",
+     "Zambujeira do Mar",
+     "Zambujeira do Mar",
+     "Odeceixe"
+    ],
+    "dirs": {
+     "Porto Covo": "right",
+     "Praia do Malhão": "right",
+     "Vila Nova de Milfontes": "left",
+     "Almograve": "right",
+     "Zambujeira do Mar": "right",
+     "Odeceixe": "bottom",
+     "Rogil": "right",
+     "Aljezur": "right",
+     "Monte Clérigo": "right",
+     "Praia da Arrifana": "right",
+     "Carrapateira": "right",
+     "Praia do Amado": "right",
+     "Vila do Bispo": "right",
+     "Sagres": "right",
+     "Salema": "top",
+     "Praia da Luz": "bottom",
+     "Lagos": "top"
+    },
+    "stopDirs": {
+     "Ilha do Pessegueiro": "left",
+     "Vila Nova de Milfontes": "left",
+     "Lapa de Pombas": "left",
+     "Storks at Cabo Sardão": "left",
+     "Lunch at Azenha do Mar": "left",
+     "Odeceixe beach": "left",
+     "Arrifana fortress": "left",
+     "Pontal da Carrapateira (detour)": "left",
+     "Cabo de São Vicente": "bottom",
+     "Sagres fortress": "bottom",
+     "Praia do Zavial": "bottom",
+     "Lunch in Burgau": "bottom",
+     "Rocha Negra": "bottom"
+    }
+   },
+   {
+    "title": "Fishermen's Trail · South",
+    "sub": "Odeceixe → Lagos · Days 6–12",
+    "size": [
+     600,
+     1000
+    ],
+    "days": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "names": [
+     "Odeceixe",
+     "Rogil",
+     "Aljezur",
+     "Aljezur",
+     "Monte Clérigo",
+     "Praia da Arrifana",
+     "Praia da Arrifana",
+     "Carrapateira",
+     "Carrapateira",
+     "Vila do Bispo",
+     "Vila do Bispo",
+     "Sagres",
+     "Sagres",
+     "Salema",
+     "Salema",
+     "Lagos",
+     "São Teotónio"
+    ],
+    "dirs": {
+     "Porto Covo": "right",
+     "Praia do Malhão": "right",
+     "Vila Nova de Milfontes": "left",
+     "Almograve": "right",
+     "Zambujeira do Mar": "right",
+     "Odeceixe": "right",
+     "Rogil": "right",
+     "Aljezur": "right",
+     "Monte Clérigo": "right",
+     "Praia da Arrifana": "right",
+     "Carrapateira": "right",
+     "Praia do Amado": "right",
+     "Vila do Bispo": "top",
+     "Sagres": "right",
+     "Salema": "top",
+     "Praia da Luz": "bottom",
+     "Lagos": "left"
+    },
+    "stopDirs": {
+     "Ilha do Pessegueiro": "left",
+     "Vila Nova de Milfontes": "left",
+     "Lapa de Pombas": "left",
+     "Storks at Cabo Sardão": "left",
+     "Lunch at Azenha do Mar": "left",
+     "Odeceixe beach": "left",
+     "Arrifana fortress": "left",
+     "Pontal da Carrapateira (detour)": "left",
+     "Cabo de São Vicente": "left",
+     "Sagres fortress": "bottom",
+     "Praia do Zavial": "bottom",
+     "Lunch in Burgau": "bottom",
+     "Rocha Negra": "bottom"
+    }
+   }
+  ]
+ },
+ "days": [
+  [
+   2,
+   "Day 2 · Porto Covo → Vila Nova de Milfontes",
+   "Approx. 19.5 km · +160 m / −160 m",
+   [
+    "Porto Covo",
+    "Praia do Malhão",
+    "Vila Nova de Milfontes"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   3,
+   "Day 3 · Vila Nova de Milfontes → Almograve",
+   "Approx. 15 km · +140 m / −150 m",
+   [
+    "Vila Nova de Milfontes",
+    "Almograve"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   4,
+   "Day 4 · Almograve → Zambujeira do Mar",
+   "Approx. 21.5 km · +260 m / −250 m",
+   [
+    "Almograve",
+    "Zambujeira do Mar"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   5,
+   "Day 5 · Zambujeira do Mar → Odeceixe",
+   "Approx. 18 km · +260 m / −290 m",
+   [
+    "Zambujeira do Mar",
+    "Odeceixe"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   6,
+   "Day 6 · Odeceixe → Aljezur",
+   "Approx. 22.5 km · +210 m / −200 m",
+   [
+    "Odeceixe",
+    "Rogil",
+    "Aljezur"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   7,
+   "Day 7 · Aljezur → Praia da Arrifana",
+   "Approx. 17 km · +290 m / −240 m",
+   [
+    "Aljezur",
+    "Monte Clérigo",
+    "Praia da Arrifana"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   8,
+   "Day 8 · Praia da Arrifana → Carrapateira",
+   "Approx. 19.5 km · +280 m / −320 m",
+   [
+    "Praia da Arrifana",
+    "Carrapateira"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   9,
+   "Day 9 · Carrapateira → Vila do Bispo",
+   "Approx. 15.5 km · +350 m / −270 m",
+   [
+    "Carrapateira",
+    "Praia do Amado",
+    "Vila do Bispo"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   10,
+   "Day 10 · Vila do Bispo → Sagres",
+   "Approx. 21 km · +220 m / −280 m",
+   [
+    "Vila do Bispo",
+    "Sagres"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   11,
+   "Day 11 · Sagres → Salema",
+   "Approx. 20 km · +380 m / −400 m",
+   [
+    "Sagres",
+    "Salema"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   12,
+   "Day 12 · Salema → Lagos",
+   "Approx. 22.5 km · +570 m / −570 m",
+   [
+    "Salema",
+    "Praia da Luz",
+    "Lagos"
+   ],
+   {
+    "Porto Covo": "right",
+    "Praia do Malhão": "right",
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom",
+    "Rogil": "right",
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Ilha do Pessegueiro": "left",
+    "Vila Nova de Milfontes": "left",
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left",
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ]
+ ],
+ "profile": {
+  "ymin": 0,
+  "ymax": 200,
+  "step": 50,
+  "xmax": 23,
+  "marks": {
+   "2": [
+    [
+     0,
+     "Porto Covo"
+    ],
+    [
+     null,
+     "Ilha do Pessegueiro"
+    ],
+    [
+     null,
+     "Praia do Malhão"
+    ],
+    [
+     -1,
+     "Milfontes"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "Milfontes"
+    ],
+    [
+     -1,
+     "Almograve"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "Almograve"
+    ],
+    [
+     null,
+     "Cabo Sardão"
+    ],
+    [
+     -1,
+     "Zambujeira do Mar"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "Zambujeira do Mar"
+    ],
+    [
+     null,
+     "Azenha do Mar"
+    ],
+    [
+     -1,
+     "Odeceixe"
+    ]
+   ],
+   "6": [
+    [
+     0,
+     "Odeceixe"
+    ],
+    [
+     null,
+     "Rogil"
+    ],
+    [
+     -1,
+     "Aljezur"
+    ]
+   ],
+   "7": [
+    [
+     0,
+     "Aljezur"
+    ],
+    [
+     null,
+     "Monte Clérigo"
+    ],
+    [
+     -1,
+     "Praia da Arrifana"
+    ]
+   ],
+   "8": [
+    [
+     0,
+     "Praia da Arrifana"
+    ],
+    [
+     -1,
+     "Carrapateira"
+    ]
+   ],
+   "9": [
+    [
+     0,
+     "Carrapateira"
+    ],
+    [
+     null,
+     "Praia do Amado"
+    ],
+    [
+     -1,
+     "Vila do Bispo"
+    ]
+   ],
+   "10": [
+    [
+     0,
+     "Vila do Bispo"
+    ],
+    [
+     null,
+     "Cabo de São Vicente"
+    ],
+    [
+     -1,
+     "Sagres"
+    ]
+   ],
+   "11": [
+    [
+     0,
+     "Sagres"
+    ],
+    [
+     null,
+     "Praia do Zavial"
+    ],
+    [
+     -1,
+     "Salema"
+    ]
+   ],
+   "12": [
+    [
+     0,
+     "Salema"
+    ],
+    [
+     null,
+     "Burgau"
+    ],
+    [
+     null,
+     "Praia da Luz"
+    ],
+    [
+     -1,
+     "Lagos"
+    ]
+   ]
+  },
+  "official": {
+   "Porto Covo": 29,
+   "Ilha do Pessegueiro": 3,
+   "Praia do Malhão": 24,
+   "Milfontes": 34,
+   "Almograve": 29,
+   "Cabo Sardão": 45,
+   "Zambujeira do Mar": 35,
+   "Azenha do Mar": 51,
+   "Odeceixe": 6,
+   "Rogil": 92,
+   "Aljezur": 12,
+   "Monte Clérigo": 5,
+   "Praia da Arrifana": 60,
+   "Carrapateira": 19,
+   "Praia do Amado": 32,
+   "Vila do Bispo": 92,
+   "Cabo de São Vicente": 60,
+   "Sagres": 31,
+   "Praia do Zavial": 9,
+   "Salema": 3,
+   "Burgau": 8,
+   "Praia da Luz": 18,
+   "Lagos": 3
+  },
+  "places": {
+   "Porto Covo": [
+    37.8527,
+    -8.793
+   ],
+   "Ilha do Pessegueiro": [
+    37.833,
+    -8.7905
+   ],
+   "Praia do Malhão": [
+    37.78,
+    -8.8
+   ],
+   "Milfontes": [
+    37.724,
+    -8.783
+   ],
+   "Almograve": [
+    37.6535,
+    -8.7915
+   ],
+   "Cabo Sardão": [
+    37.5975,
+    -8.815
+   ],
+   "Zambujeira do Mar": [
+    37.525,
+    -8.786
+   ],
+   "Azenha do Mar": [
+    37.4657,
+    -8.7955
+   ],
+   "Odeceixe": [
+    37.432,
+    -8.77
+   ],
+   "Rogil": [
+    37.3694,
+    -8.8006
+   ],
+   "Aljezur": [
+    37.318,
+    -8.803
+   ],
+   "Monte Clérigo": [
+    37.34,
+    -8.853
+   ],
+   "Praia da Arrifana": [
+    37.294,
+    -8.866
+   ],
+   "Carrapateira": [
+    37.191,
+    -8.904
+   ],
+   "Praia do Amado": [
+    37.17,
+    -8.902
+   ],
+   "Vila do Bispo": [
+    37.083,
+    -8.912
+   ],
+   "Cabo de São Vicente": [
+    37.023,
+    -8.996
+   ],
+   "Sagres": [
+    37.009,
+    -8.94
+   ],
+   "Praia do Zavial": [
+    37.0463,
+    -8.8722
+   ],
+   "Salema": [
+    37.065,
+    -8.824
+   ],
+   "Burgau": [
+    37.072,
+    -8.774
+   ],
+   "Praia da Luz": [
+    37.087,
+    -8.73
+   ],
+   "Lagos": [
+    37.102,
+    -8.673
+   ]
+  }
+ }
+}
