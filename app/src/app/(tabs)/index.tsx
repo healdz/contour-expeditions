@@ -62,6 +62,12 @@ export default function MyTrips() {
         </View>
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers), PE-DEMO (Picos de Europa), FT-DEMO (Fishermen's Trail), JA-DEMO (Julian Alps) and VA-PAST (past trip).</Text>
+        <Pressable onPress={() => router.navigate("/explore")} style={({ pressed }) => [st.browse, pressed && { opacity: 0.6 }]}>
+          <Text style={st.browseText}>
+            Haven't booked a trip yet? <Text style={st.browseLink}>Browse our trips</Text>
+          </Text>
+          <Feather name="arrow-right" size={16} color={colors.red} />
+        </Pressable>
       </Card>
 
       {bookings.length === 0 ? (
@@ -237,6 +243,9 @@ const st = StyleSheet.create({
     fontFamily: fonts.bodyMedium, fontSize: 16, color: colors.ink, letterSpacing: 1,
   },
   error: { fontFamily: fonts.body, color: colors.red, marginTop: 10 },
+  browse: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.line },
+  browseText: { fontFamily: fonts.body, fontSize: 14, color: colors.ink, flexShrink: 1 },
+  browseLink: { fontFamily: fonts.bodyBold, color: colors.red },
   hint: { fontFamily: fonts.body, fontSize: 12, color: colors.muted, marginTop: 10 },
   hut: { borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 10, marginTop: 6 },
   hutName: { fontFamily: fonts.heading, fontSize: 16, color: colors.ink, textTransform: "uppercase" },
