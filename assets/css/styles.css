@@ -814,6 +814,7 @@ a.addon-callout-link .text-link { display: inline-block; }
 .nocal-field[hidden], .other-travellers[hidden] { display: none; }
 .other-travellers, .other-travellers-list { display: grid; gap: 1rem; }
 .pay-plan-box { padding: 1rem 1.2rem; background: var(--wash); border-left: 3px solid var(--forest); border-radius: var(--radius); }
+.pay-plan-custom { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--slate); }
 .pay-plan-box p { margin: 0; }
 .pay-plan-box p + p { margin-top: 0.35rem; font-size: 0.93rem; color: var(--slate); }
 .pay-note { margin: 0; font-size: 0.85rem; color: var(--slate); }

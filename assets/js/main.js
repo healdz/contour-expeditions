@@ -344,7 +344,7 @@
         p2.textContent = g.large
           ? "For groups of 7 or more we confirm availability and pricing first, then email you a secure payment link."
           : "We'll check availability for your dates, then email you a secure payment link for the " + money(depositEach) +
-            " per person deposit (" + money(depositEach * g.n) + "). The balance is due 45 days before your trip starts.";
+            " per person deposit (" + money(depositEach * g.n) + "). The balance is due " + t.balance_days + " days before your trip starts.";
         submitBtn.textContent = "Request to Book →";
         bookingForm.querySelector(".pay-note").textContent = "";
       }

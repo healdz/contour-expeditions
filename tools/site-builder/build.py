@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 63
+VER = 64
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1560,7 +1560,7 @@ def checkout_catalog(root=""):
                 "name": t["name"], "label": v["label"] if v else "", "duration": tv.get("duration", ""),
                 "nights": nights, "price": _usd(tv["price"]), "deposit": _usd(tv["deposit"]),
                 "confirmed": bool((v or t).get("price_confirmed")), "img": img(t, root, "thumb"), "cal": cal,
-                "transfers": bool(t.get("transfers")),
+                "transfers": bool(t.get("transfers")), "balance_days": 60 if t["type"] == "guided" else 45,
                 "addon": {"name": ad["name"], "days": ad["days"], "price": _usd(ad["price"])} if ad and v and v.get("addon") else None,
             }
     return out
@@ -1652,6 +1652,7 @@ def build_checkout():
             <fieldset class="checkout-step" data-step="3" hidden>
               <legend><h2 class="step-title" tabindex="-1">Billing</h2></legend>
               <div class="pay-plan" aria-live="polite"></div>
+              <p class="pay-plan-custom">Not ready to book today? <a class="text-link" href="customize.html" target="_blank" rel="noopener">Let's work together</a> to make this your dream trip.</p>
               <h3 class="step-sub">Billing address</h3>
               <div class="field"><label for="f-bill-name">Name of person paying <span class="req">*</span></label><input id="f-bill-name" name="billing name" required autocomplete="billing name"></div>
               <div class="field"><label for="f-bill-line1">Address <span class="req">*</span></label><input id="f-bill-line1" name="billing address" required autocomplete="billing address-line1"></div>
