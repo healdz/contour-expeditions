@@ -16,6 +16,13 @@ STATS = {
     "swiss-via-alpina/classic": dict(
         km=39, gain=3500, longest=(1, 13, 1500, "Lauterbrunnen to Rotstockhütte"),
         daily="4–6 hours", sleep="Mountain huts, half board", terrain="Alpine trails over two passes above 2,600 m"),
+    # Distances from the itinerary; ascent for the longer treks is still to confirm, so it isn't shown
+    "swiss-via-alpina/bernese": dict(
+        km=70, longest=(3, 18, None, "Alpiglen to Rotstockhütte"), extra=[("High Passes", "4")],
+        daily="4–7 hours", sleep="Mountain inns and huts, half board", terrain="Alpine trails, steep and exposed on the last two passes", estimate=True),
+    "swiss-via-alpina/full": dict(
+        extra=[("Passes", "14")], daily="5–8 hours most days", sleep="Mountain inns, huts and village hotels, half board",
+        terrain="Mountain paths over a pass most days, with steep, exposed sections in the Bernese Oberland", estimate=True),
 
     # Figures from the Vajolet Towers loop trip sheet (content_vajolet_loop.py)
     "dolomites-hut-to-hut/vajolet": dict(

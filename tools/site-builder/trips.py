@@ -1355,7 +1355,7 @@ TRIPS = [
   },
   {
     "slug": "swiss-via-alpina", "type": "unguided",
-    "name": "Swiss Alps: Via Alpina", "subtitle": "Hut to Hut Beneath the Jungfrau",
+    "name": "Swiss Alps: Via Alpina", "subtitle": "On Foot Across the Swiss Alps",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
     "coords": "46.53°N 7.82°E", "max_elev": "2,840 m",
@@ -1368,7 +1368,12 @@ TRIPS = [
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
     "card": "Hut to hut through the Bernese Oberland over two high passes in four days, a week from Meiringen beneath the Eiger, or the whole Via Alpina from Liechtenstein to Lake Geneva.",
-    "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in mountain huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
+    "overview": "The Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and lead over 14 Alpine passes, through high pastures and mountain villages and past the great peaks of the Bernese Oberland.",
+    # History checked 2026-12-23: cipra.org ("Via Alpina: 20 years"), en.wikipedia.org (Via Alpina, Alpine Pass Route), myswitzerland.com
+    "overview_more": [
+        "The trail is part of something much bigger. In 2000, Alpine associations and local authorities set out to connect all eight Alpine countries on foot, from Trieste to Monaco, and to bring lasting, low-impact tourism to remote mountain areas. The result is a network of five routes and more than 5,000 km of paths. The Swiss section builds on a route hikers already knew as the Alpine Pass Route, and today it is Switzerland's National Route 1.",
+        "You can walk its most dramatic stretch in four days, spend six days beneath the Wetterhorn and the Eiger, or cross the whole country in 23. Pick your trek below. We book every night and hand you the route.",
+    ],
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Lengths, One Trail",
@@ -1380,6 +1385,19 @@ TRIPS = [
     "variants": [
       {
         "key": "classic", "alias": ["4-day", "3-night", "hut-to-hut"], "value": "swiss-via-alpina", "no_loop": True,
+        "why": [
+          ('Big Mountains, Short Trip', "Two high passes and the Bernese Oberland's biggest views, all in four days."),
+          ('Huts Booked for You', 'Mountain huts fill up early in summer. We secure your beds before you leave home.'),
+          ('A Real Challenge', 'Approx. 3,500 m of climbing over 39 km, two high passes, and steep, exposed descents: a serious test for strong hikers.'),
+        ],
+        "getting_there": {"fly": "We'd recommend flying in and out of Zurich (ZRH) or Geneva (GVA), then taking the train to Lauterbrunnen. Trains home leave from Kandersteg."},
+        "faqs": {  # answers that differ by version
+          'How fit do I need to be?': 'This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.',
+          "What's included in the trip?": "All three hut nights booked for you with half board (breakfast and dinner), route notes and GPX files, the Contour app, and a 24/7 support line. Train tickets and travel insurance are not included. The full list is under What's Included above.",
+          'What does half board mean?': 'Breakfast and dinner are included at all three huts. Lunches, snacks and drinks are not included; the huts sell drinks and often packed lunches.',
+          'Can my luggage be moved?': 'No. The three huts have no road access, so you carry your own pack for all four days.',
+          'What support do I get on the trip?': "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. The Contour app (launching for the 2027 season) also shows your GPS route and live location on an offline map. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes.",
+        },
         "label": "Hut to Hut · 4 Days", "name": "Lauterbrunnen to Kandersteg", "head": "Hut to Hut ",
         "blurb": "Our signature route: three mountain huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
         "tags": ["3 hut nights", "Challenging"],
@@ -1418,6 +1436,19 @@ TRIPS = [
       },
       {
         "key": "bernese", "alias": ["6-day", "5-night", "7-day", "bernese-oberland"], "value": "swiss-via-alpina-bernese", "no_loop": True,
+        "why": [
+          ('Every Night in the Mountains', 'No town stops: two nights at mountain inns, then three in mountain huts, all booked for you.'),
+          ('Beneath the Eiger North Face', 'Walk below the Wetterhorn on day one, then sleep at Alpiglen, right at the foot of the Eiger.'),
+          ('Two High Passes to Finish', 'After the Kleine Scheidegg, the hut days take you over the Sefinenfurgge (2,612 m) and the Hohtürli (2,778 m).'),
+        ],
+        "getting_there": {"fly": "We'd recommend flying in and out of Zurich (ZRH), approx. 2 hours by train from Meiringen. Trains home leave from Kandersteg."},
+        "faqs": {  # answers that differ by version
+          'How fit do I need to be?': 'A demanding trek. Day 1 climbs approx. 1,400 m and Day 3 is a long day of 7 hours, then the hut days add two high passes with steep, exposed sections and fixed cables on the Hohtürli. You carry an 8–10 kg pack throughout.',
+          "What's included in the trip?": "All five nights booked for you with half board (breakfast and dinner), route notes and GPX files, and a 24/7 support line. Train tickets, the Grütschalp cable car and travel insurance are not included. The full list is under What's Included above.",
+          'What does half board mean?': 'Breakfast and dinner are included at both mountain inns and all three huts. Lunches, snacks and drinks are not included; the inns and huts sell drinks and often packed lunches.',
+          'Can my luggage be moved?': 'Not on this trek. You stay high every night, and the three huts have no road access, so you carry your own pack for all six days.',
+          'What support do I get on the trip?': "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes.",
+        },
         "label": "Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg", "head": "Bernese Oberland ",
         "blurb": "Five nights high in the mountains: two mountain inns beneath the Wetterhorn and the Eiger North Face, then the three mountain huts to Kandersteg.",
         "tags": ["5 mountain nights", "Challenging"],
@@ -1449,13 +1480,26 @@ TRIPS = [
           "A guide (contact us to add one)",
           "Train tickets to Meiringen and from Kandersteg, and the Lauterbrunnen–Grütschalp cable car",
           "Lunches, snacks, and drinks",
-          "Luggage transfer (no road reaches the inns and huts, so you carry your pack)",
+          "Luggage transfer (the huts have no road access, so you carry your pack)",
           "Travel insurance with mountain rescue cover",
         ],
         "fitness": "A demanding trek. Day 1 climbs approx. 1,400 m and Day 3 is a long day of 7 hours, then the hut days add two high passes with steep, exposed sections and fixed cables on the Hohtürli. You carry an 8–10 kg pack throughout.",
       },
       {
         "key": "full", "alias": ["23-day", "22-night", "22-day", "full-via-alpina"], "value": "swiss-via-alpina-full", "no_loop": True,
+        "why": [
+          ('A Whole Country on Foot', 'Start below the castle in Vaduz and finish on the shore of Lake Geneva, 23 days later.'),
+          ('14 Alpine Passes', 'Most days bring a new pass and a new valley, from the Foopass in the east to the Col de Jable in the west.'),
+          ('22 Nights, All Booked', 'Mountain inns and huts wherever the route allows, village hotels elsewhere, and dinner waiting every evening.'),
+        ],
+        "getting_there": {"fly": "We'd recommend flying into Zurich (ZRH), approx. 1.5 hours by train and bus from Vaduz, and home from Geneva (GVA), approx. 1 hour by train from Montreux."},
+        "faqs": {  # answers that differ by version
+          'How fit do I need to be?': 'A three-week expedition for very fit, experienced hikers. Most days are 5–8 hours with 1,000–1,900 m of ascent, over 14 passes, and the Bernese Oberland hut days include steep, exposed sections with fixed cables. We strongly recommend adding a rest day or two; ask us when you book.',
+          "What's included in the trip?": "All 22 nights booked for you with half board (breakfast and dinner), route notes and GPX files, and a 24/7 support line. Train and bus tickets, cable cars and travel insurance are not included. The full list is under What's Included above.",
+          'What does half board mean?': 'Breakfast and dinner are included at every inn, hut and hotel you stay in. Lunches, snacks and drinks are not included; huts and mountain inns sell drinks and often packed lunches.',
+          'Can my luggage be moved?': 'On part of it. Luggage can be sent ahead between most valley hotels, so ask us when you book. The mountain huts have no road access, so you carry your own pack on the hut days.',
+          'What support do I get on the trip?': "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes.",
+        },
         "label": "Full Via Alpina · 23 Days", "name": "Liechtenstein to Lake Geneva", "head": "Full Via Alpina ",
         "blurb": "All of Switzerland's Via Alpina, from Vaduz in Liechtenstein over 14 passes to Montreux on Lake Geneva, with our three hut nights in the Bernese Oberland.",
         "tags": ["22 nights", "Strenuous"],

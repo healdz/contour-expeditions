@@ -3,13 +3,13 @@
   "slug": "swiss-via-alpina",
   "type": "unguided",
   "name": "Swiss Alps: Via Alpina",
-  "subtitle": "Hut to Hut Beneath the Jungfrau",
+  "subtitle": "On Foot Across the Swiss Alps",
   "price": "$850",
   "price_confirmed": true,
   "duration": "4 to 23 Days",
   "difficulty": 4,
   "summary": "Hut to hut through the Bernese Oberland over two high passes in four days, a week from Meiringen beneath the Eiger, or the whole Via Alpina from Liechtenstein to Lake Geneva.",
-  "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in mountain huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
+  "overview": "The Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and lead over 14 Alpine passes, through high pastures and mountain villages and past the great peaks of the Bernese Oberland.",
   "why": [
    [
     "Big Mountains, Short Trip",
@@ -158,7 +158,7 @@
      "A guide (contact us to add one)",
      "Train tickets to Meiringen and from Kandersteg, and the Lauterbrunnen–Grütschalp cable car",
      "Lunches, snacks, and drinks",
-     "Luggage transfer (no road reaches the inns and huts, so you carry your pack)",
+     "Luggage transfer (the huts have no road access, so you carry your pack)",
      "Travel insurance with mountain rescue cover"
     ],
     "book": "https://contour-expeditions.com/reserve?trip=swiss-via-alpina-bernese"

@@ -763,6 +763,12 @@ def vblocks(t, texts):
     return "".join(f'<div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{texts[bool(v.get("addon"))]}</div>' for v in t["variants"])
 
 
+def vpanels(t, fn):
+    """One block per trek version, built by fn(version); only the picked one shows."""
+    default = t["picker"]["default"]
+    return "".join(f'<div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{fn(v)}</div>' for v in t["variants"])
+
+
 def addon_section(t, default):
     ad = t["addon"]
     days = "\n".join(f'''          <details>
@@ -882,11 +888,20 @@ def build_trip(t):
         ("What happens after I book?", "You'll receive a welcome pack with your packing list, travel logistics, and recommended training, followed by a planning call with our team about 8 weeks before departure."),
         ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and you can move to new dates once, free, if you ask at least 46 days before. Full details are in our Cancellation and Refund Policy."),
     ]
+    # A version can answer a question its own way (v["faqs"]): only the picked version's answer shows
+    own = [q for q, _ in faqs if variants and any(q in v.get("faqs", {}) for v in variants)]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
-            <div class="content"><p>{e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>')}</p></div>
+            <div class="content">{vpanels(t, lambda v: "<p>" + e(v.get("faqs", {}).get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
           </details>''' for q, a in faqs)
-    why = "".join(f'<div class="item"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["why"])
+
+    def why_grid(items):
+        return '<div class="grid grid-3 numbered">' + "".join(f'<div class="item"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in items) + "</div>"
+    if variants and any(v.get("why") for v in variants):
+        why = vpanels(t, lambda v: why_grid(v.get("why") or t["why"]))
+    else:
+        why = why_grid(t["why"])
+    overview = f'<p class="overview">{e(t["overview"])}</p>' + "".join(f'\n          <p>{e(x)}</p>' for x in t.get("overview_more", []))
     kind = "Guided Expedition" if guided else "Self-Guided Adventure"
 
     if variants:
@@ -935,7 +950,7 @@ def build_trip(t):
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div>
           <span class="label">Overview</span>
-          <p class="overview">{e(t["overview"])}</p>
+          {overview}
         </div>{side_photo(t, root, "overview") if "overview" in photos else ""}
       </div>
     </section>
@@ -946,7 +961,7 @@ def build_trip(t):
       <div class="container">
         <span class="label">Why Go</span>
         <h2 id="why-h">Why You'll Love <em>This Trip</em></h2>
-        <div class="grid grid-3 numbered">{why}</div>
+        {why}
       </div>
     </section>
 
