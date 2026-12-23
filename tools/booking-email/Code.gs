@@ -177,7 +177,7 @@ function buildEmail(b, today) {
       heading: 'Your Payment Is on Its Way',
       hello: b.first,
       intro: ['Thank you for booking with us. Your bank payment has started, and it can take up to 4 business days to clear.',
-        'We\'ll book your huts as soon as it does, and email you when the money arrives. You don\'t need to do anything unless your bank or Stripe asks you to confirm the payment.'],
+        'We\'ll email you when it arrives, and then confirm all the details of your trip. You don\'t need to do anything unless your bank or Stripe asks you to confirm the payment.'],
       rows: rows, steps: [],
       after: ['Your trip isn\'t confirmed yet, so please wait for our confirmation before you book flights.']
     });
@@ -200,7 +200,7 @@ function buildEmail(b, today) {
     heading: 'Let the Adventures Begin',
     hello: b.first,
     intro: [(b.bank ? 'Good news: your bank payment has cleared, and we have your ' : 'Thank you for booking with us. We have your ') +
-      (full ? 'full payment' : 'deposit') + '. Now we\'ll book your huts.'],
+      (full ? 'full payment' : 'deposit') + ', and now we\'ll confirm all the details of your trip.'],
     rows: rows, steps: steps, after: after
   });
 }
