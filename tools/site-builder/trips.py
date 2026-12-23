@@ -1372,6 +1372,7 @@ TRIPS = [
     # History checked 2026-12-23: cipra.org ("Via Alpina: 20 years"), en.wikipedia.org (Via Alpina, Alpine Pass Route), myswitzerland.com
     "overview_more": [
         "The trail is part of something much bigger. In 2000, Alpine associations and local authorities set out to connect all eight Alpine countries on foot, from Trieste to Monaco, and to bring lasting, low-impact tourism to remote mountain areas. The result is a network of five routes and more than 5,000 km of paths. The Swiss section builds on a route hikers already knew as the Alpine Pass Route, and today it is Switzerland's National Route 1.",
+        "The Via Alpina is made for walking from hut to hut. Waymarked trails link a chain of mountain huts, inns and villages, so you can cross the Alps with no tent or stove on your back, and with dinner and a bed waiting at the end of each day.",
         "You can walk its most dramatic stretch in four days, spend six days beneath the Wetterhorn and the Eiger, or cross the whole country in 23. Pick your trek below. We book every night and hand you the route.",
     ],
     "picker": {
