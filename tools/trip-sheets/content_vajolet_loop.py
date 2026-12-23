@@ -1,4 +1,4 @@
-"""Trip sheet text for the 4-day Vajolet Towers loop (4 days / 3 nights, $850 pp for now). DRAFT.
+"""Trip sheet text for the 4-day Vajolet Towers loop (4 days / 3 nights, $789 pp). DRAFT.
 Route (owner, 2026-12-21: start in Vigo di Fassa, matching the website): Catinaccio cable car from Vigo di Fassa to
 Ciampedie, walk to Rifugio Roda di Vael (night 1); Christomannos eagle, Kölner Hütte, Passo delle Coronelle to Rifugio
 Vajolet (night 2); Passo Principe and Passo d'Antermoia to Rifugio Antermoia (night 3); Passo Dona down to Mazzin and
