@@ -3,7 +3,7 @@
  *
  * Runs in Zane's Contour Google account (script.google.com), every 5 minutes.
  * It reads completed checkouts from Stripe and emails each guest once:
- *   - paid (card, or a bank payment that has cleared): "We have your deposit" / "We have your payment"
+ *   - paid (card, or a bank payment that has cleared): "We've received your deposit" / "We've received your payment"
  *   - bank payment still clearing: a short note first, then the email above once it clears.
  * Anything it can't read safely is sent to OWNER to handle by hand, never to the guest.
  *
@@ -205,7 +205,7 @@ function buildEmail(b, today) {
   after.push('Please reach out with any questions you may have by replying to this email. In the meantime, we\'ll get to work building this trip for you.');
 
   return layout({
-    subject: 'We have your ' + what + ': ' + t.short + ', ' + longDate(b.start),
+    subject: 'We\u2019ve received your ' + what + ': ' + t.short + ', ' + longDate(b.start),
     heading: 'Let the Adventures Begin',
     hello: b.first,
     intro: ['Thank you for booking ' + trek + '. ' + (b.bank ? 'Your bank payment has cleared, so we have your ' : 'We have your ') +

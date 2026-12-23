@@ -2,7 +2,7 @@
 
 Emails each guest from Contour's own Google account after they pay on the website. `Code.gs` runs in Google Apps Script every 5 minutes, reads completed checkouts from Stripe, and sends:
 
-- **Card, or a bank payment that has cleared:** "We have your deposit" (or "payment", when paid in full).
+- **Card, or a bank payment that has cleared:** "We've received your deposit" (or "payment", when paid in full).
 - **Bank payment still clearing:** a short note, then the email above once the money arrives.
 - **Anything that doesn't add up** (no start date, unexpected amount): an email to zane@ only, so Zane can write to the guest.
 
