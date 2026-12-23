@@ -20,6 +20,13 @@ Start with Stripe's **test** key. With a test key, every email goes to info@ and
 
 **Going live:** make the same key in the live account (starts with `rk_live_`), replace the `STRIPE_KEY` value, and run `turnOn` again. From then on emails go to guests, with a copy to info@. **To stop:** run `turnOff`.
 
+## When a guest replies about the balance
+
+The email offers a different card or paying early. The automatic charge always uses the original card or bank account and doesn't know about either, so in both cases, before the charge date:
+
+1. Send the guest a Stripe payment link or invoice for the balance.
+2. Once it's paid, open the guest in Stripe (**Customers**) and under **Metadata** add `balance` with the value `skip`. Without this they're charged a second time.
+
 ## For Claude
 
 - `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing a price, deposit or trip, and ask Zane to paste the new `Code.gs`: the copy in Google doesn't update itself.

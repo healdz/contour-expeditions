@@ -49,7 +49,7 @@ const tests = {
     const m = mails[0];
     assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'info@contour-expeditions.com'); assert.equal(m.replyTo, 'info@contour-expeditions.com');
     assert.equal(m.subject, 'We have your deposit: Via Alpina, July 12, 2027');
-    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days']) assert(body.includes(x), x);
+    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
   },
   'Vajolet, 3 people'() {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 })]; run();
@@ -67,7 +67,7 @@ const tests = {
     const b = booking({ raw: { payment_status: 'unpaid' } }); sessions = [b]; run(); run();
     assert.equal(mails.length, 1); assert(mails[0].text.includes('clearing from your bank')); assert(!mails[0].text.includes('$400 paid'));
     now += 3 * DAY; b.payment_status = 'paid'; run(); run();
-    assert.equal(mails.length, 2); assert(mails[1].text.includes('has cleared')); assert.equal(mails[1].to, 'guest@example.com');
+    assert.equal(mails.length, 2); assert(mails[1].text.includes('has cleared')); assert(mails[1].text.includes('to the same bank account') && !mails[1].text.includes('to your card')); assert.equal(mails[1].to, 'guest@example.com');
   },
   'bank payment that never clears: Zane is told once'() {
     sessions = [booking({ raw: { payment_status: 'unpaid' } })]; run(); now += 9 * DAY; run(); run();

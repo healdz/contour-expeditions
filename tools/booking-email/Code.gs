@@ -190,8 +190,12 @@ function buildEmail(b, today) {
     ['Planning call', (today < addDays(b.start, -56) ? 'About 8 weeks before you go' : 'Before you go') + ', we talk through the route, your gear and any questions.']
   ];
   var after = [];
-  if (!full) after.push('The balance is charged automatically to the card or bank account you booked with.' +
-    (today < addDays(chargeDay, -7) ? ' We\'ll email you a reminder about a week before.' : ''));
+  if (!full) {
+    after.push((b.bank ? 'The deposit has been paid from your bank account. ' : 'The deposit has been charged to your card. ') +
+      BALANCE_DAYS + ' days before your start date, we\'ll charge the remaining ' + money(balance) + ' to the same ' +
+      (b.bank ? 'bank account.' : 'method of payment used today.'));
+    after.push('If you\'d like to pay the remainder with a different card, or pay the full amount earlier, please respond to this email and we\'ll get everything set.');
+  }
   if (today <= refundDay) after.push('Plans change. You can cancel for a full refund up to and including ' + longDate(refundDay) + '.');
   after.push('Is anything above wrong, or is there something we should know, such as an allergy? Just reply to this email.');
 
