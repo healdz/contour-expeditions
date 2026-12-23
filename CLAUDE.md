@@ -178,7 +178,7 @@ Optional trip fields:
 ## Waiting on the owner (open to-dos)
 - **The to-do list (owner, 2026-12-22): one list only.** It is the Google Sheet "Contour Expeditions: launch to-do list" in the owner's Google Drive (ID `1aHWH9VAG3yor6b7M_1geKnffkOlhmIA2r316XXng8WQ`). Never make a replacement Sheet, and don't update the old spreadsheet copy in the project folder. Editing needs the Google Sheets connector; until it is connected, tell the owner which tasks need changing. Keep task IDs (T###); new tasks go at the bottom. Not kept in this public repo.
 - **Social media links:** no accounts yet. Instagram/Facebook/Strava icons are `data-todo` placeholders (`socials()` in `build.py`) in the footer, on the contact page and on the About founder block.
-- **Testimonials:** real ones to replace the placeholder on the home page.
+- **Testimonials:** the placeholder guest quote was removed from the home page on 2026-12-22 (owner). Add real ones, with permission, when guests give them. Never publish a placeholder quote, or say routes are scouted or tested unless the owner confirms it.
 - **Content for the other six trips:** real prices, dates and photos.
 - **Google:** submit the sitemap and request indexing in Search Console, and set up a Google Business Profile.
 - **Trip sheets** for the other trips.
@@ -202,7 +202,7 @@ Optional trip fields:
 
 ## Sales and marketing (framework drafted 2026-12-22, waiting on the owner)
 - The framework is a private Claude Doc ("Contour Expeditions sales and marketing framework") with a Word copy in the project folder (`sales-marketing/`). It holds costs and targets, so keep it out of this public repo.
-- Don't promote any trip until insurance, seller-of-travel rules and live payments are sorted, and the placeholder guest quote is off the home page.
+- Don't promote any trip until insurance, seller-of-travel rules and live payments are sorted.
 - People who send a site form must not be added to a newsletter: the forms say their details are only used to reply and plan the trip. A newsletter needs its own sign-up box.
 
 ## Guides and trip leaders
