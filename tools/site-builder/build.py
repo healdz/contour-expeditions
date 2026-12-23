@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 61
+VER = 62
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -696,6 +696,21 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     </section>'''
 
 
+def pay_facts(t, price, deposit, root):
+    """"How Payment Works" beside the calendar (owner, 2026-12-23: balance the two columns). Mirrors the Terms and the cancellation policy."""
+    due = 60 if t["type"] == "guided" else 45
+    rows = [("To book", f"{deposit} deposit per person."),
+            ("Balance", f"The rest is due {due} days before your start date."),
+            ("If you cancel", f'Full refund 90 or more days before you start. After that, see our <a href="{root}cancellation-policy.html">cancellation policy</a>.'),
+            ("Change of dates", "Move your trip once for free, up to 46 days before you start, if the new dates are available.")]
+    items = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
+    return f'''        <div class="pay-facts">
+          <h3>How Payment <em>Works</em></h3>
+          <dl>{items}</dl>
+        </div>
+'''
+
+
 def dates_block(t, root, sfx="", main_anchor=True, variant=None):
     guided = t["type"] == "guided"
     head = t.get("head", "")
@@ -732,7 +747,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
         <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{' <span class="todo">Sample dates</span>' if sample else ""}</h2>
         <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
         <div class="{"dates-layout" if calendar else ""}">
-        <div>
+        <div class="dates-main">
         <div class="table-wrap">
           <table class="dates-table"{table_attrs}>
             <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
@@ -740,8 +755,7 @@ def dates_block(t, root, sfx="", main_anchor=True, variant=None):
             </tbody>
           </table>
         </div>
-        {"<p class=\"map-note\">Pick a start date in the calendar to see how many places are left.</p>" if variant and variant.get("departures") else ""}
-        <div class="dates-foot">
+{pay_facts(t, price, deposit, root) if calendar else ""}        <div class="dates-foot">
           <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
           <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
         </div>
