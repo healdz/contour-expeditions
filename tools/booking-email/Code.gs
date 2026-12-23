@@ -234,7 +234,7 @@ function layout(m) {
     }).join('') + '</table>' +
     (m.steps.length ? '<h2 style="' + head + 'font-size:19px;margin:0 0 12px;">What Happens Next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">' +
       m.steps.map(function (s, i) {
-        return '<tr><td valign="top" style="' + head + 'font-size:18px;line-height:1.3;color:#c8553d;width:30px;padding:0 0 14px;">' + (i + 1) +
+        return '<tr><td valign="top" style="' + font + 'font-size:17px;line-height:1.35;font-weight:700;color:#c8553d;width:34px;padding:0 0 14px;">' + (i + 1) +
           '</td><td valign="top" style="' + font + 'font-size:15px;line-height:1.5;color:#1f2326;padding:0 0 14px;"><strong>' + esc(s[0]) + '.</strong> ' + esc(s[1]) + '</td></tr>';
       }).join('') + '</table>' : '') +
     m.after.map(p).join('') +
