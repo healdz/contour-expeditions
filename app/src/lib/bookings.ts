@@ -147,7 +147,6 @@ export const BOOKINGS: Booking[] = [
         details: [
           ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
           ["Breakfast", "Included, usually from approx. 8 am"],
-          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
         ],
       },
       {
@@ -157,7 +156,6 @@ export const BOOKINGS: Booking[] = [
         details: [
           ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
           ["Breakfast", "Included, usually from approx. 8 am"],
-          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
         ],
       },
       {
@@ -167,7 +165,6 @@ export const BOOKINGS: Booking[] = [
         details: [
           ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
           ["Breakfast", "Included, usually from approx. 8 am"],
-          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
         ],
       },
       {
@@ -177,7 +174,6 @@ export const BOOKINGS: Booking[] = [
         details: [
           ["Check-in", "From approx. 3 pm; your bag is waiting at reception"],
           ["Breakfast", "Included, usually from approx. 8 am"],
-          ["Bags", "Leave your bag at reception by 9 am, labelled for your next guesthouse"],
         ],
       },
     ],
