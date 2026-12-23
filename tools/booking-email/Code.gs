@@ -1,0 +1,292 @@
+/**
+ * Contour Expeditions: guest booking email.
+ *
+ * Runs in Zane's Contour Google account (script.google.com), every 5 minutes.
+ * It reads completed checkouts from Stripe and emails each guest once:
+ *   - paid (card, or a bank payment that has cleared): "We have your deposit" / "We have your payment"
+ *   - bank payment still clearing: a short note first, then the email above once it clears.
+ * Anything it can't read safely is sent to OWNER to handle by hand, never to the guest.
+ *
+ * The Stripe key is kept in Project Settings > Script Properties as STRIPE_KEY. Never paste it in this file:
+ * this file is also in a public repo. The key only needs "Checkout Sessions: Read".
+ * With a test key (rk_test_...) every email goes to OWNER instead of the guest.
+ *
+ * Setup steps: README.md in this folder. Prices must match tools/site-builder/payments.py (test.js checks).
+ */
+
+var OWNER = 'info@contour-expeditions.com';
+var PHONE = '+1 (970) 279-3439';
+var SITE = 'https://contour-expeditions.com';
+var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
+var SLOW_BANK_DAYS = 8;     // tell OWNER when a bank payment is still not paid after this many days
+var BALANCE_DAYS = 45;
+var FULL_REFUND_DAYS = 90;
+
+var TRIPS = {
+  'swiss-via-alpina': {
+    name: 'Swiss Via Alpina, Hut to Hut', short: 'Via Alpina',
+    days: 4, price: 850, deposit: 200, huts: 'all three mountain huts'
+  },
+  'dolomites-hut-to-hut-vajolet': {
+    name: 'Vajolet Towers, Hut to Hut', short: 'Vajolet Towers',
+    days: 4, price: 789, deposit: 200, huts: 'all three rifugios'
+  }
+};
+
+/* ---------- Run these from the editor ---------- */
+
+/** Run once to switch the emails on. Bookings made before this moment are never emailed. */
+function turnOn() {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('STRIPE_KEY');
+  if (!key) throw new Error('Add STRIPE_KEY in Project Settings > Script Properties first.');
+  stripeSessions(key, nowSeconds() - 3600); // stops here with Stripe's message if the key doesn't work
+  if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
+  turnOff();
+  ScriptApp.newTrigger('checkBookings').timeBased().everyMinutes(5).create();
+  console.log('Booking emails are on. ' + (isTestKey(key) ? 'TEST key: emails go to ' + OWNER + ' only.' : 'LIVE key: emails go to guests.'));
+}
+
+/** Run to switch the emails off. */
+function turnOff() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'checkBookings') ScriptApp.deleteTrigger(t);
+  });
+}
+
+/** Sends OWNER one example of each email, with a made-up guest. Doesn't need Stripe. */
+function sendSamples() {
+  var start = addDays(todayIso(), 200);
+  [['deposit', 'paid'], ['deposit', 'unpaid'], ['full', 'paid']].forEach(function (c) {
+    Object.keys(TRIPS).forEach(function (slug) {
+      var t = TRIPS[slug];
+      var mail = buildEmail({
+        trip: t, kind: c[0], cleared: c[1] === 'paid', bank: false, group: 2, start: start,
+        amount: 2 * (c[0] === 'full' ? t.price : t.deposit), first: 'Alex', email: OWNER
+      }, todayIso());
+      send(OWNER, '[SAMPLE] ' + mail.subject, mail, false);
+    });
+  });
+}
+
+/* ---------- The 5-minute check ---------- */
+
+function checkBookings() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return; // the last check is still running
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var key = props.getProperty('STRIPE_KEY');
+    var from = Math.max(Number(props.getProperty('START')), nowSeconds() - LOOK_BACK_DAYS * 86400);
+    var failed = null;
+    stripeSessions(key, from).forEach(function (s) {
+      try {
+        handleSession(s, props, isTestKey(key));
+      } catch (e) {
+        failed = e; // carry on with the other bookings; Google emails the account owner about the error
+      }
+    });
+    if (failed) throw failed;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** One booking. Remembers what was sent, so a guest never gets the same email twice. */
+function handleSession(s, props, test) {
+  var kind = (s.metadata || {}).kind;
+  if (kind !== 'deposit' && kind !== 'full') return; // not a trip booking
+  var id = 'sent_' + s.id;
+  var done = props.getProperty(id); // null, 'clearing', 'slow', 'paid' or 'owner'
+  if (done === 'paid' || done === 'owner') return;
+
+  var cleared = s.payment_status === 'paid';
+  if (!cleared && done) {
+    if (done === 'clearing' && nowSeconds() - s.created > SLOW_BANK_DAYS * 86400) {
+      once(props, id, 'slow', done, function () {
+        tellOwner(s, 'This bank payment still hasn\'t cleared after ' + SLOW_BANK_DAYS + ' days. Check it in Stripe and don\'t book the huts yet.');
+      });
+    }
+    return;
+  }
+
+  var b = readBooking(s, todayIso());
+  if (b.problem) {
+    once(props, id, 'owner', done, function () {
+      tellOwner(s, b.problem + ' The guest has NOT been emailed, so please write to them yourself.');
+    });
+    return;
+  }
+  b.bank = !!done; // it was clearing before, so say that it has now arrived
+  var mail = buildEmail(b, todayIso());
+  once(props, id, cleared ? 'paid' : 'clearing', done, function () {
+    send(test ? OWNER : b.email, (test ? '[TEST] ' : '') + mail.subject, mail, !test);
+  });
+}
+
+/** Notes the email as sent before sending it, and undoes the note if sending fails, so it is tried again. */
+function once(props, id, value, before, action) {
+  props.setProperty(id, value);
+  try {
+    action();
+  } catch (e) {
+    if (before) props.setProperty(id, before); else props.deleteProperty(id);
+    throw e;
+  }
+}
+
+/** Turns a Stripe checkout into booking details, or {problem} when something doesn't add up. */
+function readBooking(s, today) {
+  var meta = s.metadata, guest = s.customer_details || {}, trip = TRIPS[meta.trip];
+  if (!trip) return { problem: 'This trip isn\'t set up in the booking email script (' + meta.trip + ').' };
+  if (!guest.email) return { problem: 'There is no email address on this booking.' };
+  var ref = /^(.+)_(\d{4}-\d{2}-\d{2})_g(\d+)$/.exec(s.client_reference_id || '');
+  if (!ref || !isDate(ref[2])) return { problem: 'The start date is missing from this booking.' };
+  var group = Number(meta.group);
+  if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
+  if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
+  var amount = group * (meta.kind === 'full' ? trip.price : trip.deposit);
+  if (s.currency !== 'usd' || s.amount_total !== amount * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + amount + ').' };
+  return {
+    trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
+    amount: amount, first: firstName(guest.name), email: guest.email
+  };
+}
+
+/* ---------- The email ---------- */
+
+/** Returns {subject, html, text}. */
+function buildEmail(b, today) {
+  var t = b.trip, full = b.kind === 'full';
+  var what = full ? 'payment' : 'deposit';
+  var dates = longDate(b.start) + ' to ' + longDate(addDays(b.start, t.days - 1));
+  var balance = b.group * (t.price - t.deposit);
+  var chargeDay = addDays(b.start, -BALANCE_DAYS), refundDay = addDays(b.start, -FULL_REFUND_DAYS);
+
+  var rows = [
+    ['Trip', t.name],
+    ['Dates', dates],
+    ['Travelers', String(b.group)],
+    [full ? 'Paid in full' : 'Deposit', money(b.amount) + (b.cleared ? (full ? '' : ' paid') : ', clearing from your bank')]
+  ];
+  if (!full) rows.push(['Balance', money(balance) + ', charged ' + longDate(chargeDay)]);
+
+  if (!b.cleared) {
+    return layout({
+      subject: 'We have your booking: ' + t.short + ', ' + longDate(b.start),
+      heading: 'Your Payment Is on Its Way',
+      hello: b.first,
+      intro: ['Thank you for booking with us. Your bank payment has started, and it can take up to 4 business days to clear.',
+        'We\'ll book your huts as soon as it does, and email you when the money arrives. You don\'t need to do anything unless your bank or Stripe asks you to confirm the payment.'],
+      rows: rows, steps: [],
+      after: ['Your trip isn\'t confirmed yet, so please wait for our confirmation before you book flights.']
+    });
+  }
+
+  var steps = [
+    ['We book your huts', 'We aim to confirm ' + t.huts + ' within 3 business days. If a booking season hasn\'t opened yet, we book as soon as it does.'],
+    ['You get your confirmation', 'We\'ll email you once every night is booked. Please wait for that email before you book flights.'],
+    ['Your welcome pack', 'Your packing list and travel details. We\'ll also ask each traveler for travel insurance details, a medical form and a signed waiver.'],
+    ['Planning call', (today < addDays(b.start, -56) ? 'About 8 weeks before you go' : 'Before you go') + ', we talk through the route, your gear and any questions.']
+  ];
+  var after = ['If we can\'t confirm every night for your dates, we\'ll offer you the closest dates that work or refund everything you\'ve paid.'];
+  if (!full) after.push('The balance is charged automatically to the card or bank account you booked with.' +
+    (today < addDays(chargeDay, -7) ? ' We\'ll email you a reminder about a week before.' : ''));
+  if (today <= refundDay) after.push('Plans change. You can cancel for a full refund up to and including ' + longDate(refundDay) + '.');
+  after.push('Is anything above wrong, or is there something we should know, such as an allergy? Just reply to this email.');
+
+  return layout({
+    subject: 'We have your ' + what + ': ' + t.short + ', ' + longDate(b.start),
+    heading: 'Let the Adventures Begin',
+    hello: b.first,
+    intro: [(b.bank ? 'Good news: your bank payment has cleared, and we have your ' : 'Thank you for booking with us. We have your ') +
+      (full ? 'full payment' : 'deposit') + '. Now we\'ll book your huts.'],
+    rows: rows, steps: steps, after: after
+  });
+}
+
+/** The branded email. Tables and inline styles, because many mail apps ignore anything newer. */
+function layout(m) {
+  var font = 'font-family:Inter,Helvetica,Arial,sans-serif;', head = 'font-family:Oswald,\'Arial Narrow\',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;';
+  var p = function (x) { return '<p style="margin:0 0 16px;">' + esc(x) + '</p>'; };
+  var links = [['Booking terms', '/terms'], ['Cancellation policy', '/cancellation-policy']];
+
+  var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#eef0f1;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f1;"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-top:4px solid #c8553d;"><tr><td style="' + font + 'font-size:16px;line-height:1.55;color:#1f2326;padding:28px 28px 12px;">' +
+    '<img src="' + SITE + '/assets/img/email-signature.png" width="200" alt="Contour Expeditions" style="display:block;border:0;width:200px;height:auto;margin:0 0 24px;">' +
+    '<h1 style="' + head + 'font-size:28px;line-height:1.2;margin:0 0 18px;">' + esc(m.heading) + '</h1>' +
+    p(m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,') + m.intro.map(p).join('') +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;border-top:1px solid #d5d9dc;">' +
+    m.rows.map(function (r) {
+      return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
+        '</td><td valign="top" style="' + font + 'font-size:15px;color:#1f2326;font-weight:600;padding:10px 0;border-bottom:1px solid #d5d9dc;">' + esc(r[1]) + '</td></tr>';
+    }).join('') + '</table>' +
+    (m.steps.length ? '<h2 style="' + head + 'font-size:19px;margin:0 0 12px;">What Happens Next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">' +
+      m.steps.map(function (s, i) {
+        return '<tr><td valign="top" style="' + head + 'font-size:18px;line-height:1.3;color:#c8553d;width:30px;padding:0 0 14px;">' + (i + 1) +
+          '</td><td valign="top" style="' + font + 'font-size:15px;line-height:1.5;color:#1f2326;padding:0 0 14px;"><strong>' + esc(s[0]) + '.</strong> ' + esc(s[1]) + '</td></tr>';
+      }).join('') + '</table>' : '') +
+    m.after.map(p).join('') +
+    '<p style="margin:0 0 24px;">Zane<br>Contour Expeditions<br><a href="tel:+19702793439" style="color:#3e5c4d;">' + PHONE + '</a></p>' +
+    '</td></tr><tr><td style="' + font + 'font-size:13px;line-height:1.6;color:#5b6368;padding:16px 28px 24px;border-top:1px solid #d5d9dc;">' +
+    links.map(function (l) { return '<a href="' + SITE + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
+    '<br>You\'re getting this email because you booked a trip at contour-expeditions.com. Your payment receipt comes separately from Stripe.</td></tr></table></td></tr></table></body></html>';
+
+  var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, [m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
+    m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
+    ['Zane\nContour Expeditions\n' + PHONE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+  return { subject: m.subject, html: html, text: text };
+}
+
+/* ---------- Helpers ---------- */
+
+/** MailApp can only send, so the script never gets access to read the inbox. copy: also send OWNER a copy. */
+function send(to, subject, mail, copy) {
+  var options = { name: 'Zane at Contour Expeditions', replyTo: OWNER, htmlBody: mail.html };
+  if (copy) options.bcc = OWNER;
+  MailApp.sendEmail(to, subject, mail.text, options);
+}
+
+function tellOwner(s, message) {
+  var guest = s.customer_details || {};
+  MailApp.sendEmail(OWNER, 'Check this booking: ' + (guest.name || guest.email || 'unknown guest'), message + '\n\n' + [
+    'Name: ' + (guest.name || ''), 'Email: ' + (guest.email || ''), 'Phone: ' + (guest.phone || ''),
+    'Amount: ' + (s.amount_total / 100) + ' ' + s.currency, 'Booking: ' + (s.client_reference_id || 'no reference'),
+    'Stripe: ' + (s.payment_intent || s.id)].join('\n'));
+}
+
+/** All completed checkouts created since a time, newest first. */
+function stripeSessions(key, since) {
+  var out = [], after = '', page;
+  do {
+    var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions?status=complete&limit=100&created%5Bgte%5D=' + Math.floor(since) + after,
+      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    page = JSON.parse(res.getContentText());
+    if (res.getResponseCode() !== 200) throw new Error('Stripe: ' + ((page.error || {}).message || res.getResponseCode()));
+    out = out.concat(page.data);
+    if (page.has_more) after = '&starting_after=' + page.data[page.data.length - 1].id;
+  } while (page.has_more);
+  return out;
+}
+
+function isTestKey(key) { return !/^(rk|sk)_live_/.test(key); }
+function nowSeconds() { return Math.floor(Date.now() / 1000); }
+function todayIso() { return Utilities.formatDate(new Date(), 'America/Denver', 'yyyy-MM-dd'); }
+function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/** First word of the name; empty (so "Hi there") when it isn't a plain name. */
+function firstName(name) {
+  var first = String(name || '').trim().split(/\s+/)[0];
+  return /^[^\d\s.,:;\/@<>&"()]{2,30}$/.test(first) ? first.charAt(0).toUpperCase() + first.slice(1) : '';
+}
+
+/* Dates are plain yyyy-mm-dd text, worked out in UTC so that time zones can't shift a day. */
+function isDate(iso) { var d = new Date(iso + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === iso; }
+function addDays(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+function longDate(iso) {
+  var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var d = iso.split('-');
+  return m[d[1] - 1] + ' ' + Number(d[2]) + ', ' + d[0];
+}
