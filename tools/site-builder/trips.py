@@ -537,7 +537,7 @@ TRIPS = [
         # Live hut beds, refreshed every 6 hours by tools/dolomites_availability.py (.github/workflows/hut-availability.yml).
         "availability": {"data": "/assets/data/huts/dolomites-hut-to-hut-vajolet.json",
                          "nights": 3, "short": "the Vajolet Towers trek", "season": "June through early October"},
-        "dates": [("Jun – early Oct 2027: flexible start on any day both huts have beds", "$850 USD per person", "available"),
+        "dates": [("Jun – early Oct 2027: flexible start on any day all three huts have beds", "$850 USD per person", "available"),
                   ("2028 season", "TBD", "waitlist")],
         "route": ["Vigo di Fassa", "Ciampedie", "Rif. Roda di Vael", "Kölner Hütte", "Passo delle Coronelle", "Rif. Vajolet", "Passo Principe", "Passo d'Antermoia", "Rif. Antermoia", "Passo Dona", "Mazzin"],
         "no_loop": True,
@@ -1351,19 +1351,19 @@ TRIPS = [
     "coords": "46.53°N 7.82°E", "max_elev": "2,840 m",
     "duration": "4 to 23 Days", "group": "Your Group (2–6 recommended)", "difficulty": 4,
     "start_end": "Interlaken ⟶ Interlaken (by train)",
-    "accommodation": "SAC mountain huts and valley hotels (half board)",
+    "accommodation": "Mountain huts and valley hotels (half board)",
     "activities": "Hut-to-hut backpacking • High alpine passes",
     "price": "$850", "deposit": "$200",
     "price_confirmed": True,  # the 4-day price (JSON-LD offer); longer versions are placeholders (per-version price_confirmed)
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
     "card": "Hut to hut through the Bernese Oberland over two high passes in four days, a week from Meiringen beneath the Eiger, or the whole Via Alpina from Liechtenstein to Lake Geneva.",
-    "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in Swiss Alpine Club huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
+    "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in mountain huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Lengths, One Trail",
       "noun": "Trek",
-      "intro": "The 4-day Hut to Hut is our signature route: three SAC huts and two high passes. The Bernese Oberland trek starts in Meiringen and adds two nights at mountain inns beneath the Wetterhorn and the Eiger, with no town nights. The Full Via Alpina walks all of Switzerland's route, from Liechtenstein to Lake Geneva.",
+      "intro": "The 4-day Hut to Hut is our signature route: three mountain huts and two high passes. The Bernese Oberland trek starts in Meiringen and adds two nights at mountain inns beneath the Wetterhorn and the Eiger, with no town nights. The Full Via Alpina walks all of Switzerland's route, from Liechtenstein to Lake Geneva.",
       "default": "classic",
     },
     "map_fit": "route",  # zoom to each version's own stretch; no_loop on each version hides the rest of the trail
@@ -1371,11 +1371,11 @@ TRIPS = [
       {
         "key": "classic", "alias": ["4-day", "3-night", "hut-to-hut"], "value": "swiss-via-alpina", "no_loop": True,
         "label": "Hut to Hut · 4 Days", "name": "Lauterbrunnen to Kandersteg", "head": "Hut to Hut ",
-        "blurb": "Our signature route: three SAC huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
+        "blurb": "Our signature route: three mountain huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
         "tags": ["3 hut nights", "Challenging"],
         "duration": "4 Days / 3 Nights", "difficulty": 4, "max_elev": "2,840 m",
         "start_end": "Interlaken ⟶ Interlaken (by train)",
-        "accommodation": "Three SAC mountain huts (half board)",
+        "accommodation": "Three mountain huts (half board)",
         "activities": "Hut-to-hut backpacking • High alpine passes",
         "price": "$850", "deposit": "$200", "price_confirmed": True, "nights": 3, "short": "the Via Alpina",
         "dates": [("June – September 2027: any available start date", "$850 USD pp", "available"), ("2028 season", "TBD", "waitlist")],
@@ -1394,7 +1394,7 @@ TRIPS = [
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
           "Pre-trip video briefing and conditions check",
-          "Packing list and SAC hut etiquette guide",
+          "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -1408,12 +1408,12 @@ TRIPS = [
       {
         "key": "bernese", "alias": ["6-day", "5-night", "7-day", "bernese-oberland"], "value": "swiss-via-alpina-bernese", "no_loop": True,
         "label": "Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg", "head": "Bernese Oberland ",
-        "blurb": "Five nights high in the mountains: two mountain inns beneath the Wetterhorn and the Eiger North Face, then the three SAC huts to Kandersteg.",
+        "blurb": "Five nights high in the mountains: two mountain inns beneath the Wetterhorn and the Eiger North Face, then the three mountain huts to Kandersteg.",
         "tags": ["5 mountain nights", "Challenging"],
         "duration": "6 Days / 5 Nights", "difficulty": 4, "max_elev": "2,840 m",
         "start_end": "Meiringen ⟶ Kandersteg (by train)",
-        # Owner (2026-12-21): hut to hut as much as possible, no town nights. Mountain inns on the passes, then SAC huts.
-        "accommodation": "Mountain inns at the Grosse Scheidegg and Alpiglen, then three SAC mountain huts, half board throughout",
+        # Owner (2026-12-21): hut to hut as much as possible, no town nights. Mountain inns on the passes, then mountain huts.
+        "accommodation": "Mountain inns at the Grosse Scheidegg and Alpiglen, then three mountain huts, half board throughout",
         "activities": "Hut-to-hut backpacking • High alpine passes • Eiger North Face",
         "price": "$1,295", "deposit": "$300", "nights": 5, "short": "the Bernese Oberland trek",
         "dates": [("Late June – mid-September 2027: choose your start date", "$1,295 USD per person", "available"), ("2028 season", "TBD", "waitlist")],
@@ -1431,7 +1431,7 @@ TRIPS = [
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
           "Pre-trip video briefing and conditions check",
-          "Packing list and SAC hut etiquette guide",
+          "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -1450,7 +1450,7 @@ TRIPS = [
         "tags": ["22 nights", "Strenuous"],
         "duration": "23 Days / 22 Nights", "difficulty": 5, "max_elev": "2,840 m",
         "start_end": "Vaduz, Liechtenstein ⟶ Montreux (by train)",
-        "accommodation": "Mountain inns and SAC huts wherever the route allows (Brüsti, Engstlenalp, Grosse Scheidegg, Alpiglen, three SAC huts, Rochers de Naye), village hotels elsewhere, half board throughout",
+        "accommodation": "Mountain inns and huts wherever the route allows (Brüsti, Engstlenalp, Grosse Scheidegg, Alpiglen, three mountain huts, Rochers de Naye), village hotels elsewhere, half board throughout",
         "activities": "Long-distance hiking • 14 alpine passes • Hut-to-hut",
         "price": "$4,950", "deposit": "$500", "nights": 22, "short": "the full Via Alpina",
         "dates": [("Late June – September 2027: choose your start date", "$4,950 USD per person", "available"), ("2028 season", "TBD", "waitlist")],
@@ -1481,11 +1481,11 @@ TRIPS = [
           ('Rochers de Naye to Montreux', 'Approx. 1,600 m descent', 'Watch the sunrise over Lake Geneva, then descend through villages and vineyards to finish on the lakeshore in Montreux.'),
         ],
         "included": [
-          "22 nights pre-booked: mountain inns and SAC huts wherever the route allows, village hotels and guesthouses elsewhere",
+          "22 nights pre-booked: mountain inns and huts wherever the route allows, village hotels and guesthouses elsewhere",
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
           "Pre-trip video briefing and conditions check",
-          "Packing list and SAC hut etiquette guide",
+          "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -1501,13 +1501,13 @@ TRIPS = [
     ],
     "why": [
       ("Big Mountains, Short Trip", "Two high passes and the Bernese Oberland's biggest views, all in four days."),
-      ("Huts Booked for You", "SAC huts fill up early in summer. We secure your beds before you leave home."),
+      ("Huts Booked for You", "Mountain huts fill up early in summer. We secure your beds before you leave home."),
       ("A Real Challenge", "Approx. 3,500 m of climbing over 39 km, two high passes, and steep, exposed descents — a serious test for strong hikers."),
     ],
     "extra_faqs": [
       ("Which trek should I choose?", "The 4-day Hut to Hut is the best of the Bernese Oberland in a long weekend, with a live hut calendar. The Bernese Oberland trek adds two days beneath the Wetterhorn and the Eiger, sleeping at mountain inns, so every night is in the mountains. The Full Via Alpina is a three-week crossing of Switzerland for very fit, experienced hikers."),
       ("What does half board mean?", "Half board means breakfast and dinner are included at every hut and hotel you stay in. Lunches, snacks and drinks are not included; huts and mountain inns sell drinks and often packed lunches."),
-      ("Can my luggage be moved?", "Not to the SAC huts, which have no road access, so you carry your own pack on the hut days. On the Full Via Alpina, luggage can be sent ahead between most valley hotels; ask us when you book."),
+      ("Can my luggage be moved?", "Not to the mountain huts, which have no road access, so you carry your own pack on the hut days. On the Full Via Alpina, luggage can be sent ahead between most valley hotels; ask us when you book."),
     ],
     "included_faq": "See the full list under What's Included above, which changes with the trek you pick. In short: every night booked for you with half board (breakfast and dinner), route notes and GPX files, and a 24/7 support line. Train tickets and travel insurance are not included.",
     "fitness": "Fitness requirements vary by trek. See each trek's details above.",

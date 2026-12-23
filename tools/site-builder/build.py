@@ -477,7 +477,7 @@ def noun(t):
 
 def variant_view(t, v):
     """A trip dict with one trek version's fields laid over it."""
-    tv = {**t, **v}
+    tv = {**t, **v, "price_confirmed": v.get("price_confirmed", False)}  # confirmed per version, never inherited
     by_label = {}
     for lat, lng, label in t["route"]:
         by_label.setdefault(label, [lat, lng, label])
@@ -644,8 +644,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
             </dl>{extra}
           </div>
           <aside class="price-box">
-            <!-- TODO: confirm pricing -->
-            <div class="from">From <span class="todo">Sample</span></div>
+            <div class="from">From{"" if t.get("price_confirmed") else ' <span class="todo">Sample</span>'}</div>
             <div class="amount">{t["price"]} <small style="font-size:.4em">USD</small></div>
             <div class="pp">per person</div>
             <div class="terms">{t["deposit"]} deposit • Flexible payments</div>
