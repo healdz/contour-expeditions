@@ -9,7 +9,7 @@
   "duration": "4 to 23 Days",
   "difficulty": 4,
   "summary": "Hut to hut through the Bernese Oberland over two high passes in four days, a week from Meiringen beneath the Eiger, or the whole Via Alpina from Liechtenstein to Lake Geneva.",
-  "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in Swiss Alpine Club huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
+  "overview": "The Via Alpina crosses Switzerland from east to west, from Liechtenstein to Lake Geneva, and its Bernese Oberland stages are some of the finest, and toughest, days of walking in the Alps. Our signature route climbs from the Lauterbrunnen valley past Mürren, then crosses the Sefinenfurgge and the Hohtürli, the highest pass on the trail, with the Eiger, Mönch and Jungfrau on the horizon. All three nights are spent in mountain huts, the Rotstockhütte, the Gspaltenhornhütte and the Blüemlisalphütte, before a final descent past the turquoise Oeschinensee to Kandersteg. Want more? Start in Meiringen and spend two nights at mountain inns beneath the Wetterhorn and the Eiger North Face first, or take on the whole trail: three weeks and 14 passes. We book every night and hand you the route.",
   "why": [
    [
     "Big Mountains, Short Trip",
@@ -17,7 +17,7 @@
    ],
    [
     "Huts Booked for You",
-    "SAC huts fill up early in summer. We secure your beds before you leave home."
+    "Mountain huts fill up early in summer. We secure your beds before you leave home."
    ],
    [
     "A Real Challenge",
@@ -39,7 +39,7 @@
    ],
    [
     "Accommodation",
-    "SAC mountain huts and valley hotels (half board)"
+    "Mountain huts and valley hotels (half board)"
    ],
    [
     "Activities",
@@ -59,12 +59,12 @@
     "key": "classic",
     "label": "Hut to Hut · 4 Days",
     "name": "Lauterbrunnen to Kandersteg",
-    "blurb": "Our signature route: three SAC huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
+    "blurb": "Our signature route: three mountain huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
     "duration": "4 Days / 3 Nights",
     "price": "$850",
     "difficulty": 4,
     "max_elev": "2,840 m",
-    "accommodation": "Three SAC mountain huts (half board)",
+    "accommodation": "Three mountain huts (half board)",
     "itinerary": [
      {
       "title": "Lauterbrunnen to Rotstockhütte",
@@ -92,7 +92,7 @@
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
      "Pre-trip video briefing and conditions check",
-     "Packing list and SAC hut etiquette guide",
+     "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
@@ -107,12 +107,12 @@
     "key": "bernese",
     "label": "Bernese Oberland · 6 Days",
     "name": "Meiringen to Kandersteg",
-    "blurb": "Five nights high in the mountains: two mountain inns beneath the Wetterhorn and the Eiger North Face, then the three SAC huts to Kandersteg.",
+    "blurb": "Five nights high in the mountains: two mountain inns beneath the Wetterhorn and the Eiger North Face, then the three mountain huts to Kandersteg.",
     "duration": "6 Days / 5 Nights",
     "price": "$1,295",
     "difficulty": 4,
     "max_elev": "2,840 m",
-    "accommodation": "Mountain inns at the Grosse Scheidegg and Alpiglen, then three SAC mountain huts, half board throughout",
+    "accommodation": "Mountain inns at the Grosse Scheidegg and Alpiglen, then three mountain huts, half board throughout",
     "itinerary": [
      {
       "title": "Meiringen to the Grosse Scheidegg",
@@ -150,7 +150,7 @@
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
      "Pre-trip video briefing and conditions check",
-     "Packing list and SAC hut etiquette guide",
+     "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
@@ -171,7 +171,7 @@
     "price": "$4,950",
     "difficulty": 5,
     "max_elev": "2,840 m",
-    "accommodation": "Mountain inns and SAC huts wherever the route allows (Brüsti, Engstlenalp, Grosse Scheidegg, Alpiglen, three SAC huts, Rochers de Naye), village hotels elsewhere, half board throughout",
+    "accommodation": "Mountain inns and huts wherever the route allows (Brüsti, Engstlenalp, Grosse Scheidegg, Alpiglen, three mountain huts, Rochers de Naye), village hotels elsewhere, half board throughout",
     "itinerary": [
      {
       "title": "Arrive in Vaduz, Liechtenstein",
@@ -290,11 +290,11 @@
      }
     ],
     "included": [
-     "22 nights pre-booked: mountain inns and SAC huts wherever the route allows, village hotels and guesthouses elsewhere",
+     "22 nights pre-booked: mountain inns and huts wherever the route allows, village hotels and guesthouses elsewhere",
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
      "Pre-trip video briefing and conditions check",
-     "Packing list and SAC hut etiquette guide",
+     "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
@@ -319,7 +319,7 @@
    ],
    [
     "Can my luggage be moved?",
-    "Not to the SAC huts, which have no road access, so you carry your own pack on the hut days. On the Full Via Alpina, luggage can be sent ahead between most valley hotels; ask us when you book."
+    "Not to the mountain huts, which have no road access, so you carry your own pack on the hut days. On the Full Via Alpina, luggage can be sent ahead between most valley hotels; ask us when you book."
    ]
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/swiss-via-alpina-card.jpg",
@@ -454,7 +454,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and transport to the Val di Fassa",
      "The local bus back to Vigo (approx. 10 minutes)",
      "Lunches, snacks and drinks",
@@ -528,7 +528,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and transport to Braies and from Belluno",
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
@@ -621,7 +621,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and transport to Bressanone and from Feltre",
      "Via ferrata kit (harness, lanyard and helmet), available to rent",
      "Lunches, snacks and drinks",
@@ -849,7 +849,7 @@
   "duration": "14 Days",
   "difficulty": 4,
   "summary": "A ~700 km gravel loop through Bosnia & Herzegovina and Montenegro, from Mostar's old bridge to Durmitor's high plateau.",
-  "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide tested GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
+  "overview": "This self-guided bikepacking loop links Sarajevo, the Neretva valley, Mostar, the Bay of Kotor, and the Durmitor massif on quiet roads, gravel tracks, and old Austro-Hungarian railway lines. You'll ride the Kotor serpentine, the tunnels of the Piva canyon, and the high Durmitor Ring, sleeping in family guesthouses with homemade food. We provide GPX tracks, daily notes, and bookings, plus a network of local mechanics if anything breaks.",
   "why": [
    [
     "Europe's Last Wild Corner",
@@ -860,8 +860,8 @@
     "Ottoman bridges, Adriatic fjords, and alpine plateaus in a single loop."
    ],
    [
-    "Tested Routes",
-    "Every track has been ridden and refined. No guessing which goat path is the real road."
+    "Routes Mapped Out",
+    "Daily route notes and GPX tracks for the whole loop, so you can see each day before you ride it."
    ]
   ],
   "facts": [
@@ -965,7 +965,7 @@
   ],
   "included": [
    "13 nights in pre-booked guesthouses with breakfast",
-   "Tested GPX tracks and daily route notes",
+   "Daily route notes and GPX tracks",
    "Arrival and departure airport transfers in Sarajevo",
    "Bike box storage and build and pack service",
    "Border, ferry, and resupply notes",
@@ -1101,7 +1101,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and travel to Cangas de Onís",
      "The bus between Cangas de Onís and the lakes",
      "Lunches, snacks and drinks",
@@ -1154,7 +1154,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and travel to Cangas de Onís",
      "The bus between Cangas de Onís and the lakes",
      "Lunches, snacks and drinks, and dinner in Caín",
@@ -1222,7 +1222,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and travel to Cangas de Onís",
      "The bus between Cangas de Onís and the lakes, and the Bulnes funicular",
      "Lunches, snacks and drinks, and dinners at guesthouses",
@@ -1387,7 +1387,7 @@
      "24/7 support line while you're on the trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights",
      "Lunches and dinners (every stop has restaurants), snacks and drinks",
      "Local tourist taxes, paid at some guesthouses",
@@ -1458,7 +1458,7 @@
      "24/7 support line while you're on the trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights",
      "Lunches and dinners (every stop has restaurants), snacks and drinks",
      "Local tourist taxes, paid at some guesthouses",
@@ -1554,7 +1554,7 @@
      "24/7 support line while you're on the trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights",
      "Lunches and dinners (every stop has restaurants), snacks and drinks",
      "Local tourist taxes, paid at some guesthouses",
@@ -1704,7 +1704,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and travel to Lake Bohinj",
      "Hotel nights before or after the trek (we can book them)",
      "Lunches, snacks and drinks",
@@ -1758,7 +1758,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (see our guided trips if you'd like one)",
+     "A guide (see our Guided Expeditions if you'd like one)",
      "Flights and travel to Lake Bohinj",
      "Hotel nights before or after the trek (we can book them)",
      "Lunches, snacks and drinks",

@@ -22,6 +22,7 @@ HUTS = [  # in order of nights
 API = "https://www.hut-reservation.org/api/v1/reservation/getHutAvailability?hutId={}"
 UA = "contour-expeditions.com availability calendar (3 requests every 6 hours)"
 SEASON = (6, 9)  # huts on this route are staffed June through September
+LAST_YEAR = 2027  # last season on sale; later ones are a waitlist on the trip page. Raise it once the next price is set.
 
 
 def in_season(day):
@@ -60,6 +61,8 @@ def main(out):
         if not all(night in beds for night, beds in zip(nights, per_hut)):
             continue
         if not all(in_season(datetime.date.fromisoformat(n)) for n in nights):
+            continue
+        if d0.year > LAST_YEAR:
             continue
         counts = [beds[night] for night, beds in zip(nights, per_hut)]
         days[start] = counts
