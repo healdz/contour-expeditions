@@ -15,6 +15,7 @@
  */
 
 var OWNER = 'info@contour-expeditions.com';
+var SIGN_EMAIL = 'zane@contour-expeditions.com';
 var PHONE = '+1 (970) 279-3439';
 var SITE = 'https://contour-expeditions.com';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
@@ -232,15 +233,28 @@ function layout(m) {
           '</td><td valign="top" style="' + font + 'font-size:15px;line-height:1.5;color:#1f2326;padding:0 0 14px;"><strong>' + esc(s[0]) + '.</strong> ' + esc(s[1]) + '</td></tr>';
       }).join('') + '</table>' : '') +
     m.after.map(p).join('') +
-    '<p style="margin:0 0 24px;">Zane<br>Contour Expeditions<br><a href="tel:+19702793439" style="color:#3e5c4d;">' + PHONE + '</a></p>' +
+    '<p style="margin:0 0 16px;"><strong>Zane Heald</strong> <span style="color:#c8553d;">|</span> Founder, Contour Expeditions</p>' + signature() +
     '</td></tr><tr><td style="' + font + 'font-size:13px;line-height:1.6;color:#5b6368;padding:16px 28px 24px;border-top:1px solid #d5d9dc;">' +
     links.map(function (l) { return '<a href="' + SITE + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
     '<br>You\'re getting this email because you booked a trip at contour-expeditions.com. Your payment receipt comes separately from Stripe.</td></tr></table></td></tr></table></body></html>';
 
   var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, [m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
     m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
-    ['Zane\nContour Expeditions\n' + PHONE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SIGN_EMAIL + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
+}
+
+/** Zane's Gmail signature (logo and links), without the name line that sits above it. Stacks on narrow phones. */
+function signature() {
+  var dot = ' <span style="color:#c8553d;">&middot;</span> ', plain = 'style="color:#1f2326;text-decoration:none;"';
+  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1f2326;margin:0 0 12px;">' +
+    '<div style="display:inline-block;vertical-align:middle;margin:0 14px 12px 0;"><a href="' + SITE + '"><img src="' + SITE +
+    '/assets/img/email-signature.png" width="180" height="62" alt="Contour Expeditions" style="display:block;border:0;width:180px;height:62px;"></a></div>' +
+    '<div style="display:inline-block;vertical-align:middle;margin:0 0 12px;padding:6px 0 6px 16px;border-left:2px solid #c8553d;">' +
+    '<a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" ' + plain + '>' + PHONE + '</a><br>' +
+    '<a href="mailto:' + SIGN_EMAIL + '" ' + plain + '>' + SIGN_EMAIL + '</a><br>' +
+    '<a href="' + SITE + '" style="color:#c8553d;text-decoration:none;font-weight:bold;">contour-expeditions.com</a>' + dot +
+    '<span style="color:#5c656b;">Golden, Colorado</span></div></div>';
 }
 
 /* ---------- Helpers ---------- */
