@@ -1656,7 +1656,7 @@ def build_checkout():
 
 def build_booking_confirmed():
     """Where Stripe sends guests after paying (Payment Link redirect). Not in the sitemap."""
-    body = f'''    <section class="page-intro" style="min-height:50vh">
+    body = f'''    <section class="page-intro">
       <div class="container narrow">
         <span class="label">Booking received</span>
         <h1>You're on the <em>Map</em></h1>
@@ -1664,7 +1664,19 @@ def build_booking_confirmed():
         <p class="lead pay-done" data-kind="full" hidden>Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet. If we can't confirm all of the huts for your dates, your payment is refunded in full.</p>
         <p class="lead pay-done" data-kind="" >Thank you! Your payment is received. We'll book the huts and email your confirmation and trip sheet.</p>
         <p>A receipt is on its way to your inbox. Questions? Email <a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a> or call <a class="text-link" href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
-        <a class="btn" href="/index.html">Back to Base Camp →</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-h">
+      <div class="container">
+        <div class="section-head"><span class="label">From Here</span><h2 id="next-h">What Happens <em>Next</em></h2></div>
+        <ol class="steps">
+          <li><span class="pin">1</span><div><h3>We Book Your Huts</h3><p>We aim to confirm every hut within 7 days. If a hut's booking season hasn't opened yet, we book as soon as it does.</p></div></li>
+          <li><span class="pin">2</span><div><h3>Welcome Pack</h3><p>Your packing list, travel logistics and recommended training. We'll also ask for your travel insurance details, medical form and signed waiver.</p></div></li>
+          <li><span class="pin">3</span><div><h3>Planning Call</h3><p>About 8 weeks before you go, we talk through the route, your gear and any questions.</p></div></li>
+          <li><span class="pin">4</span><div><h3>Hit the Trail</h3><p>Before you leave, you'll have your trip sheet, GPX route and hut booking details, plus our 24/7 support line.</p></div></li>
+        </ol>
+        <p style="text-align:center;margin-top:2.5rem"><a class="btn" href="/index.html">Back to Base Camp →</a></p>
       </div>
     </section>'''
     page("booking-confirmed.html", "Booking Received", "Your Contour Expeditions booking payment was received.", "", body, root="/", index=False)
