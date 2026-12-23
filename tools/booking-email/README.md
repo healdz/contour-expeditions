@@ -6,7 +6,7 @@ Emails each guest from Contour's own Google account after they pay on the websit
 - **Bank payment still clearing:** a short note, then the email above once the money arrives.
 - **Anything that doesn't add up** (no start date, unexpected amount): an email to zane@ only, so Zane can write to the guest.
 
-It works even if the guest closes the page after paying. It can send email but can't read the inbox, and the Stripe key can only read checkouts. Installed 2026-12-23 with the sandbox key; a card test booking worked. Still to do: a bank payment test, and the live key at launch.
+It works even if the guest closes the page after paying. It can send email but can't read the inbox, and the Stripe key can only read checkouts. Installed 2026-12-23 with the sandbox key; card and bank test bookings both worked. Still to do: the live key at launch.
 
 ## Set it up (Zane, about 10 minutes, on a computer)
 
