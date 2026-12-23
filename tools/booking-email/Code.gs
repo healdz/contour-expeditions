@@ -15,7 +15,6 @@
  */
 
 var OWNER = 'info@contour-expeditions.com';
-var SIGN_EMAIL = 'zane@contour-expeditions.com';
 var PHONE = '+1 (970) 279-3439';
 var SITE = 'https://contour-expeditions.com';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
@@ -240,11 +239,11 @@ function layout(m) {
 
   var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, [m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
     m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
-    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SIGN_EMAIL + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + OWNER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
 }
 
-/** Zane's Gmail signature (logo and links), without the name line that sits above it. Stacks on narrow phones. */
+/** Zane's Gmail signature (logo and links) with the info@ address, without the name line that sits above it. Stacks on narrow phones. */
 function signature() {
   var dot = ' <span style="color:#c8553d;">&middot;</span> ', plain = 'style="color:#1f2326;text-decoration:none;"';
   return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1f2326;margin:0 0 12px;">' +
@@ -252,7 +251,7 @@ function signature() {
     '/assets/img/email-signature.png" width="180" height="62" alt="Contour Expeditions" style="display:block;border:0;width:180px;height:62px;"></a></div>' +
     '<div style="display:inline-block;vertical-align:middle;margin:0 0 12px;padding:6px 0 6px 16px;border-left:2px solid #c8553d;">' +
     '<a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" ' + plain + '>' + PHONE + '</a><br>' +
-    '<a href="mailto:' + SIGN_EMAIL + '" ' + plain + '>' + SIGN_EMAIL + '</a><br>' +
+    '<a href="mailto:' + OWNER + '" ' + plain + '>' + OWNER + '</a><br>' +
     '<a href="' + SITE + '" style="color:#c8553d;text-decoration:none;font-weight:bold;">contour-expeditions.com</a>' + dot +
     '<span style="color:#5c656b;">Golden, Colorado</span></div></div>';
 }
