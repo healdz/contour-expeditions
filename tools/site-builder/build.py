@@ -1184,7 +1184,7 @@ def app_section():
     return f'''    <section class="section app-feature" id="app">
       <div class="container">
         <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip, <em>In Your Pocket</em></h2>
-          <p class="lead">Every self-guided trip comes with the Contour Expeditions app for iPhone. Enter the trip code we send you before you travel, and your whole trip is there. It keeps working when the signal doesn't.</p></div>
+          <p class="lead">Every self-guided trip comes with the Contour Expeditions app, for both iPhone and Android. Enter the trip code we send you before you travel, and your whole trip is there. It keeps working when the signal doesn't.</p></div>
         <div class="app-layout">
           <div class="phones">{phones}</div>
           <ul class="app-list">{feats}</ul>
