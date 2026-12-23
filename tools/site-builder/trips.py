@@ -487,6 +487,7 @@ TRIPS = [
   {
     "slug": "dolomites-hut-to-hut", "type": "unguided",
     "name": "Dolomites Hut to Hut", "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
+    "short_trek_faqs": True,  # see SHORT_TREK_FAQS in build.py (owner, 2026-12-23)
     "nav": "Italy | Dolomites Hut to Hut", "navsub": "3 to 13 days · Self-guided trekking",
     "coords": "46.45°N 11.63°E", "max_elev": "2,770 m",
     "duration": "4 to 13 Days", "group": "Your Group (2–8 recommended)", "difficulty": 2,
@@ -552,8 +553,8 @@ TRIPS = [
           "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
           "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
           "Detailed route notes and GPX files for every day",
-          "Offline map app set-up and pre-trip video briefing",
-          "Packing list and hut etiquette guide",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -579,7 +580,7 @@ TRIPS = [
         "route": ["Lago di Braies", "Rif. Sennes", "Rif. Lagazuoi", "Rif. Nuvolau", "Rif. Coldai", "Rif. Vazzoler", "Passo Duran", "Rif. Pramperet", "Belluno"],
         "no_loop": True,
         "itinerary": [
-          ("Arrive at Lago di Braies", "1,496 m", "Make your way to the lakeside hotel. Evening video check-in with our team."),
+          ("Arrive at Lago di Braies", "1,496 m", "Make your way to the lakeside hotel and rest up for the first stage."),
           ("Braies to Rifugio Sennes", "2,116 m", "Climb past Lago di Braies to the Sennes plateau. Half board: dinner and breakfast at the rifugio."),
           ("Sennes to Rifugio Lagazuoi", "2,752 m", "Cross the Fanes plateau and climb to the highest hut on the route."),
           ("Lagazuoi to Rifugio Nuvolau", "2,575 m", "Pass the Cinque Torri open-air WWI museum to a summit hut with 360° views."),
@@ -593,7 +594,7 @@ TRIPS = [
           "All rifugi booked for you, with half board (breakfast and dinner)",
           "First-night hotel at Lago di Braies",
           "Detailed route notes and GPX files for every stage",
-          "Offline map app set-up and pre-trip video briefing",
+          "Offline map app set-up",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
@@ -619,7 +620,7 @@ TRIPS = [
         "route": ["Bressanone", "Plose", "Rif. Genova", "Rif. Puez", "Passo Gardena", "Rif. Pisciadù", "Piz Boè", "Passo Fedaia", "Passo San Pellegrino", "Rif. Mulaz", "Rif. Rosetta", "Rif. Pradidali", "Passo Cereda", "Rif. Boz", "Rif. Dal Piaz", "Feltre"],
         "no_loop": True,
         "itinerary": [
-          ("Arrive in Bressanone", "560 m", "Make your way to the old town of Bressanone (Brixen). Evening video check-in with our team."),
+          ("Arrive in Bressanone", "560 m", "Make your way to the old town of Bressanone (Brixen) and rest up for the first stage."),
           ("Plose to Rifugio Genova", "2,297 m", "Ride the lift up the Plose and walk across high pastures below the Odle peaks. Half board: dinner and breakfast at the rifugio."),
           ("Genova to Rifugio Puez", "2,475 m", "Cross into the Puez-Odle Nature Park and its stark, high plateau."),
           ("Puez to Rifugio Pisciadù", "2,585 m", "Descend to Passo Gardena, then climb into the Sella group to a hut beside a small lake."),
@@ -637,7 +638,7 @@ TRIPS = [
           "All rifugi booked for you, with half board (breakfast and dinner)",
           "First-night hotel in Bressanone",
           "Detailed route notes and GPX files for every stage",
-          "Offline map app set-up and pre-trip video briefing",
+          "Offline map app set-up",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
@@ -1348,6 +1349,7 @@ TRIPS = [
   {
     "slug": "swiss-via-alpina", "type": "unguided",
     "name": "Swiss Alps: Via Alpina", "subtitle": "Hut to Hut Beneath the Jungfrau",
+    "short_trek_faqs": True,  # see SHORT_TREK_FAQS in build.py (owner, 2026-12-23)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
     "coords": "46.53°N 7.82°E", "max_elev": "2,840 m",
     "duration": "4 to 23 Days", "group": "Your Group (2–6 recommended)", "difficulty": 4,
@@ -1394,8 +1396,9 @@ TRIPS = [
           "3 nights pre-booked: Rotstockhütte, Gspaltenhornhütte, and Blüemlisalphütte",
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
-          "Pre-trip video briefing and conditions check",
-          "Packing list and hut etiquette guide",
+          "Pre-trip conditions check",
+          "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+          "Full packing checklist in the app, and a hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
@@ -1431,7 +1434,7 @@ TRIPS = [
           "5 nights pre-booked: the mountain inns at the Grosse Scheidegg and Alpiglen, then the Rotstockhütte, Gspaltenhornhütte and Blüemlisalphütte",
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
-          "Pre-trip video briefing and conditions check",
+          "Pre-trip conditions check",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],
@@ -1485,7 +1488,7 @@ TRIPS = [
           "22 nights pre-booked: mountain inns and huts wherever the route allows, village hotels and guesthouses elsewhere",
           "Half board at every stop (dinner and breakfast)",
           "Detailed route notes and GPX files for every stage",
-          "Pre-trip video briefing and conditions check",
+          "Pre-trip conditions check",
           "Packing list and hut etiquette guide",
           "24/7 emergency support line while you're on trail",
         ],

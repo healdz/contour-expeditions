@@ -91,8 +91,9 @@
      "3 nights pre-booked: Rotstockhütte, Gspaltenhornhütte, and Blüemlisalphütte",
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
-     "Pre-trip video briefing and conditions check",
-     "Packing list and hut etiquette guide",
+     "Pre-trip conditions check",
+     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "Full packing checklist in the app, and a hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
@@ -149,7 +150,7 @@
      "5 nights pre-booked: the mountain inns at the Grosse Scheidegg and Alpiglen, then the Rotstockhütte, Gspaltenhornhütte and Blüemlisalphütte",
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
-     "Pre-trip video briefing and conditions check",
+     "Pre-trip conditions check",
      "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -293,7 +294,7 @@
      "22 nights pre-booked: mountain inns and huts wherever the route allows, village hotels and guesthouses elsewhere",
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
-     "Pre-trip video briefing and conditions check",
+     "Pre-trip conditions check",
      "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -449,8 +450,8 @@
      "All three rifugi booked for you, 3 nights with half board (breakfast and dinner)",
      "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
      "Detailed route notes and GPX files for every day",
-     "Offline map app set-up and pre-trip video briefing",
-     "Packing list and hut etiquette guide",
+     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "Full packing checklist in the app, and a hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
@@ -476,7 +477,7 @@
      {
       "title": "Arrive at Lago di Braies",
       "meta": "1,496 m",
-      "text": "Make your way to the lakeside hotel. Evening video check-in with our team."
+      "text": "Make your way to the lakeside hotel and rest up for the first stage."
      },
      {
       "title": "Braies to Rifugio Sennes",
@@ -523,7 +524,7 @@
      "All rifugi booked for you, with half board (breakfast and dinner)",
      "First-night hotel at Lago di Braies",
      "Detailed route notes and GPX files for every stage",
-     "Offline map app set-up and pre-trip video briefing",
+     "Offline map app set-up",
      "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -549,7 +550,7 @@
      {
       "title": "Arrive in Bressanone",
       "meta": "560 m",
-      "text": "Make your way to the old town of Bressanone (Brixen). Evening video check-in with our team."
+      "text": "Make your way to the old town of Bressanone (Brixen) and rest up for the first stage."
      },
      {
       "title": "Plose to Rifugio Genova",
@@ -616,7 +617,7 @@
      "All rifugi booked for you, with half board (breakfast and dinner)",
      "First-night hotel in Bressanone",
      "Detailed route notes and GPX files for every stage",
-     "Offline map app set-up and pre-trip video briefing",
+     "Offline map app set-up",
      "Packing list and hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],

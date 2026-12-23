@@ -852,6 +852,15 @@ def hero_photos_btn(t, root):
 '''
 
 
+# Answers for the Via Alpina and Dolomites pages (owner, 2026-12-23): no extra cost for solo guests on the 4-day treks,
+# no video briefing, no daily check-in call, and no time limit on the welcome pack. The planning call stays.
+SHORT_TREK_FAQS = {
+    "Can I do this trip solo?": "Yes, though we recommend at least two people for safety. On the 4-day trek there's no extra cost for going solo: you pay the same price per person.",
+    "What support do I get on the trip?": "You'll have GPX tracks and route notes, and a 24/7 support line that connects to our team. On the 4-day trek, the Contour app (launching for the 2027 season) also shows your GPS route and live location on an offline map. We can rebook accommodation, arrange transfers, or coordinate with local rescue services if anything changes.",
+    "What happens after I book?": "You'll receive a welcome pack with your packing list, travel logistics, and recommended training, followed by a planning call with our team about 8 weeks before departure.",
+}
+
+
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -878,6 +887,9 @@ def build_trip(t):
         ("What happens after I book?", "You'll receive a welcome pack with packing list, travel logistics, and recommended training within 48 hours, followed by a planning call with our team about 8 weeks before departure."),
         ("What's your cancellation policy?", "Deposits are fully refundable up to 90 days before departure. After that, what you get back depends on how close to the start you cancel, and you can move to new dates once, free, if you ask at least 46 days before. Full details are in our Cancellation and Refund Policy."),
     ]
+    if t.get("short_trek_faqs"):
+        assert set(SHORT_TREK_FAQS) <= {q for q, _ in faqs}
+        faqs = [(q, SHORT_TREK_FAQS.get(q, a)) for q, a in faqs]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
             <div class="content"><p>{e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>')}</p></div>
