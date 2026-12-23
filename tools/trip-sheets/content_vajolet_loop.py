@@ -18,6 +18,7 @@ SLUG = "vajolet-loop"
 
 TITLE = "Dolomites: Vajolet Towers"
 SUBTITLE = "Four-Day Hut to Hut in the Catinaccio  ·  Vigo di Fassa → Vigo di Fassa"
+COVER_Y = 0.12  # the towers
 HEADER = "CONTOUR EXPEDITIONS  ·  DOLOMITES: VAJOLET TOWERS LOOP TRIP SHEET"
 LEAD = ("Four days around the Catinaccio (Rosengarten), over high passes beneath the famous Vajolet Towers, with nights in "
         "three classic Dolomites rifugi and a short bus ride back to where you started.")

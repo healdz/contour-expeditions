@@ -12,7 +12,9 @@ PACK_LEAD = globals().get("PACK_LEAD", "Aim for a pack weight of 7–9 kg withou
 TRIP_NOUN = globals().get("TRIP_NOUN", "trek")
 DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and have no page of their own
 COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
+COVER_Y = globals().get("COVER_Y", 0.5)  # which part of the cover photo shows: 0 top, 1 bottom
 MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.svg")
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
@@ -32,11 +34,13 @@ def build_parts(pages):
                        for i, (k, t) in enumerate(SECTIONS, 1))
     toc_days = "".join(f'<li class="sub"><a href="#day-{d["n"]}"><span class="n"></span>Day {d["n"]}: {e(d["title"])}<span class="dots"></span><span class="pg">{pg("day-" + str(d["n"]))}</span></a></li>' for d in DAYS)
     parts = []
+    # The logo takes 0.75in of the cover, so the photo gives that much back.
     parts.append(f"""<section class="page cover">
+<img class="logo" src="file://{LOGO}" alt="Contour Expeditions">
 {lbl("Self-Guided Trip Sheet")}
 <h1 class="title">{e(TITLE)}</h1>
 <p class="sub">{e(SUBTITLE)}</p>
-<img class="hero"{f' style="height:{COVER_H}in"' if COVER_H else ""} src="file://{COVER}">
+<img class="hero" style="height:{(COVER_H or 3.9) - 0.75:.2f}in;object-position:50% {COVER_Y:.0%}" src="file://{COVER}">
 <h2>Contents</h2>
 <ol class="toc">{toc_rows}{toc_days}</ol>
 <p class="note">{e(CONFIRM_NOTE)} General support: {e(SUPPORT_PHONE)} · 24/7 emergency line: {e(EMERGENCY_PHONE)}.</p>
@@ -93,7 +97,8 @@ h1 { font-size: 22pt; margin-bottom: 10px; } h2 { font-size: 14pt; margin: 18px 
 .title { font-size: 32pt; line-height: 1.05; }
 .label { font: 500 8.5pt Oswald, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #c8553d; margin-bottom: 4px; }
 .sub { font: italic 500 12pt Oswald, sans-serif; color: #4a535b; margin: 4px 0 12px; }
-.hero { width: 100%; height: 3.9in; object-fit: cover; border-radius: 4px; }
+.logo { display: block; height: 0.55in; margin-bottom: 0.2in; }
+.hero { width: 100%; object-fit: cover; border-radius: 4px; }
 p { margin: 0 0 7px; } .lead { color: #4a535b; font-size: 10.5pt; }
 table { border-collapse: collapse; width: 100%; }
 .kv th { width: 1.9in; text-align: left; vertical-align: top; background: #f3f5f6; font: 500 8pt Oswald, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #4a535b; }

@@ -1,4 +1,4 @@
-import sys, os
+import io, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib
 _c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the trip's content module
@@ -12,12 +12,15 @@ PACK_LEAD = globals().get("PACK_LEAD", "Aim for a pack weight of 7–9 kg withou
 TRIP_NOUN = globals().get("TRIP_NOUN", "trek")
 DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and have no page of their own
 COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
+COVER_Y = globals().get("COVER_Y", 0.5)  # which part of the cover photo shows: 0 top, 1 bottom
 MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png")
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
     secs = list(d["sections"])
     return secs[:1] + ([("Notable stops", st)] if st else []) + secs[1:]
+from PIL import Image, ImageOps
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -128,19 +131,18 @@ def kv(rows):
     for gc, w in zip(tb._tbl.tblGrid.findall(qn("w:gridCol")), (1.9, 5.1)): gc.set(qn("w:w"), str(int(w * 1440)))
 
 # ---------- Cover + contents ----------
+# The logo takes approx. 0.75in of the cover, so the photo gives that much back.
+doc.add_picture(LOGO, height=Inches(0.55)); doc.paragraphs[-1].paragraph_format.space_after = Pt(12)
+doc.inline_shapes[-1]._inline.docPr.set("descr", "Contour Expeditions")
 label("Self-Guided Trip Sheet")
 t = doc.add_paragraph(); r = t.add_run(TITLE); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
 t.paragraph_format.space_after = Pt(0)
 para(SUBTITLE, SLATE, 12, italic=True, after=10)
-if COVER_H:  # crop to a full-width strip of that height
-    import io
-    from PIL import Image, ImageOps
-    buf = io.BytesIO()
-    ImageOps.fit(Image.open(COVER).convert("RGB"), (1680, int(1680 * COVER_H / 7)), centering=(0.5, 0.6)).save(buf, "JPEG", quality=85)
-    buf.seek(0)
-    doc.add_picture(buf, width=Inches(7))
-else:
-    doc.add_picture(COVER, width=Inches(5.6))
+# Crop the photo to a full-width strip, so the cover and contents stay on one page.
+buf = io.BytesIO()
+ImageOps.fit(Image.open(COVER).convert("RGB"), (1680, int(1680 * ((COVER_H or 3.9) - 0.95) / 7)), centering=(0.5, COVER_Y)).save(buf, "JPEG", quality=85)
+buf.seek(0)
+doc.add_picture(buf, width=Inches(7))
 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 doc.add_heading("Contents", level=2)
 for i, (k, title) in enumerate(SECTIONS, 1):
@@ -246,4 +248,6 @@ for i, d in enumerate(DAYS):
         for t in paras: para(t)
 
 out = sys.argv[1]
+for sh in doc.inline_shapes:  # no side margins, so pictures line up with the text
+    for side in ("distT", "distB", "distL", "distR"): sh._inline.set(side, "0")
 doc.save(out); print("saved", out)
