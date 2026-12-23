@@ -1,0 +1,490 @@
+{
+ "area": "portugal-fishermens-trail",
+ "route": "fishermens/route-algarve.json",
+ "stops": "../../app/src/data/stops/portugal-fishermens-trail-algarve.json",
+ "skipStops": [
+  "Vila Nova de Milfontes"
+ ],
+ "hide": [
+  "Arrifana",
+  "Sagres",
+  "Zavial",
+  "Burgau",
+  "Pessegueiro",
+  "Azenha",
+  "Cabo de S",
+  "Luz"
+ ],
+ "fit": {
+  "pad": {
+   "top": 95,
+   "left": 90,
+   "right": 90,
+   "bottom": 60
+  },
+  "east": -8.64,
+  "sea": [
+   -9.03,
+   36.98,
+   37.89,
+   -8.796
+  ]
+ },
+ "pts": [
+  [
+   "Aljezur",
+   37.316544,
+   -8.80361,
+   "start",
+   "Start · Night 1"
+  ],
+  [
+   "Monte Clérigo",
+   37.339546,
+   -8.852723,
+   "pass",
+   ""
+  ],
+  [
+   "Praia da Arrifana",
+   37.295732,
+   -8.865729,
+   "hut",
+   "Night 2"
+  ],
+  [
+   "Carrapateira",
+   37.183364,
+   -8.895331,
+   "hut",
+   "Night 3"
+  ],
+  [
+   "Praia do Amado",
+   37.170044,
+   -8.902118,
+   "pass",
+   ""
+  ],
+  [
+   "Vila do Bispo",
+   37.082948,
+   -8.909607,
+   "hut",
+   "Night 4"
+  ],
+  [
+   "Sagres",
+   37.007854,
+   -8.940439,
+   "hut",
+   "Night 5"
+  ],
+  [
+   "Salema",
+   37.065531,
+   -8.824939,
+   "hut",
+   "Night 6"
+  ],
+  [
+   "Praia da Luz",
+   37.085777,
+   -8.730646,
+   "pass",
+   ""
+  ],
+  [
+   "Lagos",
+   37.108769,
+   -8.671711,
+   "start",
+   "Night 7 · Finish"
+  ]
+ ],
+ "full": {
+  "title": "Fishermen's Trail: Algarve Coast · Full Route",
+  "sub": "Aljezur → Lagos · approx. 115 km · 8 days / 7 nights",
+  "size": [
+   820,
+   1000
+  ],
+  "names": [
+   "Aljezur",
+   "Monte Clérigo",
+   "Praia da Arrifana",
+   "Carrapateira",
+   "Vila do Bispo",
+   "Sagres",
+   "Salema",
+   "Lagos"
+  ],
+  "dirs": {
+   "Aljezur": "right",
+   "Monte Clérigo": "right",
+   "Praia da Arrifana": "right",
+   "Carrapateira": "right",
+   "Praia do Amado": "right",
+   "Vila do Bispo": "right",
+   "Sagres": "right",
+   "Salema": "top",
+   "Praia da Luz": "bottom",
+   "Lagos": "top"
+  },
+  "stopDirs": {
+   "Arrifana fortress": "left",
+   "Pontal da Carrapateira (detour)": "left",
+   "Cabo de São Vicente": "bottom",
+   "Sagres fortress": "bottom",
+   "Praia do Zavial": "bottom",
+   "Lunch in Burgau": "bottom",
+   "Rocha Negra": "bottom"
+  }
+ },
+ "days": [
+  [
+   2,
+   "Day 2 · Aljezur → Praia da Arrifana",
+   "Approx. 17 km · +290 m / −240 m",
+   [
+    "Aljezur",
+    "Monte Clérigo",
+    "Praia da Arrifana"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   3,
+   "Day 3 · Praia da Arrifana → Carrapateira",
+   "Approx. 19.5 km · +280 m / −320 m",
+   [
+    "Praia da Arrifana",
+    "Carrapateira"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   4,
+   "Day 4 · Carrapateira → Vila do Bispo",
+   "Approx. 15.5 km · +350 m / −270 m",
+   [
+    "Carrapateira",
+    "Praia do Amado",
+    "Vila do Bispo"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   5,
+   "Day 5 · Vila do Bispo → Sagres",
+   "Approx. 21 km · +220 m / −280 m",
+   [
+    "Vila do Bispo",
+    "Sagres"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   6,
+   "Day 6 · Sagres → Salema",
+   "Approx. 20 km · +380 m / −400 m",
+   [
+    "Sagres",
+    "Salema"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ],
+  [
+   7,
+   "Day 7 · Salema → Lagos",
+   "Approx. 22.5 km · +570 m / −570 m",
+   [
+    "Salema",
+    "Praia da Luz",
+    "Lagos"
+   ],
+   {
+    "Aljezur": "right",
+    "Monte Clérigo": "right",
+    "Praia da Arrifana": "right",
+    "Carrapateira": "right",
+    "Praia do Amado": "right",
+    "Vila do Bispo": "right",
+    "Sagres": "right",
+    "Salema": "top",
+    "Praia da Luz": "bottom",
+    "Lagos": "top"
+   },
+   {
+    "Arrifana fortress": "left",
+    "Pontal da Carrapateira (detour)": "left",
+    "Cabo de São Vicente": "bottom",
+    "Sagres fortress": "bottom",
+    "Praia do Zavial": "bottom",
+    "Lunch in Burgau": "bottom",
+    "Rocha Negra": "bottom"
+   }
+  ]
+ ],
+ "profile": {
+  "ymin": 0,
+  "ymax": 200,
+  "step": 50,
+  "xmax": 23,
+  "marks": {
+   "2": [
+    [
+     0,
+     "Aljezur"
+    ],
+    [
+     null,
+     "Monte Clérigo"
+    ],
+    [
+     -1,
+     "Praia da Arrifana"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "Praia da Arrifana"
+    ],
+    [
+     -1,
+     "Carrapateira"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "Carrapateira"
+    ],
+    [
+     null,
+     "Praia do Amado"
+    ],
+    [
+     -1,
+     "Vila do Bispo"
+    ]
+   ],
+   "5": [
+    [
+     0,
+     "Vila do Bispo"
+    ],
+    [
+     null,
+     "Cabo de São Vicente"
+    ],
+    [
+     -1,
+     "Sagres"
+    ]
+   ],
+   "6": [
+    [
+     0,
+     "Sagres"
+    ],
+    [
+     null,
+     "Praia do Zavial"
+    ],
+    [
+     -1,
+     "Salema"
+    ]
+   ],
+   "7": [
+    [
+     0,
+     "Salema"
+    ],
+    [
+     null,
+     "Burgau"
+    ],
+    [
+     null,
+     "Praia da Luz"
+    ],
+    [
+     -1,
+     "Lagos"
+    ]
+   ]
+  },
+  "official": {
+   "Aljezur": 12,
+   "Monte Clérigo": 5,
+   "Praia da Arrifana": 60,
+   "Carrapateira": 19,
+   "Praia do Amado": 32,
+   "Vila do Bispo": 92,
+   "Cabo de São Vicente": 60,
+   "Sagres": 31,
+   "Praia do Zavial": 9,
+   "Salema": 3,
+   "Burgau": 8,
+   "Praia da Luz": 18,
+   "Lagos": 3
+  },
+  "places": {
+   "Aljezur": [
+    37.318,
+    -8.803
+   ],
+   "Monte Clérigo": [
+    37.34,
+    -8.853
+   ],
+   "Praia da Arrifana": [
+    37.294,
+    -8.866
+   ],
+   "Carrapateira": [
+    37.191,
+    -8.904
+   ],
+   "Praia do Amado": [
+    37.17,
+    -8.902
+   ],
+   "Vila do Bispo": [
+    37.083,
+    -8.912
+   ],
+   "Cabo de São Vicente": [
+    37.023,
+    -8.996
+   ],
+   "Sagres": [
+    37.009,
+    -8.94
+   ],
+   "Praia do Zavial": [
+    37.0463,
+    -8.8722
+   ],
+   "Salema": [
+    37.065,
+    -8.824
+   ],
+   "Burgau": [
+    37.072,
+    -8.774
+   ],
+   "Praia da Luz": [
+    37.087,
+    -8.73
+   ],
+   "Lagos": [
+    37.102,
+    -8.673
+   ]
+  }
+ }
+}

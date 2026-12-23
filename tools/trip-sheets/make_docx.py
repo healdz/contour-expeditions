@@ -5,6 +5,14 @@ _c = importlib.import_module(os.environ.get("CE_CONTENT", "content"))  # the tri
 globals().update({k: v for k, v in vars(_c).items() if not k.startswith("__")})
 STOPS = globals().get("STOPS", [])
 LIFT_NOTE = globals().get("LIFT_NOTE", "")  # map caption for trips that start with a lift
+# Wording and layout a trip can change in its content module (the defaults suit the hut-to-hut treks).
+CONFIRM_NOTE = globals().get("CONFIRM_NOTE", "Your GPX route file and hut booking confirmations are sent separately.")
+MAP_LEGEND = globals().get("MAP_LEGEND", "Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops.")
+PACK_LEAD = globals().get("PACK_LEAD", "Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.")
+TRIP_NOUN = globals().get("TRIP_NOUN", "trek")
+DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and have no page of their own
+COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
+MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
     st = [f"{x['name']} ({'approx. %.1f km' % x['km'] if x['km'] else 'at the start'}): {x['text']}" for x in STOPS if x["day"] == d["n"]]
@@ -117,13 +125,22 @@ def kv(rows):
     for k, v in rows:
         row = tb.add_row().cells; cell_text(row[0], k, color=SLATE, size=8.5, font=HEAD, caps=True); shade(row[0], WASH); cell_text(row[1], v, size=10)
     for row in tb.rows: row.cells[0].width, row.cells[1].width = Inches(1.9), Inches(5.1)
+    for gc, w in zip(tb._tbl.tblGrid.findall(qn("w:gridCol")), (1.9, 5.1)): gc.set(qn("w:w"), str(int(w * 1440)))
 
 # ---------- Cover + contents ----------
 label("Self-Guided Trip Sheet")
 t = doc.add_paragraph(); r = t.add_run(TITLE); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
 t.paragraph_format.space_after = Pt(0)
 para(SUBTITLE, SLATE, 12, italic=True, after=10)
-doc.add_picture(COVER, width=Inches(5.6))
+if COVER_H:  # crop to a full-width strip of that height
+    import io
+    from PIL import Image, ImageOps
+    buf = io.BytesIO()
+    ImageOps.fit(Image.open(COVER).convert("RGB"), (1680, int(1680 * COVER_H / 7)), centering=(0.5, 0.6)).save(buf, "JPEG", quality=85)
+    buf.seek(0)
+    doc.add_picture(buf, width=Inches(7))
+else:
+    doc.add_picture(COVER, width=Inches(5.6))
 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 doc.add_heading("Contents", level=2)
 for i, (k, title) in enumerate(SECTIONS, 1):
@@ -134,7 +151,7 @@ for i, (k, title) in enumerate(SECTIONS, 1):
         for d in DAYS:
             sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(1); sp.paragraph_format.left_indent = Inches(0.35)
             link(sp, f"Day {d['n']}: {d['title']}", f"day_{d['n']}", size=9.5, color=SLATE)
-para(f"Click a section to jump to it. Your GPX route file and hut booking confirmations are sent separately. General support: {SUPPORT_PHONE}  ·  24/7 emergency line: {EMERGENCY_PHONE}.", MUTED, 9, after=0).paragraph_format.space_before = Pt(8)
+para(f"Click a section to jump to it. {CONFIRM_NOTE} General support: {SUPPORT_PHONE}  ·  24/7 emergency line: {EMERGENCY_PHONE}.", MUTED, 9, after=0).paragraph_format.space_before = Pt(8)
 
 # ---------- 1. Trip summary ----------
 doc.add_page_break()
@@ -159,19 +176,19 @@ for gc, w in zip(tb._tbl.tblGrid.findall(qn("w:gridCol")), widths): gc.set(qn("w
 doc.add_heading("Route Summary", level=2)
 for d in DAYS:
     p = doc.add_paragraph(style="List Bullet"); r = p.add_run(f"Day {d['n']}: {d['title']}. "); r.bold = True
-    p.add_run(d["sections"][0][1][0].split(". ")[0] + ".")
+    p.add_run(d["sections"][0][1][0].split(". ")[0].rstrip(".") + ".")
 p = para(DISCLAIMER, MUTED, 8.5, italic=True); p.paragraph_format.space_before = Pt(10)
 
-# ---------- 2. Full route map (landscape page) ----------
-ms = doc.add_section(WD_SECTION.NEW_PAGE); ms.orientation = WD_ORIENT.LANDSCAPE
-ms.page_width, ms.page_height = Inches(11), Inches(8.5)
+# ---------- 2. Full route map (landscape page, or upright for tall routes) ----------
+ms = doc.add_section(WD_SECTION.NEW_PAGE); ms.orientation = WD_ORIENT.PORTRAIT if MAP_PORTRAIT else WD_ORIENT.LANDSCAPE
+ms.page_width, ms.page_height = (Inches(8.5), Inches(11)) if MAP_PORTRAIT else (Inches(11), Inches(8.5))
 for side in ("left_margin", "right_margin"): setattr(ms, side, Inches(0.5))
 ms.top_margin, ms.bottom_margin = Inches(0.55), Inches(0.5)
 header_footer(ms)
 label(f"Section {num('map')}")
 h = doc.add_heading(heading("map"), level=2); h.paragraph_format.space_before = Pt(0); bookmark(h, "map")
-doc.add_picture(f"{DOC}/map.jpg", height=Inches(6.0))
-para("Red line: the route on marked trails. Red dots: overnight huts. White dots: passes and waypoints. Black dots: start and finish. Red circles: notable stops. " + LIFT_NOTE
+doc.add_picture(f"{DOC}/map.jpg", height=Inches(8.2 if MAP_PORTRAIT else 6.0))
+para(MAP_LEGEND + " " + LIFT_NOTE
      + MAP_CREDIT + " Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
 
 # ---------- 3. Before and after ----------
@@ -192,7 +209,7 @@ for h3, paras in GETTING:
 
 # ---------- 5. Packing ----------
 doc.add_page_break(); section_head("packing")
-para("Aim for a pack weight of 7–9 kg without water. Everything below fits in a 30–40 litre backpack.", SLATE)
+para(PACK_LEAD, SLATE)
 for h3, items in PACKING:
     doc.add_heading(h3, level=3)
     for it in items:
@@ -212,7 +229,7 @@ for i, d in enumerate(DAYS):
     doc.add_page_break()
     if i == 0:
         label(f"Section {num('days')}"); h = doc.add_heading(heading("days"), level=1); bookmark(h, "days")
-        para("Each day has its own map, elevation profile and route notes.", SLATE)
+        para("Each day has its own map, elevation profile and route notes." + (" " + DAYS_NOTE if DAYS_NOTE else ""), SLATE)
     label(f"Day {d['n']}")
     h = doc.add_heading(d["title"], level=2); bookmark(h, f"day_{d['n']}")
     tb = doc.add_table(rows=2, cols=len(d["stats"])); borders(tb)
@@ -221,7 +238,7 @@ for i, d in enumerate(DAYS):
         cell_text(tb.rows[1].cells[j], v, bold=True, size=10)
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
     doc.add_picture(f"{DOC}/daymap-{d['n']}.jpg", width=Inches(7))
-    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the trek is dashed grey. Red circles: notable stops. " + LIFT_NOTE + MAP_CREDIT, MUTED, 8, after=6)
+    para("Today's route is the red dashed line, with arrows showing the direction of travel; the rest of the " + TRIP_NOUN + " is dashed grey. Red circles: notable stops. " + LIFT_NOTE + MAP_CREDIT, MUTED, 8, after=6)
     doc.add_picture(f"{DOC}/profile-{d['n']}.png", width=Inches(7))
     para(PROFILE_NOTE, MUTED, 8, after=4)
     for h3, paras in day_sections(d):

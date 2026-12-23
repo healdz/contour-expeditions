@@ -21,16 +21,16 @@ STOP = {
     "pessegueiro": ("sight", "Ilha do Pessegueiro", 37.8330, -8.7920, "A small island just offshore with the ruins of a 16th-century fort, and a second fort on the mainland opposite. A good first rest on the beach."),
     "milfontes": ("food", "Vila Nova de Milfontes", 37.7240, -8.7830, "The town at the mouth of the Mira river, with the most restaurants on the Alentejo coast. Try grilled fish or a seafood rice by the river."),
     "sardao": ("sight", "Storks at Cabo Sardão", 37.5975, -8.8155, "White storks nest on the sea stacks below the lighthouse, the only place in the world where they nest on sea cliffs. Watch from the path; don't go near the edge. Nesting is from February to July."),
-    "lapa": ("food", "Lapa de Pombas", 37.6260, -8.8090, "A tiny fishing harbour cut into the cliffs, with a café above it in season. A good coffee stop early in the day."),
-    "azenha": ("food", "Lunch at Azenha do Mar", 37.4720, -8.7930, "A cove with a little fishing harbour and a well-known seafood restaurant: the only lunch stop of the day."),
+    "lapa": ("food", "Lapa de Pombas", 37.6342, -8.8096, "A tiny fishing harbour cut into the cliffs, with a café above it in season. A good coffee stop early in the day."),
+    "azenha": ("food", "Lunch at Azenha do Mar", 37.4657, -8.7955, "A cove with a little fishing harbour and a well-known seafood restaurant: the only lunch stop of the day."),
     "odeceixe": ("swim", "Odeceixe beach", 37.4410, -8.7980, "Where the Seixe river meets the sea: swim in the calm river on the inside of the bend if the Atlantic is rough."),
     "arrifana": ("sight", "Arrifana fortress", 37.2945, -8.8700, "The ruined 17th-century fort on the headland above Arrifana beach, with a view along the whole surf coast."),
     "bordeira": ("sight", "Pontal da Carrapateira (detour)", 37.1950, -8.9150, "An optional cliff-top loop around the headland west of Carrapateira, with the dunes of Bordeira beach on one side and the surf of Amado on the other. The marked trail doesn't go round it: allow approx. 1–1.5 hours extra."),
     "vicente": ("sight", "Cabo de São Vicente", 37.0230, -8.9960, "The southwest tip of mainland Europe, 75 m above the sea, with a lighthouse and stalls selling coffee and the 'last sausage before America'. Windy and busy at sunset."),
     "sagres": ("sight", "Sagres fortress", 37.0010, -8.9480, "The great walled fortress on the Sagres headland, linked to Prince Henry the Navigator. Allow an hour (entry fee, not included)."),
-    "zavial": ("swim", "Praia do Zavial", 37.0490, -8.8790, "A sheltered cove on the south coast, warmer and calmer than the west. Seasonal café."),
+    "zavial": ("swim", "Praia do Zavial", 37.0463, -8.8722, "A sheltered cove on the south coast, warmer and calmer than the west. Seasonal café."),
     "burgau": ("food", "Lunch in Burgau", 37.0720, -8.7740, "A fishing village tumbling down to its beach, with several cafés and restaurants."),
-    "rocha": ("sight", "Rocha Negra", 37.0890, -8.7130, "The dark volcanic headland above Praia da Luz, the last climb of the trail, with Lagos bay ahead."),
+    "rocha": ("sight", "Rocha Negra", 37.0856, -8.7141, "The dark volcanic headland above Praia da Luz, the last climb of the trail, with Lagos bay ahead."),
 }
 NIGHT = {"Porto Covo": "Porto Covo", "Vila Nova de Milfontes": "Vila Nova de Milfontes", "Almograve": "Almograve", "Zambujeira do Mar": "Zambujeira do Mar",
          "Odeceixe": "Odeceixe", "Aljezur": "Aljezur", "Praia da Arrifana": "Arrifana", "Carrapateira": "Carrapateira", "Vila do Bispo": "Vila do Bispo",
@@ -49,7 +49,7 @@ DAYS = {
         ("Terrain", ["Sandy tracks, a short stretch of road over the bridge, and paths along the cliff edge. Keep back from the edge, which can be undercut."]),
         ("Food and water", ["Buy lunch in Milfontes. Carry 1.5 litres of water."])]),
     4: dict(title="Almograve to Zambujeira do Mar", time="6–7 h", stops=["lapa", "sardao"], sections=[
-        ("The route", ["The finest day of the Alentejo coast. Past the fishing harbour of Lapa de Pombas, the trail follows the cliff edge to the lighthouse at Cabo Sardão, where white storks nest on the sea stacks.",
+        ("The route", ["The finest day of the Alentejo coast: past the fishing harbour of Lapa de Pombas, the trail follows the cliff edge to the lighthouse at Cabo Sardão, where white storks nest on the sea stacks.",
                        "Beyond the cape, a long, wild stretch of cliffs and coves leads to Zambujeira do Mar, perched above its beach."]),
         ("Terrain", ["Sandy paths along the cliff top, with some deep sand. Long and exposed to sun and wind."]),
         ("Food and water", ["Carry lunch from Almograve and 2 litres of water; Cabo Sardão has a café in the village just inland."])]),
@@ -62,7 +62,7 @@ DAYS = {
         ("The route", ["Climb out of the Seixe valley to the coast at Odeceixe beach, then follow the cliffs past Ponta da Atalaia and the beaches below Rogil.",
                        "From Rogil the trail turns inland on sandy tracks through the pines to Aljezur, a white town below the ruins of a Moorish castle."]),
         ("Terrain", ["Sandy tracks, some deep. A few short climbs in and out of valleys."]),
-        ("Food and water", ["Cafés in Rogil, roughly halfway. Carry 2 litres of water."])]),
+        ("Food and water", ["Cafés in Rogil, approx. 15 km into the day. Carry 2 litres of water."])]),
     7: dict(title="Aljezur to Praia da Arrifana", time="5–6 h", stops=["arrifana"], sections=[
         ("The route", ["Walk back to the sea along the river to the beach at Monte Clérigo, then follow high cliffs south to Arrifana.",
                        "Arrifana is a surf beach below a ruined fortress, with a tiny fishing harbour at the far end."]),
@@ -85,10 +85,10 @@ DAYS = {
         ("Terrain", ["Rocky, open paths along cliffs up to 75 m high. Very windy at times: keep well back from the edge."]),
         ("Food and water", ["Stalls and a café at the cape. Carry 1.5 litres of water."])]),
     11: dict(title="Sagres to Salema", time="5–6 h", stops=["zavial"], sections=[
-        ("The route", ["Onto the gentler south coast: past the beach at Martinhal and along the cliffs to the sheltered coves of Zavial and Ingrina.",
+        ("The route", ["Onto the gentler south coast: past the beach at Martinhal and along the cliffs to the sheltered coves of Ingrina and Zavial.",
                        "The trail climbs over the headlands and drops into the fishing village of Salema."]),
         ("Terrain", ["Cliff paths with several steep climbs and descents between coves. Warmer and more sheltered than the west coast."]),
-        ("Food and water", ["Seasonal cafés at Zavial and Ingrina. Carry 2 litres of water."])]),
+        ("Food and water", ["Seasonal cafés at Ingrina and Zavial. Carry 2 litres of water."])]),
     12: dict(title="Salema to Lagos", time="6–7 h", stops=["burgau", "rocha"], sections=[
         ("The route", ["Past the ruined fort at Almádena to the village of Burgau, then on to Praia da Luz.",
                        "The last climb crosses the dark headland of Rocha Negra, and the trail runs along the cliffs and beaches into the old town of Lagos. Celebrate with dinner by the harbour."]),
@@ -103,6 +103,9 @@ VERSIONS = {
     "full": dict(days=list(range(2, 13)), transfer="approx. 2 hours from Lisbon, 2.5 from Faro", name="Full Trail", price="$1,850", difficulty="Moderate to challenging (3 of 5): long days in a row on sand and cliff paths, no climbing or exposure",
                  lead="The whole Fishermen's Trail: the Alentejo cliffs, the wild west coast of the Algarve, Cape St. Vincent and the sheltered south coast to Lagos."),
 }
+
+
+PHOTO = {"alentejo": "portugal-fishermens-trail.jpg", "algarve": "portugal-fishermens-trail-long-beach.jpg", "full": "portugal-fishermens-trail-cliffs-surf.jpg"}  # cover photos (Unsplash, as on the website)
 
 
 def _km(v):
@@ -146,8 +149,22 @@ def build(key):
             stops.append({"day": n, "kind": kd, "name": name, "lat": la, "lon": lo, "km": round(at, 1), "text": text})
     rows.append((str(total), f"{last} → airport (private transfer)", "—", "—", "", "—"))
     rows.append(("", "Total walking", f"Approx. {round(km)} km", f"+{_near(up, 50):,} / −{_near(down, 50):,} m", "", f"{total - 1} nights"))
+    # The Word and PDF trip sheet's sections (make_docx.py, make_pdf.py): same order as the other trips.
+    sections = [("summary", "Trip Summary"), ("map", "Full Route Map"), ("before-after", "Before and After Your Walk"), ("getting", "Transfers and Bags"),
+                ("packing", "Packing List"), ("safety", "Safety on the Trail"), ("days", "Day-by-Day Itinerary")]
+
+    def num(k):
+        return next(i for i, (x, _) in enumerate(sections, 1) if x == k)
     hi = max(max(c[2] for c in r["coords"]) for r in route)
     return dict(
+        COVER=os.path.abspath(os.path.join(HERE, "..", "..", "assets", "img", "photos", PHOTO[key])),
+        COVER_H={"alentejo": None, "algarve": 3.0, "full": 2.2}[key],
+        SECTIONS=sections, num=num, heading=lambda k: f"{num(k)}. {dict(sections)[k]}", TRIP_NOUN="walk", MAP_PORTRAIT=key != "full",
+        CONFIRM_NOTE="Your GPX route file, guesthouse bookings and transfer times are sent separately.",
+        MAP_LEGEND=("Red line: the route on marked trails. Red dots: overnight villages. White dots: places on the way. Black dots: start and finish. Red circles: notable stops."
+                    + (" North half on the left, south half on the right." if key == "full" else "")),
+        PACK_LEAD="Your main bag travels by van, so you only carry a day pack of 20–25 litres.",
+        DAYS_NOTE=f"Day 1 (airport pickup) and Day {total} (transfer home) are travel days: see section {num('getting')}. Walking starts on Day 2.",
         SLUG=f"portugal-fishermens-trail-{key}", TITLE=f"Fishermen's Trail: {V['name']}",
         SUBTITLE=f"Inn to Inn on Portugal's Atlantic Coast  ·  {total} Days / {total - 1} Nights, {first} to {last}",
         APP_SUBTITLE=f"Inn to Inn, {first} to {last}", HEADER="CONTOUR EXPEDITIONS  ·  FISHERMEN'S TRAIL TRIP SHEET",
@@ -167,7 +184,7 @@ def build(key):
             ("Highest point", f"Approx. {_near(hi, 10)} m: sea cliffs, no mountains"), ("Difficulty", V["difficulty"]),
             ("Season", "March to June and September to November are best; July and August are hot and busy"),
             ("Accommodation", "Private rooms with their own bathroom in guesthouses and small hotels, breakfast included. Lunches and dinners are not included: every village has restaurants"),
-            ("Luggage", "One bag per person moved to your next guesthouse every walking day"),
+            ("Luggage", "Moved to your next guesthouse every walking day"),
             ("Group size", "2–6 people recommended"), ("Bookings", "Every night, your bags and your transfers are booked by Contour Expeditions; confirmations are sent before you travel"),
             ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
         ],
@@ -175,14 +192,14 @@ def build(key):
         GETTING=[
             ("Your airport pickup", [f"Your driver meets you at arrivals at Lisbon or Faro airport (or at your Lisbon hotel) and drives you to {first}: {V['transfer']}. Send us your flight details when you have them, and we'll confirm the meeting time."]),
             ("Your drop-off", [f"On the last morning, after breakfast, your driver collects you in {last} and takes you to Faro or Lisbon airport, or to a hotel in Lisbon or the Algarve. Book flights that leave after early afternoon if you fly from Lisbon."]),
-            ("Your bags", ["Leave your bag at reception by 9 am each walking day, labelled with your name and your next guesthouse. It is waiting when you arrive. One medium bag per person, up to approx. 20 kg."]),
+            ("Your bags", ["Your luggage is moved to your next guesthouse every walking day and is waiting when you arrive. We'll send you the details before you travel."]),
             ("Day pack", ["You carry only what you need for the day: water, lunch, a layer, sun protection and your phone."]),
         ],
         PACKING=[
             ("Each day", ["Lunch — buy it in the village before you set off; many stretches have no cafés", "Water, 1.5–2.5 litres — little shade and few taps on the trail", "Trail snacks"]),
             ("Clothing", ["Light windproof and waterproof jacket", "Fleece or light insulated jacket for windy cliff tops and evenings", "2–3 quick-dry walking tops", "Walking shorts or light trousers", "Sun hat with a strap (it's windy)", "Swimwear", "Clothes for the evenings"]),
             ("Footwear", ["Light walking shoes or trail runners with good grip, broken in", "Low gaiters — keep the sand out", "Sandals for the evenings", "Good walking socks, 3–4 pairs"]),
-            ("Gear", ["Day pack, 20–25 litres", "Trekking poles (optional; useful on the steep descents of the Algarve days)", "Sunglasses", "Sunscreen (SPF 50) and lip balm", "Phone with the app and offline map, plus a power bank"]),
+            ("Gear", ["Day pack, 20–25 litres", "Trekking poles (optional; " + ("handy in soft sand" if key == "alentejo" else "useful on the steep descents of the Algarve days") + ")", "Sunglasses", "Sunscreen (SPF 50) and lip balm", "Phone with the app and offline map, plus a power bank"]),
             ("Health and safety", ["Blister care — sand and heat make blisters more likely", "Painkillers and personal medication", "Travel insurance details"]),
             ("Documents and money", ["Passport", "Booking confirmations (we'll send these)", "Credit card and some euros in cash for small cafés"]),
         ],
@@ -191,7 +208,7 @@ def build(key):
             ("Train for it", f"Build up to back-to-back days of 5–6 hours' walking, ideally on sand or soft ground. This walk has {nw} walking days in a row."),
         ],
         AFTER=[
-            ("The Algarve", "Stay on in Lagos for its beaches, boat trips to the Ponta da Piedade grottoes and kayaking along the cliffs."),
+            ("The Algarve", ("Carry on south to Lagos" if key == "alentejo" else "Stay on in Lagos") + " for its beaches, boat trips to the Ponta da Piedade grottoes and kayaking along the cliffs."),
             ("Eat like a local", "Grilled sardines and sea bream, cataplana (seafood stew), percebes (goose barnacles), and pastéis de nata with your coffee."),
         ],
         SAFETY=[

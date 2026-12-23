@@ -22,24 +22,35 @@ html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#f6f3ec}
 <div class="north"><svg width="18" height="20" viewBox="0 0 20 24"><path d="M10 1 17 22 10 17 3 22z" fill="#1f2326"/></svg><div style="margin-top:-4px">N</div></div>
 <script src="/node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
 <script>
-var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__, LIFTS = __LIFTS__;
-var all = DAY ? LINES[DAY - 1] : [].concat.apply([], LINES);  // DAY 0 = the full route map
+var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__, LIFTS = __LIFTS__, FIT = __FIT__;
+var all = DAY ? LINES[DAY - 1] : [].concat.apply([], FIT.lines ? FIT.lines.map(function (i) { return LINES[i]; }) : LINES);  // DAY 0 = the full route map
 var ll = function (l) { return l.map(function (c) { return [c[1], c[0]]; }); };
 var B = all.reduce(function (b, c) { return b.extend([c[1], c[0]]); }, new maplibregl.LngLatBounds([all[0][1], all[0][0]], [all[0][1], all[0][0]]));
 LIFTS.forEach(function (l) { l.forEach(function (c) { B.extend([c[1], c[0]]); }); });
+if (FIT.pad) STOPS.forEach(function (x) { B.extend([x.lon, x.lat]); });
 var map = new maplibregl.Map({container: 'm', style: '__STYLE__', bounds: B,
-  fitBoundsOptions: {padding: {top: 170, left: 120, right: 120, bottom: 120}}, attributionControl: false,
+  fitBoundsOptions: {padding: FIT.pad || {top: 170, left: 120, right: 120, bottom: 120}}, attributionControl: false,
   interactive: false, fadeDuration: 0, canvasContextAttributes: {preserveDrawingBuffer: true}});
 map.addControl(new maplibregl.AttributionControl({compact: false}), 'bottom-right');
 map.addControl(new maplibregl.ScaleControl({maxWidth: 180, unit: 'metric'}), 'bottom-left');
 map.on('load', function () {
   // Zoom in 15% past the padded fit (as on the earlier day maps), keeping the whole day in the frame.
-  var zFit = map.getZoom(), zMax = map.cameraForBounds(B, {padding: 90}).zoom;
+  var zFit = map.getZoom(), zMax = map.cameraForBounds(B, {padding: FIT.pad || 90}).zoom;
   map.jumpTo({center: B.getCenter(), zoom: Math.min(zFit + Math.log2(1.15), zMax)});
+  if (FIT.pad) map.fitBounds(B, {padding: FIT.pad, animate: false});
+  if (FIT.east) {  // stay inside the map data: move the frame west, over the sea
+    var over = map.project([FIT.east, map.getCenter().lat]).x - map.getContainer().clientWidth;
+    if (over < 0) map.panBy([over, 0], {animate: false});
+  }
+  if (FIT.sea) {  // open sea beyond the map data, west and south
+    var W = FIT.sea[0], S = FIT.sea[1], box = function (a, b, c, d) { return [[[a, b], [c, b], [c, d], [a, d], [a, b]]]; };
+    map.addSource('open-sea', {type: 'geojson', data: {type: 'MultiPolygon', coordinates: [box(W - 3, S - 3, W + .003, 40), box(W - 3, S - 3, W + 5, S + .003)].concat(FIT.sea[2] ? [box(W - 3, FIT.sea[2] - .003, FIT.sea[3], 40)] : [])}});
+    map.addLayer({id: 'open-sea', type: 'fill', source: 'open-sea', paint: {'fill-color': FIT.seaColor, 'fill-antialias': false}});
+  }
   // Hide the map's own labels for the places we label ourselves.
   ['hut', 'hut-label', 'pass', 'peak', 'poi-label', 'place'].forEach(function (id) {
     if (!map.getLayer(id)) return;
-    var f = map.getFilter(id), not = NAMES.map(function (n) { return ['!', ['in', n.replace(/hütte$/, ''), ['coalesce', ['get', 'name'], '']]]; });
+    var f = map.getFilter(id), not = NAMES.concat(FIT.hide || []).map(function (n) { return ['!', ['in', n.replace(/hütte$/, ''), ['coalesce', ['get', 'name'], '']]]; });
     map.setFilter(id, f ? ['all', f].concat(not) : ['all'].concat(not));
   });
   map.addSource('others', {type: 'geojson', data: {type: 'FeatureCollection', features: LINES.map(function (l, i) {
@@ -57,7 +68,7 @@ map.on('load', function () {
   map.addLayer({id: 'lifts', type: 'line', source: 'lifts', paint: {'line-color': '#1f2326', 'line-width': 3, 'line-dasharray': [1, 1]}});
   // direction arrows along the day's route
   for (var k = 1; k < (DAY ? 6 : 0); k++) {
-    var i = Math.floor(all.length * k / 6), j = Math.min(i + 4, all.length - 1);
+    var i = Math.floor(all.length * k / 6), j = Math.min(i + (FIT.pad ? Math.max(4, Math.round(all.length / 50)) : 4), all.length - 1);
     var p = map.project([all[i][1], all[i][0]]), q = map.project([all[j][1], all[j][0]]);
     var ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI, el = document.createElement('div');
     el.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" style="transform:rotate(' + ang + 'deg);display:block"><circle cx="9" cy="9" r="8" fill="#fff" stroke="#c8553d" stroke-width="1.5"/><path d="M6 5l5 4-5 4" fill="none" stroke="#c8553d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

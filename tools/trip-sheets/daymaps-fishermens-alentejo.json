@@ -1,0 +1,234 @@
+{
+ "area": "portugal-fishermens-trail",
+ "route": "fishermens/route-alentejo.json",
+ "stops": "../../app/src/data/stops/portugal-fishermens-trail-alentejo.json",
+ "skipStops": [
+  "Vila Nova de Milfontes"
+ ],
+ "hide": [
+  "Arrifana",
+  "Sagres",
+  "Zavial",
+  "Burgau",
+  "Pessegueiro",
+  "Azenha",
+  "Cabo de S",
+  "Luz"
+ ],
+ "fit": {
+  "pad": {
+   "top": 95,
+   "left": 90,
+   "right": 90,
+   "bottom": 60
+  },
+  "east": -8.64,
+  "sea": [
+   -9.03,
+   36.98,
+   37.89,
+   -8.796
+  ]
+ },
+ "pts": [
+  [
+   "Vila Nova de Milfontes",
+   37.725986,
+   -8.780156,
+   "start",
+   "Start · Night 1"
+  ],
+  [
+   "Almograve",
+   37.652945,
+   -8.792689,
+   "hut",
+   "Night 2"
+  ],
+  [
+   "Zambujeira do Mar",
+   37.524822,
+   -8.786504,
+   "hut",
+   "Night 3"
+  ],
+  [
+   "Odeceixe",
+   37.434254,
+   -8.769276,
+   "start",
+   "Night 4 · Finish"
+  ]
+ ],
+ "full": {
+  "title": "Fishermen's Trail: Alentejo Coast · Full Route",
+  "sub": "Vila Nova de Milfontes → Odeceixe · approx. 55 km · 5 days / 4 nights",
+  "size": [
+   820,
+   1000
+  ],
+  "names": [
+   "Vila Nova de Milfontes",
+   "Almograve",
+   "Zambujeira do Mar",
+   "Odeceixe"
+  ],
+  "dirs": {
+   "Vila Nova de Milfontes": "left",
+   "Almograve": "right",
+   "Zambujeira do Mar": "right",
+   "Odeceixe": "bottom"
+  },
+  "stopDirs": {
+   "Lapa de Pombas": "left",
+   "Storks at Cabo Sardão": "left",
+   "Lunch at Azenha do Mar": "left",
+   "Odeceixe beach": "left"
+  }
+ },
+ "days": [
+  [
+   2,
+   "Day 2 · Vila Nova de Milfontes → Almograve",
+   "Approx. 15 km · +140 m / −150 m",
+   [
+    "Vila Nova de Milfontes",
+    "Almograve"
+   ],
+   {
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom"
+   },
+   {
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left"
+   }
+  ],
+  [
+   3,
+   "Day 3 · Almograve → Zambujeira do Mar",
+   "Approx. 21.5 km · +260 m / −250 m",
+   [
+    "Almograve",
+    "Zambujeira do Mar"
+   ],
+   {
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom"
+   },
+   {
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left"
+   }
+  ],
+  [
+   4,
+   "Day 4 · Zambujeira do Mar → Odeceixe",
+   "Approx. 18 km · +260 m / −290 m",
+   [
+    "Zambujeira do Mar",
+    "Odeceixe"
+   ],
+   {
+    "Vila Nova de Milfontes": "left",
+    "Almograve": "right",
+    "Zambujeira do Mar": "right",
+    "Odeceixe": "bottom"
+   },
+   {
+    "Lapa de Pombas": "left",
+    "Storks at Cabo Sardão": "left",
+    "Lunch at Azenha do Mar": "left",
+    "Odeceixe beach": "left"
+   }
+  ]
+ ],
+ "profile": {
+  "ymin": 0,
+  "ymax": 200,
+  "step": 50,
+  "xmax": 23,
+  "marks": {
+   "2": [
+    [
+     0,
+     "Milfontes"
+    ],
+    [
+     -1,
+     "Almograve"
+    ]
+   ],
+   "3": [
+    [
+     0,
+     "Almograve"
+    ],
+    [
+     null,
+     "Cabo Sardão"
+    ],
+    [
+     -1,
+     "Zambujeira do Mar"
+    ]
+   ],
+   "4": [
+    [
+     0,
+     "Zambujeira do Mar"
+    ],
+    [
+     null,
+     "Azenha do Mar"
+    ],
+    [
+     -1,
+     "Odeceixe"
+    ]
+   ]
+  },
+  "official": {
+   "Milfontes": 34,
+   "Almograve": 29,
+   "Cabo Sardão": 45,
+   "Zambujeira do Mar": 35,
+   "Azenha do Mar": 51,
+   "Odeceixe": 6
+  },
+  "places": {
+   "Milfontes": [
+    37.724,
+    -8.783
+   ],
+   "Almograve": [
+    37.6535,
+    -8.7915
+   ],
+   "Cabo Sardão": [
+    37.5975,
+    -8.815
+   ],
+   "Zambujeira do Mar": [
+    37.525,
+    -8.786
+   ],
+   "Azenha do Mar": [
+    37.4657,
+    -8.7955
+   ],
+   "Odeceixe": [
+    37.432,
+    -8.77
+   ]
+  }
+ }
+}
