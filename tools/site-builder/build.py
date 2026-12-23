@@ -612,7 +612,7 @@ def trip_blocks(t, root, photos, sfx="", main_anchor=True):
     head = t.get("head", "")
     itin = "\n".join(f'''          <details>
             <summary><span class="day">Day {i}</span><span class="title">{e(title)}</span>{f'<span class="meta">{e(meta)}</span>' if meta else ""}</summary>
-            <div class="content"><p>{e(text)}</p></div>
+            <div class="content">{"".join(f"<p>{e(p)}</p>" for p in text.split(chr(10) * 2))}</div>
           </details>''' for i, (title, meta, text) in enumerate(t["itinerary"], 1))
     inc = "".join(f"<li>{e(x)}</li>" for x in t["included"]) + t.get("inc_extra", "")
     exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"]) + t.get("exc_extra", "")

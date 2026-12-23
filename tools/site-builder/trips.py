@@ -1402,8 +1402,8 @@ TRIPS = [
         "blurb": "Our signature route: three mountain huts and two high passes, the Sefinenfurgge and the Hohtürli, from Lauterbrunnen to Kandersteg.",
         "tags": ["3 hut nights", "Challenging"],
         "duration": "4 Days / 3 Nights", "difficulty": 4, "max_elev": "2,840 m",
-        "start_end": "Interlaken ⟶ Interlaken (by train)",
-        "accommodation": "Three mountain huts (half board)",
+        "start_end": "Lauterbrunnen ⟶ Kandersteg (by train via Interlaken)",
+        "accommodation": "Three mountain huts (half board) • Shared dormitories",
         "activities": "Hut-to-hut backpacking • High alpine passes",
         "price": "$850", "deposit": "$200", "price_confirmed": True, "nights": 3, "short": "the Via Alpina",
         "dates": [("June – September 2027: any available start date", "$850 USD pp", "available"), ("2028 season", "TBD", "waitlist")],
@@ -1412,10 +1412,14 @@ TRIPS = [
         # Stripe payments (payments.py), the app and old links keep working.
         "availability": {"data": "/assets/data/huts/swiss-via-alpina.json", "nights": 3, "short": "the Via Alpina"},
         "itinerary": [
-          ("Lauterbrunnen to Rotstockhütte", "~13 km · +1,500 m / −250 m", "Take the train from Interlaken to Lauterbrunnen, then climb past waterfalls to the car-free village of Mürren and on to the Rotstockhütte (2,039 m) beneath the Schilthorn."),
-          ("Rotstockhütte to Gspaltenhornhütte", "~6.5 km · +850 m / −450 m", "Climb steeply to the Sefinenfurgge (2,612 m), with views back to the Jungfrau massif, descend into the Kiental, then climb again to the Gspaltenhornhütte (2,455 m), tucked beneath the north face of the Gspaltenhorn."),
-          ("Gspaltenhornhütte to Blüemlisalphütte", "~7.5 km · +1,000 m / −600 m", "The crux of the route: descend to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m), perched above the Blüemlisalp glacier."),
-          ("Blüemlisalphütte to Kandersteg via Oeschinensee", "~12 km · +150 m / −1,800 m", "Descend to the turquoise Oeschinensee for a swim or a long lunch by the water, then continue down to Kandersteg and take the train back to Interlaken."),
+          ("Lauterbrunnen to Rotstockhütte", "~13 km · +1,500 m / −250 m", "Start by taking the train from Interlaken Ost to Lauterbrunnen, where the trek begins with a steep climb past waterfalls to the car-free village of Mürren. From Mürren, the trail continues up before snaking through rolling Swiss pastures to the Rotstockhütte (2,039 m). At the Rotstockhütte, you'll enjoy a traditional Swiss mountain meal and watch the sunset light up the Eiger and the Jungfrau, with the option to sample some of the hut's very own mountain gin.\n\n"
+           "Starting from Lauterbrunnen, the first day is the longest and offers a full day of hiking. If you'd like an easier start to the trip, you can skip the first climb and take the cable car and mountain train up to Mürren (ticket not included), where the route continues as planned to the Rotstockhütte."),
+          ("Rotstockhütte to Gspaltenhornhütte", "~6.5 km · +850 m / −450 m", "After breakfast, wake up your legs with a steep climb to the Sefinenfurgge (2,612 m), with views back to the Jungfrau massif, before descending into the Kiental. The second half of the day offers a more gradual climb up to the Gspaltenhornhütte (2,455 m), tucked beneath the north face of the Gspaltenhorn, with views of the Morgenhorn, the Gamchi Glacier and the Blüemlisalp.\n\n"
+           "End your day with another Swiss-style meal, and watch the sun set over the Kiental, illuminating the glaciers below you."),
+          ("Gspaltenhornhütte to Blüemlisalphütte", "~7.5 km · +1,000 m / −600 m", "Day three is the crux of the route, descending from the Gspaltenhornhütte to the Gamchi valley. The descent is followed by the long climb over the famous Hohtürli pass (2,778 m) to the Blüemlisalphütte (2,840 m), perched above the Blüemlisalp glacier.\n\n"
+           "Your final hut night ends with another Swiss meal, including a traditional soup and a main course, and another sunset, this time from your highest point yet, looking down on Lake Thun and across the Swiss Plateau."),
+          ("Blüemlisalphütte to Kandersteg via Oeschinensee", "~12 km · +150 m / −1,800 m", "One final descent takes you past more glaciers, dropping through mountain farms and finally to the turquoise Oeschinensee for a swim or a long lunch by the water.\n\n"
+           "The trip ends with one last descent to Kandersteg, where you can take a train back to Interlaken or Thun, or connect to your next destination."),
         ],
         "included": [
           "3 nights pre-booked: Rotstockhütte, Gspaltenhornhütte, and Blüemlisalphütte",
@@ -1429,7 +1433,8 @@ TRIPS = [
         "excluded": [
           "A guide (contact us to add one)",
           "Train tickets to Lauterbrunnen and from Kandersteg",
-          "Lunches, snacks, and drinks",
+          "Lunches and snacks",
+          "Drinks (available to buy at each hut)",
           "Travel insurance with mountain rescue cover",
         ],
         "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
