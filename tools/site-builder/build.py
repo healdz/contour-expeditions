@@ -1137,8 +1137,8 @@ def build_listing(kind):
                   ("All-Inclusive Logistics", "From the airport to the high camp, everything is arranged for you.")]
         other = ("unguided-trips.html", "Prefer to go independently? See our unguided trips →")
     else:
-        title, h1, intro = "Unguided Trips", "Unguided <em>Trips</em>", "Our self-guided adventures give you the freedom to travel at your own pace, with all the hard planning done. We book accommodation, provide tested GPX routes and notes, and stay on call 24/7 while you're out there."
-        points = [("Tested Routes", "Every route has been travelled and refined by our team, with GPX tracks and detailed daily notes."),
+        title, h1, intro = "Unguided Trips", "Unguided <em>Trips</em>", "Our self-guided adventures give you the freedom to travel at your own pace, with all the hard planning done. We book accommodation, provide GPX routes and notes, and stay on call 24/7 while you're out there."
+        points = [("Routes Mapped Out", "Every trip comes with GPX tracks and detailed daily notes, so you can see each day before you set off."),
                   ("Bookings Handled", "Huts, guesthouses, rentals, and transfers are booked before you leave home."),
                   ("24/7 Support", "A real person on the end of the line if plans change or something goes wrong.")]
         other = ("guided-trips.html", "Want a guide by your side? See our guided trips →")

@@ -778,7 +778,7 @@ TRIPS = [
     ],
     "included": [
       "13 nights in pre-booked guesthouses with breakfast",
-      "Tested GPX tracks and daily route notes",
+      "Daily route notes and GPX tracks",
       "Arrival and departure airport transfers in Sarajevo",
       "Bike box storage and build and pack service",
       "Border, ferry, and resupply notes",
@@ -793,7 +793,7 @@ TRIPS = [
     "why": [
       ("Europe's Last Wild Corner", "Empty gravel roads, canyon tunnels, and mountain villages that tour buses never reach."),
       ("Two Countries, Endless Variety", "Ottoman bridges, Adriatic fjords, and alpine plateaus in a single loop."),
-      ("Tested Routes", "Every track has been ridden and refined. No guessing which goat path is the real road."),
+      ("Routes Mapped Out", "Daily route notes and GPX tracks for the whole loop, so you can see each day before you ride it."),
     ],
     "dates": [("Flexible start: May 15 – Jun 30, 2027", "$1,750 USD pp", "available"), ("Flexible start: Sep 1 – Oct 10, 2027", "$1,750 USD pp", "available")],
     "route": [[43.856,18.413,"Sarajevo"],[43.651,17.961,"Konjic"],[43.343,17.808,"Mostar"],[43.084,17.958,"Stolac"],[42.712,18.344,"Trebinje"],[42.453,18.531,"Herceg Novi"],[42.424,18.771,"Kotor"],[42.393,18.914,"Cetinje"],[42.773,18.945,"Nikšić"],[43.153,18.840,"Plužine"],[43.155,19.123,"Žabljak"],[43.345,18.860,"Šćepan Polje"],[43.506,18.778,"Foča"],[43.856,18.413,"Sarajevo"]],
