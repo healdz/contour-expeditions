@@ -46,7 +46,7 @@ GLANCE = [
     ("Difficulty", "Moderate (2 of 5): rocky mountain paths, four passes, short cable-protected sections on the Passo delle Coronelle"),
     ("Season", "The rifugi open from mid/late June to late September; best conditions from early July"),
     ("Accommodation", "3 Dolomites rifugi (Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia), half board (dinner and breakfast)"),
-    ("Group size", "2–8 people recommended"),
+    ("Group size", "2–6 people recommended"),
     ("Rifugio bookings", "All three rifugi are booked for you by Contour Expeditions; confirmations are sent before you travel"),
     ("Support", "General support " + SUPPORT_PHONE + "  ·  24/7 emergency line " + EMERGENCY_PHONE),
 ]
@@ -88,11 +88,11 @@ DAYS = [
         "Start on the balcony path to the big bronze eagle of the Christomannos monument, then drop towards Rifugio Paolina (2,125 m) above the forests of Carezza.",
         "Turn north along the western foot of the Catinaccio. The path rolls along beneath the cliffs to the Kölner Hütte (Rifugio Fronza alle Coronelle, 2,337 m), a good place for a coffee on the terrace.",
         "Then comes the climb of the trek: a steep, rocky path with short cable-protected sections and wooden walkways up to the Passo delle Coronelle (2,630 m), a notch in the ridge. "
-        "The far side drops on rock and scree, then traverses north above the Vajolet valley to Rifugio Vajolet (2,243 m), beneath the Vajolet Towers.",
+        "The trail then descends the far side and traverses north above the Vajolet valley to Rifugio Vajolet (2,243 m), beneath the Vajolet Towers.",
       ]),
       ("With energy to spare", ["Climb approx. 45 minutes from Rifugio Vajolet to Rifugio Re Alberto (2,621 m), at the foot of the Vajolet Towers. "
                                 "The path is steep with short cable-protected sections; leave enough time to be back for dinner."]),
-      ("Terrain", ["A clear mountain path as far as the Kölner Hütte, with several ups and downs. The climb to the Passo delle Coronelle is steep and rocky, with cables and walkways in places, and the far side is on loose scree. "
+      ("Terrain", ["A clear mountain path as far as the Kölner Hütte, with several ups and downs. The climb to the Passo delle Coronelle is steep and rocky, with cables and walkways in places. "
                    "You need a steady head for heights. Don't cross in thunderstorms or when snow lies on the pass."]),
       ("Bad-weather option", ["To avoid the pass, walk back from Rifugio Roda di Vael towards Ciampedie and on to Gardeccia and Rifugio Vajolet (approx. 7 km, mostly on easy paths and tracks). Call us if conditions look doubtful."]),
       ("Food and water", ["Rifugio Paolina and the Kölner Hütte both serve drinks and lunch when open. Fill your bottles at the Kölner Hütte before the climb."]),
