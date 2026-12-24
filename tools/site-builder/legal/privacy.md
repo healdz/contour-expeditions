@@ -12,7 +12,7 @@ This policy explains what personal information Contour Expeditions LLC ("Contour
 | Signed waiver and insurance details | Before departure | To confirm you can travel and to help in an emergency |
 | Basic technical data: IP address, browser type, pages requested | Every time you visit | Kept automatically by our web host and the services that load maps and fonts; needed to deliver the site and keep it secure |
 
-We do not use cookies for advertising or tracking. The booking page may keep a setting in your open browser tab (sessionStorage), which is deleted when you close the tab. We don't sell or rent your personal information to anyone.
+We do not use cookies for advertising or tracking. The booking page may keep a setting in your open browser tab (sessionStorage), which is deleted when you close the tab. If you pay online, your booking details are also kept in that tab until you return from the payment page, then deleted. We don't sell or rent your personal information to anyone.
 
 ## Who we share it with
 
