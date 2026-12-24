@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import Feather from "@expo/vector-icons/Feather";
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
 import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
 import { catalog, tripContent, tripPhoto } from "../../lib/content";
@@ -11,6 +11,11 @@ import type { Booking } from "../../lib/types";
 
 // The 30-second tour of the app, on our own website (upright version, made for phones). Needs a signal.
 const TOUR_VIDEO = "https://contour-expeditions.com/assets/video/contour-app-vertical.mp4";
+
+const SUPPORT_EMAIL = "support@contour-expeditions.com";
+// Opens a new email to us. On a phone with no email app set up, show the address instead.
+const emailSupport = () =>
+  Linking.openURL(`mailto:${SUPPORT_EMAIL}`).catch(() => Alert.alert("Email us", `Write to us at ${SUPPORT_EMAIL}`));
 
 const STATUS_LABEL = { current: "On trip now", upcoming: "Upcoming", past: "Past trip" } as const;
 
@@ -92,6 +97,8 @@ export default function MyTrips() {
       {current.map(card)}
       {past.length ? <H2 style={{ color: colors.muted }}>Past trips</H2> : null}
       {past.map(card)}
+
+      <Button title="Need help? Please reach out" variant="outline" onPress={emailSupport} style={{ marginTop: 20 }} />
     </ScrollView>
   );
 }
