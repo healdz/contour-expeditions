@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 69
+VER = 70
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1187,17 +1187,17 @@ def app_section():
       <div class="container">
         <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip, <em>In Your Pocket</em></h2>
           <p class="lead">Every self-guided trip comes with the Contour Expeditions app, for both iPhone and Android. Enter the trip code we send you before you travel, and your whole trip is there. It keeps working when the signal doesn't.</p></div>
-        <figure class="app-video">
-          <video controls playsinline preload="none" poster="assets/img/photos/app-video-poster.jpg" width="1920" height="1080" aria-label="A 30-second tour of the Contour app: entering a trip code, the route map with elevation profile and stops, the trip sheet and the packing list">
-            <source src="assets/video/contour-app-landscape.mp4" type="video/mp4">
-            <a href="assets/video/contour-app-landscape.mp4">Watch the 30-second tour of the app</a>
-          </video>
-          <figcaption>See how it works in 30 seconds.</figcaption>
-        </figure>
         <div class="app-layout">
           <div class="phones">{phones}</div>
-          <ul class="app-list">{feats}</ul>
+          <figure class="app-video">
+            <video controls playsinline preload="none" poster="assets/img/photos/app-video-poster.jpg" width="1920" height="1080" aria-label="A 30-second tour of the Contour app: entering a trip code, the route map with elevation profile and stops, the trip sheet and the packing list">
+              <source src="assets/video/contour-app-landscape.mp4" type="video/mp4">
+              <a href="assets/video/contour-app-landscape.mp4">Watch the 30-second tour of the app</a>
+            </video>
+            <figcaption>See how it works in 30 seconds.</figcaption>
+          </figure>
         </div>
+        <ul class="app-list">{feats}</ul>
         <figure class="app-map">
           <a href="assets/img/photos/app-map-vajolet.jpg" target="_blank" rel="noopener"><img src="assets/img/photos/app-map-vajolet.jpg" alt="Topographic map of the Vajolet Towers loop in the Dolomites, with the red route line, the three rifugios, the passes and the cable car from Vigo di Fassa" width="1800" height="1200" loading="lazy"></a>
           <figcaption>The Vajolet Towers loop on the map we draw for the app and trip sheet: your route, huts, passes and coffee stops, with the terrain shaded in.</figcaption>
