@@ -22,8 +22,8 @@ Branding matches the website: colours and fonts in `src/lib/theme.ts`, the logo 
 ## Install on Zane's iPhone (free, no Apple Developer account)
 Set up on 2026-12-17 and moved to the owner's personal Apple ID on 2026-12-22 (Xcode 27, free "Personal Team" FH34WY8H52, app ID `com.contourexpeditions.guide`; the team is saved as `ios.appleTeamId` in `app.json`; Developer Mode is on and the developer app is trusted on the iPhone).
 
-To install or refresh: plug the iPhone in, unlock it, then from `app/` run `./scripts/install-iphone.sh`. It regenerates `ios/`, builds Release with `xcodebuild` and installs with `devicectl`.
-- Free installs stop opening after **7 days**; run the script again to refresh (the app's saved data is kept).
+To install or refresh: from `app/` run `./scripts/install-iphone.sh`. No cable needed when the iPhone is unlocked and on the same wifi as the Mac (worked 2026-12-24; `devicectl list devices` shows it as "available (paired)"). If it isn't found, plug it in. It regenerates `ios/`, builds Release with `xcodebuild` and installs with `devicectl`.
+- Free installs stop opening after **7 days** from when Xcode last renewed the profile, not from the install (check `ExpirationDate` in the built app's `embedded.mobileprovision`); run the script again to refresh (the app's saved data is kept).
 - The script sets `DEVELOPER_DIR` to Xcode, because `xcode-select` on this Mac still points at the Command Line Tools (fixing that needs `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`).
 - It passes `ENABLE_USER_SCRIPT_SANDBOXING=NO`: with Xcode's script sandbox on, the "Bundle React Native code" step fails with `Sandbox: node deny file-read-data`.
 - A new Mac or Apple ID: add the Apple ID in Xcode → Settings → Accounts, and change `appleTeamId` in `app.json` to that account's team.
