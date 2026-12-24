@@ -82,8 +82,8 @@ STATS = {
         extra=[("Active Days", "6: hiking, via ferrata, climbing and biking")],
         daily="4–7 hours", sleep="Alpine hotels, 1 rifugio night", terrain="Trails, via ferrata and mountain roads", estimate=True),
     "morocco-surf-safari": dict(
-        extra=[("Driving", "450 mi <small>(725 km)</small>"), ("Longest Drive", "105 mi <small>(170 km)</small><span class=\"stat-note\">Day 7: back south to Tamraght</span>")],
-        daily="2–4 hours in the water", sleep="Surf guesthouses and riads", terrain="Point breaks and beach breaks", estimate=True),
+        extra=[("Surf Days", "6"), ("Longest Drive", "1–1.5 hours <small>each way</small><span class=\"stat-note\">Day 4: Imsouane</span>")],
+        daily="2–4 hours in the water", sleep="Surf guesthouse, same place every night", terrain="Point breaks and beach breaks", estimate=True),
     # Figures from the itinerary
     "balkans-bikepacking": dict(
         km=695, gain=10100, longest=(12, 90, 800, "Žabljak to Foča"),

@@ -1212,8 +1212,8 @@ def app_section():
 def build_listing(kind):
     trips = GUIDED if kind == "guided" else UNGUIDED
     if kind == "guided":
-        title, h1, intro = "Guided Expeditions", "Guided <em>Expeditions</em>", "Join a small group led by experienced local guides from our partner organizations. We handle permits, lodging, meals, transport, and safety, so you can focus on the mountains."
-        points = [("Local Partner Guides", "Every trek and climb is led by experienced guides from the local partner organizations we work with."),
+        title, h1, intro = "Guided Expeditions", "Guided <em>Expeditions</em>", "Join a small group led by experienced local guides from our partner organizations. We handle permits, lodging, meals, transport, and safety, so you can focus on the adventure."
+        points = [("Local Partner Guides", "Every expedition is led by experienced guides from the local partner organizations we work with."),
                   ("Small Groups", "Never more than 10 guests, and tighter ratios on summit days."),
                   ("All-Inclusive Logistics", "From the airport to the high camp, everything is arranged for you.")]
         other = ("unguided-trips.html", "Prefer to go independently? See our Unguided Adventures →")

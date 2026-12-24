@@ -34,6 +34,6 @@ SUMMARIES = {
     "ecuador-mountaineering/combined": "Two of Ecuador's great volcanoes in six days, starting and ending in Quito. You climb Cotopaxi first, recover and adapt at a mountain lodge, then move to high camp for Chimborazo. Climbing them in this order gives your body more time at altitude before the higher summit.",
 
     "dolomites-multisport": "Eight guided days with a different way to move through the mountains almost every day: hiking, via ferrata, climbing and biking. Partner guides lead the way, and you return to a comfortable alpine hotel each night except one, which you spend high up in a rifugio.",
-    "morocco-surf-safari": "A ten-day self-guided surf road trip along the Atlantic coast, starting and ending in Agadir. You drive your own van between surf towns, with short drives most days and plenty of time in the water. Beds are booked before you go, and the plan leaves room to follow the swell.",
+    "morocco-surf-safari": "A guided surf week based in Taghazout, a fishing and surf village just up the coast from Agadir. A local partner guide takes you to the best breaks each day, chosen to suit the conditions and your level. You sleep in the same guesthouse all week, and we can arrange transport from Agadir.",
     "balkans-bikepacking": "Two weeks of riding through Bosnia and Montenegro, starting and ending in Sarajevo. You carry your own gear on gravel and quiet roads, with long climbs and a guesthouse booked for each night. It suits fit riders who are happy with several big days in a row.",
 }
