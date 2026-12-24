@@ -15,4 +15,8 @@ xcrun swiftc -O mux.swift -o mux
 ${PY:-/opt/homebrew/bin/python3} -I music.py music.wav; afconvert -f m4af -d aac -b 192000 music.wav music.m4a
 mkdir -p output; setopt null_glob
 for k in v:vertical h:landscape; do (./compose ${k%:*}.json silent-${k%:*}.mp4 && ./mux silent-${k%:*}.mp4 music.m4a output/contour-app-explainer-${k#*:}.mp4) & done; wait
-rm -f *.sb-* output/*.sb-*
+# Smaller copies for the website: landscape on Unguided Adventures, vertical for the link in the app. Same names = same links.
+W=$R/assets/video; mkdir -p $W
+for k in v:vertical h:landscape; do (BITRATE=2000000 ./compose ${k%:*}.json silent-web-${k%:*}.mp4 && ./mux silent-web-${k%:*}.mp4 music.m4a $W/contour-app-${k#*:}.mp4) & done; wait
+./compose h.json poster 14.5; sips -s format jpeg -s formatOptions 72 -Z 1600 poster-14.5.png --out $R/assets/img/photos/app-video-poster.jpg >/dev/null
+rm -f $W/*.sb-*; rm -f *.sb-* output/*.sb-*

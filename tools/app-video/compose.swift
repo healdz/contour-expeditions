@@ -118,7 +118,7 @@ try? FileManager.default.removeItem(atPath: args[2])
 let wr = try AVAssetWriter(outputURL: URL(fileURLWithPath: args[2]), fileType: .mp4); wr.shouldOptimizeForNetworkUse = true
 let inp = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: e.w, AVVideoHeightKey: e.h,
   AVVideoColorPropertiesKey: [AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2, AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2],
-  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 6_500_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel]])
+  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: Int(ProcessInfo.processInfo.environment["BITRATE"] ?? "") ?? 6_500_000, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel]])
 let ad = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: inp, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: e.w, kCVPixelBufferHeightKey as String: e.h])
 wr.add(inp); wr.startWriting(); wr.startSession(atSourceTime: .zero)
 for n in 0..<Int((total * Double(e.fps)).rounded()) { autoreleasepool { while !inp.isReadyForMoreMediaData { usleep(2000) }

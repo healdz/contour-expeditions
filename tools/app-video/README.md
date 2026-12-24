@@ -2,7 +2,7 @@
 
 29.7 seconds with music: trip code, map with elevation profile and stops, trip sheet, packing list. Features the Via Alpina (`VA-DEMO`).
 
-- `output/`: the finished videos, vertical (1080x1920) and landscape (1920x1080).
+- `output/`: the full-quality videos, vertical (1080x1920) and landscape (1920x1080). `build.sh` makes them; they are kept on branch `claude/project-thread-xmuw5l`, not on main, to keep the repo small. The smaller website copies are in `assets/video/`.
 - `rec/b.mov`: the screen recording of the real app (iPhone 18 Pro simulator).
 - `edl.py`: captions, timing, cuts and tap markers. Change it, then run `./build.sh`.
 - `music.py`: the music, original and made entirely in code, so there is nothing to license. Its last chord lands on the end card (`END`).
