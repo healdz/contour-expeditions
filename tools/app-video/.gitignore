@@ -5,3 +5,7 @@ compose
 chrome/
 bg.html
 *.sb-*
+mux
+silent-*.mp4
+music.wav
+music.m4a

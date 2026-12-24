@@ -66,7 +66,7 @@ func card(_ c: CGContext, _ a: CGFloat, _ lines: [String], _ sub: String, _ tag:
   halo(c, CGRect(x: W/2 - u*0.36, y: H - y - block - u*0.02, width: u*0.72, height: block + u*0.04), 1)
   c.draw(logo, in: CGRect(x: W/2 - L/2, y: H - y - L, width: L, height: L)); y += L + u*0.07 + u*0.07
   for l in lines { line(c, l.uppercased(), fBig, col(ink), x: W/2, y: y, center: true, kern: 1); y += lh }
-  line(c, sub, fMid, col(muted), x: W/2, y: y - u*0.03, center: true)
+  if sub.isEmpty { y -= u*0.065 } else { line(c, sub, fMid, col(muted), x: W/2, y: y - u*0.03, center: true) }
   if let t = tag { line(c, t, fTag, col(red), x: W/2, y: y + u*0.04, center: true, kern: 2) }
   if tag != nil { line(c, "Map data © OpenStreetMap contributors · Elevation: Copernicus DEM", font("inter", u*0.02), col(muted), x: W/2, y: H - u*0.05, center: true) }
   c.endTransparencyLayer(); c.restoreGState() }
@@ -75,7 +75,7 @@ func draw(_ c: CGContext, _ t: Double) {
   c.interpolationQuality = .high
   c.draw(bg, in: CGRect(x: 0, y: 0, width: W, height: H))
   card(c, ease((t + 0.1) / 0.4) * (1 - ease((t - e.intro + 0.35) / 0.35)), ["Your trip,", "in your pocket"], "The Contour Expeditions app", nil)
-  card(c, ease((t - bodyEnd - 0.25) / 0.45), ["Contour", "Expeditions"], "App launching for the 2027 season", "CONTOUR-EXPEDITIONS.COM")
+  card(c, ease((t - bodyEnd - 0.25) / 0.45), ["Contour", "Expeditions"], "", "CONTOUR-EXPEDITIONS.COM")
   // phone
   let up = ease((t - e.intro + 0.3) / 0.6), down = pow(max(0, min(1, (t - bodyEnd) / 0.4)), 2)
   if up > 0 && down < 1 {

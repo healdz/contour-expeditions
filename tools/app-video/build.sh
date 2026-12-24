@@ -10,5 +10,9 @@ for s in 1080x1920 1920x1080; do
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --hide-scrollbars --user-data-dir=$PWD/chrome --window-size=${s/x/,} --screenshot=$PWD/bg-$s.png file://$PWD/bg.html 2>/dev/null
 done
 python3 -I edl.py; xcrun swiftc -O compose.swift -o compose
+xcrun swiftc -O mux.swift -o mux
+# music.py needs numpy; set PY to a Python that has it
+${PY:-/opt/homebrew/bin/python3} -I music.py music.wav; afconvert -f m4af -d aac -b 192000 music.wav music.m4a
 mkdir -p output; setopt null_glob
-./compose v.json output/contour-app-explainer-vertical.mp4 & ./compose h.json output/contour-app-explainer-landscape.mp4 & wait; rm -f output/*.sb-*
+for k in v:vertical h:landscape; do (./compose ${k%:*}.json silent-${k%:*}.mp4 && ./mux silent-${k%:*}.mp4 music.m4a output/contour-app-explainer-${k#*:}.mp4) & done; wait
+rm -f *.sb-* output/*.sb-*
