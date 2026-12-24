@@ -985,7 +985,7 @@ TRIPS = [
   },
   {
     "slug": "portugal-fishermens-trail", "type": "unguided",
-    "solo_faq": "Yes, though we recommend at least two people for safety. You'll have a private room every night, so a single room supplement applies. We confirm the amount with you before you pay anything.",
+    "solo_faq": "Yes, though we recommend at least two people for safety. You'll have your own private room every night, and there's no extra cost for going solo: you pay the same price per person.",
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Fishermen's Trail", "subtitle": "Inn to inn along Portugal's wild Atlantic coast",
     "nav": "Portugal | Fishermen's Trail", "navsub": "5 to 13 days · Self-guided coastal walking",
@@ -1063,7 +1063,6 @@ TRIPS = [
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
-          "Single room supplement",
           "Travel insurance",
         ],
         "fitness": "For regular walkers. Expect 16–22 km a day, 4–7 hours, with little climbing but long stretches of soft sand that are tiring on the legs. You carry only a day pack.",
@@ -1106,7 +1105,6 @@ TRIPS = [
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
-          "Single room supplement",
           "Travel insurance",
         ],
         "fitness": "For fit, regular walkers. Six walking days of 15–23 km, 4–6 hours each, with more climbs and descents into valleys and coves than the Alentejo half, and soft sand in places. You carry only a day pack.",
@@ -1154,7 +1152,6 @@ TRIPS = [
           "Flights",
           "Lunches and dinners (every stop has restaurants), snacks and drinks",
           "Local tourist taxes, paid at some guesthouses",
-          "Single room supplement",
           "Travel insurance",
         ],
         "fitness": "For fit, regular walkers. Eleven walking days in a row of 15–23 km, 4–7 hours each. The Algarve half has more climbs and descents into valleys and coves, and soft sand all the way. Consider adding a rest day; ask us when you book.",
