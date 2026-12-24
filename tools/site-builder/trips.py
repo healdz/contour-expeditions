@@ -514,6 +514,7 @@ TRIPS = [
       ("sunset-peaks", "Distant peaks glowing pink under evening clouds"),
       ("summit-break", "A group of hikers taking a break on a grassy summit"),
       # Zane's own photos, 2026-12-23. The metal hut is probably the one at Passo Santner, which our route doesn't pass: don't caption it as an overnight stop.
+      ("towers-trail", "Hiker in a purple hooded top on a rocky trail with patches of snow, with the Vajolet Towers and a rifugio behind"),
       ("rock-tower", "A broad limestone tower standing against a blue sky, with a rocky ridge in front"),
       ("metal-hut", "A modern, steep-roofed metal hut on a rocky saddle below a grey rock wall"),
       ("valley-view", "Looking down from a rocky ridge over green forests and meadows, with mountains on the horizon"),
@@ -531,9 +532,6 @@ TRIPS = [
     "variants": [
       {
         "key": "vajolet", "alias": ["vajolet-towers", "violet-towers", "3-day"], "value": "dolomites-hut-to-hut-vajolet",
-        # Tall photo (Zane took it; the hiker is OK with it, 2026-12-23), shown uncropped beside the itinerary.
-        "photos": {"itinerary": ("towers-trail", "Hiker in a purple hooded top on a rocky trail with patches of snow, with the Vajolet Towers and a rifugio behind", "50% 50%", "3 / 4"),
-                   "included": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls")},
         "label": "Vajolet Towers · 4 Days", "name": "Catinaccio Loop", "head": "Vajolet Towers ",
         "blurb": "A moderate four-day loop from Vigo di Fassa over the Coronelle pass and beneath the famous Vajolet Towers, with three rifugio nights.",
         "tags": ["3 rifugio nights", "Moderate"],
