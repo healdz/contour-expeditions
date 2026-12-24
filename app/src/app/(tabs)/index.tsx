@@ -36,7 +36,7 @@ export default function MyTrips() {
       setCode("");
       setError("");
       setOpen(b.code);
-    } else setError("We couldn't find that code. Check it against your booking email, or contact us.");
+    } else setError("We couldn't find that code. Check it against your trip confirmation email, or contact us.");
   };
 
   const current = bookings.filter((b) => tripStatus(b) !== "past").sort((a, b) => a.start.localeCompare(b.start));
@@ -70,7 +70,7 @@ export default function MyTrips() {
         </View>
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers), PE-DEMO (Picos de Europa), FT-DEMO (Fishermen's Trail), JA-DEMO (Julian Alps) and VA-PAST (past trip).</Text>
-        <Text style={st.codeHelp}>Your trip code can be found in your booking email.</Text>
+        <Text style={st.codeHelp}>Your trip code can be found in your trip confirmation email.</Text>
         <Pressable onPress={() => router.navigate("/explore")} style={({ pressed }) => [st.browse, pressed && { opacity: 0.6 }]}>
           <Text style={st.browseText}>
             Haven't booked a trip yet? <Text style={st.browseLink}>Browse our trips</Text>
