@@ -67,6 +67,7 @@ const env = {
 };
 vm.createContext(env);
 for (const f of ['Code.gs', 'Confirmation.gs']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), env);
+const realSheet = env.BOOKINGS_SHEET; env.BOOKINGS_SHEET = ''; // most tests start from a fresh sheet
 
 const reset = (key = 'rk_live_x') => { mails = []; forms = {}; sheet = null; sheetFile = true; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; };
 const booking = (o = {}) => {
@@ -131,6 +132,11 @@ const tests = {
     f.answer({ 'Your trip': trip, [one]: 'Alex Morgan', [two]: 'Sam Lee' }); ins.answer({ 'Your trip': trip, 'Who does this policy cover?': 'Alex Morgan\nSam Lee\n' }); plans.answer({ 'Your trip': trip }); env.checkConfirmations();
     assert.equal(cell('Traveler forms'), '2 of 2'); assert.equal(cell('Insurance'), '2 of 2'); assert.equal(cell('Travel plans'), 'Received'); assert.equal(mails.length, 4);
     plans.answer({ 'Your trip': trip }); env.checkConfirmations(); assert.equal(cell('Travel plans'), 'Received 2 times');
+  },
+  'setup uses the sheet that already exists instead of making another'() {
+    env.setUpConfirmations(); const made = sheet; delete store.SHEET_ID; env.BOOKINGS_SHEET = realSheet;
+    try { env.setUpConfirmations(); } finally { env.BOOKINGS_SHEET = ''; }
+    assert(/^[\w-]{44}$/.test(realSheet)); assert.equal(store.SHEET_ID, realSheet); assert.equal(sheet, made);
   },
   'travel plans: nothing is required'() {
     env.setUpConfirmations(); const q = Object.values(forms)[2].items; assert(q.length > 10); assert(!q.some(x => x.Required));

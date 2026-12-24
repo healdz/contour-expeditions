@@ -1,7 +1,7 @@
 /**
  * Contour Expeditions: trip confirmation email, sent once every night of a trip is booked.
  *
- * Works from the Google Sheet "Contour Expeditions: guest bookings" (made by setUpConfirmations). Each booking is a row.
+ * Works from the Google Sheet "Contour Expeditions: guest bookings" (BOOKINGS_SHEET). Each booking is a row.
  * Paid website bookings are added by themselves (Code.gs); others are typed in. When the huts are booked, Zane or Claude
  * sets the row's "Email" to "Send to guest", and this script sends it within 5 minutes: trip details, trip sheet (PDF),
  * app code, and links to three Google Forms (traveler form with the waiver, travel insurance, travel plans).
@@ -13,6 +13,9 @@
 // Fill these in when the app is published. While both are empty, the email says the download link will follow,
 // and both store badges go to the app section of the website, like the placeholder badges there.
 var APP_LINKS = { iphone: '', android: '' };
+
+// The bookings sheet, private to Zane's two Google accounts. If this is empty, setUpConfirmations makes a new sheet.
+var BOOKINGS_SHEET = '1_HgJkTmJBOzqpWmh5PU3DhRGPj0Zg6sEHa-_GHJkSqY';
 
 var TRIP_SHEETS = 'https://raw.githubusercontent.com/healdz/contour-expeditions/main/tools/trip-sheets/output/'; // always the latest version
 var FORMS_DUE_DAYS = 60; // forms are due this many days before the start, or a week after the email if that is later
@@ -39,10 +42,10 @@ var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Sen
 
 /* ---------- Run these from the editor ---------- */
 
-/** Run once. Makes the bookings sheet (with a sample row) and the three forms, and starts the 5-minute check. Safe to run again. */
+/** Run once. Connects the bookings sheet, makes the three forms, and starts the 5-minute check. Safe to run again. */
 function setUpConfirmations() {
   var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', makeSheet().getId());
+  if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', BOOKINGS_SHEET || makeSheet().getId());
   addMissingColumns(bookingsSheet(props));
   if (!props.getProperty('FORM_TRAVELER')) makeForm(props, 'TRAVELER', travelerForm());
   if (!props.getProperty('FORM_INSURANCE')) makeForm(props, 'INSURANCE', insuranceForm());

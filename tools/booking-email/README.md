@@ -48,16 +48,15 @@ Sent from the Google Sheet **Contour Expeditions: guest bookings**, one row per 
 3. Set **Email** to **Send test to Zane** to see it first, or **Send to guest** to send it. It goes out within 5 minutes, also when you do this from the Sheets app on a phone. **What happened** says if it was sent, or why not.
 4. **Traveler forms** and **Insurance** count the people we have answers for ("1 of 2", by name, so a name spelled two ways counts twice). **Travel plans** says if they've been received. zane@ gets a short note each time. The answers stay in the Google Forms.
 
-Claude can do steps 1 to 3 too, once the sheet is shared with the Google account connected to Claude.
+Claude can do steps 1 to 3 too: the sheet was made with the Google account connected to Claude and shared with zane@ (2026-12-24).
 
 **Set it up (about 10 minutes, on a computer, in the same "Booking emails" project)**
 1. In https://script.google.com open **Booking emails**. Open `Code.gs`, replace everything with the new `Code.gs`, and save.
 2. Next to **Files**, click **+**, choose **Script** and name it `Confirmation`. Replace what's in it with all of `Confirmation.gs`, and save.
 3. Open `appsscript.json`, replace everything with the new one, and save. It adds permission to use Google Sheets and Forms.
-4. In `Confirmation.gs`, pick `setUpConfirmations` next to **Run** and click **Run**. Accept the permissions. It can take a few minutes, because the traveler form is long; if it stops partway, run it again. The log shows the links to the sheet and the three forms.
+4. In `Confirmation.gs`, pick `setUpConfirmations` next to **Run** and click **Run**. Accept the permissions. This connects the bookings sheet (already made, `BOOKINGS_SHEET`) and makes the three forms. It can take a few minutes, because the traveler form is long; if it stops partway, run it again. The log shows the links to the sheet and the three forms.
 5. Open the traveler form's link in a private browser window. If it asks you to sign in, open the form in Google Forms and set the **Responders** (next to **Publish**) to **Anyone with the link**. Do the same for the other two forms.
 6. In the sheet, set the sample row's **Email** to **Send test to Zane**. The email arrives at zane@ within 5 minutes.
-7. Share the sheet (as Editor) with the Google account you connected to Claude, if you want Claude to send confirmations for you.
 
 **Going live:** until you run `confirmationsLive`, "Send to guest" only sends to zane@. Run it once the waiver has been approved. If the waiver or a question changes, Claude updates `Confirmation.gs`, you paste it again and run `remakeForms`. **To stop:** run `confirmationsOff`.
 
