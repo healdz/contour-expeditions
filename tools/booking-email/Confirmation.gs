@@ -406,6 +406,7 @@ function insuranceForm() {
   };
 }
 
+/** Every question is optional (owner, 2026-12-24). */
 function plansForm() {
   var travel = ['Flight', 'Train', 'Car', 'Bus', 'Other'];
   return {
@@ -414,9 +415,9 @@ function plansForm() {
       'Not everything booked yet? Send what you know, and send the form again when it\'s settled. Privacy policy: ' + SITE + '/privacy',
     thanks: 'Thank you, we have your travel plans. If anything changes, please send this form again.',
     items: [
-      TRIP_ITEM,
-      ['long', 'Who are these plans for?', { help: 'Full names, one per line. If part of your group travels separately, send the form again for them.' }],
-      ['text', 'Best phone number to reach you while you travel', { help: 'With the country code' }],
+      ['text', TRIP_QUESTION, { help: TRIP_ITEM[2].help, optional: true }],
+      ['long', 'Who are these plans for?', { help: 'Full names, one per line. If part of your group travels separately, send the form again for them.', optional: true }],
+      ['text', 'Best phone number to reach you while you travel', { help: 'With the country code', optional: true }],
 
       ['page', 'Before the trip'],
       ['date', 'Date you arrive in the area', { optional: true }],

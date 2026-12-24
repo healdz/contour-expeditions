@@ -132,6 +132,9 @@ const tests = {
     assert.equal(cell('Traveler forms'), '2 of 2'); assert.equal(cell('Insurance'), '2 of 2'); assert.equal(cell('Travel plans'), 'Received'); assert.equal(mails.length, 4);
     plans.answer({ 'Your trip': trip }); env.checkConfirmations(); assert.equal(cell('Travel plans'), 'Received 2 times');
   },
+  'travel plans: nothing is required'() {
+    env.setUpConfirmations(); const q = Object.values(forms)[2].items; assert(q.length > 10); assert(!q.some(x => x.Required));
+  },
   'traveler form: every path through the pages asks each traveler to sign'() {
     env.setUpConfirmations(); const q = Object.values(forms)[0].items;
     const walk = (count, minor) => { // answers like a guest would, and lists the pages seen
