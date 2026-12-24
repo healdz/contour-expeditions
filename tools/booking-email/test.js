@@ -33,7 +33,7 @@ const fakeForm = title => {
     for (const k of ['Title', 'HelpText', 'Required', 'ChoiceValues', 'Choices', 'Validation']) it['set' + k] = v => { it[k] = v; return it; };
     f.items.push(it); return it;
   };
-  f.answer = (...a) => f.responses.push({ getItemResponses: () => a.map(x => ({ getResponse: () => x })) });
+  f.answer = a => f.responses.push({ getItemResponses: () => Object.entries(a).map(([t, x]) => { assert(f.items.some(q => q.Title === t), 'no question: ' + t); return { getItem: () => ({ getTitle: () => t }), getResponse: () => x }; }) });
   return forms[title] = f;
 };
 const chain = new Proxy({}, { get: () => () => chain });
@@ -85,14 +85,14 @@ const confirmReady = (o = {}, live = true) => {
   for (const k in v) cell(k, v[k]);
 };
 const tests = {
-  'confirmation: sent once, with the trip sheet, code, huts and both forms'() {
+  'confirmation: sent once, with the trip sheet, code, huts and all three forms'() {
     confirmReady(); cell('Email', 'Send to guest'); env.checkConfirmations(); env.checkConfirmations();
     assert.equal(mails.length, 1); const m = mails[0], code = cell('App code');
     assert.match(code, /^VA-[A-Z2-9]{6}$/); assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'zane@contour-expeditions.com');
     assert.equal(m.subject, 'Your trip is confirmed: Via Alpina, July 12, 2027');
     assert.equal(m.attach.length, 1); assert.equal(m.attach[0][0], 'Via Alpina Trip Sheet.pdf'); assert(m.attach[0][2].startsWith('%PDF'));
     const link = encodeURIComponent('Via Alpina, July 12, 2027 (' + code + ')');
-    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'book your flights', code, 'Rotstockhütte, July 12 (booking code SAMPLE-1)', 'Blüemlisalphütte, July 14', '$1,300, charged May 28, 2027', 'by May 13, 2027', link, 'mountain rescue']) assert(body.includes(x), x);
+    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'book your flights', code, 'Rotstockhütte, July 12 (booking code SAMPLE-1)', 'Blüemlisalphütte, July 14', '$1,300, charged May 28, 2027', 'by May 13, 2027', 'by June 12, 2027', 'One person can fill in each form', 'App Store (coming soon)', 'Google Play (coming soon)', link, 'mountain rescue']) assert(body.includes(x), x);
     assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').includes(code));
   },
   'confirmation: test mode and test sends never reach the guest'() {
@@ -105,7 +105,7 @@ const tests = {
     confirmReady({ Trip: 'Vajolet Towers, Hut to Hut', Travelers: 1, Paid: 'In full', 'Start date': '2027-01-14', 'App code': '', 'Night 1 booking code': '' });
     cell('Email', 'Send to guest'); env.checkConfirmations(); const t = mails[0].text;
     for (const x of ['Night 1: Rifugio Roda di Vael, January 14\n', 'Paid in full', 'by January 13, 2027', 'Before you go, we', cell('App code')]) assert(t.includes(x), x);
-    assert(!/Balance|everyone in your group/.test(t)); assert(cell('App code').startsWith('VT-')); assert(mails[0].attach[0][0].startsWith('Vajolet'));
+    assert(!/Balance|whole group|Everyone/.test(t)); assert(cell('App code').startsWith('VT-')); assert(mails[0].attach[0][0].startsWith('Vajolet'));
   },
   'confirmation: anything wrong stops it and says why'() {
     for (const [k, v, why] of [['Trip', '', 'trip'], ['Start date', '', 'start date'], ['Start date', '2026-07-12', 'future'], ['Guest email', 'a@b.com, c@d.com', 'email'], ['Travelers', '', 'Travelers'], ['Paid', '', 'Paid'], ['App code', 'x', 'code']]) {
@@ -116,12 +116,41 @@ const tests = {
       reset(); confirmReady(); f(); cell('Email', 'Send to guest'); env.checkConfirmations(); assert.equal(mails.length, 0); assert(cell('What happened').startsWith('NOT SENT'));
     }
   },
+  'app badges: real links replace the placeholders, and a store without a link is left out'() {
+    env.APP_LINKS.iphone = 'https://apps.apple.com/x'; try { confirmReady(); cell('Email', 'Send to guest'); env.checkConfirmations(); } finally { env.APP_LINKS.iphone = ''; }
+    const h = mails[0].htmlBody; assert(h.includes('https://apps.apple.com/x') && h.includes('app-store-badge.png')); assert(!/google-play|coming soon|#app/.test(h));
+    for (const f of ['app-store-badge.png', 'google-play-badge.png']) assert(fs.existsSync(path.join(__dirname, '../../assets/img', f)));
+  },
   'forms: counted once per traveler, Zane told without the answers'() {
     confirmReady(); cell('Email', 'Send to guest'); env.checkConfirmations(); mails = [];
-    const f = forms['Contour Expeditions: traveler form and waiver'], trip = 'Via Alpina, July 12, 2027 (' + cell('App code') + ')';
-    f.answer(trip, 'Alex Morgan', 'secret'); f.answer(trip, 'alex morgan ', 'secret'); f.answer('no code', 'X'); env.checkConfirmations(); env.checkConfirmations();
-    assert.equal(cell('Traveler forms'), '1 of 2'); assert.equal(cell('Insurance'), '0 of 2'); assert.equal(mails.length, 1); assert.equal(mails[0].to, 'zane@contour-expeditions.com'); assert(!mails[0].text.includes('secret'));
-    f.answer(trip, 'Sam Lee'); env.checkConfirmations(); assert.equal(cell('Traveler forms'), '2 of 2');
+    const [f, ins, plans] = Object.values(forms), trip = 'Via Alpina, July 12, 2027 (' + cell('App code') + ')', one = 'Traveler 1: full name (as in the passport)', two = one.replace('1', '2');
+    f.answer({ 'Your trip': trip, [one]: 'Alex Morgan', 'If you ticked any, please give details': 'secret' }); f.answer({ 'Your trip': trip, [one]: 'alex morgan ' }); f.answer({ 'Your trip': 'no code', [one]: 'X' });
+    env.checkConfirmations(); env.checkConfirmations();
+    assert.equal(cell('Traveler forms'), '1 of 2'); assert.equal(cell('Insurance'), '0 of 2'); assert.equal(cell('Travel plans'), 'None yet');
+    assert.equal(mails.length, 1); assert.equal(mails[0].to, 'zane@contour-expeditions.com'); assert(!mails[0].text.includes('secret'));
+    f.answer({ 'Your trip': trip, [one]: 'Alex Morgan', [two]: 'Sam Lee' }); ins.answer({ 'Your trip': trip, 'Who does this policy cover?': 'Alex Morgan\nSam Lee\n' }); plans.answer({ 'Your trip': trip }); env.checkConfirmations();
+    assert.equal(cell('Traveler forms'), '2 of 2'); assert.equal(cell('Insurance'), '2 of 2'); assert.equal(cell('Travel plans'), 'Received'); assert.equal(mails.length, 4);
+    plans.answer({ 'Your trip': trip }); env.checkConfirmations(); assert.equal(cell('Travel plans'), 'Received 2 times');
+  },
+  'traveler form: every path through the pages asks each traveler to sign'() {
+    env.setUpConfirmations(); const q = Object.values(forms)[0].items;
+    const walk = (count, minor) => { // answers like a guest would, and lists the pages seen
+      const seen = []; let i = 0, n = 1;
+      while (i < q.length) {
+        let to = null;
+        if (q[i].kind === 'PageBreak') seen.push(q[i].Title);
+        if (q[i].Choices) {
+          const c = q[i].Choices, under = /under 18/.test(q[i].Title); to = (under ? c.find(x => x.v === (minor ? 'Yes' : 'No')) : c[n++ < count ? 0 : 1]).to;
+          assert(q[i + 1] === undefined || q[i + 1].kind === 'PageBreak', 'a branching question must end its page'); assert(to, q[i].Title);
+        }
+        if (to === 'SUBMIT') return seen; i = to ? q.indexOf(to) : i + 1; assert(i >= 0);
+      }
+      return seen;
+    };
+    for (const count of [1, 2, 6]) for (const minor of [false, true]) {
+      const seen = walk(count, minor);
+      assert.equal(seen.filter(x => /signature/.test(x)).length, count); assert.equal(seen.filter(x => /guardian/.test(x)).length, minor ? count : 0); assert.equal(new Set(seen).size, seen.length);
+    }
   },
   'a paid website booking is added to the sheet, once it has cleared'() {
     env.setUpConfirmations(); const b = booking({ raw: { payment_status: 'unpaid', customer_details: { name: '=HYPERLINK("x")', email: 'guest@example.com' } } }); sessions = [b]; run(); assert.equal(sheet.cells.length, 2);
@@ -134,6 +163,7 @@ const tests = {
   },
   'setting up twice changes nothing; remaking the forms keeps the sheet'() {
     env.setUpConfirmations(); const s = sheet, before = { ...store }; env.setUpConfirmations(); assert.equal(sheet, s); assert.deepEqual(store, before); env.remakeForms(); assert.equal(sheet, s);
+    sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Travel plans');
   },
   'trip facts match the trip sheets'() {
     for (const [slug, app] of [['swiss-via-alpina', 'swiss-via-alpina'], ['dolomites-hut-to-hut-vajolet', 'vajolet-loop']]) {
@@ -220,9 +250,9 @@ if (out) {
   reset(); confirmReady({ 'App code': 'VA-7KQ4MX', 'Night 1 booking code': '', 'Night 2 booking code': '', 'Night 3 booking code': '' }); cell('Email', 'Send to guest'); env.checkConfirmations();
   fs.writeFileSync(path.join(out, 'confirmation-via-alpina.html'), mails[0].htmlBody);
   const e = x => env.esc(x || ''), box = '<div class="b"></div>';
-  Object.values(forms).forEach((f, i) => fs.writeFileSync(path.join(out, ['form-traveler', 'form-insurance'][i] + '.html'),
+  Object.values(forms).forEach((f, i) => fs.writeFileSync(path.join(out, ['form-traveler', 'form-insurance', 'form-plans'][i] + '.html'),
     '<meta charset="utf-8"><style>body{background:#eef0f1;font:15px/1.5 Arial;margin:0;padding:24px}.c{background:#fff;max-width:640px;margin:0 auto 12px;padding:18px 24px;border-radius:8px;white-space:pre-line}.p{border-top:8px solid #c8553d;margin-top:28px}.t{font-weight:600}.h{color:#5b6368;font-size:13px}.b{border-bottom:1px solid #aaa;height:24px;width:60%}i{color:#c8553d}</style>' +
-    `<div class="c p"><div class="t" style="font-size:24px">${e(f.title)}</div>${e(f.Description)}</div>` + f.items.map((q, j) => `<div class="c${q.kind === 'PageBreak' ? ' p' : ''}"><div class="t">${e(q.Title)}${q.Required ? ' <i>*</i>' : ''}</div><div class="h">${e(q.HelpText)}</div>` +
+    `<div class="c p"><div class="t" style="font-size:24px">${e(f.title)}</div>${e(f.Description)}</div>` + f.items.slice(0, f.items.findIndex(q => q.Title === 'Traveler 3: details') >>> 0).map((q, j) => `<div class="c${q.kind === 'PageBreak' ? ' p' : ''}"><div class="t">${e(q.Title)}${q.Required ? ' <i>*</i>' : ''}</div><div class="h">${e(q.HelpText)}</div>` +
     (q.kind === 'PageBreak' || q.kind === 'SectionHeader' ? '' : j === 0 ? 'Via Alpina, July 12, 2027 (VA-7KQ4MX)' : (q.ChoiceValues || (q.Choices || []).map(c => c.v)).map(c => (q.kind === 'Checkbox' ? '☐ ' : '○ ') + e(c)).join('<br>') || box) + '</div>').join('')));
 }
 process.exit(bad ? 1 : 0);

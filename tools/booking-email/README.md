@@ -37,13 +37,16 @@ The email offers a different card or paying early. The automatic charge always u
 
 ## 2. Trip confirmation email
 
-Sent from the Google Sheet **Contour Expeditions: guest bookings**, one row per booking. It has the trip details, each night's hut, the trip sheet (PDF attached), the app code, and buttons to two Google Forms: the traveler form with the waiver, and travel insurance.
+Sent from the Google Sheet **Contour Expeditions: guest bookings**, one row per booking. It has the trip details, each night's hut, the trip sheet (PDF attached), the app code, and buttons to three Google Forms:
+- **Traveler form and waiver:** one person can fill it in for up to 6 travelers. Everyone reads the waiver first, then each traveler has their own pages and signs with their own typed name.
+- **Travel insurance:** once per policy, with the names it covers.
+- **Travel plans:** flights and hotels before and after the trip.
 
 **Using it**
 1. A paid website booking appears in the sheet by itself. For any other booking, fill in a row (leave **App code** empty and one is made).
 2. Book the huts. Add each hut's booking code if there is one.
 3. Set **Email** to **Send test to Zane** to see it first, or **Send to guest** to send it. It goes out within 5 minutes, also when you do this from the Sheets app on a phone. **What happened** says if it was sent, or why not.
-4. **Traveler forms** and **Insurance** count what has come in ("1 of 2"), and zane@ gets a short note each time. The answers stay in the two Google Forms.
+4. **Traveler forms** and **Insurance** count the people we have answers for ("1 of 2", by name, so a name spelled two ways counts twice). **Travel plans** says if they've been received. zane@ gets a short note each time. The answers stay in the Google Forms.
 
 Claude can do steps 1 to 3 too, once the sheet is shared with the Google account connected to Claude.
 
@@ -51,16 +54,18 @@ Claude can do steps 1 to 3 too, once the sheet is shared with the Google account
 1. In https://script.google.com open **Booking emails**. Open `Code.gs`, replace everything with the new `Code.gs`, and save.
 2. Next to **Files**, click **+**, choose **Script** and name it `Confirmation`. Replace what's in it with all of `Confirmation.gs`, and save.
 3. Open `appsscript.json`, replace everything with the new one, and save. It adds permission to use Google Sheets and Forms.
-4. In `Confirmation.gs`, pick `setUpConfirmations` next to **Run** and click **Run**. Accept the permissions. The log shows the links to the sheet and both forms.
-5. Open the traveler form's link in a private browser window. If it asks you to sign in, open the form in Google Forms and set the **Responders** (next to **Publish**) to **Anyone with the link**. Do the same for the insurance form.
+4. In `Confirmation.gs`, pick `setUpConfirmations` next to **Run** and click **Run**. Accept the permissions. It can take a few minutes, because the traveler form is long; if it stops partway, run it again. The log shows the links to the sheet and the three forms.
+5. Open the traveler form's link in a private browser window. If it asks you to sign in, open the form in Google Forms and set the **Responders** (next to **Publish**) to **Anyone with the link**. Do the same for the other two forms.
 6. In the sheet, set the sample row's **Email** to **Send test to Zane**. The email arrives at zane@ within 5 minutes.
 7. Share the sheet (as Editor) with the Google account you connected to Claude, if you want Claude to send confirmations for you.
 
-**Going live:** until you run `confirmationsLive`, "Send to guest" only sends to zane@. Run it once the waiver has been approved. If the waiver wording changes, Claude updates `WAIVER`, you paste the file again and run `remakeForms`. **To stop:** run `confirmationsOff`.
+**Going live:** until you run `confirmationsLive`, "Send to guest" only sends to zane@. Run it once the waiver has been approved. If the waiver or a question changes, Claude updates `Confirmation.gs`, you paste it again and run `remakeForms`. **To stop:** run `confirmationsOff`.
 
 **Still open**
-- The app isn't in the stores, so the email says the download link will follow. When it is, fill in `APP_LINKS` and email the link to guests who were already confirmed.
+- The app isn't in the stores, so the email says the download link will follow, and the App Store and Google Play badges go to the app section of the website. When it is, fill in `APP_LINKS` and email the link to guests who were already confirmed.
 - A new app code does nothing until the booking is in the app (`app/src/lib/bookings.ts`), and that file is in this public repo: never put a real guest's name or hut codes there. The app should read bookings from the sheet instead (to-do T181).
+- The privacy policy doesn't list travel plans (flights and hotels) yet: suggest a line to Zane before going live.
+- Ask the lawyer about typed signatures, and about one person filling in the form for a group.
 - Delete health answers within 12 months of the trip (privacy policy).
 
 ## For Claude

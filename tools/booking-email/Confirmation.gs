@@ -4,17 +4,20 @@
  * Works from the Google Sheet "Contour Expeditions: guest bookings" (made by setUpConfirmations). Each booking is a row.
  * Paid website bookings are added by themselves (Code.gs); others are typed in. When the huts are booked, Zane or Claude
  * sets the row's "Email" to "Send to guest", and this script sends it within 5 minutes: trip details, trip sheet (PDF),
- * app code, and links to two Google Forms (traveler form with the waiver, and travel insurance).
+ * app code, and links to three Google Forms (traveler form with the waiver, travel insurance, travel plans).
  *
  * Until confirmationsLive is run, every confirmation goes to OWNER only. Run it when the waiver has been approved.
  * This file is in a public repo: no guest details here. Setup steps: README.md.
  */
 
-// Fill these in when the app is published. While both are empty, the email says the download link will follow.
+// Fill these in when the app is published. While both are empty, the email says the download link will follow,
+// and both store badges go to the app section of the website, like the placeholder badges there.
 var APP_LINKS = { iphone: '', android: '' };
 
 var TRIP_SHEETS = 'https://raw.githubusercontent.com/healdz/contour-expeditions/main/tools/trip-sheets/output/'; // always the latest version
 var FORMS_DUE_DAYS = 60; // forms are due this many days before the start, or a week after the email if that is later
+var PLANS_DUE_DAYS = 30; // the same for travel plans
+var MAX_TRAVELERS = 6;   // how many people one traveler form can hold; bigger groups send it twice
 
 // Facts match the trip sheets (GLANCE and GETTING in tools/trip-sheets/content*.py).
 var CONFIRM = {
@@ -31,21 +34,24 @@ var CONFIRM = {
 };
 
 var COLUMNS = ['Email', 'Guest name', 'Guest email', 'Trip', 'Start date', 'Travelers', 'Paid', 'Night 1 booking code', 'Night 2 booking code',
-  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance'];
+  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans'];
+var FORMS = ['TRAVELER', 'INSURANCE', 'PLANS'];
 var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', SENDING = 'Sending', SENT = 'Sent';
 
 /* ---------- Run these from the editor ---------- */
 
-/** Run once. Makes the bookings sheet (with a sample row) and the two forms, and starts the 5-minute check. Safe to run again. */
+/** Run once. Makes the bookings sheet (with a sample row) and the three forms, and starts the 5-minute check. Safe to run again. */
 function setUpConfirmations() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', makeSheet().getId());
+  addMissingColumns(bookingsSheet(props));
   if (!props.getProperty('FORM_TRAVELER')) makeForm(props, 'TRAVELER', travelerForm());
   if (!props.getProperty('FORM_INSURANCE')) makeForm(props, 'INSURANCE', insuranceForm());
+  if (!props.getProperty('FORM_PLANS')) makeForm(props, 'PLANS', plansForm());
   confirmationsOff();
   ScriptApp.newTrigger('checkConfirmations').timeBased().everyMinutes(5).create();
   console.log('Bookings sheet: ' + bookingsSheet(props).getParent().getUrl());
-  ['TRAVELER', 'INSURANCE'].forEach(function (f) { console.log(f + ' form: ' + props.getProperty('FORM_' + f + '_URL')); });
+  FORMS.forEach(function (f) { console.log(f + ' form: ' + props.getProperty('FORM_' + f + '_URL')); });
 }
 
 /** Run when the waiver is approved and you're ready for real guests. Until then every confirmation goes to OWNER. */
@@ -61,8 +67,7 @@ function confirmationsOff() {
 /** Run after the form or waiver wording changes here. Makes new forms; the old ones keep their answers but are no longer counted. */
 function remakeForms() {
   var props = PropertiesService.getScriptProperties();
-  props.deleteProperty('FORM_TRAVELER');
-  props.deleteProperty('FORM_INSURANCE');
+  FORMS.forEach(function (f) { props.deleteProperty('FORM_' + f); });
   setUpConfirmations();
 }
 
@@ -91,7 +96,7 @@ function sendConfirmation(sheet, row, props) {
     if (!row['App code']) write(sheet, row, 'App code', b.code = newCode(CONFIRM[b.slug].code));
     SpreadsheetApp.flush();
     var mail = buildConfirmation(b, todayIso(), {
-      traveler: formLink(props, 'TRAVELER', b), insurance: formLink(props, 'INSURANCE', b)
+      traveler: formLink(props, 'TRAVELER', b), insurance: formLink(props, 'INSURANCE', b), plans: formLink(props, 'PLANS', b)
     });
     mail.attach = tripSheet(CONFIRM[b.slug].sheet);
     if (toGuest && live) {
@@ -139,27 +144,38 @@ function addBookingRow(b, test) {
   });
 }
 
-/** Updates "1 of 2" for bookings whose confirmation was sent, and tells OWNER when a form comes in (without the answers). */
+/** Updates "1 of 2" (people, by name) and the travel plans for bookings whose confirmation was sent, and tells OWNER when a form comes in (without the answers). */
 function countForms(sheet, rows, props) {
   var today = todayIso();
   var open = rows.filter(function (r) {
     return r.Email === SENT && r['App code'] && addDays(rowDate(r) || today, 30) >= today;
   });
   if (!open.length) return;
-  [['TRAVELER', 'Traveler forms', 'traveler form'], ['INSURANCE', 'Insurance', 'travel insurance details']].forEach(function (f) {
-    var form = FormApp.openById(props.getProperty('FORM_' + f[0])), names = {};
+  [['TRAVELER', 'Traveler forms', 'traveler form'], ['INSURANCE', 'Insurance', 'travel insurance details'], ['PLANS', 'Travel plans', 'travel plans']].forEach(function (f) {
+    var form = FormApp.openById(props.getProperty('FORM_' + f[0])), names = {}, sent = {};
     form.getResponses().forEach(function (r) {
-      var a = r.getItemResponses().map(function (x) { return String(x.getResponse()); });
-      var code = (/[A-Z]{2}-[A-Z2-9]{6}/.exec(a[0]) || [])[0]; // the first question is the trip, the second the traveler's name
-      if (code) (names[code] = names[code] || {})[a[1].trim().toLowerCase()] = a[1].trim();
+      var trip = '', people = [];
+      r.getItemResponses().forEach(function (x) {
+        var title = x.getItem().getTitle(), answer = String(x.getResponse());
+        if (title === TRIP_QUESTION) trip = answer;
+        else if (/^Traveler \d+: full name/.test(title)) people.push(answer);
+        else if (title === COVERS_QUESTION) people = answer.split(/[\n,;&]| and /);
+      });
+      var code = (/[A-Z]{2}-[A-Z2-9]{6}/.exec(trip) || [])[0];
+      if (!code) return;
+      sent[code] = (sent[code] || 0) + 1;
+      names[code] = names[code] || {};
+      people.forEach(function (p) { p = p.trim().toLowerCase(); if (p) names[code][p] = true; });
     });
     open.forEach(function (row) {
-      var got = Object.keys(names[row['App code']] || {}), text = got.length + ' of ' + row.Travelers;
+      var code = row['App code'], times = sent[code] || 0;
+      var text = f[0] !== 'PLANS' ? Object.keys(names[code] || {}).length + ' of ' + row.Travelers :
+        !times ? 'None yet' : times === 1 ? 'Received' : 'Received ' + times + ' times';
       if (row[f[1]] === text) return;
       write(sheet, row, f[1], text);
-      if (got.length) {
-        send(OWNER, 'Received: ' + f[2] + ' for ' + row['Guest name'] + ' (' + text + ')', {
-          text: 'We now have ' + text + ' for booking ' + row['App code'] + '.\n\nRead the answers here: ' + form.getEditUrl() + '#responses'
+      if (times) {
+        send(OWNER, 'Received: ' + f[2] + ' for ' + row['Guest name'] + (f[0] === 'PLANS' ? '' : ' (' + text + ')'), {
+          text: 'New ' + f[2] + ' for booking ' + code + ' (' + text + ').\n\nRead the answers here: ' + form.getEditUrl() + '#responses'
         }, false);
       }
     });
@@ -168,11 +184,12 @@ function countForms(sheet, rows, props) {
 
 /* ---------- The email ---------- */
 
-/** Returns {subject, html, text}. links: {traveler, insurance}. */
+/** Returns {subject, html, text}. links: {traveler, insurance, plans}. */
 function buildConfirmation(b, today, links) {
   var t = b.trip, c = CONFIRM[b.slug], solo = b.group === 1;
-  var due = [addDays(b.start, -FORMS_DUE_DAYS), addDays(today, 7)].sort()[1];
-  if (due >= b.start) due = addDays(b.start, -1);
+  var due = function (days) { // never sooner than a week from now, never later than the day before the start
+    return longDate([[addDays(b.start, -days), addDays(today, 7)].sort()[1], addDays(b.start, -1)].sort()[0]);
+  };
   var chargeDay = addDays(b.start, -BALANCE_DAYS);
 
   var rows = [
@@ -188,12 +205,14 @@ function buildConfirmation(b, today, links) {
   var app = APP_LINKS.iphone || APP_LINKS.android;
   var sections = [
     section('What We Need From You', [
-      ['p', (solo ? 'Please send us these two things by ' : 'Every traveler needs to send us these two things by ') + longDate(due) + '.' +
-        (solo ? '' : ' Please share both links with everyone in your group, so each person can fill in their own.')],
-      ['p', '1. Your details, health and fitness form, and signed waiver. It takes about 10 minutes.'],
+      ['p', 'Please send us these three things.' + (solo ? '' : ' One person can fill in each form for the whole group.')],
+      ['p', '1. ' + (solo ? 'Your' : 'Everyone\'s') + ' details, health and fitness answers, and signed waiver, by ' + due(FORMS_DUE_DAYS) + '. It takes about 10 minutes' +
+        (solo ? '.' : ' per person. Every adult signs for themselves, so fill it in together if you can.')],
       ['button', 'Traveler form and waiver', links.traveler],
-      ['p', '2. Your travel insurance details. You need cover for medical care, evacuation and mountain rescue for the whole trip. If you haven\'t bought it yet, send this once you have.'],
-      ['button', 'Add travel insurance', links.insurance]
+      ['p', '2. Your travel insurance details, by ' + due(FORMS_DUE_DAYS) + '. ' + (solo ? 'You need' : 'Everyone needs') + ' cover for medical care, evacuation and mountain rescue for the whole trip. If you haven\'t bought it yet, send this once you have.'],
+      ['button', 'Add travel insurance', links.insurance],
+      ['p', '3. Your travel plans before and after the trip, by ' + due(PLANS_DUE_DAYS) + ': when you arrive, where you\'re staying, and how you\'re getting home. It helps us reach you if something changes.'],
+      ['button', 'Share your travel plans', links.plans]
     ]),
     section('Your Trip Sheet', [
       ['p', 'Your trip sheet is attached as a PDF. It has your day-by-day route with maps, how to get there and back, your packing list, and who to call in an emergency. Save it to your phone and print a copy to carry with you.']
@@ -201,9 +220,11 @@ function buildConfirmation(b, today, links) {
     section('Your Trip in the Contour App', [
       ['code', b.code],
       ['p', app ? 'Download the app, open My Trips and enter this code. You\'ll see your itinerary, route map, packing checklist and booking details.'
-        : 'This code opens your trip in the Contour app, with your itinerary, route map, packing checklist and booking details. The app launches for the 2027 season, and we\'ll email you the download link when it\'s ready. Please keep this code until then.']
-    ].concat(APP_LINKS.iphone ? [['button', 'Download for iPhone', APP_LINKS.iphone]] : [], APP_LINKS.android ? [['button', 'Download for Android', APP_LINKS.android]] : [],
-      app ? [] : [['link', 'See what the app does', SITE + '/unguided-trips#app']]))
+        : 'This code opens your trip in the Contour app, with your itinerary, route map, packing checklist and booking details. The app launches for the 2027 season, and we\'ll email you the download link when it\'s ready. Please keep this code until then.'],
+      ['badges', [['App Store', 'app-store-badge.png', APP_LINKS.iphone], ['Google Play', 'google-play-badge.png', APP_LINKS.android]].filter(function (x) {
+        return x[2] || !app;
+      }).map(function (x) { return [x[0] + (app ? '' : ' (coming soon)'), x[1], x[2] || SITE + '/unguided-trips#app']; })]
+    ])
   ];
 
   return layout({
@@ -218,7 +239,7 @@ function buildConfirmation(b, today, links) {
   });
 }
 
-/** One titled part of the email, as {html, text}. parts: ['p', text], ['button' or 'link', label, url] or ['code', text]. */
+/** One titled part of the email, as {html, text}. parts: ['p', text], ['button', label, url], ['code', text] or ['badges', [[label, image, url]]]. */
 function section(title, parts) {
   return {
     html: '<h2 style="' + HEAD + 'font-size:19px;margin:28px 0 10px;">' + esc(title) + '</h2>' + parts.map(function (x) {
@@ -226,13 +247,20 @@ function section(title, parts) {
         return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;"><tr><td style="background:#c8553d;border-radius:3px;"><a href="' + esc(x[2]) +
           '" style="' + FONT + 'display:inline-block;padding:12px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">' + esc(x[1]) + '</a></td></tr></table>';
       }
-      if (x[0] === 'link') return '<p style="margin:0 0 16px;"><a href="' + esc(x[2]) + '" style="color:#3e5c4d;">' + esc(x[1]) + '</a></p>';
+      if (x[0] === 'badges') {
+        return '<p style="margin:0 0 12px;">' + x[1].map(function (y) {
+          return '<a href="' + esc(y[2]) + '" style="display:inline-block;margin:0 10px 8px 0;"><img src="' + SITE + '/assets/img/' + y[1] + '" width="172" height="52" alt="' + esc(y[0]) +
+            '" style="display:block;border:0;width:172px;height:52px;"></a>';
+        }).join('') + '</p>';
+      }
       if (x[0] === 'code') {
         return '<p style="margin:0 0 14px;padding:14px;background:#eef0f1;text-align:center;font-family:Menlo,Consolas,monospace;font-size:24px;font-weight:700;letter-spacing:3px;color:#1f2326;">' + esc(x[1]) + '</p>';
       }
       return '<p style="margin:0 0 12px;">' + esc(x[1]) + '</p>';
     }).join(''),
-    text: title.toUpperCase() + '\n' + parts.map(function (x) { return x[2] ? x[1] + ': ' + x[2] : x[1]; }).join('\n')
+    text: title.toUpperCase() + '\n' + parts.map(function (x) {
+      if (x[0] === 'badges') return x[1].map(function (y) { return y[0] + ': ' + y[2]; }).join('\n');
+      return x[2] ? x[1] + ': ' + x[2] : x[1]; }).join('\n')
   };
 }
 
@@ -279,6 +307,14 @@ function appendBooking(sheet, values) {
   sheet.appendRow(titles.map(function (c) { return String(values[c] == null ? '' : values[c]).replace(/^[=+]/, '\'$&'); }));
 }
 
+/** Adds columns that came later to a sheet made by an earlier version. */
+function addMissingColumns(sheet) {
+  var titles = sheet.getDataRange().getValues()[0];
+  COLUMNS.forEach(function (c) {
+    if (titles.indexOf(c) < 0) sheet.getRange(1, titles.push(c)).setValue(c);
+  });
+}
+
 function makeSheet() {
   var ss = SpreadsheetApp.create('Contour Expeditions: guest bookings', 500, COLUMNS.length);
   ss.setSpreadsheetTimeZone('America/Denver');
@@ -310,7 +346,9 @@ function newCode(prefix) {
   return out;
 }
 
-/* ---------- The two forms ---------- */
+/* ---------- The three forms ---------- */
+
+var TRIP_QUESTION = 'Your trip', COVERS_QUESTION = 'Who does this policy cover?'; // countForms looks for these, and for "Traveler 1: full name"
 
 /** The form's address with the trip already filled in. The app code in it ties the answers to the booking. */
 function formLink(props, name, b) {
@@ -323,7 +361,7 @@ function makeForm(props, name, def) {
     .setAllowResponseEdits(false).setShowLinkToRespondAgain(true);
   try { form.setRequireLogin(false); } catch (e) { /* only exists on Google Workspace accounts */ }
   if (form.setPublished) form.setPublished(true);
-  var pages = {}, first = null, ask = null;
+  var pages = {}, first = null, asks = [];
   def.items.forEach(function (q) {
     var type = q[0], title = q[1], o = q[2] || {}, item;
     if (type === 'page') { pages[title] = form.addPageBreakItem().setTitle(title).setHelpText(o.help || ''); return; }
@@ -335,90 +373,144 @@ function makeForm(props, name, def) {
     else item = form.addTextItem();
     item.setTitle(title).setRequired(!o.optional);
     if (o.help) item.setHelpText(o.help);
-    if (o.goTo) ask = [item, o];
+    if (o.goTo) asks.push([item, o]);
     else if (o.options) item.setChoiceValues(o.options);
     if (type === 'email') item.setValidation(FormApp.createTextValidation().requireTextIsEmail().build());
     if (!first) first = item;
   });
-  if (ask) { // the last question of its page: an answer either finishes the form or opens another page
+  asks.forEach(function (ask) { // the last question of its page: each answer opens the page named in goTo, or finishes the form
     ask[0].setChoices(ask[1].options.map(function (x) {
       return ask[0].createChoice(x, ask[1].goTo[x] ? pages[ask[1].goTo[x]] : FormApp.PageNavigationType.SUBMIT);
     }));
-  }
+  });
   props.setProperty('FORM_' + name + '_URL', form.createResponse().withItemResponse(first.createResponse('PREFILL')).toPrefilledUrl());
   props.setProperty('FORM_' + name, form.getId()); // last, so a failure halfway is tried again
 }
 
+var TRIP_ITEM = ['text', TRIP_QUESTION, { help: 'Already filled in for you. Please leave it as it is.' }];
+
 function insuranceForm() {
   return {
     title: 'Contour Expeditions: travel insurance',
-    description: 'Each traveler sends their own, even if you share one policy. We only use this to check you\'re covered and to help in an emergency. Privacy policy: ' + SITE + '/privacy',
-    thanks: 'Thank you, we have your insurance details. If your policy changes, please fill in this form again.',
+    description: 'One person can send this for everyone on the same policy. If your group has more than one policy, send the form once for each. We only use it to check you\'re covered and to help in an emergency. Privacy policy: ' + SITE + '/privacy',
+    thanks: 'Thank you, we have your insurance details. If someone in your group has a different policy, or if yours changes, please send this form again.',
     items: [
-      ['text', 'Your trip', { help: 'Already filled in for you. Please leave it as it is.' }],
-      ['text', 'Full name (as in your passport)'],
+      TRIP_ITEM,
+      ['long', COVERS_QUESTION, { help: 'Full names as in the passport, one per line' }],
       ['text', 'Insurance company'],
-      ['text', 'Policy number'],
+      ['text', 'Policy number', { help: 'If each person has their own number, list them all.' }],
       ['text', 'Insurer\'s 24-hour emergency phone number', { help: 'With the country code. This is the number to call for medical help or rescue abroad.' }],
-      ['ticks', 'Please check your policy and confirm', { options: ['It covers medical treatment, evacuation and mountain rescue for my whole trip.'] }],
+      ['ticks', 'Please check your policy and confirm', { options: ['It covers medical treatment, evacuation and mountain rescue for the whole trip, for everyone named above.'] }],
       ['long', 'Anything we should know about your cover', { optional: true }]
     ]
   };
 }
 
-/** Questions and waiver wording from the drafts in "Contour Expeditions agreements and policies (draft)", tabs 3 and 5. */
+function plansForm() {
+  var travel = ['Flight', 'Train', 'Car', 'Bus', 'Other'];
+  return {
+    title: 'Contour Expeditions: your travel plans',
+    description: 'Tell us how you\'re getting to and from your trip, and where you\'re staying before and after. One person can send this for the whole group. ' +
+      'Not everything booked yet? Send what you know, and send the form again when it\'s settled. Privacy policy: ' + SITE + '/privacy',
+    thanks: 'Thank you, we have your travel plans. If anything changes, please send this form again.',
+    items: [
+      TRIP_ITEM,
+      ['long', 'Who are these plans for?', { help: 'Full names, one per line. If part of your group travels separately, send the form again for them.' }],
+      ['text', 'Best phone number to reach you while you travel', { help: 'With the country code' }],
+
+      ['page', 'Before the trip'],
+      ['date', 'Date you arrive in the area', { optional: true }],
+      ['choice', 'How are you arriving?', { options: travel, optional: true }],
+      ['long', 'Arrival details', { help: 'Airport or station, flight or train number, and arrival time', optional: true }],
+      ['long', 'Where are you staying before the trip?', { help: 'Name and town of each hotel, with dates. Please include the night before you start.', optional: true }],
+      ['text', 'How are you getting to the start of the trip?', { optional: true }],
+
+      ['page', 'After the trip'],
+      ['long', 'Where are you staying after the trip?', { help: 'Name and town of each hotel, with dates', optional: true }],
+      ['date', 'Date you travel home or onward', { optional: true }],
+      ['choice', 'How are you leaving?', { options: travel, optional: true }],
+      ['long', 'Departure details', { help: 'Airport or station, flight or train number, and departure time', optional: true }],
+      ['long', 'Anything else, or anything you\'d like help with?', { optional: true }]
+    ]
+  };
+}
+
+/**
+ * Everyone reads the waiver first, then each traveler has their own pages and their own signature. "Add another traveler?" opens the next one.
+ * Questions and waiver wording from the drafts in "Contour Expeditions agreements and policies (draft)", tabs 3 and 5.
+ */
 function travelerForm() {
-  var yesNo = ['Yes', 'No'], agree = 'I have read this agreement, understand that I am giving up substantial rights, including my right to sue, and sign it voluntarily.';
+  var items = [
+    TRIP_ITEM,
+    ['page', 'Assumption of risk, release and waiver of liability', {
+      help: 'Every traveler needs to read this. Each of you signs it on your own page later in this form.\n\nPlease read carefully. This is a legal document that affects your rights, including your right to sue. ' +
+        'In exchange for being allowed to take part in a trip organized by Contour Expeditions LLC ("Contour"), I agree to the following.' }]
+  ].concat(WAIVER.map(function (w) { return ['info', w[0], { help: w[1] }]; }));
+  for (var n = 1; n <= MAX_TRAVELERS; n++) items = items.concat(travelerPages(n));
   return {
     title: 'Contour Expeditions: traveler form and waiver',
-    description: 'Each traveler fills in their own. It takes about 10 minutes and has four parts: your details, your health, your fitness, and the liability waiver. ' +
-      'We only share your health answers with your guides, or with medical and rescue services in an emergency. Privacy policy: ' + SITE + '/privacy',
-    thanks: 'Thank you, that\'s everything on this form. If your health changes before the trip, please email ' + SENDER + '.',
-    items: [
-      ['text', 'Your trip', { help: 'Already filled in for you. Please leave it as it is.' }],
-      ['text', 'Full name (as in your passport)'],
-      ['date', 'Date of birth'],
-      ['text', 'Your phone number', { help: 'With the country code' }],
-      ['email', 'Your email'],
-      ['text', 'Emergency contact: name and relationship to you'],
-      ['text', 'Emergency contact: phone number and email', { help: 'With the country code' }],
-      ['choice', 'Is your emergency contact traveling with you?', { options: yesNo }],
-
-      ['page', 'Your health', { help: 'A "yes" here means we may get in touch to talk it through. It doesn\'t mean you can\'t come.' }],
-      ['ticks', 'Do you have, or have you had, any of these?', { options: [
-        'Heart disease, high blood pressure, chest pain or stroke', 'Asthma or other breathing or lung conditions', 'Diabetes or epilepsy', 'Fainting, dizziness or blackouts',
-        'Knee, hip, back or ankle problems, or surgery in the last 2 years', 'Fear of heights or exposure (narrow paths with drops)',
-        'Mental health conditions that could be affected by remote, demanding travel', 'Pregnancy', 'Any other condition we should know about', 'None of these'] }],
-      ['long', 'If you ticked any, please give details', { optional: true }],
-      ['long', 'Regular medications (name and dose)', { optional: true }],
-      ['long', 'Allergies (medications, food, insect stings), and whether you carry an EpiPen', { optional: true }],
-      ['choice', 'Have you seen a doctor about your fitness for this trip?', { options: yesNo, help: 'We recommend it if you are over 60 or ticked anything above.' }],
-      ['long', 'Dietary needs (such as vegetarian, vegan or gluten-free)', { optional: true }],
-
-      ['page', 'Your fitness and experience'],
-      ['long', 'How often do you exercise, and what do you do?'],
-      ['long', 'The longest day hike you have done in the last 2 years', { help: 'Approximate distance, climb and hours' }],
-      ['long', 'Have you done multi-day hikes or stayed in mountain huts before?', { help: 'Give an example if you have.' }],
-      ['choice', 'Can you comfortably walk 6–8 hours a day for several days in a row, carrying a day pack?', { options: yesNo }],
-      ['choice', 'Are you confident reading a map or using a GPS app to follow a route?', { options: yesNo }],
-      ['long', 'Anything else that would help us plan your trip', { optional: true }],
-      ['ticks', 'Declaration', { options: ['The information above is true and complete, and I will tell Contour Expeditions about any change to my health before departure.'] }],
-
-      ['page', 'Assumption of risk, release and waiver of liability', {
-        help: 'Please read carefully. This is a legal document that affects your rights, including your right to sue. ' +
-          'In exchange for being allowed to take part in a trip organized by Contour Expeditions LLC ("Contour"), I agree to the following.' }]
-    ].concat(WAIVER.map(function (w) { return ['info', w[0], { help: w[1] }]; }), [
-      ['choice', 'May Contour use photos of you?', { options: ['Yes, Contour may use photos of me', 'No'] }],
-      ['ticks', 'Your agreement', { options: [agree] }],
-      ['text', 'Sign by typing your full name', { help: 'Your typed name counts as your signature. The date is recorded when you send the form.' }],
-      ['choice', 'Is the traveler under 18?', { options: ['No', 'Yes'], goTo: { Yes: 'Parent or legal guardian' } }],
-
-      ['page', 'Parent or legal guardian', { help: 'I am the parent or legal guardian of the guest named above. I have read this agreement and agree to it on the guest\'s behalf. ' +
-        'As permitted by Colorado law (C.R.S. 13-22-107), I waive, on the guest\'s behalf, any future claim for ordinary negligence. I will also travel with the guest for the whole trip.' }],
-      ['ticks', 'Parent or guardian\'s agreement', { options: ['I agree to the statement above.'] }],
-      ['text', 'Parent or guardian: sign by typing your full name']
-    ])
+    description: 'One person can fill this in for up to ' + MAX_TRAVELERS + ' travelers. First, everyone reads the liability waiver. Then each traveler has their own pages: details, health, fitness and signature. ' +
+      'Allow about 10 minutes per person, and have everyone with you if you can, because every adult signs for themselves. ' +
+      'We only share health answers with your guides, or with medical and rescue services in an emergency. Privacy policy: ' + SITE + '/privacy',
+    thanks: 'Thank you, that\'s everything on this form. If someone in your group still needs to fill it in, open the link again. If anyone\'s health changes before the trip, please email ' + SENDER + '.',
+    items: items
   };
+}
+
+function travelerPages(n) {
+  var yesNo = ['Yes', 'No'], t = 'Traveler ' + n, last = n === MAX_TRAVELERS;
+  var agree = 'I have read this agreement, understand that I am giving up substantial rights, including my right to sue, and sign it voluntarily.';
+  var pages = [
+    ['page', t + ': details'],
+    ['text', t + ': full name (as in the passport)'],
+    ['date', 'Date of birth'],
+    ['text', 'Phone number', { help: 'With the country code', optional: n > 1 }],
+    ['email', 'Email', { optional: n > 1 }],
+    ['text', 'Emergency contact: name and relationship', { help: n > 1 ? 'You can write "same as Traveler 1".' : '' }],
+    ['text', 'Emergency contact: phone number and email', { help: 'With the country code' + (n > 1 ? ', or "same as Traveler 1"' : '') }],
+    ['choice', 'Is the emergency contact coming on the trip?', { options: yesNo }],
+
+    ['page', t + ': health', { help: 'A "yes" here means we may get in touch to talk it through. It doesn\'t mean you can\'t come.' }],
+    ['ticks', 'Do you have, or have you had, any of these?', { options: [
+      'Heart disease, high blood pressure, chest pain or stroke', 'Asthma or other breathing or lung conditions', 'Diabetes or epilepsy', 'Fainting, dizziness or blackouts',
+      'Knee, hip, back or ankle problems, or surgery in the last 2 years', 'Fear of heights or exposure (narrow paths with drops)',
+      'Mental health conditions that could be affected by remote, demanding travel', 'Pregnancy', 'Any other condition we should know about', 'None of these'] }],
+    ['long', 'If you ticked any, please give details', { optional: true }],
+    ['long', 'Regular medications (name and dose)', { optional: true }],
+    ['long', 'Allergies (medications, food, insect stings), and whether you carry an EpiPen', { optional: true }],
+    ['choice', 'Have you seen a doctor about your fitness for this trip?', { options: yesNo, help: 'We recommend it if you are over 60 or ticked anything above.' }],
+    ['long', 'Dietary needs (such as vegetarian, vegan or gluten-free)', { optional: true }],
+
+    ['page', t + ': fitness and experience'],
+    ['long', 'How often do you exercise, and what do you do?'],
+    ['long', 'The longest day hike you have done in the last 2 years', { help: 'Approximate distance, climb and hours' }],
+    ['long', 'Have you done multi-day hikes or stayed in mountain huts before?', { help: 'Give an example if you have.' }],
+    ['choice', 'Can you comfortably walk 6–8 hours a day for several days in a row, carrying a day pack?', { options: yesNo }],
+    ['choice', 'Are you confident reading a map or using a GPS app to follow a route?', { options: yesNo }],
+    ['long', 'Anything else that would help us plan your trip', { optional: true }],
+
+    ['page', t + ': signature', { help: 'To be completed by ' + t + ' in person. Nobody can sign for another adult. For the waiver itself, go back to the start of this form.' }],
+    ['ticks', 'Declaration', { options: ['The information above is true and complete, and I will tell Contour Expeditions about any change to my health before departure.'] }],
+    ['choice', 'May Contour use photos of you?', { options: ['Yes, Contour may use photos of me', 'No'] }],
+    ['ticks', 'Your agreement to the assumption of risk, release and waiver of liability', { options: [agree] }],
+    ['text', t + ': sign by typing your own full name', { help: 'Your typed name counts as your signature. The date is recorded when the form is sent.' }],
+    ['choice', 'Is ' + t + ' under 18?', { options: ['No', 'Yes'], goTo: { Yes: t + ': parent or legal guardian', No: last ? '' : 'More travelers after ' + t } }],
+
+    ['page', t + ': parent or legal guardian', { help: 'I am the parent or legal guardian of the guest named above. I have read this agreement and agree to it on the guest\'s behalf. ' +
+      'As permitted by Colorado law (C.R.S. 13-22-107), I waive, on the guest\'s behalf, any future claim for ordinary negligence. I will also travel with the guest for the whole trip.' }],
+    ['ticks', 'Parent or guardian\'s agreement', { options: ['I agree to the statement above.'] }],
+    ['text', t + ': parent or guardian signs by typing their full name']
+  ];
+  return last ? pages : pages.concat([
+    ['page', 'More travelers after ' + t],
+    ['choice', 'Would you like to add another traveler?', { options: ['Yes, add Traveler ' + (n + 1), 'No, send the form'], goTo: goToNext(n) }]
+  ]);
+}
+
+function goToNext(n) {
+  var out = {};
+  out['Yes, add Traveler ' + (n + 1)] = 'Traveler ' + (n + 1) + ': details';
+  return out;
 }
 
 // DRAFT, not reviewed by a lawyer yet. Copied from tab 3 of the policies doc: change it there first, then here, then run remakeForms.
