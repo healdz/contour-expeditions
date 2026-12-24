@@ -1,6 +1,6 @@
 # Trip confirmation email
 
-The email a guest gets once every night of their trip is booked. It is its own Google Apps Script project ("Trip confirmations"), separate from the first booking email (`tools/booking-email`), so a change here can't affect that one.
+The email a guest gets once every night of their trip is booked. It is its own Google Apps Script project (called "Trip Confirmation Email" in Zane's account), separate from the first booking email (`tools/booking-email`), so a change here can't affect that one.
 
 It has the trip details, each night's hut, the trip sheet (PDF attached), the app code, and buttons to three Google Forms:
 - **Traveler form and waiver:** one person can fill it in for up to 6 travelers. Everyone reads the waiver first, then each traveler has their own pages and signs with their own typed name.
@@ -51,5 +51,5 @@ If `Confirmation.gs` was already added to the **Booking emails** project, undo t
 ## For Claude
 
 - `node tools/trip-confirmation-email/test.js [preview folder]` tests it with made-up bookings. It also checks prices against `payments.py`, and that the code copied from `tools/booking-email/Code.gs` (Stripe, dates, signature, trips) is still the same in both. Change a price, trip or shared helper in both places.
-- The copy in Google doesn't update itself: ask Zane to paste any change.
+- The copy in Google doesn't update itself. Update it with `clasp` on Zane's Mac (see CLAUDE.md, "Updating the email scripts in Google"), or ask Zane to paste the change.
 - Guests see bookings@ as the sender (`SENDER`). Copies, alerts, tests and drafts are with zane@ (`OWNER`), because Gmail doesn't put mail you send to your own alias in the inbox.
