@@ -40,7 +40,7 @@ The email offers a different card or paying early. The automatic charge always u
 Sent from the Google Sheet **Contour Expeditions: guest bookings**, one row per booking. It has the trip details, each night's hut, the trip sheet (PDF attached), the app code, and buttons to three Google Forms:
 - **Traveler form and waiver:** one person can fill it in for up to 6 travelers. Everyone reads the waiver first, then each traveler has their own pages and signs with their own typed name.
 - **Travel insurance:** once per policy, with the names it covers.
-- **Travel plans:** flights and hotels before and after the trip.
+- **Travel plans (optional, every question too):** flights and hotels before and after the trip.
 
 **Using it**
 1. A paid website booking appears in the sheet by itself. For any other booking, fill in a row (leave **App code** empty and one is made).

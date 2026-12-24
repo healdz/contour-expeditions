@@ -16,7 +16,6 @@ var APP_LINKS = { iphone: '', android: '' };
 
 var TRIP_SHEETS = 'https://raw.githubusercontent.com/healdz/contour-expeditions/main/tools/trip-sheets/output/'; // always the latest version
 var FORMS_DUE_DAYS = 60; // forms are due this many days before the start, or a week after the email if that is later
-var PLANS_DUE_DAYS = 30; // the same for travel plans
 var MAX_TRAVELERS = 6;   // how many people one traveler form can hold; bigger groups send it twice
 
 // Facts match the trip sheets (GLANCE and GETTING in tools/trip-sheets/content*.py).
@@ -205,14 +204,14 @@ function buildConfirmation(b, today, links) {
   var app = APP_LINKS.iphone || APP_LINKS.android;
   var sections = [
     section('What We Need From You', [
-      ['p', 'Please send us these three things.' + (solo ? '' : ' One person can fill in each form for the whole group.')],
+      ['p', 'Please send us these two things.' + (solo ? '' : ' One person can fill in each form for the whole group.')],
       ['p', '1. ' + (solo ? 'Your' : 'Everyone\'s') + ' details, health and fitness answers, and signed waiver, by ' + due(FORMS_DUE_DAYS) + '. It takes about 10 minutes' +
         (solo ? '.' : ' per person. Every adult signs for themselves, so fill it in together if you can.')],
       ['button', 'Traveler form and waiver', links.traveler],
       ['p', '2. Your travel insurance details, by ' + due(FORMS_DUE_DAYS) + '. ' + (solo ? 'You need' : 'Everyone needs') + ' cover for medical care, evacuation and mountain rescue for the whole trip. If you haven\'t bought it yet, send this once you have.'],
       ['button', 'Add travel insurance', links.insurance],
-      ['p', '3. Your travel plans before and after the trip, by ' + due(PLANS_DUE_DAYS) + ': when you arrive, where you\'re staying, and how you\'re getting home. It helps us reach you if something changes.'],
-      ['button', 'Share your travel plans', links.plans]
+      ['p', 'Optional: if you\'d like, tell us your travel plans before and after the trip, such as when you arrive, where you\'re staying and how you\'re getting home. It helps us reach you if something changes.'],
+      ['button', 'Share your travel plans (optional)', links.plans]
     ]),
     section('Your Trip Sheet', [
       ['p', 'Your trip sheet is attached as a PDF. It has your day-by-day route with maps, how to get there and back, your packing list, and who to call in an emergency. Save it to your phone and print a copy to carry with you.']
@@ -411,7 +410,7 @@ function plansForm() {
   var travel = ['Flight', 'Train', 'Car', 'Bus', 'Other'];
   return {
     title: 'Contour Expeditions: your travel plans',
-    description: 'Tell us how you\'re getting to and from your trip, and where you\'re staying before and after. One person can send this for the whole group. ' +
+    description: 'This form is optional, and so is every question. Tell us how you\'re getting to and from your trip, and where you\'re staying before and after. One person can send this for the whole group. ' +
       'Not everything booked yet? Send what you know, and send the form again when it\'s settled. Privacy policy: ' + SITE + '/privacy',
     thanks: 'Thank you, we have your travel plans. If anything changes, please send this form again.',
     items: [
