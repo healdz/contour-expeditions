@@ -65,6 +65,7 @@ export default function MyTrips() {
         </View>
         {error ? <Text style={st.error}>{error}</Text> : null}
         <Text style={st.hint}>Testing codes: VA-DEMO (Via Alpina), VT-DEMO (Vajolet Towers), PE-DEMO (Picos de Europa), FT-DEMO (Fishermen's Trail), JA-DEMO (Julian Alps) and VA-PAST (past trip).</Text>
+        <Text style={st.codeHelp}>Your trip code can be found in your booking email.</Text>
         <Pressable onPress={() => router.navigate("/explore")} style={({ pressed }) => [st.browse, pressed && { opacity: 0.6 }]}>
           <Text style={st.browseText}>
             Haven't booked a trip yet? <Text style={st.browseLink}>Browse our trips</Text>
@@ -83,7 +84,7 @@ export default function MyTrips() {
         <View style={{ marginTop: 8 }}>
           <Tag>Welcome</Tag>
           <H2 style={{ fontSize: 24, marginTop: 0 }}>Your trips, maps and trip sheets, all offline</H2>
-          <P>Your trip code is in your booking email. Once it's added, your trip appears here.</P>
+          <P>Once you add your trip code, your trip appears here.</P>
         </View>
       ) : null}
 
@@ -252,6 +253,7 @@ const st = StyleSheet.create({
     fontFamily: fonts.bodyMedium, fontSize: 16, color: colors.ink, letterSpacing: 1,
   },
   error: { fontFamily: fonts.body, color: colors.red, marginTop: 10 },
+  codeHelp: { fontFamily: fonts.body, fontSize: 14, color: colors.ink, marginTop: 12 },
   browse: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.line },
   browseText: { fontFamily: fonts.body, fontSize: 14, color: colors.ink, flexShrink: 1 },
   browseLink: { fontFamily: fonts.bodyBold, color: colors.red },
