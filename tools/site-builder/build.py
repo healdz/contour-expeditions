@@ -1262,7 +1262,7 @@ def build_listing(kind):
     </section>
 
 {app_section() if kind == "unguided" else ""}
-{cta("Don't See Your Dream <em>Trip</em>?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
+{cta("Don't See Your Dream Trip?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
     page(f"{kind}-trips.html", title, intro, kind, body)
 
 
