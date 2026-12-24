@@ -199,6 +199,10 @@ const tests = {
     env.setUpConfirmations(); const s = sheet, before = { ...store }; env.setUpConfirmations(); assert.equal(sheet, s); assert.deepEqual(store, before); env.remakeForms(); assert.equal(sheet, s);
     sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Travel plans');
   },
+  'every title in the email has its image'() {
+    confirmReady(); cell('Email', 'Send to guest'); run(); const h = mails[0].htmlBody, titles = h.match(/<h[12][^>]*>.*?<\/h[12]>/g); assert.equal(titles.length, 5);
+    for (const t of titles) assert(fs.existsSync(path.join(__dirname, '../..', /assets\/img\/email\/[a-z-]+\.png/.exec(t)[0])), t);
+  },
   'trip facts match the trip sheets'() {
     for (const [slug, app] of [['swiss-via-alpina', 'swiss-via-alpina'], ['dolomites-hut-to-hut-vajolet', 'vajolet-loop']]) {
       const trip = JSON.parse(fs.readFileSync(path.join(__dirname, '../../app/src/data/trips', app + '.json'), 'utf8')), c = env.CONFIRM[slug], g = Object.fromEntries(trip.glance);
@@ -215,8 +219,8 @@ const tests = {
   },
   'shared code and trip details match the booking email script'() {
     const booking = {}; vm.createContext(booking); vm.runInContext(fs.readFileSync(path.join(__dirname, '../booking-email/Code.gs'), 'utf8'), booking);
-    for (const f of ['signature', 'readBooking', 'stripeSessions', 'isTestKey', 'money', 'esc', 'firstName', 'isDate', 'addDays', 'longDate']) assert.equal(String(env[f]), String(booking[f]), f);
-    for (const v of ['SENDER', 'OWNER', 'PHONE', 'SITE', 'BALANCE_DAYS', 'TRIPS']) assert.equal(JSON.stringify(env[v]), JSON.stringify(booking[v]), v);
+    for (const f of ['signature', 'titleImage', 'readBooking', 'stripeSessions', 'isTestKey', 'money', 'esc', 'firstName', 'isDate', 'addDays', 'longDate']) assert.equal(String(env[f]), String(booking[f]), f);
+    for (const v of ['SENDER', 'OWNER', 'PHONE', 'SITE', 'BALANCE_DAYS', 'TRIPS', 'TITLES']) assert.equal(JSON.stringify(env[v]), JSON.stringify(booking[v]), v);
   },
   'names'() {
     const f = env.firstName;

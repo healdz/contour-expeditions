@@ -100,6 +100,10 @@ const tests = {
   },
   'a rejected Stripe key stops with the reason'() { stripeCode = 401; assert.throws(run, /bad key/); assert.throws(() => env.turnOn(), /bad key/); },
   'more than 100 bookings'() { sessions = Array.from({ length: 230 }, () => booking()); run(); assert.equal(mails.length, 230); },
+  'every title in the emails has its image'() {
+    env.sendSamples(); for (const m of mails) { const titles = m.htmlBody.match(/<h[12][^>]*>.*?<\/h[12]>/g); assert(titles.length >= 2);
+      for (const t of titles) assert(fs.existsSync(path.join(__dirname, '../..', /assets\/img\/email\/[a-z-]+\.png/.exec(t)[0])), t); }
+  },
   'names'() {
     const f = env.firstName;
     assert.deepEqual([f('zoë Li'), f("O'Neil X"), f('<b>x</b>'), f('evil.com hi'), f(''), f(null)], ['Zoë', "O'Neil", '', '', '', '']);

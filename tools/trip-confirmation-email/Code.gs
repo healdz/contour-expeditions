@@ -318,7 +318,7 @@ function buildConfirmation(b, today, links) {
 /** One titled part of the email, as {html, text}. parts: ['p', text], ['button', label, url], ['code', text] or ['badges', [[label, image, url]]]. */
 function section(title, parts) {
   return {
-    html: '<h2 style="' + HEAD + 'font-size:16px;line-height:1.4;margin:36px 0 14px;">' + esc(title) + '</h2>' + parts.map(function (x) {
+    html: '<h2 style="' + HEAD + 'font-size:16px;line-height:1.4;margin:36px 0 14px;">' + titleImage(title) + '</h2>' + parts.map(function (x) {
       if (x[0] === 'button') {
         return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;"><tr><td style="background:#c8553d;border-radius:3px;"><a href="' + esc(x[2]) +
           '" style="' + FONT + 'display:inline-block;padding:12px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">' + esc(x[1]) + '</a></td></tr></table>';
@@ -348,8 +348,26 @@ function tripSheet(name) {
 }
 
 var FONT = 'font-family:Inter,Helvetica,Arial,sans-serif;';
-// Titles use the body font: mail apps don't load Oswald, and the narrow fallback looked squished (owner, 2026-12-24).
 var HEAD = 'font-family:Inter,Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;';
+
+// Titles are images, because mail apps don't load the logo's font (owner, 2026-12-24). Made by tools/booking-email/title_images.js; [width, height].
+var TITLES = {
+  'Let the Adventures Begin': [325, 34],
+  'Your Payment Is on Its Way': [348, 34],
+  'Your Trip Is Confirmed': [301, 34],
+  'Reservation Details': [182, 26],
+  'What Happens Next': [172, 26],
+  'What We Need From You': [211, 26],
+  'Your Trip Sheet': [145, 26],
+  'Your Trip in the Contour App': [271, 26]
+};
+
+/** A title in the logo's font. Shows as normal text when images are off, or when there is no image for it. */
+function titleImage(title) {
+  var size = TITLES[title];
+  return !size ? esc(title) : '<img src="' + SITE + '/assets/img/email/title-' + title.toLowerCase().replace(/ /g, '-') + '.png" width="' + size[0] + '" alt="' + esc(title) +
+    '" style="display:block;border:0;width:' + size[0] + 'px;max-width:100%;height:auto;">';
+}
 
 /** The branded email. m.sections: [{html, text}] shown under the details table. Tables and inline styles, because many mail apps ignore anything newer. */
 function layout(m) {
@@ -361,9 +379,9 @@ function layout(m) {
     '<body style="margin:0;padding:0;background:#eef0f1;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f1;"><tr><td align="center" style="padding:24px 12px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-top:4px solid #c8553d;"><tr><td style="' + font + 'font-size:16px;line-height:1.55;color:#1f2326;padding:28px 28px 12px;">' +
     '<img src="' + SITE + '/assets/img/email-signature.png" width="200" alt="Contour Expeditions" style="display:block;border:0;width:200px;height:auto;margin:0 0 24px;">' +
-    '<h1 style="' + head + 'font-size:23px;line-height:1.35;margin:0 0 22px;">' + esc(m.heading) + '</h1>' +
+    '<h1 style="' + head + 'font-size:23px;line-height:1.35;margin:0 0 22px;">' + titleImage(m.heading) + '</h1>' +
     p(m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,') + m.intro.map(p).join('') +
-    '<h2 style="' + head + 'font-size:16px;line-height:1.4;margin:34px 0 14px;">Reservation Details</h2>' +
+    '<h2 style="' + head + 'font-size:16px;line-height:1.4;margin:34px 0 14px;">' + titleImage('Reservation Details') + '</h2>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-top:1px solid #d5d9dc;">' +
     m.rows.map(function (r) {
       return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
