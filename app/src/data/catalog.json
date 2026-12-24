@@ -687,160 +687,28 @@
     "alt": "A group of hikers taking a break on a grassy summit"
    },
    {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-towers-trail-sm.jpg",
+    "alt": "Hiker in a purple hooded top on a rocky trail with patches of snow, with the Vajolet Towers and a rifugio behind"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-rock-tower-sm.jpg",
+    "alt": "A broad limestone tower standing against a blue sky, with a rocky ridge in front"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-metal-hut-sm.jpg",
+    "alt": "A modern, steep-roofed metal hut on a rocky saddle below a grey rock wall"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-valley-view-sm.jpg",
+    "alt": "Looking down from a rocky ridge over green forests and meadows, with mountains on the horizon"
+   },
+   {
     "url": "https://contour-expeditions.com/assets/img/photos/dolomites-hut-to-hut-cirque-sm.jpg",
     "alt": "A rifugio dwarfed by a vast rock cirque and scree slopes"
    }
   ],
   "url": "https://contour-expeditions.com/trips/dolomites-hut-to-hut",
   "book": "https://contour-expeditions.com/reserve?trip=dolomites-hut-to-hut"
- },
- {
-  "slug": "morocco-surf-safari",
-  "type": "unguided",
-  "name": "Moroccan Surf Safari",
-  "subtitle": "Self-drive the Atlantic Coast",
-  "price": "$1,450",
-  "price_confirmed": false,
-  "duration": "10 Days",
-  "difficulty": 2,
-  "summary": "Point breaks, desert light, and mint tea: a self-drive surf road trip from Essaouira to Sidi Ifni.",
-  "overview": "Morocco's Atlantic coast is lined with long right-hand point breaks, quiet beach breaks, and fishing villages where the surf culture runs deep. Pick up your van and boards in Agadir, then follow our spot guide north to Imsouane and Essaouira and south to the red-cliff beaches of Mirleft and Sidi Ifni. We pre-book surf guesthouses and riads, send daily forecast notes, and set you up with a local surf guide on day two so you know which spots work on which swell.",
-  "why": [
-   [
-    "Chase the Swell",
-    "There's no fixed group schedule, so you can stay an extra day when the points are firing."
-   ],
-   [
-    "Insider Spot Guide",
-    "Know which break works on which tide and swell, and where to eat afterwards."
-   ],
-   [
-    "Winter Sun, Warm Water",
-    "Peak season runs October to March, while the North Atlantic is cold and dark."
-   ]
-  ],
-  "facts": [
-   [
-    "Duration",
-    "10 Days"
-   ],
-   [
-    "Group size",
-    "Your Crew (2–6)"
-   ],
-   [
-    "Start / finish",
-    "Agadir (AGA) ⟶ Agadir (AGA)"
-   ],
-   [
-    "Accommodation",
-    "Surf guesthouses • Riads"
-   ],
-   [
-    "Activities",
-    "Surfing • Yoga • Hammam • Medina wandering"
-   ],
-   [
-    "Highest point",
-    "Sea level"
-   ]
-  ],
-  "fitness": "You should be able to paddle out and catch unbroken waves on your own; this trip suits intermediate surfers. Beginners can add lessons in Taghazout, so get in touch and we'll tailor the plan.",
-  "itinerary": [
-   {
-    "title": "Arrive in Agadir and Taghazout",
-    "meta": "",
-    "text": "Collect your vehicle and boards, then drive 30 minutes to Taghazout."
-   },
-   {
-    "title": "Taghazout: local guide session",
-    "meta": "",
-    "text": "A half-day session with a local surf guide covering the lineups, tides, and etiquette."
-   },
-   {
-    "title": "Taghazout and Paradise Valley",
-    "meta": "",
-    "text": "Surf the dawn session, then visit the palm-lined pools of Paradise Valley."
-   },
-   {
-    "title": "Drive to Imsouane",
-    "meta": "~90 km",
-    "text": "Head north to the bay that holds one of Africa's longest right-hand waves."
-   },
-   {
-    "title": "Imsouane",
-    "meta": "",
-    "text": "Long rides on the bay, with sunset tagine in the village."
-   },
-   {
-    "title": "Essaouira and Sidi Kaouki",
-    "meta": "~110 km",
-    "text": "Wander the UNESCO-listed medina and surf Sidi Kaouki's beach breaks."
-   },
-   {
-    "title": "Back south to Tamraght",
-    "meta": "~170 km",
-    "text": "Devil's Rock and Banana Point for mellower waves. Hammam evening."
-   },
-   {
-    "title": "Drive to Mirleft",
-    "meta": "~160 km",
-    "text": "Quiet beaches and dramatic cliffs. Visit the Legzira arches."
-   },
-   {
-    "title": "Sidi Ifni",
-    "meta": "~35 km",
-    "text": "Art-deco town with uncrowded lefts and rights."
-   },
-   {
-    "title": "Return to Agadir and depart",
-    "meta": "~160 km",
-    "text": "Drop off the vehicle and boards at the airport."
-   }
-  ],
-  "included": [
-   "9 nights in surf guesthouses and riads with breakfast",
-   "Rental van with roof racks (2 drivers)",
-   "Two boards and a wetsuit per surfer for the whole trip",
-   "Half-day local surf guide session in Taghazout",
-   "Spot guide, GPX route, and daily surf forecast notes via WhatsApp",
-   "24/7 support line"
-  ],
-  "excluded": [
-   "International flights",
-   "Fuel, tolls, and parking",
-   "Lunches and dinners",
-   "Surf lessons beyond the guide session (bookable)",
-   "Travel insurance"
-  ],
-  "variants": [],
-  "faqs": [],
-  "image": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-card.jpg",
-  "hero": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
-  "gallery": [
-   {
-    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
-    "alt": "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave"
-   },
-   {
-    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-blue-boats-sm.jpg",
-    "alt": "Blue fishing boats pulled up on the beach below the white houses of Taghazout"
-   },
-   {
-    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-surf-shop-sm.jpg",
-    "alt": "Surfboards stacked outside a surf shop in a sunny Taghazout alley"
-   },
-   {
-    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-imsouane-sm.jpg",
-    "alt": "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"
-   },
-   {
-    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-anchor-point-sm.jpg",
-    "alt": "Surfers on a long green wave at Anchor Point, Taghazout"
-   }
-  ],
-  "url": "https://contour-expeditions.com/trips/morocco-surf-safari",
-  "book": "https://contour-expeditions.com/reserve?trip=morocco-surf-safari"
  },
  {
   "slug": "balkans-bikepacking",
@@ -2638,5 +2506,143 @@
   ],
   "url": "https://contour-expeditions.com/trips/dolomites-multisport",
   "book": "https://contour-expeditions.com/reserve?trip=dolomites-multisport"
+ },
+ {
+  "slug": "morocco-surf-safari",
+  "type": "guided",
+  "name": "Moroccan Surf Safari",
+  "subtitle": "Taghazout & the Atlantic Coast",
+  "price": "$1,295",
+  "price_confirmed": false,
+  "duration": "8 Days",
+  "difficulty": 2,
+  "summary": "A guided surf week based in Taghazout, with a local guide taking you to the best breaks each day.",
+  "overview": "Morocco's Atlantic coast is lined with long right-hand point breaks, quiet beach breaks, and fishing villages where the surf culture runs deep. You'll stay in one place, the surf village of Taghazout, and head out every day with an experienced local partner guide who picks the break to match the swell, the wind, and your level. Some days that's a point a few minutes from your door; on others it's a drive up the coast to the long waves of Imsouane. We can arrange transport from Agadir, so there's no car to rent.",
+  "why": [
+   [
+    "The Right Break, Every Day",
+    "Your guide reads the swell, wind, and tide each morning and takes you where the waves are working."
+   ],
+   [
+    "One Base, No Driving",
+    "Unpack once in Taghazout. Boards, transport, and lunch are taken care of, so all you do is surf."
+   ],
+   [
+    "Winter Swell, Winter Sun",
+    "The season runs October to March, when the Atlantic sends its best swells to this coast."
+   ]
+  ],
+  "facts": [
+   [
+    "Duration",
+    "8 Days"
+   ],
+   [
+    "Group size",
+    "Max 8 Guests"
+   ],
+   [
+    "Start / finish",
+    "Taghazout (transport from Agadir available)"
+   ],
+   [
+    "Accommodation",
+    "Surf guesthouse in Taghazout"
+   ],
+   [
+    "Activities",
+    "Guided surfing • Optional yoga and hammam"
+   ],
+   [
+    "Highest point",
+    "Sea level"
+   ]
+  ],
+  "fitness": "You should be able to paddle out and catch unbroken waves on your own; this trip suits intermediate surfers. If you're newer to surfing, get in touch and we'll tell you whether lessons can be arranged.",
+  "itinerary": [
+   {
+    "title": "Arrive in Taghazout",
+    "meta": "",
+    "text": "Fly into Agadir and make your way up the coast to Taghazout; we can arrange the transport. Settle into your guesthouse, meet your guide, and sort out your board and wetsuit."
+   },
+   {
+    "title": "Warm-up day around Tamraght",
+    "meta": "",
+    "text": "Ease in on the mellower waves just south of the village, such as Banana Point and Devil's Rock, while your guide gets to know the group's level."
+   },
+   {
+    "title": "Taghazout's point breaks",
+    "meta": "",
+    "text": "Surf the points that made the village famous. If the swell and your level suit, that could mean Anchor Point; if not, there are gentler waves close by."
+   },
+   {
+    "title": "Day trip to Imsouane",
+    "meta": "1–1.5 hours' drive each way",
+    "text": "Head north to a fishing village whose sheltered bay is known for some of the longest rides in Morocco."
+   },
+   {
+    "title": "North along the coast",
+    "meta": "",
+    "text": "Explore the reefs and beaches north of Taghazout, such as Boilers or the wide beach at Tamri, wherever conditions look best."
+   },
+   {
+    "title": "South toward Agadir",
+    "meta": "",
+    "text": "Try the beach breaks at Anza, or follow the guide's call to wherever is working. There's time for a hammam or yoga class in the evening."
+   },
+   {
+    "title": "Best of the week",
+    "meta": "",
+    "text": "One last surf day at the group's favorite break, then a final sunset over the water."
+   },
+   {
+    "title": "Depart",
+    "meta": "",
+    "text": "Say goodbye to Taghazout. We can arrange your transport back to Agadir."
+   }
+  ],
+  "included": [
+   "Experienced local partner surf guide on all 6 surf days",
+   "Daily transport from Taghazout to the best breaks",
+   "7 nights in a surf guesthouse in Taghazout with breakfast",
+   "Packed lunches on surf days",
+   "Surfboard and wetsuit for the week",
+   "24/7 support line"
+  ],
+  "excluded": [
+   "International flights",
+   "Transport between Agadir and Taghazout (we can arrange it)",
+   "Dinners",
+   "Travel insurance",
+   "Tips for guides"
+  ],
+  "variants": [],
+  "faqs": [],
+  "image": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-card.jpg",
+  "hero": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
+  "gallery": [
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari.jpg",
+    "alt": "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-blue-boats-sm.jpg",
+    "alt": "Blue fishing boats pulled up on the beach below the white houses of Taghazout"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-surf-shop-sm.jpg",
+    "alt": "Surfboards stacked outside a surf shop in a sunny Taghazout alley"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-imsouane-sm.jpg",
+    "alt": "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"
+   },
+   {
+    "url": "https://contour-expeditions.com/assets/img/photos/morocco-surf-safari-anchor-point-sm.jpg",
+    "alt": "Surfers on a long green wave at Anchor Point, Taghazout"
+   }
+  ],
+  "url": "https://contour-expeditions.com/trips/morocco-surf-safari",
+  "book": "https://contour-expeditions.com/reserve?trip=morocco-surf-safari"
  }
 ]
