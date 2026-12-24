@@ -340,8 +340,10 @@ def photo(t, root, key, size="sm"):
 
 
 def side_photo(t, root, section):
-    key, alt, *pos = t["photos"][section]  # optional third item: CSS object-position for the crop
-    style = f' style="object-position: {pos[0]}"' if pos else ""
+    # optional extras: CSS object-position for the crop, then an aspect ratio for tall photos
+    key, alt, *extra = t["photos"][section]
+    css = [f"{prop}: {val}" for prop, val in zip(("object-position", "aspect-ratio"), extra)]
+    style = f' style="{"; ".join(css)}"' if css else ""
     return (f'<figure class="side-photo"><button class="photo-open" type="button" data-full="{photo(t, root, key, "full")}" aria-label="View larger: {e(alt)}">'
             f'<img{style} src="{photo(t, root, key)}" alt="{e(alt)}" loading="lazy"></button></figure>')
 
