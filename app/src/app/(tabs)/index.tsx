@@ -1,13 +1,16 @@
 import { router } from "expo-router";
 import { useState } from "react";
 import Feather from "@expo/vector-icons/Feather";
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
 import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
 import { catalog, tripContent, tripPhoto } from "../../lib/content";
 import { useStore } from "../../lib/store";
 import { colors, fonts } from "../../lib/theme";
 import type { Booking } from "../../lib/types";
+
+// The 30-second tour of the app, on our own website (upright version, made for phones). Needs a signal.
+const TOUR_VIDEO = "https://contour-expeditions.com/assets/video/contour-app-vertical.mp4";
 
 const STATUS_LABEL = { current: "On trip now", upcoming: "Upcoming", past: "Past trip" } as const;
 
@@ -67,6 +70,12 @@ export default function MyTrips() {
             Haven't booked a trip yet? <Text style={st.browseLink}>Browse our trips</Text>
           </Text>
           <Feather name="arrow-right" size={16} color={colors.red} />
+        </Pressable>
+        <Pressable onPress={() => Linking.openURL(TOUR_VIDEO)} accessibilityRole="link" style={({ pressed }) => [st.browse, pressed && { opacity: 0.6 }]}>
+          <Text style={st.browseText}>
+            New to the app? <Text style={st.browseLink}>Watch this video to get started</Text>
+          </Text>
+          <Feather name="play-circle" size={16} color={colors.red} />
         </Pressable>
       </Card>
 
