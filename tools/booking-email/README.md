@@ -1,4 +1,8 @@
-# Guest booking email
+# Guest emails: booking received, and trip confirmed
+
+Two emails, one Google Apps Script project. `Code.gs` sends the first one when a guest pays. `Confirmation.gs` sends the second one when every night is booked and Zane says so.
+
+## 1. Booking email
 
 Emails each guest from Contour's own Google account after they pay on the website. `Code.gs` runs in Google Apps Script every 5 minutes, reads completed checkouts from Stripe, and sends:
 
@@ -31,10 +35,38 @@ The email offers a different card or paying early. The automatic charge always u
 1. Send the guest a Stripe payment link or invoice for the balance.
 2. Once it's paid, open the guest in Stripe (**Customers**) and under **Metadata** add `balance` with the value `skip`. Without this they're charged a second time.
 
+## 2. Trip confirmation email
+
+Sent from the Google Sheet **Contour Expeditions: guest bookings**, one row per booking. It has the trip details, each night's hut, the trip sheet (PDF attached), the app code, and buttons to two Google Forms: the traveler form with the waiver, and travel insurance.
+
+**Using it**
+1. A paid website booking appears in the sheet by itself. For any other booking, fill in a row (leave **App code** empty and one is made).
+2. Book the huts. Add each hut's booking code if there is one.
+3. Set **Email** to **Send test to Zane** to see it first, or **Send to guest** to send it. It goes out within 5 minutes, also when you do this from the Sheets app on a phone. **What happened** says if it was sent, or why not.
+4. **Traveler forms** and **Insurance** count what has come in ("1 of 2"), and zane@ gets a short note each time. The answers stay in the two Google Forms.
+
+Claude can do steps 1 to 3 too, once the sheet is shared with the Google account connected to Claude.
+
+**Set it up (about 10 minutes, on a computer, in the same "Booking emails" project)**
+1. In https://script.google.com open **Booking emails**. Open `Code.gs`, replace everything with the new `Code.gs`, and save.
+2. Next to **Files**, click **+**, choose **Script** and name it `Confirmation`. Replace what's in it with all of `Confirmation.gs`, and save.
+3. Open `appsscript.json`, replace everything with the new one, and save. It adds permission to use Google Sheets and Forms.
+4. In `Confirmation.gs`, pick `setUpConfirmations` next to **Run** and click **Run**. Accept the permissions. The log shows the links to the sheet and both forms.
+5. Open the traveler form's link in a private browser window. If it asks you to sign in, open the form in Google Forms and set the **Responders** (next to **Publish**) to **Anyone with the link**. Do the same for the insurance form.
+6. In the sheet, set the sample row's **Email** to **Send test to Zane**. The email arrives at zane@ within 5 minutes.
+7. Share the sheet (as Editor) with the Google account you connected to Claude, if you want Claude to send confirmations for you.
+
+**Going live:** until you run `confirmationsLive`, "Send to guest" only sends to zane@. Run it once the waiver has been approved. If the waiver wording changes, Claude updates `WAIVER`, you paste the file again and run `remakeForms`. **To stop:** run `confirmationsOff`.
+
+**Still open**
+- The app isn't in the stores, so the email says the download link will follow. When it is, fill in `APP_LINKS` and email the link to guests who were already confirmed.
+- A new app code does nothing until the booking is in the app (`app/src/lib/bookings.ts`), and that file is in this public repo: never put a real guest's name or hut codes there. The app should read bookings from the sheet instead (to-do T181).
+- Delete health answers within 12 months of the trip (privacy policy).
+
 ## For Claude
 
 - `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing a price, deposit or trip, and ask Zane to paste the new `Code.gs`: the copy in Google doesn't update itself.
 - Keep the wording in line with the booking received page, the Terms (3 business days, 45-day balance) and the cancellation policy (90 days).
 - Sender (owner, 2026-12-23): guests see bookings@ as the sender, in the sign-off and as the reply address (`SENDER`). Copies, alerts and test emails go to zane@ (`OWNER`), not info@: Gmail doesn't put mail you send to your own alias in the inbox. It uses the Gmail advanced service with the send-only permission in `appsscript.json`; `GmailApp` would need full access to the inbox.
-- A new payable trip needs an entry in `TRIPS`.
+- A new payable trip needs an entry in `TRIPS`, and one in `CONFIRM` (`Confirmation.gs`).
 - Google Workspace allows 1,500 recipients a day; the script needs far less than its daily running time.
