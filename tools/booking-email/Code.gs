@@ -11,8 +11,6 @@
  * this file is also in a public repo. The key only needs "Checkout Sessions: Read".
  * With a test key (rk_test_...) every email goes to OWNER instead of the guest.
  *
- * Once the huts are booked, Confirmation.gs (same Google project) sends the trip confirmation email.
- *
  * Setup steps: README.md in this folder. Prices must match tools/site-builder/payments.py (test.js checks).
  */
 
@@ -127,13 +125,6 @@ function handleSession(s, props, test) {
   once(props, id, cleared ? 'paid' : 'clearing', done, function () {
     send(test ? OWNER : b.email, (test ? '[TEST] ' : '') + mail.subject, mail, !test);
   });
-  if (cleared) {
-    try {
-      addBookingRow(b, test); // Confirmation.gs
-    } catch (e) {
-      tellOwner(s, 'The guest has been emailed, but the booking couldn\'t be added to the guest bookings sheet (' + e.message + '). Please add it by hand.');
-    }
-  }
 }
 
 /** Notes the email as sent before sending it, and undoes the note if sending fails, so it is tried again. */
@@ -161,7 +152,7 @@ function readBooking(s, today) {
   if (s.currency !== 'usd' || s.amount_total !== amount * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + amount + ').' };
   return {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
-    amount: amount, first: firstName(guest.name), email: guest.email, slug: meta.trip, name: guest.name || ''
+    amount: amount, first: firstName(guest.name), email: guest.email
   };
 }
 
@@ -223,12 +214,9 @@ function buildEmail(b, today) {
   });
 }
 
-var FONT = 'font-family:Inter,Helvetica,Arial,sans-serif;';
-var HEAD = 'font-family:Oswald,\'Arial Narrow\',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;';
-
-/** The branded email. m.sections (optional): [{html, text}] shown between the details table and the steps. Tables and inline styles, because many mail apps ignore anything newer. */
+/** The branded email. Tables and inline styles, because many mail apps ignore anything newer. */
 function layout(m) {
-  var font = FONT, head = HEAD, sections = m.sections || [];
+  var font = 'font-family:Inter,Helvetica,Arial,sans-serif;', head = 'font-family:Oswald,\'Arial Narrow\',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;';
   var p = function (x) { return '<p style="margin:0 0 16px;">' + esc(x) + '</p>'; };
   var links = [['Booking terms', '/terms'], ['Cancellation policy', '/cancellation-policy']];
 
@@ -243,7 +231,7 @@ function layout(m) {
     m.rows.map(function (r) {
       return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
         '</td><td valign="top" style="' + font + 'font-size:15px;color:#1f2326;font-weight:600;padding:10px 0;border-bottom:1px solid #d5d9dc;">' + esc(r[1]) + '</td></tr>';
-    }).join('') + '</table>' + sections.map(function (x) { return x.html; }).join('') +
+    }).join('') + '</table>' +
     (m.steps.length ? '<h2 style="' + head + 'font-size:19px;margin:0 0 12px;">What Happens Next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">' +
       m.steps.map(function (s, i) {
         return '<tr><td valign="top" style="' + font + 'font-size:17px;line-height:1.35;font-weight:700;color:#c8553d;width:34px;padding:0 0 14px;">' + (i + 1) +
@@ -253,10 +241,9 @@ function layout(m) {
     '<p style="margin:0 0 16px;"><strong>Zane Heald</strong> <span style="color:#c8553d;">|</span> Founder, Contour Expeditions</p>' + signature() +
     '</td></tr><tr><td style="' + font + 'font-size:13px;line-height:1.6;color:#5b6368;padding:16px 28px 24px;border-top:1px solid #d5d9dc;">' +
     links.map(function (l) { return '<a href="' + SITE + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
-    '<br>You\'re getting this email because you booked a trip at contour-expeditions.com.' + (m.sections ? '' : ' Your payment receipt comes separately from Stripe.') + '</td></tr></table></td></tr></table></body></html>';
+    '<br>You\'re getting this email because you booked a trip at contour-expeditions.com. Your payment receipt comes separately from Stripe.</td></tr></table></td></tr></table></body></html>';
 
   var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, ['RESERVATION DETAILS\n' + m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
-    sections.map(function (x) { return x.text; }),
     m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], m.after,
     ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SENDER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
@@ -279,7 +266,7 @@ function signature() {
 
 /**
  * Sends through the Gmail service with permission to send only (see appsscript.json), so the script can't read the inbox.
- * mail.attach (optional): {name, bytes} of a PDF. copy: also send OWNER a copy. Gmail uses the account's own address if SENDER isn't set up under "Send mail as".
+ * copy: also send OWNER a copy. Gmail uses the account's own address if SENDER isn't set up under "Send mail as".
  */
 function send(to, subject, mail, copy) {
   var edge = 'contour-' + Utilities.getUuid(), headers = [
@@ -287,33 +274,12 @@ function send(to, subject, mail, copy) {
     'Subject: =?UTF-8?B?' + Utilities.base64Encode(subject, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0',
     'Content-Type: multipart/alternative; boundary="' + edge + '"'];
   if (copy) headers.push('Bcc: ' + OWNER);
-  var wrap = function (b64) { return b64.replace(/.{76}/g, '$&\r\n') + '\r\n'; };
   var part = function (type, body) {
     return '--' + edge + '\r\nContent-Type: ' + type + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' +
-      wrap(Utilities.base64Encode(body, Utilities.Charset.UTF_8));
+      Utilities.base64Encode(body, Utilities.Charset.UTF_8).replace(/.{76}/g, '$&\r\n') + '\r\n';
   };
-  var body = part('text/plain', mail.text) + (mail.html ? part('text/html', mail.html) : '') + '--' + edge + '--';
-  if (mail.attach) {
-    var outer = 'contour-' + Utilities.getUuid(), type = headers.pop(), bcc = '';
-    if (/^Bcc:/.test(type)) { bcc = type; type = headers.pop(); }
-    headers.push('Content-Type: multipart/mixed; boundary="' + outer + '"');
-    if (bcc) headers.push(bcc);
-    sendLarge(headers.join('\r\n') + '\r\n\r\n--' + outer + '\r\n' + type + '\r\n\r\n' + body + '\r\n--' + outer +
-      '\r\nContent-Type: application/pdf; name="' + mail.attach.name + '"\r\nContent-Disposition: attachment; filename="' + mail.attach.name +
-      '"\r\nContent-Transfer-Encoding: base64\r\n\r\n' + wrap(Utilities.base64Encode(mail.attach.bytes)) + '--' + outer + '--');
-    return;
-  }
-  var raw = headers.join('\r\n') + '\r\n\r\n' + body;
+  var raw = headers.join('\r\n') + '\r\n\r\n' + part('text/plain', mail.text) + (mail.html ? part('text/html', mail.html) : '') + '--' + edge + '--';
   Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(raw, Utilities.Charset.UTF_8) }, 'me');
-}
-
-/** Gmail's normal send stops at about 5 MB, so emails with a trip sheet go through its upload address. Same send-only permission. */
-function sendLarge(message) {
-  var res = UrlFetchApp.fetch('https://gmail.googleapis.com/upload/gmail/v1/users/me/messages/send?uploadType=media', {
-    method: 'post', contentType: 'message/rfc822', payload: message, muteHttpExceptions: true,
-    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }
-  });
-  if (res.getResponseCode() !== 200) throw new Error('Gmail: ' + res.getContentText().slice(0, 300));
 }
 
 function tellOwner(s, message) {

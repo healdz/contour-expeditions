@@ -2,13 +2,37 @@
  * Contour Expeditions: trip confirmation email, sent once every night of a trip is booked.
  *
  * Works from the Google Sheet "Contour Expeditions: guest bookings" (BOOKINGS_SHEET). Each booking is a row.
- * Paid website bookings are added by themselves (Code.gs); others are typed in. When the huts are booked, Zane or Claude
+ * Paid website bookings are added by themselves when STRIPE_KEY is set; others are typed in. When the huts are booked, Zane or Claude
  * sets the row's "Email" to "Send to guest", and this script sends it within 5 minutes: trip details, trip sheet (PDF),
  * app code, and links to three Google Forms (traveler form with the waiver, travel insurance, travel plans).
+ * "Make a Gmail draft" puts the same email in OWNER's Gmail Drafts instead, to edit and send by hand.
  *
  * Until confirmationsLive is run, every confirmation goes to OWNER only. Run it when the waiver has been approved.
- * This file is in a public repo: no guest details here. Setup steps: README.md.
+ * This is its own Google project, separate from the first booking email (tools/booking-email), which it doesn't touch.
+ * This file is in a public repo: no guest details or keys here. The optional Stripe key goes in Project Settings > Script Properties as
+ * STRIPE_KEY and only needs "Checkout Sessions: Read". Setup steps: README.md.
  */
+
+var SENDER = 'bookings@contour-expeditions.com'; // guests see and reply to this one; must be under "Send mail as" in Gmail
+// Gets the copies, the alerts and the test emails. Must be the account's main address: Gmail keeps mail you send
+// to your own alias (like info@) out of the inbox, so an alert would only show in Sent.
+var OWNER = 'zane@contour-expeditions.com';
+var PHONE = '+1 (970) 279-3439';
+var SITE = 'https://contour-expeditions.com';
+var LOOK_BACK_DAYS = 21; // how far back to look for paid website bookings; long enough for a slow bank payment to clear
+var BALANCE_DAYS = 45;
+
+// Prices must match tools/site-builder/payments.py (test.js checks).
+var TRIPS = {
+  'swiss-via-alpina': {
+    name: 'Swiss Via Alpina, Hut to Hut', short: 'Via Alpina',
+    days: 4, price: 850, deposit: 200, huts: 'all three mountain huts'
+  },
+  'dolomites-hut-to-hut-vajolet': {
+    name: 'Vajolet Towers, Hut to Hut', short: 'Vajolet Towers',
+    days: 4, price: 789, deposit: 200, huts: 'all three rifugios'
+  }
+};
 
 // Fill these in when the app is published. While both are empty, the email says the download link will follow,
 // and both store badges go to the app section of the website, like the placeholder badges there.
@@ -38,7 +62,7 @@ var CONFIRM = {
 var COLUMNS = ['Email', 'Guest name', 'Guest email', 'Trip', 'Start date', 'Travelers', 'Paid', 'Night 1 booking code', 'Night 2 booking code',
   'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans'];
 var FORMS = ['TRAVELER', 'INSURANCE', 'PLANS'];
-var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', SENDING = 'Sending', SENT = 'Sent';
+var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', MAKE_DRAFT = 'Make a Gmail draft', DRAFT = 'Draft ready', SENDING = 'Sending', SENT = 'Sent';
 
 /* ---------- Run these from the editor ---------- */
 
@@ -47,11 +71,15 @@ function setUpConfirmations() {
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', BOOKINGS_SHEET || makeSheet().getId());
   addMissingColumns(bookingsSheet(props));
+  if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
   if (!props.getProperty('FORM_TRAVELER')) makeForm(props, 'TRAVELER', travelerForm());
   if (!props.getProperty('FORM_INSURANCE')) makeForm(props, 'INSURANCE', insuranceForm());
   if (!props.getProperty('FORM_PLANS')) makeForm(props, 'PLANS', plansForm());
   confirmationsOff();
   ScriptApp.newTrigger('checkConfirmations').timeBased().everyMinutes(5).create();
+  var key = props.getProperty('STRIPE_KEY');
+  if (key) stripeSessions(key, nowSeconds() - 3600); // stops here with Stripe's message if the key doesn't work
+  console.log(key ? 'Paid website bookings are added to the sheet.' : 'No STRIPE_KEY: add website bookings to the sheet by hand.');
   console.log('Bookings sheet: ' + bookingsSheet(props).getParent().getUrl());
   FORMS.forEach(function (f) { console.log(f + ' form: ' + props.getProperty('FORM_' + f + '_URL')); });
 }
@@ -81,27 +109,36 @@ function checkConfirmations() {
   try {
     var props = PropertiesService.getScriptProperties(), sheet = bookingsSheet(props), rows = readRows(sheet);
     rows.forEach(function (row) {
-      if (row.Email === SEND_TEST || row.Email === SEND_GUEST) sendConfirmation(sheet, row, props);
+      if (row.Email === SEND_TEST || row.Email === SEND_GUEST || row.Email === MAKE_DRAFT) sendConfirmation(sheet, row, props);
+      else if (row.Email === DRAFT) checkDraft(sheet, row, props);
     });
     countForms(sheet, rows, props);
+    addWebsiteBookings(sheet, props); // last, so that a problem with Stripe never holds up an email
   } finally {
     lock.releaseLock();
   }
 }
 
-/** Sends one row's email. The row is marked first, so a crash halfway can never send it twice. */
+/** Sends one row's email, or makes the draft. The row is marked first, so a crash halfway can never send it twice. */
 function sendConfirmation(sheet, row, props) {
-  var toGuest = row.Email === SEND_GUEST, live = props.getProperty('CONFIRM_LIVE') === 'yes', when = longDate(todayIso());
+  var toGuest = row.Email === SEND_GUEST, draft = row.Email === MAKE_DRAFT, live = props.getProperty('CONFIRM_LIVE') === 'yes', when = longDate(todayIso());
   try {
     write(sheet, row, 'Email', SENDING);
     var b = readRow(row);
     if (!row['App code']) write(sheet, row, 'App code', b.code = newCode(CONFIRM[b.slug].code));
+    if ((draft || toGuest) && draftExists(props, b.code)) throw new Error('There is already a draft for this guest in Gmail. Send it or delete it first.');
     SpreadsheetApp.flush();
     var mail = buildConfirmation(b, todayIso(), {
       traveler: formLink(props, 'TRAVELER', b), insurance: formLink(props, 'INSURANCE', b), plans: formLink(props, 'PLANS', b)
     });
     mail.attach = tripSheet(CONFIRM[b.slug].sheet);
-    if (toGuest && live) {
+    if (draft) { // in test mode the draft is addressed to OWNER, so it can't reach the guest by accident
+      props.setProperty('draft_' + b.code, (live ? 'live ' : 'test ') +
+        send(live ? b.email : OWNER, (live ? '' : '[TEST] ') + mail.subject, mail, live, true));
+      write(sheet, row, 'Email', DRAFT);
+      write(sheet, row, 'What happened', 'Draft made ' + when + '. Open it in Gmail Drafts, edit it and press Send.' +
+        (live ? '' : ' It\'s addressed to ' + OWNER + ', not the guest: confirmations are still in test mode.'));
+    } else if (toGuest && live) {
       send(b.email, mail.subject, mail, true);
       write(sheet, row, 'Email', SENT);
       write(sheet, row, 'What happened', 'Sent to the guest ' + when + '. Ask Claude to add ' + b.code + ' to the app.');
@@ -115,6 +152,30 @@ function sendConfirmation(sheet, row, props) {
     write(sheet, row, 'Email', WAITING);
     write(sheet, row, 'What happened', 'NOT SENT: ' + e.message);
   }
+}
+
+/** Is this booking's draft still in Gmail? Any answer other than "not found" counts as yes. */
+function draftExists(props, code) {
+  var saved = props.getProperty('draft_' + code);
+  if (!saved) return false;
+  try {
+    Gmail.Users.Drafts.get('me', saved.split(' ')[1]);
+    return true;
+  } catch (e) {
+    return !/not found/i.test(e.message);
+  }
+}
+
+/** Updates the row once its draft has left Gmail Drafts. Gmail doesn't tell this script whether it was sent or deleted. */
+function checkDraft(sheet, row, props) {
+  var id = 'draft_' + row['App code'], saved = props.getProperty(id);
+  if (!saved || draftExists(props, row['App code'])) return;
+  var live = saved.indexOf('live ') === 0;
+  write(sheet, row, 'Email', live ? SENT : WAITING);
+  write(sheet, row, 'What happened', live
+    ? 'The draft left Gmail Drafts by ' + longDate(todayIso()) + ', so it counts as sent. If you deleted it instead, choose "' + MAKE_DRAFT + '" again. Ask Claude to add ' + row['App code'] + ' to the app.'
+    : 'The test draft was sent or deleted. The guest was NOT emailed: confirmations were in test mode.');
+  props.deleteProperty(id);
 }
 
 /** Checks a row and turns it into booking details. Errors show in the row's "What happened". */
@@ -136,13 +197,26 @@ function readRow(row) {
   };
 }
 
-/** Adds a paid website booking to the sheet. Does nothing before setUpConfirmations has been run. */
-function addBookingRow(b, test) {
-  var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('SHEET_ID')) return;
-  appendBooking(bookingsSheet(props), {
-    'Guest name': b.name, 'Guest email': b.email, Trip: b.trip.name, 'Start date': b.start, Travelers: b.group, Paid: b.kind === 'full' ? 'In full' : 'Deposit',
-    'App code': newCode(CONFIRM[b.slug].code), 'What happened': (test ? 'From a TEST payment. ' : '') + 'Paid. Waiting for the huts.'
+/** Adds each paid website booking to the sheet, once. Bookings that don't add up are left out: the first booking email script tells OWNER about those. */
+function addWebsiteBookings(sheet, props) {
+  var key = props.getProperty('STRIPE_KEY');
+  if (!key) return;
+  var from = Math.max(Number(props.getProperty('START')), nowSeconds() - LOOK_BACK_DAYS * 86400);
+  stripeSessions(key, from).reverse().forEach(function (s) { // oldest first
+    var kind = (s.metadata || {}).kind, id = 'added_' + s.id;
+    if ((kind !== 'deposit' && kind !== 'full') || s.payment_status !== 'paid' || props.getProperty(id)) return;
+    var b = readBooking(s, todayIso());
+    if (b.problem) return;
+    props.setProperty(id, 'yes');
+    try {
+      appendBooking(sheet, {
+        'Guest name': s.customer_details.name, 'Guest email': b.email, Trip: b.trip.name, 'Start date': b.start, Travelers: b.group, Paid: kind === 'full' ? 'In full' : 'Deposit',
+        'App code': newCode(CONFIRM[s.metadata.trip].code), 'What happened': (isTestKey(key) ? 'From a TEST payment. ' : '') + 'Paid. Waiting for the huts.'
+      });
+    } catch (e) {
+      props.deleteProperty(id); // tried again at the next check
+      throw e;
+    }
   });
 }
 
@@ -235,7 +309,7 @@ function buildConfirmation(b, today, links) {
     hello: b.first,
     intro: ['Great news: every night of your ' + t.days + '-Day ' + t.short + ' Trek is booked, so you can go ahead and book your flights.',
       'Please check the details below and tell us within 7 days if anything is wrong.'],
-    rows: rows, sections: sections, steps: [],
+    rows: rows, sections: sections,
     after: [(today < addDays(b.start, -56) ? 'About 8 weeks before you go' : 'Before you go') + ', we\'ll set up a planning call to talk through the route, your gear and any questions.',
       'Until then, just reply to this email if you need anything. We can\'t wait for you to get out there.']
   });
@@ -271,6 +345,52 @@ function tripSheet(name) {
   var res = UrlFetchApp.fetch(TRIP_SHEETS + encodeURIComponent(name), { muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) throw new Error('The trip sheet "' + name + '" couldn\'t be found.');
   return { name: name, bytes: res.getContent() };
+}
+
+var FONT = 'font-family:Inter,Helvetica,Arial,sans-serif;';
+var HEAD = 'font-family:Oswald,\'Arial Narrow\',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;';
+
+/** The branded email. m.sections: [{html, text}] shown under the details table. Tables and inline styles, because many mail apps ignore anything newer. */
+function layout(m) {
+  var font = FONT, head = HEAD;
+  var p = function (x) { return '<p style="margin:0 0 16px;">' + esc(x) + '</p>'; };
+  var links = [['Booking terms', '/terms'], ['Cancellation policy', '/cancellation-policy']];
+
+  var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#eef0f1;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f1;"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-top:4px solid #c8553d;"><tr><td style="' + font + 'font-size:16px;line-height:1.55;color:#1f2326;padding:28px 28px 12px;">' +
+    '<img src="' + SITE + '/assets/img/email-signature.png" width="200" alt="Contour Expeditions" style="display:block;border:0;width:200px;height:auto;margin:0 0 24px;">' +
+    '<h1 style="' + head + 'font-size:28px;line-height:1.2;margin:0 0 18px;">' + esc(m.heading) + '</h1>' +
+    p(m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,') + m.intro.map(p).join('') +
+    '<h2 style="' + head + 'font-size:19px;margin:24px 0 10px;">Reservation Details</h2>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-top:1px solid #d5d9dc;">' +
+    m.rows.map(function (r) {
+      return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
+        '</td><td valign="top" style="' + font + 'font-size:15px;color:#1f2326;font-weight:600;padding:10px 0;border-bottom:1px solid #d5d9dc;">' + esc(r[1]) + '</td></tr>';
+    }).join('') + '</table>' + m.sections.map(function (x) { return x.html; }).join('') +
+    m.after.map(p).join('') +
+    '<p style="margin:0 0 16px;"><strong>Zane Heald</strong> <span style="color:#c8553d;">|</span> Founder, Contour Expeditions</p>' + signature() +
+    '</td></tr><tr><td style="' + font + 'font-size:13px;line-height:1.6;color:#5b6368;padding:16px 28px 24px;border-top:1px solid #d5d9dc;">' +
+    links.map(function (l) { return '<a href="' + SITE + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
+    '<br>You\'re getting this email because you booked a trip at contour-expeditions.com.</td></tr></table></td></tr></table></body></html>';
+
+  var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, ['RESERVATION DETAILS\n' + m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
+    m.sections.map(function (x) { return x.text; }), m.after,
+    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SENDER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+  return { subject: m.subject, html: html, text: text };
+}
+
+/** Zane's Gmail signature (logo and links) with the bookings@ address, without the name line that sits above it. Stacks on narrow phones. */
+function signature() {
+  var dot = ' <span style="color:#c8553d;">&middot;</span> ', plain = 'style="color:#1f2326;text-decoration:none;"';
+  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#1f2326;margin:0 0 12px;">' +
+    '<div style="display:inline-block;vertical-align:middle;margin:0 14px 12px 0;"><a href="' + SITE + '"><img src="' + SITE +
+    '/assets/img/email-signature.png" width="180" height="62" alt="Contour Expeditions" style="display:block;border:0;width:180px;height:62px;"></a></div>' +
+    '<div style="display:inline-block;vertical-align:middle;margin:0 0 12px;padding:6px 0 6px 16px;border-left:2px solid #c8553d;">' +
+    '<a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" ' + plain + '>' + PHONE + '</a><br>' +
+    '<a href="mailto:' + SENDER + '" ' + plain + '>' + SENDER + '</a><br>' +
+    '<a href="' + SITE + '" style="color:#c8553d;text-decoration:none;font-weight:bold;">contour-expeditions.com</a>' + dot +
+    '<span style="color:#5c656b;">Golden, Colorado</span></div></div>';
 }
 
 /* ---------- The bookings sheet ---------- */
@@ -327,7 +447,7 @@ function makeSheet() {
   };
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight('bold').setBackground('#eef0f1').setWrap(true);
   sheet.setFrozenRows(1);
-  list('Email', [WAITING, SEND_TEST, SEND_GUEST, SENDING, SENT]);
+  list('Email', [WAITING, SEND_TEST, MAKE_DRAFT, SEND_GUEST, SENDING, DRAFT, SENT]);
   list('Trip', Object.keys(CONFIRM).map(function (k) { return TRIPS[k].name; }));
   list('Paid', ['Deposit', 'In full']);
   column('Start date').setNumberFormat('mmm d, yyyy');
@@ -346,6 +466,24 @@ function newCode(prefix) {
   var letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = Utilities.getUuid(), out = prefix + '-';
   for (var i = 0; i < 6; i++) out += letters.charAt(parseInt(id.replace(/-/g, '').substr(i * 2, 2), 16) % 32);
   return out;
+}
+
+/** Turns a Stripe checkout into booking details, or {problem} when something doesn't add up. */
+function readBooking(s, today) {
+  var meta = s.metadata, guest = s.customer_details || {}, trip = TRIPS[meta.trip];
+  if (!trip) return { problem: 'This trip isn\'t set up in the booking email script (' + meta.trip + ').' };
+  if (!/^[^\s@,;:<>"]+@[^\s@,;:<>"]+$/.test(guest.email || '')) return { problem: 'There is no usable email address on this booking.' };
+  var ref = /^(.+)_(\d{4}-\d{2}-\d{2})_g(\d+)$/.exec(s.client_reference_id || '');
+  if (!ref || !isDate(ref[2])) return { problem: 'The start date is missing from this booking.' };
+  var group = Number(meta.group);
+  if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
+  if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
+  var amount = group * (meta.kind === 'full' ? trip.price : trip.deposit);
+  if (s.currency !== 'usd' || s.amount_total !== amount * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + amount + ').' };
+  return {
+    trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
+    amount: amount, first: firstName(guest.name), email: guest.email
+  };
 }
 
 /* ---------- The three forms ---------- */
@@ -547,3 +685,80 @@ var WAIVER = [
     '• If any part of this agreement is found unenforceable, the rest remains in force.\n' +
     '• This agreement covers the trip named above and any change of dates or route to it.']
 ];
+
+/* ---------- Helpers ---------- */
+
+/**
+ * Sends through Gmail with permission for drafts and sending only (see appsscript.json), so the script can't read the inbox.
+ * asDraft: puts the email in Gmail Drafts instead of sending it, and returns the draft's ID (needs mail.attach).
+ * mail.attach (optional): {name, bytes} of a PDF. copy: also send OWNER a copy. Gmail uses the account's own address if SENDER isn't set up under "Send mail as".
+ */
+function send(to, subject, mail, copy, asDraft) {
+  var edge = 'contour-' + Utilities.getUuid(), headers = [
+    'From: Zane at Contour Expeditions <' + SENDER + '>', 'To: ' + to, 'Reply-To: ' + SENDER,
+    'Subject: =?UTF-8?B?' + Utilities.base64Encode(subject, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0',
+    'Content-Type: multipart/alternative; boundary="' + edge + '"'];
+  if (copy) headers.push('Bcc: ' + OWNER);
+  var wrap = function (b64) { return b64.replace(/.{76}/g, '$&\r\n') + '\r\n'; };
+  var part = function (type, body) {
+    return '--' + edge + '\r\nContent-Type: ' + type + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' +
+      wrap(Utilities.base64Encode(body, Utilities.Charset.UTF_8));
+  };
+  var body = part('text/plain', mail.text) + (mail.html ? part('text/html', mail.html) : '') + '--' + edge + '--';
+  if (mail.attach) {
+    var outer = 'contour-' + Utilities.getUuid(), type = headers.pop(), bcc = '';
+    if (/^Bcc:/.test(type)) { bcc = type; type = headers.pop(); }
+    headers.push('Content-Type: multipart/mixed; boundary="' + outer + '"');
+    if (bcc) headers.push(bcc);
+    return sendLarge(headers.join('\r\n') + '\r\n\r\n--' + outer + '\r\n' + type + '\r\n\r\n' + body + '\r\n--' + outer +
+      '\r\nContent-Type: application/pdf; name="' + mail.attach.name + '"\r\nContent-Disposition: attachment; filename="' + mail.attach.name +
+      '"\r\nContent-Transfer-Encoding: base64\r\n\r\n' + wrap(Utilities.base64Encode(mail.attach.bytes)) + '--' + outer + '--', asDraft);
+  }
+  var raw = headers.join('\r\n') + '\r\n\r\n' + body;
+  Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(raw, Utilities.Charset.UTF_8) }, 'me');
+}
+
+/** Gmail's normal send stops at about 5 MB, so emails with a trip sheet go through its upload address. Returns the ID. */
+function sendLarge(message, asDraft) {
+  var res = UrlFetchApp.fetch('https://gmail.googleapis.com/upload/gmail/v1/users/me/' + (asDraft ? 'drafts' : 'messages/send') + '?uploadType=media', {
+    method: 'post', contentType: 'message/rfc822', payload: message, muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }
+  });
+  if (res.getResponseCode() !== 200) throw new Error('Gmail: ' + res.getContentText().slice(0, 300));
+  return JSON.parse(res.getContentText()).id;
+}
+
+/** All completed checkouts created since a time, newest first. */
+function stripeSessions(key, since) {
+  var out = [], after = '', page;
+  do {
+    var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions?status=complete&limit=100&created%5Bgte%5D=' + Math.floor(since) + after,
+      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    page = JSON.parse(res.getContentText());
+    if (res.getResponseCode() !== 200) throw new Error('Stripe: ' + ((page.error || {}).message || res.getResponseCode()));
+    out = out.concat(page.data);
+    if (page.has_more) after = '&starting_after=' + page.data[page.data.length - 1].id;
+  } while (page.has_more);
+  return out;
+}
+
+function isTestKey(key) { return !/^(rk|sk)_live_/.test(key); }
+function nowSeconds() { return Math.floor(Date.now() / 1000); }
+function todayIso() { return Utilities.formatDate(new Date(), 'America/Denver', 'yyyy-MM-dd'); }
+function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/** First word of the name; empty (so "Hi there") when it isn't a plain name. */
+function firstName(name) {
+  var first = String(name || '').trim().split(/\s+/)[0];
+  return /^[^\d\s.,:;\/@<>&"()]{2,30}$/.test(first) ? first.charAt(0).toUpperCase() + first.slice(1) : '';
+}
+
+/* Dates are plain yyyy-mm-dd text, worked out in UTC so that time zones can't shift a day. */
+function isDate(iso) { var d = new Date(iso + 'T00:00:00Z'); return !isNaN(d) && d.toISOString().slice(0, 10) === iso; }
+function addDays(iso, n) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+function longDate(iso) {
+  var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var d = iso.split('-');
+  return m[d[1] - 1] + ' ' + Number(d[2]) + ', ' + d[0];
+}
