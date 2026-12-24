@@ -477,8 +477,9 @@
   });
 
   /* ---------- "NEW BOOKING" email ----------
-     Stripe sends guests to /booking-confirmed after checkout. The details they entered are
-     emailed to info@ once more, marked as booked, then removed from the browser. */
+     Stripe sends guests to /booking-confirmed after checkout. info@ then gets a
+     short email with the trip, dates and group. The guest's details are in the "Online booking
+     started" email with the same #reference; they are never kept in the browser (owner, 2026-12-23). */
   (function () {
     if (!document.querySelector(".pay-done") || !new URLSearchParams(window.location.search).get("session_id")) return;
     var booking = null;
@@ -489,7 +490,8 @@
     if (!booking) return;
     var fd = new FormData();
     booking.fields.forEach(function (f) { fd.append(f[0], f[1]); });
-    fd.set("subject", fd.get("subject").replace(/^Online booking started \(paying .*?\)/, "NEW BOOKING (" + booking.amount + ")"));
+    fd.set("subject", "NEW BOOKING (" + booking.amount + "): " + fd.get("trip") + " (#" + booking.ref + ")");
+    fd.set("guest details", "In the email \"Online booking started\" with the same reference, #" + booking.ref + ". Name, email and phone are also in Stripe.");
     fd.set("payment status", "Checkout finished: " + booking.amount + ". Cards are charged right away. Bank payments take up to 4 business days to clear, so check Stripe before booking huts.");
     fetch(booking.url, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
       .catch(function (err) { console.error("Booking email failed:", err); });
@@ -534,11 +536,13 @@
         fd.set("subject", fd.get("subject").replace("Booking request", "Online booking started (paying " + pay.amount + ")"));
         fd.set("stripe reference", pay.ref);
         fd.set("payment status", "Not paid yet. The guest was sent to the payment page. A \"NEW BOOKING\" email follows if they finish.");
-        // Keep the details in this tab, so the confirmation page can send the "NEW BOOKING" email
+        // Keep only the trip and references in this tab, so the confirmation page can send the "NEW BOOKING" email
         try {
           var saved = [];
-          fd.forEach(function (value, key) { saved.push([key, String(value)]); });
-          sessionStorage.setItem("ce-booking", JSON.stringify({ url: form.action, amount: pay.amount, fields: saved }));
+          ["access_key", "from_name", "trip", "stripe reference"].forEach(function (key) {
+            if (fd.get(key)) saved.push([key, String(fd.get(key))]);
+          });
+          sessionStorage.setItem("ce-booking", JSON.stringify({ url: form.action, amount: pay.amount, ref: ref, fields: saved }));
         } catch (err) { /* storage blocked: the first email and Stripe still have the booking */ }
         // Leave once the email is on its way (or after 4 seconds, so a slow send never blocks paying)
         var left = false;
