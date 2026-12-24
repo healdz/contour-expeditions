@@ -92,7 +92,7 @@ const tests = {
     assert.equal(m.subject, 'Your trip is confirmed: Via Alpina, July 12, 2027');
     assert.equal(m.attach.length, 1); assert.equal(m.attach[0][0], 'Via Alpina Trip Sheet.pdf'); assert(m.attach[0][2].startsWith('%PDF'));
     const link = encodeURIComponent('Via Alpina, July 12, 2027 (' + code + ')');
-    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'book your flights', code, 'Rotstockhütte, July 12 (booking code SAMPLE-1)', 'Blüemlisalphütte, July 14', '$1,300, charged May 28, 2027', 'by May 13, 2027', 'by June 12, 2027', 'One person can fill in each form', 'App Store (coming soon)', 'Google Play (coming soon)', link, 'mountain rescue']) assert(body.includes(x), x);
+    for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'book your flights', code, 'Rotstockhütte, July 12 (booking code SAMPLE-1)', 'Blüemlisalphütte, July 14', '$1,300, charged May 28, 2027', 'by May 13, 2027', 'Share your travel plans (optional)', 'One person can fill in each form', 'App Store (coming soon)', 'Google Play (coming soon)', link, 'mountain rescue']) assert(body.includes(x), x);
     assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').includes(code));
   },
   'confirmation: test mode and test sends never reach the guest'() {
