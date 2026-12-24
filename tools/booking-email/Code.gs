@@ -216,7 +216,8 @@ function buildEmail(b, today) {
 
 /** The branded email. Tables and inline styles, because many mail apps ignore anything newer. */
 function layout(m) {
-  var font = 'font-family:Inter,Helvetica,Arial,sans-serif;', head = 'font-family:Oswald,\'Arial Narrow\',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;';
+  // Titles use the body font: mail apps don't load Oswald, and the narrow fallback looked squished (owner, 2026-12-24).
+  var font = 'font-family:Inter,Helvetica,Arial,sans-serif;', head = 'font-family:Inter,Helvetica,Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;';
   var p = function (x) { return '<p style="margin:0 0 16px;">' + esc(x) + '</p>'; };
   var links = [['Booking terms', '/terms'], ['Cancellation policy', '/cancellation-policy']];
 
@@ -224,15 +225,15 @@ function layout(m) {
     '<body style="margin:0;padding:0;background:#eef0f1;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f1;"><tr><td align="center" style="padding:24px 12px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-top:4px solid #c8553d;"><tr><td style="' + font + 'font-size:16px;line-height:1.55;color:#1f2326;padding:28px 28px 12px;">' +
     '<img src="' + SITE + '/assets/img/email-signature.png" width="200" alt="Contour Expeditions" style="display:block;border:0;width:200px;height:auto;margin:0 0 24px;">' +
-    '<h1 style="' + head + 'font-size:28px;line-height:1.2;margin:0 0 18px;">' + esc(m.heading) + '</h1>' +
+    '<h1 style="' + head + 'font-size:23px;line-height:1.35;margin:0 0 22px;">' + esc(m.heading) + '</h1>' +
     p(m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,') + m.intro.map(p).join('') +
-    '<h2 style="' + head + 'font-size:19px;margin:24px 0 10px;">Reservation Details</h2>' +
+    '<h2 style="' + head + 'font-size:16px;line-height:1.4;margin:34px 0 14px;">Reservation Details</h2>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-top:1px solid #d5d9dc;">' +
     m.rows.map(function (r) {
       return '<tr><td valign="top" style="' + font + 'font-size:14px;color:#5b6368;padding:10px 12px 10px 0;border-bottom:1px solid #d5d9dc;width:96px;">' + esc(r[0]) +
         '</td><td valign="top" style="' + font + 'font-size:15px;color:#1f2326;font-weight:600;padding:10px 0;border-bottom:1px solid #d5d9dc;">' + esc(r[1]) + '</td></tr>';
     }).join('') + '</table>' +
-    (m.steps.length ? '<h2 style="' + head + 'font-size:19px;margin:0 0 12px;">What Happens Next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">' +
+    (m.steps.length ? '<h2 style="' + head + 'font-size:16px;line-height:1.4;margin:34px 0 16px;">What Happens Next</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">' +
       m.steps.map(function (s, i) {
         return '<tr><td valign="top" style="' + font + 'font-size:17px;line-height:1.35;font-weight:700;color:#c8553d;width:34px;padding:0 0 14px;">' + (i + 1) +
           '</td><td valign="top" style="' + font + 'font-size:15px;line-height:1.5;color:#1f2326;padding:0 0 14px;"><strong>' + esc(s[0]) + '.</strong> ' + esc(s[1]) + '</td></tr>';
