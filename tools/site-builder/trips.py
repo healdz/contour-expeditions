@@ -513,6 +513,10 @@ TRIPS = [
       ("gentian", "A deep blue alpine gentian flower in the grass"),
       ("sunset-peaks", "Distant peaks glowing pink under evening clouds"),
       ("summit-break", "A group of hikers taking a break on a grassy summit"),
+      # Zane's own photos, 2026-12-23. The metal hut is probably the one at Passo Santner, which our route doesn't pass: don't caption it as an overnight stop.
+      ("rock-tower", "A broad limestone tower standing against a blue sky, with a rocky ridge in front"),
+      ("metal-hut", "A modern, steep-roofed metal hut on a rocky saddle below a grey rock wall"),
+      ("valley-view", "Looking down from a rocky ridge over green forests and meadows, with mountains on the horizon"),
       ("cirque", "A rifugio dwarfed by a vast rock cirque and scree slopes"),
     ],
     "card": "Three self-guided hut-to-hut routes: a four-day loop past the Vajolet Towers, or the classic Alta Via 1 and Alta Via 2 traverses, with every rifugio booked for you.",
