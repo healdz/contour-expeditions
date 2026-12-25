@@ -40,7 +40,7 @@ GLANCE = [
     ("Duration", "4 days / 3 nights"),
     ("Start / finish", "Lauterbrunnen → Kandersteg (both by train from Interlaken)"),
     ("Distance", "Approx. 39 km (24 miles)"),
-    ("Total ascent / descent", "Approx. 3,500 m up / 3,100 m down"),
+    ("Total ascent / descent", "Approx. 3,350 m up / 2,950 m down"),
     ("Highest point", "Blüemlisalphütte, 2,840 m (Hohtürli pass 2,778 m)"),
     ("Difficulty", "Challenging (4 of 5): marked mountain trails with steep sections, built steps and fixed cables"),
     ("Season", "The huts are open June through September; best conditions from early July"),
@@ -51,21 +51,21 @@ GLANCE = [
 ]
 
 OVERVIEW_ROWS = [
-    ("1", "Lauterbrunnen → Mürren → Rotstockhütte", "13 km", "+1,500 / −250 m", "5–6 h\n(2.5–3 h using lifts)", "Rotstockhütte\n2,039 m"),
+    ("1", "Lauterbrunnen → Mürren → Rotstockhütte", "12.5 km", "+1,350 / −100 m", "5–6 h\n(2.5–3 h using lifts)", "Rotstockhütte\n2,039 m"),
     ("2", "Rotstockhütte → Sefinenfurgge → Gspaltenhornhütte", "6.5 km", "+850 / −450 m", "4–5 h", "Gspaltenhornhütte\n2,455 m"),
     ("3", "Gspaltenhornhütte → Hohtürli → Blüemlisalphütte", "7.5 km", "+1,000 / −600 m", "5–6 h", "Blüemlisalphütte\n2,840 m"),
     ("4", "Blüemlisalphütte → Oeschinensee → Kandersteg", "12 km", "+150 / −1,800 m", "4–5 h\n(3 h using gondola)", "—"),
-    ("", "Total", "Approx. 39 km", "+3,500 / −3,100 m", "", "3 nights"),
+    ("", "Total", "Approx. 39 km", "+3,350 / −2,950 m", "", "3 nights"),
 ]
 
 DAYS = [
   {
     "n": 1, "title": "Lauterbrunnen to Rotstockhütte",
-    "stats": [("Distance", "13 km"), ("Ascent", "+1,500 m"), ("Descent", "−250 m"), ("Walking time", "5–6 h"), ("Overnight", "Rotstockhütte, 2,039 m")],
+    "stats": [("Distance", "12.5 km"), ("Ascent", "+1,350 m"), ("Descent", "−100 m"), ("Walking time", "5–6 h"), ("Overnight", "Rotstockhütte, 2,039 m")],
     "sections": [
       ("The route", [
         "Start at Lauterbrunnen station (797 m), at the foot of one of the deepest valleys in the Alps. The trail climbs steeply through forest on the west side of the valley, with waterfalls pouring off the cliffs opposite, to reach the car-free village of Mürren (1,639 m) after approx. 2.5–3 hours.",
-        "From Mürren, the path continues on gentler alpine pasture tracks above Gimmelwald and past Spielbodenalp, with the Eiger, Mönch and Jungfrau filling the skyline behind you. A final climb brings you to the Rotstockhütte (2,039 m), tucked beneath the Schilthorn.",
+        "From Mürren, the path continues on gentler alpine pasture tracks above Gimmelwald and past Spielbodenalp, with the Eiger, Mönch and Jungfrau filling the skyline behind you. The trail then stays high, contouring around the hillside above Oberberg to the Rotstockhütte (2,039 m), tucked beneath the Schilthorn.",
       ]),
       ("Save your legs", ["To skip the steep first climb (approx. 850 m of ascent), take the cable car from Lauterbrunnen to Grütschalp and the mountain railway on to Mürren (approx. 25 minutes in total). From Mürren it is 2.5–3 hours to the hut."]),
       ("Terrain", ["Good, well-signed paths throughout. The forest climb to Mürren is steep but not exposed."]),

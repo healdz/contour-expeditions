@@ -14,7 +14,7 @@ High point and difficulty come from the trip itself (max_elev, difficulty).
 STATS = {
     # Figures from the trip sheet (tools/trip-sheets/content.py)
     "swiss-via-alpina/classic": dict(
-        km=39, gain=3500, longest=(1, 13, 1500, "Lauterbrunnen to Rotstockhütte"),
+        km=39, gain=3350, longest=(1, 12.5, 1350, "Lauterbrunnen to Rotstockhütte"),
         daily="4–6 hours", sleep="Mountain huts, half board", terrain="Alpine trails over two passes above 2,600 m"),
     # Distances from the itinerary; ascent for the longer treks is still to confirm, so it isn't shown
     "swiss-via-alpina/bernese": dict(

@@ -1392,11 +1392,11 @@ TRIPS = [
         "why": [
           ('Big Mountains, Short Trip', "Two high passes and the Bernese Oberland's biggest views, all in four days."),
           ('Huts Booked for You', 'Mountain huts fill up early in summer. We secure your beds before you leave home.'),
-          ('A Real Challenge', 'Approx. 3,500 m of climbing over 39 km, two high passes, and steep, exposed descents: a serious test for strong hikers.'),
+          ('A Real Challenge', 'Approx. 3,350 m of climbing over 39 km, two high passes, and steep, exposed descents: a serious test for strong hikers.'),
         ],
         "getting_there": {"fly": "We'd recommend flying in and out of Zurich (ZRH) or Geneva (GVA), then taking the train to Lauterbrunnen. Trains home leave from Kandersteg."},
         "faqs": {  # answers that differ by version
-          'How fit do I need to be?': 'This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.',
+          'How fit do I need to be?': 'This is a demanding route. Expect 4–6 hours a day with up to 1,350 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.',
           "What's included in the trip?": "All three hut nights booked for you with half board (breakfast and dinner), route notes and GPX files, the Contour app, and a 24/7 support line. Train tickets and travel insurance are not included. The full list is under What's Included above.",
           'What does half board mean?': 'Breakfast and dinner are included at all three huts. Lunches, snacks and drinks are not included; the huts sell drinks and often packed lunches.',
           'Can my luggage be moved?': 'No. The three huts have no road access, so you carry your own pack for all four days.',
@@ -1416,7 +1416,7 @@ TRIPS = [
         # Stripe payments (payments.py), the app and old links keep working.
         "availability": {"data": "/assets/data/huts/swiss-via-alpina.json", "nights": 3, "short": "the Via Alpina"},
         "itinerary": [
-          ("Lauterbrunnen to Rotstockhütte", "~13 km · +1,500 m / −250 m", "Start by taking the train from Interlaken Ost to Lauterbrunnen, where the trek begins with a steep climb past waterfalls to the car-free village of Mürren. From Mürren, the trail continues up before snaking through rolling Swiss pastures to the Rotstockhütte (2,039 m). At the Rotstockhütte, you'll enjoy a traditional Swiss mountain meal and watch the sunset light up the Eiger and the Jungfrau, with the option to sample some of the hut's very own mountain gin.\n\n"
+          ("Lauterbrunnen to Rotstockhütte", "~12.5 km · +1,350 m / −100 m", "Start by taking the train from Interlaken Ost to Lauterbrunnen, where the trek begins with a steep climb past waterfalls to the car-free village of Mürren. From Mürren, the trail continues up before snaking through rolling Swiss pastures to the Rotstockhütte (2,039 m). At the Rotstockhütte, you'll enjoy a traditional Swiss mountain meal and watch the sunset light up the Eiger and the Jungfrau, with the option to sample some of the hut's very own mountain gin.\n\n"
            "Starting from Lauterbrunnen, the first day is the longest and offers a full day of hiking. If you'd like an easier start to the trip, you can skip the first climb and take the cable car and mountain train up to Mürren (ticket not included), where the route continues as planned to the Rotstockhütte."),
           ("Rotstockhütte to Gspaltenhornhütte", "~6.5 km · +850 m / −450 m", "After breakfast, wake up your legs with a steep climb to the Sefinenfurgge (2,612 m), with views back to the Jungfrau massif, before descending into the Kiental. The second half of the day offers a more gradual climb up to the Gspaltenhornhütte (2,455 m), tucked beneath the north face of the Gspaltenhorn, with views of the Morgenhorn, the Gamchi Glacier and the Blüemlisalp.\n\n"
            "End your day with another Swiss-style meal, and watch the sun set over the Kiental, illuminating the glaciers below you."),
@@ -1441,7 +1441,7 @@ TRIPS = [
           "Drinks (available to buy at each hut)",
           "Travel insurance with mountain rescue cover",
         ],
-        "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,500 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
+        "fitness": "This is a demanding route. Expect 4–6 hours a day with up to 1,350 m of ascent and long, steep descents, carrying an 8–10 kg pack. The Hohtürli has steep, exposed sections with steps and fixed cables, so you should be sure-footed and comfortable with heights. Snow can linger on the passes into early July.",
       },
       {
         "key": "bernese", "alias": ["6-day", "5-night", "7-day", "bernese-oberland"], "value": "swiss-via-alpina-bernese", "no_loop": True,
@@ -1566,7 +1566,7 @@ TRIPS = [
     "why": [
       ("Big Mountains, Short Trip", "Two high passes and the Bernese Oberland's biggest views, all in four days."),
       ("Huts Booked for You", "Mountain huts fill up early in summer. We secure your beds before you leave home."),
-      ("A Real Challenge", "Approx. 3,500 m of climbing over 39 km, two high passes, and steep, exposed descents — a serious test for strong hikers."),
+      ("A Real Challenge", "Approx. 3,350 m of climbing over 39 km, two high passes, and steep, exposed descents — a serious test for strong hikers."),
     ],
     "extra_faqs": [
       ("Which trek should I choose?", "The 4-day Hut to Hut is the best of the Bernese Oberland in a long weekend, with a live hut calendar. The Bernese Oberland trek adds two days beneath the Wetterhorn and the Eiger, sleeping at mountain inns, so every night is in the mountains. The Full Via Alpina is a three-week crossing of Switzerland for very fit, experienced hikers."),

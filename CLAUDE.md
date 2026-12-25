@@ -98,7 +98,7 @@ Optional trip fields:
   - A start date is available only when every hut has enough beds for the group on consecutive nights.
   - Dates are unavailable only when a hut is full or closed. Seasons not yet published count as available ("booking opens soon").
   - GitHub pauses scheduled workflows after 60 days with no repo activity. Re-enable it from the Actions tab.
-- **Day figures** on the trip page match the trip sheet (total approx. 39 km, +3,500 m). If you change one, change the other (`trips.py` and `tools/trip-sheets/content.py`).
+- **Day figures** on the trip page match the trip sheet (total approx. 39 km, +3,350 m; Day 1 stays high above Oberberg on the contouring path to the Rotstockhütte, owner 2026-12-25). If you change one, change the other (`trips.py` and `tools/trip-sheets/content.py`).
 - The "Sample dates" tag is hidden on any trip with `price_confirmed`, so it shows only on the placeholder trips.
 
 ### Forms
