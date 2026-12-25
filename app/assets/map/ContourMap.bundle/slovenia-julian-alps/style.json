@@ -5,34 +5,14 @@
  "sources": {
   "contour": {
    "type": "vector",
-   "tiles": [
-    "{MAP}/slovenia-julian-alps/tiles/{z}/{x}/{y}.pbf"
-   ],
-   "minzoom": 8,
-   "maxzoom": 14,
-   "bounds": [
-    13.7,
-    46.25,
-    13.95,
-    46.41
-   ],
+   "url": "pmtiles://{MAPFILES}/slovenia-julian-alps.pmtiles",
    "attribution": "© OpenStreetMap contributors · Elevation: Copernicus DEM · Map by Contour Expeditions"
   },
   "dem": {
    "type": "raster-dem",
-   "tiles": [
-    "{MAP}/slovenia-julian-alps/dem/{z}/{x}/{y}.png"
-   ],
+   "url": "pmtiles://{MAPFILES}/slovenia-julian-alps-dem.pmtiles",
    "encoding": "terrarium",
-   "tileSize": 512,
-   "minzoom": 8,
-   "maxzoom": 12,
-   "bounds": [
-    13.7,
-    46.25,
-    13.95,
-    46.41
-   ]
+   "tileSize": 512
   }
  },
  "layers": [

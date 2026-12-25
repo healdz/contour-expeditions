@@ -1,0 +1,100 @@
+{
+ "release": "maps-2026-12-25",
+ "areas": {
+  "swiss-via-alpina": {
+   "name": "Via Alpina, Bernese Oberland",
+   "bbox": [
+    7.36,
+    46.28,
+    8.22,
+    46.82
+   ],
+   "files": [
+    {
+     "name": "swiss-via-alpina.pmtiles",
+     "bytes": 0
+    },
+    {
+     "name": "swiss-via-alpina-dem.pmtiles",
+     "bytes": 0
+    }
+   ]
+  },
+  "dolomites-hut-to-hut": {
+   "name": "Vajolet Towers, Catinaccio / Rosengarten",
+   "bbox": [
+    11.3,
+    46.2,
+    12.02,
+    46.7
+   ],
+   "files": [
+    {
+     "name": "dolomites-hut-to-hut.pmtiles",
+     "bytes": 0
+    },
+    {
+     "name": "dolomites-hut-to-hut-dem.pmtiles",
+     "bytes": 0
+    }
+   ]
+  },
+  "picos-de-europa": {
+   "name": "Picos de Europa, Western and Central Massifs",
+   "bbox": [
+    -5.31,
+    42.93,
+    -4.49,
+    43.5
+   ],
+   "files": [
+    {
+     "name": "picos-de-europa.pmtiles",
+     "bytes": 0
+    },
+    {
+     "name": "picos-de-europa-dem.pmtiles",
+     "bytes": 0
+    }
+   ]
+  },
+  "portugal-fishermens-trail": {
+   "name": "Fishermen's Trail, Alentejo and Algarve Coast",
+   "bbox": [
+    -9.27,
+    36.79,
+    -8.39,
+    38.07
+   ],
+   "files": [
+    {
+     "name": "portugal-fishermens-trail.pmtiles",
+     "bytes": 0
+    },
+    {
+     "name": "portugal-fishermens-trail-dem.pmtiles",
+     "bytes": 0
+    }
+   ]
+  },
+  "slovenia-julian-alps": {
+   "name": "Julian Alps, Triglav National Park",
+   "bbox": [
+    13.45,
+    46.06,
+    14.21,
+    46.6
+   ],
+   "files": [
+    {
+     "name": "slovenia-julian-alps.pmtiles",
+     "bytes": 0
+    },
+    {
+     "name": "slovenia-julian-alps-dem.pmtiles",
+     "bytes": 0
+    }
+   ]
+  }
+ }
+}

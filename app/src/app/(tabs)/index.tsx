@@ -5,6 +5,7 @@ import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInp
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
 import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
 import { catalog, tripContent, tripPhoto } from "../../lib/content";
+import { areaFor, downloadMap, hasMap, mapMB, useMapState } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, fonts } from "../../lib/theme";
 import type { Booking } from "../../lib/types";
@@ -36,6 +37,8 @@ export default function MyTrips() {
       setCode("");
       setError("");
       setOpen(b.code);
+      // Fetch the trip's offline map straight away (owner, 2026-12-25: each guest downloads only their own trip's map).
+      if (hasMap(b.trip)) downloadMap(areaFor(b.trip));
     } else setError("We couldn't find that code. Check it against your trip confirmation email, or contact us.");
   };
 
@@ -173,6 +176,7 @@ function TripBody({ b, onRemove }: { b: Booking; onRemove: () => void }) {
           ))}
         </View>
       ) : null}
+      {hasMap(b.trip) ? <MapStatus area={areaFor(b.trip)} /> : null}
       <View style={st.quick}>
         <Quick icon="map" label="Route map" onPress={() => router.navigate("/map")} />
         <Quick icon="book-open" label="Trip sheet" onPress={() => router.navigate("/sheet")} />
@@ -181,6 +185,38 @@ function TripBody({ b, onRemove }: { b: Booking; onRemove: () => void }) {
       <Button title={details ? "Hide booking details" : b.inns ? "Booking details & room codes" : "Booking details & hut codes"} variant="outline" onPress={() => setDetails(!details)} />
       {details ? <TripDetail b={b} onRemove={onRemove} /> : null}
     </View>
+  );
+}
+
+// The offline map's download, under the trip's itinerary.
+function MapStatus({ area }: { area: string }) {
+  const map = useMapState(area);
+  if (map.state === "checking") return null;
+  const busy = map.state === "downloading";
+  return (
+    <Pressable
+      disabled={busy || map.state === "ready"}
+      onPress={() => downloadMap(area)}
+      style={({ pressed }) => [st.mapRow, pressed && { opacity: 0.7 }]}
+    >
+      <Feather name={map.state === "ready" ? "check-circle" : map.state === "error" ? "alert-circle" : "download"} size={18} color={map.state === "ready" ? colors.green : colors.red} />
+      <View style={{ flex: 1 }}>
+        <Text style={st.mapRowText}>
+          {map.state === "ready"
+            ? "Offline map downloaded"
+            : busy
+              ? `Downloading your offline map… ${Math.round(map.pct ?? 0)}%`
+              : map.state === "error"
+                ? "Map download didn't finish. Tap to try again"
+                : `Download your offline map (approx. ${mapMB(area)} MB)`}
+        </Text>
+        {busy ? (
+          <View style={st.mapBar}>
+            <View style={[st.mapBarFill, { width: `${Math.max(3, map.pct ?? 0)}%` }]} />
+          </View>
+        ) : null}
+      </View>
+    </Pressable>
   );
 }
 
@@ -248,6 +284,10 @@ const st = StyleSheet.create({
   fact: { width: "50%", paddingVertical: 6, paddingRight: 8 },
   factLabel: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.muted, textTransform: "uppercase", letterSpacing: 0.8 },
   factValue: { fontFamily: fonts.bodyMedium, fontSize: 15, color: colors.ink, marginTop: 2 },
+  mapRow: { flexDirection: "row", alignItems: "center", gap: 10, padding: 12, borderRadius: 4, backgroundColor: colors.mist, marginBottom: 10 },
+  mapRowText: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.ink },
+  mapBar: { height: 6, borderRadius: 3, backgroundColor: colors.line, overflow: "hidden", marginTop: 6 },
+  mapBarFill: { height: 6, backgroundColor: colors.red },
   quick: { flexDirection: "row", gap: 8, marginBottom: 12 },
   quickBtn: { flex: 1, alignItems: "center", gap: 6, paddingVertical: 12, borderRadius: 4, backgroundColor: colors.mist },
   quickText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: colors.ink },

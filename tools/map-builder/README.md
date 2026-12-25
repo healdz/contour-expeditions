@@ -6,13 +6,18 @@ Builds our own topo map for a trip area, with no map company involved:
 - **Fonts** Oswald and Inter (from the app's node_modules), turned into MapLibre glyph files.
 - **Style** in the website's palette (`style.py`).
 
-Output goes inside the app, to `app/assets/map/ContourMap.bundle/<area>/` (vector tiles, elevation tiles, style.json) and `.../glyphs/`. The app ships the folder in the iPhone app itself (config plugin `app/plugins/withMapBundle.js`), so the map works offline from the first launch. It is not published on the website (owner, 2026-12-17: keep the map app-only). Approx. 40 MB for the Via Alpina area.
+**Since 2026-12-25 (owner) each map reaches 15 miles (approx. 24 km) past every route in its area, and each guest downloads only their own trip's map** when they add their trip code (too big to build every map into the app). The build writes:
+- `~/contour-maps-data/packs/<area>.pmtiles` (vector tiles, gzip) and `<area>-dem.pmtiles` (elevation tiles), made by `pack.py`. These are the downloads.
+- `app/assets/map/maps.json`: the release tag and, per area, its box and the file names and exact sizes. The app checks downloads against these sizes.
+- `app/assets/map/ContourMap.bundle/<area>/style.json` and `.../glyphs/`: these stay in the app (config plugin `app/plugins/withMapBundle.js`). In a style, `{MAP}` is the app's bundle (fonts) and `{MAPFILES}` the phone's folder of downloaded files (`pmtiles://file:///...`).
+
+The files are attached to a **GitHub release** of this repo, tag `RELEASE` in `build_map.py` (e.g. `maps-2026-12-25`); the app fetches `https://github.com/healdz/contour-expeditions/releases/download/<tag>/<file>`. When any map changes, use a new tag (in `build_map.py`; the build writes it into `maps.json`) and upload every area's files to it, so phones fetch the new files and tidy away the old ones. Anyone with the link can download the files, but they are not linked from the website (owner, 2026-12-17: keep the map app-only).
 
 ## Set up once (Mac)
 ```
 brew install osmium-tool gdal tippecanoe
 /opt/homebrew/bin/python3 -m venv --system-site-packages ~/contour-maps-data/.venv   # keeps Homebrew's GDAL bindings and numpy
-~/contour-maps-data/.venv/bin/pip install freetype-py scipy
+~/contour-maps-data/.venv/bin/pip install freetype-py scipy pmtiles
 ```
 `app/node_modules` must exist (`cd app && npm install`) for the fonts.
 
@@ -20,7 +25,7 @@ brew install osmium-tool gdal tippecanoe
 ```
 GDAL_PAM_ENABLED=NO ~/contour-maps-data/.venv/bin/python tools/map-builder/build_map.py swiss-via-alpina
 ```
-Add `--base-url http://127.0.0.1:8765/app/assets/map/ContourMap.bundle` to preview it in a browser (the style then points at a local server; rebuild without it before installing the app). Downloads and working files go to `~/contour-maps-data`.
+To preview in a browser, serve a folder with `maplibre-gl` and `pmtiles` (npm) and links to `app/assets/map/ContourMap.bundle` and `~/contour-maps-data/packs`, from a server that answers byte-range requests (`npx http-server`; Python's `http.server` doesn't), and replace `{MAP}` and `{MAPFILES}` in a copy of the style. Downloads and working files go to `~/contour-maps-data`.
 
 To add a trip area, add it to `AREAS` in `build_map.py` (bbox and the Geofabrik extract that covers it).
 

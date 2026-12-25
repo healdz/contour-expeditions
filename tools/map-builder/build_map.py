@@ -30,39 +30,45 @@ import glyphs  # noqa: E402
 import osm_layers  # noqa: E402
 import sea  # noqa: E402
 import style  # noqa: E402
+import pack  # noqa: E402
 import terrain  # noqa: E402
 
 MAP_DIR = os.path.join(ROOT, "app", "assets", "map", "ContourMap.bundle")
 PLACEHOLDER = "{MAP}"
+FILES_PLACEHOLDER = "{MAPFILES}"  # the app's folder of downloaded map files
+# The GitHub release of this repo that holds the map files. Make a new tag when the files change, so phones that
+# already have the old files notice the change and fetch the new ones.
+RELEASE = "maps-2026-12-25"
 
-# Trip areas: bbox is west, south, east, north. osm is the Geofabrik extract that covers it (or a list of extracts,
+# Trip areas: bbox is west, south, east, north. Since 2026-12-25 (owner) each box reaches 15 miles (approx. 24 km)
+# past the furthest point of every route in the area, on every side. osm is the Geofabrik extract that covers it (or a list of extracts,
 # joined together, where the area crosses a regional border).
 AREAS = {
     "swiss-via-alpina": {
         "name": "Via Alpina, Bernese Oberland",
-        "bbox": [7.50, 46.40, 8.10, 46.70],
+        "bbox": [7.36, 46.28, 8.22, 46.82],
         "osm": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
     },
     "dolomites-hut-to-hut": {
         "name": "Vajolet Towers, Catinaccio / Rosengarten",
-        "bbox": [11.50, 46.36, 11.85, 46.56],
+        "bbox": [11.30, 46.20, 12.02, 46.70],
         "osm": "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
     },
     "picos-de-europa": {  # shared by the three Anillo de Picos loops
         "name": "Picos de Europa, Western and Central Massifs",
-        "bbox": [-5.10, 43.11, -4.74, 43.32],
+        "bbox": [-5.31, 42.93, -4.49, 43.50],
         "osm": ["https://download.geofabrik.de/europe/spain/asturias-latest.osm.pbf",
                 "https://download.geofabrik.de/europe/spain/castilla-y-leon-latest.osm.pbf",
                 "https://download.geofabrik.de/europe/spain/cantabria-latest.osm.pbf"],
     },
     "portugal-fishermens-trail": {  # shared by the three Fishermen's Trail walks (Porto Covo to Lagos)
         "name": "Fishermen's Trail, Alentejo and Algarve Coast",
-        "bbox": [-9.03, 36.98, -8.64, 37.89],
+        "bbox": [-9.27, 36.79, -8.39, 38.07],
         "osm": "https://download.geofabrik.de/europe/portugal-latest.osm.pbf",
     },
     "slovenia-julian-alps": {  # Triglav National Park: the Julian Alps treks from Lake Bohinj
         "name": "Julian Alps, Triglav National Park",
-        "bbox": [13.70, 46.25, 13.95, 46.41],
+        "bbox": [13.45, 46.06, 14.21, 46.60],
         "osm": "https://download.geofabrik.de/europe/slovenia-latest.osm.pbf",
     },
 }
@@ -85,13 +91,18 @@ def run(*cmd):
     subprocess.run(cmd, check=True)
 
 
-def build(area_id, data_dir, base_url, skip_download=False):
+def build(area_id, data_dir, base_url, files_url, skip_download=False):
     area = AREAS[area_id]
     bbox = area["bbox"]
     src = os.path.join(data_dir, "src")
     work = os.path.join(data_dir, area_id)
     layers_dir = os.path.join(work, "layers")
-    out = os.path.join(MAP_DIR, area_id)
+    out = os.path.join(MAP_DIR, area_id)  # only style.json stays in the app; the tiles are downloaded (pack.py)
+    tiles_dir = os.path.join(work, "tiles")
+    dem_dir = os.path.join(work, "dem")
+    packs = os.path.join(data_dir, "packs")
+    os.makedirs(packs, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
     os.makedirs(src, exist_ok=True)
     os.makedirs(layers_dir, exist_ok=True)
 
@@ -119,11 +130,11 @@ def build(area_id, data_dir, base_url, skip_download=False):
     # 2. Elevation: contours as a vector layer, plus elevation tiles for hill shading.
     dem = terrain.dem_vrt(terrain.fetch_dem(bbox, src), work)
     terrain.contours(dem, bbox, work)
-    shutil.rmtree(os.path.join(out, "dem"), ignore_errors=True)
-    print("elevation tiles:", terrain.dem_tiles(dem, bbox, os.path.join(out, "dem")))
+    shutil.rmtree(dem_dir, ignore_errors=True)
+    print("elevation tiles:", terrain.dem_tiles(dem, bbox, dem_dir))
 
     # 3. Vector tiles.
-    tiles = os.path.join(out, "tiles")
+    tiles = tiles_dir
     shutil.rmtree(tiles, ignore_errors=True)
     layer_args = [f"-L{os.path.splitext(f)[0]}:{os.path.join(layers_dir, f)}" for f in sorted(os.listdir(layers_dir))]
     run("tippecanoe", "-q", "-Z8", "-z14", "--output-to-directory", tiles, "--no-tile-compression",
@@ -136,12 +147,28 @@ def build(area_id, data_dir, base_url, skip_download=False):
     for stack, rel in FONTS.items():
         glyphs.build(os.path.join(APP_FONTS, rel), stack, gl, GLYPH_RANGES)
 
-    # 5. Style.
+    # 5. One download file each for the vector and elevation tiles, and the list of files the app reads.
+    files = []
+    for fname, folder, ext, vector in ((f"{area_id}.pmtiles", tiles, ".pbf", True), (f"{area_id}-dem.pmtiles", dem_dir, ".png", False)):
+        n, size = pack.pack(folder, ext, os.path.join(packs, fname), bbox, area["name"], vector)
+        print(f"packed {fname}: {n} tiles, {size / 1e6:.1f} MB")
+        files.append({"name": fname, "bytes": size})
+    manifest_path = os.path.join(MAP_DIR, "..", "maps.json")
+    manifest = json.load(open(manifest_path)) if os.path.exists(manifest_path) else {"release": RELEASE, "areas": {}}
+    manifest["release"] = RELEASE
+    manifest["areas"][area_id] = {"name": area["name"], "bbox": bbox, "files": files}
+    with open(manifest_path, "w") as f:
+        json.dump(manifest, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+    # 6. Style (in the app): glyphs from the app itself ({MAP}), tiles from the downloaded files ({MAPFILES}).
+    for old in ("tiles", "dem"):  # tiles from before 2026-12-25, when the maps were built into the app
+        shutil.rmtree(os.path.join(out, old), ignore_errors=True)
     with open(os.path.join(out, "style.json"), "w", encoding="utf-8") as f:
-        json.dump(style.style(f"{base_url}/{area_id}", f"{base_url}/glyphs/{{fontstack}}/{{range}}.pbf",
+        json.dump(style.style(f"{files_url}/{area_id}", f"{base_url}/glyphs/{{fontstack}}/{{range}}.pbf",
                               bbox, f"Contour Expeditions: {area['name']}"), f, ensure_ascii=False, indent=1)
-    size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs)
-    print(f"done: {out} ({size / 1e6:.1f} MB)")
+    total = sum(x["bytes"] for x in files)
+    print(f"done: {packs}/{area_id}*.pmtiles ({total / 1e6:.1f} MB to download); upload them to the release {RELEASE}")
 
 
 if __name__ == "__main__":
@@ -149,5 +176,7 @@ if __name__ == "__main__":
     ap.add_argument("area", choices=sorted(AREAS))
     ap.add_argument("--data", default=os.path.expanduser("~/contour-maps-data"), help="downloads and working files")
     ap.add_argument("--base-url", default=PLACEHOLDER, help="where the map folder is served; default {MAP} (filled in by the app)")
+    ap.add_argument("--files-url", default="pmtiles://" + FILES_PLACEHOLDER,
+                    help="where the .pmtiles files are; default pmtiles://{MAPFILES} (filled in by the app)")
     a = ap.parse_args()
-    build(a.area, a.data, a.base_url.rstrip("/"))
+    build(a.area, a.data, a.base_url.rstrip("/"), a.files_url.rstrip("/"))

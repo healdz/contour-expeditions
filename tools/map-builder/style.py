@@ -174,10 +174,9 @@ def style(base, glyphs, bounds, name):
         "name": name,
         "glyphs": glyphs,
         "sources": {
-            v: {"type": "vector", "tiles": [f"{base}/tiles/{{z}}/{{x}}/{{y}}.pbf"], "minzoom": 8, "maxzoom": 14,
-                "bounds": bounds, "attribution": ATTRIBUTION},
-            "dem": {"type": "raster-dem", "tiles": [f"{base}/dem/{{z}}/{{x}}/{{y}}.png"], "encoding": "terrarium",
-                    "tileSize": 512, "minzoom": 8, "maxzoom": 12, "bounds": bounds},
+            # base is the file name stem: <base>.pmtiles and <base>-dem.pmtiles (tools/map-builder/pack.py).
+            v: {"type": "vector", "url": f"{base}.pmtiles", "attribution": ATTRIBUTION},
+            "dem": {"type": "raster-dem", "url": f"{base}-dem.pmtiles", "encoding": "terrarium", "tileSize": 512},
         },
         "layers": layers,
     }

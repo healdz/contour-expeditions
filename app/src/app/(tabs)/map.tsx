@@ -14,20 +14,54 @@ import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
 import { tripContent } from "../../lib/content";
 import { km, progressOn } from "../../lib/geo";
-import { downloadPack, hasMap, isBuiltIn, isSaved, mapStyle, tripBounds } from "../../lib/offlineMap";
+import { areaFor, downloadMap, hasMap, mapMB, mapStyle, tripBounds, useMapState } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
 import type { TripContent } from "../../lib/types";
 
-// The route map: swisstopo's topo map with the route on top, pinch to zoom and drag to move.
-// "Save map for offline" stores the map tiles for the whole route on the phone, and GPS works with no signal,
+// The route map: our own topo map with the route on top, pinch to zoom and drag to move.
+// The map is downloaded to the phone when the trip code is added (lib/offlineMap.ts), and GPS works with no signal,
 // so the map, route and blue location dot all work in airplane mode.
 export default function MapScreen() {
   const { activeBooking } = useStore();
   const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
   if (!activeBooking) return <NoTrip what="route map" />;
   if (!trip || !hasMap(trip.slug)) return <NoContent name={activeBooking.tripName} />;
-  return <TripMap key={trip.slug} trip={trip} start={activeBooking.start} />;
+  return <MapGate key={trip.slug} trip={trip} start={activeBooking.start} />;
+}
+
+// Until the trip's map is on the phone, offer the download (it starts by itself when the code is added).
+function MapGate({ trip, start }: { trip: TripContent; start: string }) {
+  const area = areaFor(trip.slug);
+  const map = useMapState(area);
+  if (map.state === "ready") return <TripMap trip={trip} start={start} />;
+  if (map.state === "checking") return <View style={{ flex: 1, backgroundColor: colors.mist }} />;
+  return (
+    <View style={st.gate}>
+      <Feather name={map.state === "error" ? "wifi-off" : "map"} size={36} color={colors.red} />
+      <Text style={st.gateTitle}>{map.state === "downloading" ? "Downloading your trip map" : "Download your trip map"}</Text>
+      <Text style={st.gateText}>
+        The topo map covers the whole route and 15 miles around it, and works with no signal once it's on your phone.
+        {" "}Approx. {mapMB(area)} MB, best on wifi before you leave home.
+      </Text>
+      {map.state === "downloading" ? (
+        <View style={{ alignSelf: "stretch" }}>
+          <View style={st.bar}>
+            <View style={[st.barFill, { width: `${Math.max(3, map.pct ?? 0)}%` }]} />
+          </View>
+          <Text style={st.gateSmall}>{Math.round(map.pct ?? 0)}% · you can keep using the app meanwhile</Text>
+        </View>
+      ) : (
+        <>
+          {map.state === "error" ? <Text style={st.gateError}>The download didn't finish. Check your connection and try again.</Text> : null}
+          <Pressable style={st.gateBtn} onPress={() => downloadMap(area)}>
+            <Feather name="download" size={16} color="#fff" />
+            <Text style={st.gateBtnText}>{map.state === "error" ? "TRY AGAIN" : "DOWNLOAD MAP"}</Text>
+          </Pressable>
+        </>
+      )}
+    </View>
+  );
 }
 
 function boundsOfDays(trip: TripContent, days: number[] | null): [number, number, number, number] {
@@ -62,7 +96,6 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
   const [locMsg, setLocMsg] = useState("");
   const [sos, setSos] = useState(false);
-  const [offline, setOffline] = useState<{ state: "unknown" | "none" | "saving" | "saved" | "error"; pct?: number; msg?: string }>({ state: "unknown" });
 
   useEffect(() => {
     let sub: Location.LocationSubscription | undefined;
@@ -79,23 +112,7 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
     return () => sub?.remove();
   }, []);
 
-  const builtIn = isBuiltIn(trip.slug);
   const style = useMemo(() => mapStyle(trip.slug), [trip.slug]);
-  useEffect(() => {
-    if (builtIn) return; // the map is part of the app: always offline, nothing to save
-    isSaved(trip.slug, trip)
-      .then((ok) => setOffline({ state: ok ? "saved" : "none" }))
-      .catch(() => setOffline({ state: "none" }));
-  }, [trip.slug]);
-
-  const save = () => {
-    setOffline({ state: "saving", pct: 0 });
-    downloadPack(
-      trip,
-      (pct, done) => setOffline(done ? { state: "saved" } : { state: "saving", pct }),
-      (msg) => setOffline({ state: "error", msg }),
-    ).catch((e) => setOffline({ state: "error", msg: String(e?.message ?? e) }));
-  };
 
   // On a loop trip, part of a day can retrace an earlier one: shift each line to the right of the walking direction
   // so both colours show side by side.
@@ -182,7 +199,7 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
         (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
   }
 
-  const [w, s, e, n] = tripBounds(trip, 0.08);
+  const [w, s, e, n] = tripBounds(trip);
 
   return (
     <View style={{ flex: 1 }}>
@@ -322,8 +339,6 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
           </GeoJSONSource>
         </Map>
 
-        {builtIn ? null : <OfflineBanner offline={offline} onSave={save} />}
-
         <View style={st.fabs}>
           <View style={st.zoom}>
             <Pressable style={st.zoomBtn} onPress={() => zoomBy(1)} accessibilityLabel="Zoom in">
@@ -373,37 +388,6 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
   );
 }
 
-function OfflineBanner({
-  offline,
-  onSave,
-}: {
-  offline: { state: string; pct?: number; msg?: string };
-  onSave: () => void;
-}) {
-  if (offline.state === "unknown") return null;
-  if (offline.state === "saved")
-    return (
-      <View style={[st.banner, st.bannerOk]} pointerEvents="none">
-        <Feather name="check-circle" size={14} color="#fff" />
-        <Text style={st.bannerText}>Map saved for offline use</Text>
-      </View>
-    );
-  if (offline.state === "saving")
-    return (
-      <View style={st.banner} pointerEvents="none">
-        <Text style={st.bannerText}>Saving map for offline… {Math.round(offline.pct ?? 0)}%</Text>
-      </View>
-    );
-  return (
-    <Pressable style={[st.banner, st.bannerAction]} onPress={onSave}>
-      <Feather name="download" size={14} color="#fff" />
-      <Text style={st.bannerText}>
-        {offline.state === "error" ? "Saving failed. Tap to try again on wifi" : "Save map for offline use (on wifi, approx. 40 MB)"}
-      </Text>
-    </Pressable>
-  );
-}
-
 const st = StyleSheet.create({
   controls: { paddingHorizontal: 12, paddingTop: 10, backgroundColor: colors.paper },
   pin: { flexDirection: "row", alignItems: "center", gap: 4 },
@@ -429,13 +413,15 @@ const st = StyleSheet.create({
   },
   zoomBtn: { height: 46, alignItems: "center", justifyContent: "center" },
   sosText: { fontFamily: fonts.headingBold, color: "#fff", fontSize: 14, letterSpacing: 1 },
-  banner: {
-    position: "absolute", top: 12, alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6,
-    backgroundColor: "rgba(31,35,38,0.88)", paddingVertical: 7, paddingHorizontal: 12, borderRadius: 16, maxWidth: "80%",
-  },
-  bannerOk: { backgroundColor: "rgba(62,92,77,0.92)" },
-  bannerAction: { backgroundColor: colors.red },
-  bannerText: { fontFamily: fonts.bodyMedium, fontSize: 12, color: "#fff" },
+  gate: { flex: 1, alignItems: "center", justifyContent: "center", padding: 28, gap: 12, backgroundColor: colors.mist },
+  gateTitle: { fontFamily: fonts.headingBold, fontSize: 22, color: colors.ink, textTransform: "uppercase", textAlign: "center" },
+  gateText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.ink, textAlign: "center" },
+  gateSmall: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, textAlign: "center", marginTop: 8 },
+  gateError: { fontFamily: fonts.bodyMedium, fontSize: 14, color: colors.red, textAlign: "center" },
+  gateBtn: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: colors.ink, paddingVertical: 13, paddingHorizontal: 22, borderRadius: 3, marginTop: 4 },
+  gateBtnText: { fontFamily: fonts.heading, fontSize: 14, letterSpacing: 1.2, color: "#fff" },
+  bar: { height: 10, borderRadius: 5, backgroundColor: colors.line, overflow: "hidden", marginTop: 6 },
+  barFill: { height: 10, backgroundColor: colors.red },
   status: { padding: 12, backgroundColor: colors.ink },
   statusText: { fontFamily: fonts.bodyMedium, color: "#fff", fontSize: 13 },
 });

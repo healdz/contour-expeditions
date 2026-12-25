@@ -5,34 +5,14 @@
  "sources": {
   "contour": {
    "type": "vector",
-   "tiles": [
-    "{MAP}/swiss-via-alpina/tiles/{z}/{x}/{y}.pbf"
-   ],
-   "minzoom": 8,
-   "maxzoom": 14,
-   "bounds": [
-    7.5,
-    46.4,
-    8.1,
-    46.7
-   ],
+   "url": "pmtiles://{MAPFILES}/swiss-via-alpina.pmtiles",
    "attribution": "© OpenStreetMap contributors · Elevation: Copernicus DEM · Map by Contour Expeditions"
   },
   "dem": {
    "type": "raster-dem",
-   "tiles": [
-    "{MAP}/swiss-via-alpina/dem/{z}/{x}/{y}.png"
-   ],
+   "url": "pmtiles://{MAPFILES}/swiss-via-alpina-dem.pmtiles",
    "encoding": "terrarium",
-   "tileSize": 512,
-   "minzoom": 8,
-   "maxzoom": 12,
-   "bounds": [
-    7.5,
-    46.4,
-    8.1,
-    46.7
-   ]
+   "tileSize": 512
   }
  },
  "layers": [
@@ -180,6 +160,27 @@
      13,
      0.95
     ]
+   }
+  },
+  {
+   "id": "beach",
+   "type": "fill",
+   "source": "contour",
+   "source-layer": "landcover",
+   "filter": [
+    "match",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "beach"
+    ],
+    true,
+    false
+   ],
+   "paint": {
+    "fill-color": "#f3e3b3"
    }
   },
   {

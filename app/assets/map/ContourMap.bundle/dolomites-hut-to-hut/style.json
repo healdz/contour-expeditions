@@ -5,34 +5,14 @@
  "sources": {
   "contour": {
    "type": "vector",
-   "tiles": [
-    "{MAP}/dolomites-hut-to-hut/tiles/{z}/{x}/{y}.pbf"
-   ],
-   "minzoom": 8,
-   "maxzoom": 14,
-   "bounds": [
-    11.5,
-    46.36,
-    11.85,
-    46.56
-   ],
+   "url": "pmtiles://{MAPFILES}/dolomites-hut-to-hut.pmtiles",
    "attribution": "© OpenStreetMap contributors · Elevation: Copernicus DEM · Map by Contour Expeditions"
   },
   "dem": {
    "type": "raster-dem",
-   "tiles": [
-    "{MAP}/dolomites-hut-to-hut/dem/{z}/{x}/{y}.png"
-   ],
+   "url": "pmtiles://{MAPFILES}/dolomites-hut-to-hut-dem.pmtiles",
    "encoding": "terrarium",
-   "tileSize": 512,
-   "minzoom": 8,
-   "maxzoom": 12,
-   "bounds": [
-    11.5,
-    46.36,
-    11.85,
-    46.56
-   ]
+   "tileSize": 512
   }
  },
  "layers": [
@@ -180,6 +160,27 @@
      13,
      0.95
     ]
+   }
+  },
+  {
+   "id": "beach",
+   "type": "fill",
+   "source": "contour",
+   "source-layer": "landcover",
+   "filter": [
+    "match",
+    [
+     "get",
+     "kind"
+    ],
+    [
+     "beach"
+    ],
+    true,
+    false
+   ],
+   "paint": {
+    "fill-color": "#f3e3b3"
    }
   },
   {
