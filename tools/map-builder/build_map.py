@@ -36,8 +36,9 @@ import terrain  # noqa: E402
 MAP_DIR = os.path.join(ROOT, "app", "assets", "map", "ContourMap.bundle")
 PLACEHOLDER = "{MAP}"
 FILES_PLACEHOLDER = "{MAPFILES}"  # the app's folder of downloaded map files
-# The GitHub release of this repo that holds the map files. Make a new tag when the files change, so phones that
-# already have the old files notice the change and fetch the new ones.
+# The name of the set of map files: the branch of this repo that holds them (an orphan branch with only the .pmtiles
+# files, served by raw.githubusercontent.com). Use a new name when the files change, so phones that already have the
+# old files notice the change and fetch the new ones; then delete the old branch.
 RELEASE = "maps-2026-12-25"
 
 # Trip areas: bbox is west, south, east, north. Since 2026-12-25 (owner) each box reaches 15 miles (approx. 24 km)
@@ -69,7 +70,11 @@ AREAS = {
     "slovenia-julian-alps": {  # Triglav National Park: the Julian Alps treks from Lake Bohinj
         "name": "Julian Alps, Triglav National Park",
         "bbox": [13.45, 46.06, 14.21, 46.60],
-        "osm": "https://download.geofabrik.de/europe/slovenia-latest.osm.pbf",
+        # The 15-mile border reaches into Italy and Austria. The extracts are from different days, so after the merge
+        # keep only the newest copy of border objects (osmium time-filter), as was done for the 2026-12-25 build.
+        "osm": ["https://download.geofabrik.de/europe/slovenia-latest.osm.pbf",
+                "https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf",
+                "https://download.geofabrik.de/europe/austria-latest.osm.pbf"],
     },
 }
 
@@ -168,7 +173,7 @@ def build(area_id, data_dir, base_url, files_url, skip_download=False):
         json.dump(style.style(f"{files_url}/{area_id}", f"{base_url}/glyphs/{{fontstack}}/{{range}}.pbf",
                               bbox, f"Contour Expeditions: {area['name']}"), f, ensure_ascii=False, indent=1)
     total = sum(x["bytes"] for x in files)
-    print(f"done: {packs}/{area_id}*.pmtiles ({total / 1e6:.1f} MB to download); upload them to the release {RELEASE}")
+    print(f"done: {packs}/{area_id}*.pmtiles ({total / 1e6:.1f} MB to download); push them to the branch {RELEASE} (see README.md)")
 
 
 if __name__ == "__main__":

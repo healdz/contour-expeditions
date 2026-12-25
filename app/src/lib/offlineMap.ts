@@ -8,7 +8,7 @@ import type { TripContent } from "./types";
 // Our own topo map (made by tools/map-builder from OpenStreetMap and Copernicus elevation data).
 // Since 2026-12-25 (owner) each map reaches 15 miles past the route, too big to build every trip's map into the app,
 // so a guest downloads only their own trip's map when they add their trip code: two files per map area
-// (<area>.pmtiles, <area>-dem.pmtiles), attached to a GitHub release of this repo (manifest: assets/map/maps.json).
+// (<area>.pmtiles, <area>-dem.pmtiles), on a branch of this repo named after the release (manifest: assets/map/maps.json).
 // Once downloaded, the map works offline. The style and fonts stay in the app (assets/map/ContourMap.bundle):
 // {MAP} in a style is asset://ContourMap.bundle, {MAPFILES} the folder of downloaded files. Not on the website.
 const STYLES: Record<string, object> = {
@@ -36,7 +36,9 @@ const AREA: Record<string, string> = {
 type MapFile = { name: string; bytes: number };
 type Manifest = { release: string; areas: Record<string, { name: string; bbox: number[]; files: MapFile[] }> };
 const MANIFEST = manifest as Manifest;
-const RELEASE_URL = `https://github.com/healdz/contour-expeditions/releases/download/${MANIFEST.release}`;
+// Each set of map files is its own branch of the repo, named after the release (GitHub releases can't be made from
+// here), served by raw.githubusercontent.com. Only the app uses these; they aren't linked from the website.
+const RELEASE_URL = `https://raw.githubusercontent.com/healdz/contour-expeditions/${MANIFEST.release}`;
 // Files live in a folder named after the release, so a new release fetches fresh files.
 const DIR = `${FS.documentDirectory ?? ""}maps/${MANIFEST.release}/`;
 

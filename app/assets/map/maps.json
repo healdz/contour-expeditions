@@ -12,11 +12,11 @@
    "files": [
     {
      "name": "swiss-via-alpina.pmtiles",
-     "bytes": 0
+     "bytes": 44889513
     },
     {
      "name": "swiss-via-alpina-dem.pmtiles",
-     "bytes": 0
+     "bytes": 24667307
     }
    ]
   },
@@ -31,11 +31,11 @@
    "files": [
     {
      "name": "dolomites-hut-to-hut.pmtiles",
-     "bytes": 0
+     "bytes": 33719526
     },
     {
      "name": "dolomites-hut-to-hut-dem.pmtiles",
-     "bytes": 0
+     "bytes": 18483525
     }
    ]
   },
@@ -50,11 +50,11 @@
    "files": [
     {
      "name": "picos-de-europa.pmtiles",
-     "bytes": 0
+     "bytes": 27454354
     },
     {
      "name": "picos-de-europa-dem.pmtiles",
-     "bytes": 0
+     "bytes": 19929408
     }
    ]
   },
@@ -69,11 +69,11 @@
    "files": [
     {
      "name": "portugal-fishermens-trail.pmtiles",
-     "bytes": 0
+     "bytes": 18599884
     },
     {
      "name": "portugal-fishermens-trail-dem.pmtiles",
-     "bytes": 0
+     "bytes": 13330577
     }
    ]
   },
@@ -88,11 +88,11 @@
    "files": [
     {
      "name": "slovenia-julian-alps.pmtiles",
-     "bytes": 0
+     "bytes": 48057116
     },
     {
      "name": "slovenia-julian-alps-dem.pmtiles",
-     "bytes": 0
+     "bytes": 19939103
     }
    ]
   }
