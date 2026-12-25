@@ -13,7 +13,7 @@
           "dirs": {"Lauterbrunnen": "right", "Mürren": "right", "Rotstockhütte": "right", "Sefinenfurgge": "top", "Gspaltenhornhütte": "bottom",
                    "Hohtürli": "top", "Blüemlisalphütte": "right", "Oeschinensee": "left", "Kandersteg": "bottom"}},
  "days": [
-  [1, "Day 1 · Lauterbrunnen → Rotstockhütte", "Approx. 13 km · +1,500 m / −250 m", ["Lauterbrunnen", "Mürren", "Rotstockhütte"],
+  [1, "Day 1 · Lauterbrunnen → Rotstockhütte", "Approx. 12.5 km · +1,350 m / −100 m", ["Lauterbrunnen", "Mürren", "Rotstockhütte"],
    {"Lauterbrunnen": "right", "Mürren": "left", "Rotstockhütte": "left"}],
   [2, "Day 2 · Rotstockhütte → Gspaltenhornhütte", "Approx. 6.5 km · +850 m / −450 m", ["Rotstockhütte", "Sefinenfurgge", "Gspaltenhornhütte"],
    {"Rotstockhütte": "right", "Sefinenfurgge": "left", "Gspaltenhornhütte": "right"}],
