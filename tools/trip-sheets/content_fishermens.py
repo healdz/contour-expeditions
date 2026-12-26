@@ -105,7 +105,7 @@ VERSIONS = {
 }
 
 
-PHOTO = {"alentejo": "portugal-fishermens-trail.jpg", "algarve": "portugal-fishermens-trail-long-beach.jpg", "full": "portugal-fishermens-trail-cliffs-surf.jpg"}  # cover photos (Unsplash, as on the website)
+PHOTO = {"alentejo": "portugal-fishermens-trail-long-beach.jpg", "algarve": "portugal-fishermens-trail-long-beach.jpg", "full": "portugal-fishermens-trail-cliffs-surf.jpg"}  # cover photos (Unsplash, as on the website; the beach is the owner's choice for both shorter walks)
 
 
 def _km(v):
