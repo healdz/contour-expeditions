@@ -1002,20 +1002,20 @@ TRIPS = [
     "activities": "Coastal walking • Sea cliffs • Beaches • Fishing villages",
     "price": "$875", "deposit": "$200",
     "colors": ("#5f8a96", "#e6eef0", "#2c3d42"),
-    "image": "portugal-fishermens-trail.jpg", "thumb": "portugal-fishermens-trail-card.jpg", "hero_pos": "50% 60%",
-    "alt": "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe",
-    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Bernd Dittrich (main, river-mouth, sea-cliff), Mo (cliffs-surf, place not stated), Eduardo Cruz (long-beach, exact beach not stated).
+    "image": "portugal-fishermens-trail-long-beach.jpg", "thumb": "portugal-fishermens-trail-long-beach-card.jpg", "hero_pos": "50% 60%",
+    "alt": "Waves rolling onto a long, empty sandy beach below dark hills, seen from the air",
+    # Photos from Unsplash (owner's picks, 2026-12-21; free licence, no credit required): Bernd Dittrich (walker, river-mouth, sea-cliff), Mo (cliffs-surf, place not stated), Eduardo Cruz (long-beach, exact beach not stated; the main photo since 2026-12-25, owner's choice). The old main and card files stay: installed copies of the app load them.
     "photos": {
       "overview": ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
       "itinerary": ("river-mouth", "A river curling around a wide sandbar to the sea at Odeceixe, with the white village houses on the hill"),
       "included": ("sea-cliff", "A tall sea cliff of folded, layered rock near Zambujeira do Mar, with yellow flowers in the foreground"),
     },
     "gallery": [
-      ("", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
+      ("", "Waves rolling onto a long, empty sandy beach below dark hills, seen from the air"),
       ("river-mouth", "A river curling around a wide sandbar to the sea at Odeceixe, with the white village houses on the hill"),
       ("sea-cliff", "A tall sea cliff of folded, layered rock near Zambujeira do Mar, with yellow flowers in the foreground"),
       ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
-      ("long-beach", "Waves rolling onto a long, empty sandy beach below dark hills, seen from the air"),
+      ("walker", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
     ],
     "card": "Cliff-top paths, empty beaches and whitewashed fishing villages: walk Portugal's Atlantic coast inn to inn, with your bags moved and airport transfers included.",
     "overview": "The Fishermen's Trail follows the paths that local fishermen cut along the cliffs of Portugal's southwest coast, the wildest stretch of shoreline in southern Europe. You walk on sandy tracks above the Atlantic, drop down to coves and long empty beaches, and finish each day in a whitewashed village with a seafood restaurant and a comfortable room waiting. It is inn to inn, not hut to hut: every night is a private room in a guesthouse or small hotel with breakfast, your bag travels ahead by van, and we pick you up at the airport and drive you back at the end. The trail is at its best in spring and autumn, when the Alps are still snowed in.",

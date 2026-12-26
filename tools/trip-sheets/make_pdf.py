@@ -41,11 +41,17 @@ def build_parts(pages):
 <h1 class="title">{e(TITLE)}</h1>
 <p class="sub">{e(SUBTITLE)}</p>
 <img class="hero" style="height:{(COVER_H or 3.9) - 0.75:.2f}in;object-position:50% {COVER_Y:.0%}" src="file://{COVER}">
-<h2>Contents</h2>
+<h2>Contents <span class="hint">Click a line to go to that section</span></h2>
 <ol class="toc">{toc_rows}{toc_days}</ol>
 <p class="note">{e(CONFIRM_NOTE)} General support: {e(SUPPORT_PHONE)} · 24/7 emergency line: {e(EMERGENCY_PHONE)}.</p>
 </section>""")
-    rows = "".join("<tr" + (' class="total"' if i == len(OVERVIEW_ROWS) - 1 else "") + ">" + "".join(f"<td>{e(v).replace(chr(10), '<br>')}</td>" for v in r) + "</tr>" for i, r in enumerate(OVERVIEW_ROWS))
+    # The day in the first column links to that day's page.
+    day_ids = {str(d["n"]) for d in DAYS}
+    def cell(j, v):
+        t = e(v).replace(chr(10), "<br>")
+        n = re.fullmatch(r"(?:Day )?(\d+)", v.strip()) if j == 0 else None
+        return f'<td><a class="jump" href="#day-{n[1]}">{t}</a></td>' if n and n[1] in day_ids else f"<td>{t}</td>"
+    rows = "".join("<tr" + (' class="total"' if i == len(OVERVIEW_ROWS) - 1 else "") + ">" + "".join(cell(j, v) for j, v in enumerate(r)) + "</tr>" for i, r in enumerate(OVERVIEW_ROWS))
     summ = "".join(f'<li><strong>Day {d["n"]}: {e(d["title"])}.</strong> {e(d["sections"][0][1][0].split(". ")[0].rstrip("."))}.</li>' for d in DAYS)
     parts.append(f"""<section class="page" id="summary">{MARK("summary")}
 {lbl("Section " + str(num("summary")))}<h1>{e(heading("summary"))}</h1>
@@ -117,12 +123,14 @@ ul { padding-left: 18px; margin: 0 0 8px; } li { margin-bottom: 5px; }
 .stats strong { font-size: 10pt; }
 .profile { width: 100%; }
 .daymap { width: 100%; box-sizing: border-box; border: 1.5px solid #1f2326; border-radius: 3px; display: block; }
-h3 { break-after: avoid; }
+h2, h3 { break-after: avoid; }
 .pack { columns: 2; column-gap: 28px; } .pgroup { break-inside: avoid; }
 .check { list-style: none; padding: 0; } .check li { padding-left: 20px; position: relative; margin-bottom: 3px; font-size: 9.5pt; }
 .check li::before { content: ""; position: absolute; left: 0; top: 3px; width: 10px; height: 10px; border: 1.5px solid #c8553d; border-radius: 2px; }
 .mark { position: absolute; font-size: 1px; color: #fff; letter-spacing: 0; }
 .toc { list-style: none; padding: 0; margin: 4px 0 8px; }
+.hint { font: 8.5pt Inter, sans-serif; text-transform: none; letter-spacing: 0; color: #7b858e; margin-left: 8px; }
+.jump { color: #c8553d; font-weight: 600; }
 .toc li { margin: 0; border-bottom: 1px dashed #d4d8dc; }
 .toc a { display: flex; align-items: baseline; gap: 10px; color: #1f2326; text-decoration: none; padding: 5px 0; font: 500 10.5pt Oswald, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
 .toc .n { width: 18px; color: #c8553d; }
@@ -150,10 +158,30 @@ def find_pages(pdf_path):
             found.setdefault(m, i + 1)
     return found
 
+def direct_links(pdf_path):
+    """Point every internal link straight at its page. Chrome writes them as named destinations, which some PDF viewers ignore."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import ArrayObject, FloatObject, NameObject, NullObject
+    writer = PdfWriter(clone_from=PdfReader(pdf_path))
+    dests, linked = writer.named_destinations, 0
+    for page in writer.pages:
+        for ref in page.get("/Annots") or []:
+            a = ref.get_object()
+            d = dests.get(str(a.get("/Dest")))
+            if d is None:
+                continue
+            target = writer.pages[writer.get_destination_page_number(d)]
+            a[NameObject("/Dest")] = ArrayObject([target.indirect_reference, NameObject("/XYZ"), NullObject(), FloatObject(target.mediabox.top), NullObject()])
+            linked += 1
+    writer.write(pdf_path)
+    return linked
+
 # Usage: python3 make_pdf.py OUT.pdf   (CHROME env var = path to Chrome/Chromium)
 out = sys.argv[1]
 render({}, out)            # pass 1: find which page each section starts on
 pages = find_pages(out)
 render(pages, out)         # pass 2: contents list with page numbers
 assert find_pages(out) == pages, "page numbers moved between passes"
-print("pdf ok", pages)
+links = direct_links(out)
+assert links >= len(SECTIONS) + len(DAYS), "some contents lines are not linked"
+print("pdf ok", pages, links, "links")
