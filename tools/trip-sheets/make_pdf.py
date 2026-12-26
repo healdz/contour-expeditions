@@ -14,6 +14,9 @@ DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and 
 COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
 COVER_Y = globals().get("COVER_Y", 0.5)  # which part of the cover photo shows: 0 top, 1 bottom
 MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
+APP_NOTE = globals().get("APP_NOTE")  # (heading, text, QR caption): the app box beside the full route map
+MAP_USE = "Use the live map in the app, or the GPX file, for navigation." if APP_NOTE else "Use the GPX file on your phone for navigation."
+APP_QR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app-qr.png")
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.svg")
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
@@ -62,10 +65,12 @@ def build_parts(pages):
 <h2>Route Summary</h2><ul>{summ}</ul>
 <p class="disclaimer">{e(DISCLAIMER)}</p>
 </section>""")
+    app_box = (f'<div class="app"><img src="file://{APP_QR}" alt="QR code for the app"><div><h3>{e(APP_NOTE[0])}</h3><p>{e(APP_NOTE[1])}</p>'
+               f'<p class="caption">{ph(APP_NOTE[2])}</p></div></div>') if APP_NOTE else ""
     parts.append(f"""<section class="page {"map-tall" if MAP_PORTRAIT else "map"}" id="map">{MARK("map")}
 {lbl("Section " + str(num("map")))}<h1 style="font-size:18pt;margin-bottom:6px">{e(heading("map"))}</h1>
-<img class="mapimg" src="file://{DOC}/map.jpg">
-<p class="caption">{e(MAP_LEGEND)} {e(LIFT_NOTE)}{e(MAP_CREDIT)} Use the GPX file on your phone for navigation.</p>
+<div class="{"withapp" if APP_NOTE else ""}"><img class="mapimg" src="file://{DOC}/map.jpg">{app_box}</div>
+<p class="caption">{e(MAP_LEGEND)} {e(LIFT_NOTE)}{e(MAP_CREDIT)} {e(MAP_USE)}</p>
 </section>""")
     bl = lambda rows: "<ul>" + "".join(f"<li><strong>{e(k)}.</strong> {e(v)}</li>" for k, v in rows) + "</ul>"
     parts.append(f'<section class="page" id="before-after">{MARK("before-after")}{lbl("Section " + str(num("before-after")))}<h1>{e(heading("before-after"))}</h1><h2>{e(BEFORE_TITLE)}</h2>{bl(BEFORE)}<h2>{e(AFTER_TITLE)}</h2>{bl(AFTER)}</section>')
@@ -117,6 +122,11 @@ ul { padding-left: 18px; margin: 0 0 8px; } li { margin-bottom: 5px; }
 .note, .caption, .disclaimer { color: #7b858e; font-size: 8.5pt; } .note { margin-top: 10px; } .disclaimer { font-style: italic; margin-top: 16px; }
 .mapimg { display: block; margin: 0 auto 4px; max-width: 100%; max-height: 6.35in; border: 1.5px solid #1f2326; border-radius: 3px; }
 .map-tall .mapimg { max-height: 8.3in; }
+.app { display: flex; gap: 14px; align-items: center; border: 1px solid #d4d8dc; background: #f3f5f6; border-radius: 3px; padding: 9px 12px; margin: 8px 0; }
+.app img { width: 1.15in; height: 1.15in; flex: none; } .app h3 { margin-top: 0; } .app p { margin-bottom: 4px; }
+.map-tall .withapp .mapimg { max-height: 6.7in; }
+.map .withapp { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; } .map .withapp .mapimg { max-height: 6.05in; margin: 0; }
+.map .app { flex: 1; flex-direction: column; align-items: flex-start; } .map .app img { width: 1.5in; height: 1.5in; }
 .stats { display: flex; border: 1px solid #d4d8dc; margin: 4px 0 10px; }
 .stats div { flex: 1; padding: 6px 9px; border-right: 1px solid #d4d8dc; } .stats div:last-child { border-right: 0; }
 .stats span { display: block; font: 500 7.5pt Oswald, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #4a535b; }
