@@ -21,7 +21,10 @@ html,body{margin:0;height:100%;width:100%;overflow:hidden;background:#f6f3ec}
 <div class="title">__TITLE__<span>__SUB__</span></div>
 <div class="north"><svg width="18" height="20" viewBox="0 0 20 24"><path d="M10 1 17 22 10 17 3 22z" fill="#1f2326"/></svg><div style="margin-top:-4px">N</div></div>
 <script src="/node_modules/maplibre-gl/dist/maplibre-gl.js"></script>
+<script src="/node_modules/pmtiles/dist/pmtiles.js"></script>
 <script>
+// Since 2026-12-25 the map tiles are .pmtiles files (tools/map-builder/pack.py).
+if (window.pmtiles) maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
 var LINES = __LINES__, PTS = __PTS__, DAY = __DAY__, NAMES = __NAMES__, DIRS = __DIRS__, STOPS = __STOPS__, SDIRS = __SDIRS__, LIFTS = __LIFTS__, FIT = __FIT__;
 var all = DAY ? LINES[DAY - 1] : [].concat.apply([], FIT.lines ? FIT.lines.map(function (i) { return LINES[i]; }) : LINES);  // DAY 0 = the full route map
 var ll = function (l) { return l.map(function (c) { return [c[1], c[0]]; }); };

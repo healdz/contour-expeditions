@@ -5,34 +5,14 @@
  "sources": {
   "contour": {
    "type": "vector",
-   "tiles": [
-    "{MAP}/portugal-fishermens-trail/tiles/{z}/{x}/{y}.pbf"
-   ],
-   "minzoom": 8,
-   "maxzoom": 14,
-   "bounds": [
-    -9.03,
-    36.98,
-    -8.64,
-    37.89
-   ],
+   "url": "pmtiles://{MAPFILES}/portugal-fishermens-trail.pmtiles",
    "attribution": "© OpenStreetMap contributors · Elevation: Copernicus DEM · Map by Contour Expeditions"
   },
   "dem": {
    "type": "raster-dem",
-   "tiles": [
-    "{MAP}/portugal-fishermens-trail/dem/{z}/{x}/{y}.png"
-   ],
+   "url": "pmtiles://{MAPFILES}/portugal-fishermens-trail-dem.pmtiles",
    "encoding": "terrarium",
-   "tileSize": 512,
-   "minzoom": 8,
-   "maxzoom": 12,
-   "bounds": [
-    -9.03,
-    36.98,
-    -8.64,
-    37.89
-   ]
+   "tileSize": 512
   }
  },
  "layers": [

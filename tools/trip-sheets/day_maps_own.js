@@ -1,6 +1,6 @@
 // Renders the trip sheet's day maps (daymap-N.jpg) in our own map style with headless Chrome.
 // Needs the map preview server (see tools/map-builder/README.md): a folder served at http://127.0.0.1:8765 with
-// node_modules/maplibre-gl and puppeteer-core, an `app` link to the repo's app folder, and style-<area>.json (the app's style.json with {MAP} replaced by http://127.0.0.1:8765/app/assets/map/ContourMap.bundle).
+// node_modules/maplibre-gl, pmtiles and puppeteer-core, an `app` link to the repo's app folder, a `packs` link to ~/contour-maps-data/packs (the .pmtiles files), and style-<area>.json (the app's style.json with {MAP} replaced by http://127.0.0.1:8765/app/assets/map/ContourMap.bundle and {MAPFILES} by http://127.0.0.1:8765/packs). The server must answer byte-range requests (e.g. npx http-server).
 // Usage: node day_maps_own.js <preview folder> <trip config, e.g. daymaps-swiss-via-alpina.json> [CE_DOC folder]
 // Optional config fields, for coastal or tall routes: `fit` {pad (px), east (map data's eastern edge: the frame is moved west to
 // stay inside it), sea ([west, south] edges of the map data, open sea beyond;
