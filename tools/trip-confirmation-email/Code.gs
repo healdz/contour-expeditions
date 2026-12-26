@@ -62,7 +62,9 @@ var CONFIRM = {
 var COLUMNS = ['Email', 'Guest name', 'Guest email', 'Trip', 'Start date', 'Travelers', 'Paid', 'Night 1 booking code', 'Night 2 booking code',
   'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans'];
 var FORMS = ['TRAVELER', 'INSURANCE', 'PLANS'];
-var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', MAKE_DRAFT = 'Make a Gmail draft', DRAFT = 'Draft ready', SENDING = 'Sending', SENT = 'Sent';
+var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', MAKE_DRAFT = 'Make a Gmail draft', DRAFT = 'Draft ready', SENDING = 'Sending', TESTED = 'Test sent', SENT = 'Sent';
+// Row colors in the sheet, by Email: not sent, in progress or testing, sent. Each new status needs a color and a place in the Email list (makeSheet).
+var COLORS = [['#f9dcd9', [WAITING, '']], ['#fff4cc', [SEND_TEST, MAKE_DRAFT, SEND_GUEST, SENDING, DRAFT, TESTED]], ['#dcf0de', [SENT]]];
 
 /* ---------- Run these from the editor ---------- */
 
@@ -122,11 +124,18 @@ function checkConfirmations() {
 /** Sends one row's email, or makes the draft. The row is marked first, so a crash halfway can never send it twice. */
 function sendConfirmation(sheet, row, props) {
   var toGuest = row.Email === SEND_GUEST, draft = row.Email === MAKE_DRAFT, live = props.getProperty('CONFIRM_LIVE') === 'yes', when = longDate(todayIso());
+  // A guest who already has the email stays "Sent" after another test or a failed resend, with the first message kept.
+  var before = (/^(Sent to the guest|The draft left Gmail Drafts)[^\n]*/.exec(row['What happened']) || [''])[0], hasDraft = false;
+  var finish = function (status, message) {
+    write(sheet, row, 'Email', before ? SENT : status);
+    write(sheet, row, 'What happened', (before ? before + '\nLatest: ' : '') + message);
+  };
   try {
     write(sheet, row, 'Email', SENDING);
     var b = readRow(row);
     if (!row['App code']) write(sheet, row, 'App code', b.code = newCode(CONFIRM[b.slug].code));
-    if ((draft || toGuest) && draftExists(props, b.code)) throw new Error('There is already a draft for this guest in Gmail. Send it or delete it first.');
+    hasDraft = (draft || toGuest) && draftExists(props, b.code);
+    if (hasDraft) throw new Error('There is already a draft for this guest in Gmail. Send it or delete it first.');
     SpreadsheetApp.flush();
     var mail = buildConfirmation(b, todayIso(), {
       traveler: formLink(props, 'TRAVELER', b), insurance: formLink(props, 'INSURANCE', b), plans: formLink(props, 'PLANS', b)
@@ -144,13 +153,14 @@ function sendConfirmation(sheet, row, props) {
       write(sheet, row, 'What happened', 'Sent to the guest ' + when + '. Ask Claude to add ' + b.code + ' to the app.');
     } else {
       send(OWNER, '[TEST] ' + mail.subject, mail, false);
-      write(sheet, row, 'Email', WAITING);
-      write(sheet, row, 'What happened', 'Test sent to ' + OWNER + ' ' + when + '.' +
+      finish(TESTED, 'Test sent to ' + OWNER + ' ' + when + '.' +
         (toGuest ? ' The guest was NOT emailed: confirmations are still in test mode.' : ''));
     }
   } catch (e) {
-    write(sheet, row, 'Email', WAITING);
-    write(sheet, row, 'What happened', 'NOT SENT: ' + e.message);
+    if (hasDraft) { // still followed, so the row changes once that draft is sent
+      write(sheet, row, 'Email', DRAFT);
+      write(sheet, row, 'What happened', 'NOT SENT: ' + e.message);
+    } else finish(WAITING, 'NOT SENT: ' + e.message);
   }
 }
 
@@ -171,7 +181,7 @@ function checkDraft(sheet, row, props) {
   var id = 'draft_' + row['App code'], saved = props.getProperty(id);
   if (!saved || draftExists(props, row['App code'])) return;
   var live = saved.indexOf('live ') === 0;
-  write(sheet, row, 'Email', live ? SENT : WAITING);
+  write(sheet, row, 'Email', live ? SENT : TESTED);
   write(sheet, row, 'What happened', live
     ? 'The draft left Gmail Drafts by ' + longDate(todayIso()) + ', so it counts as sent. If you deleted it instead, choose "' + MAKE_DRAFT + '" again. Ask Claude to add ' + row['App code'] + ' to the app.'
     : 'The test draft was sent or deleted. The guest was NOT emailed: confirmations were in test mode.');
@@ -466,12 +476,17 @@ function makeSheet() {
   };
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight('bold').setBackground('#eef0f1').setWrap(true);
   sheet.setFrozenRows(1);
-  list('Email', [WAITING, SEND_TEST, MAKE_DRAFT, SEND_GUEST, SENDING, DRAFT, SENT]);
+  list('Email', [WAITING, SEND_TEST, MAKE_DRAFT, SEND_GUEST, SENDING, DRAFT, TESTED, SENT]);
   list('Trip', Object.keys(CONFIRM).map(function (k) { return TRIPS[k].name; }));
   list('Paid', ['Deposit', 'In full']);
   column('Start date').setNumberFormat('mmm d, yyyy');
   [1, 2, 3].forEach(function (n) { column('Night ' + n + ' booking code').setNumberFormat('@'); }); // keeps leading zeros
   COLUMNS.forEach(function (c, i) { sheet.setColumnWidth(i + 1, c === 'What happened' ? 320 : c === 'Guest email' || c === 'Trip' ? 220 : 130); });
+  sheet.setConditionalFormatRules(COLORS.map(function (c) {
+    var tests = c[1].map(function (status) { return '$A2="' + status + '"'; }).join(',');
+    return SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=AND($B2<>"",OR(' + tests + '))').setBackground(c[0])
+      .setRanges([sheet.getRange(2, 1, 499, COLUMNS.length)]).build();
+  }));
   appendBooking(sheet, {
     'Guest name': 'Sample Guest', 'Guest email': OWNER, Trip: TRIPS['swiss-via-alpina'].name, 'Start date': addDays(todayIso(), 200), Travelers: 2, Paid: 'Deposit',
     'Night 1 booking code': 'SAMPLE-1', 'Night 2 booking code': 'SAMPLE-2', 'Night 3 booking code': 'SAMPLE-3', 'App code': newCode('VA'),
