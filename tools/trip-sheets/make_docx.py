@@ -14,6 +14,9 @@ DAYS_NOTE = globals().get("DAYS_NOTE", "")  # e.g. which days are transfers and 
 COVER_H = globals().get("COVER_H")  # cover photo height in inches, for long contents lists
 COVER_Y = globals().get("COVER_Y", 0.5)  # which part of the cover photo shows: 0 top, 1 bottom
 MAP_PORTRAIT = globals().get("MAP_PORTRAIT", False)  # tall routes: full route map on an upright page
+APP_NOTE = globals().get("APP_NOTE")  # (heading, text, QR caption): the app box beside the full route map
+MAP_USE = "Use the live map in the app, or the GPX file, for navigation." if APP_NOTE else "Use the GPX file on your phone for navigation."
+APP_QR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app-qr.png")
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png")
 def day_sections(d):
     """The day's notes, with its notable stops (if any) as an extra section after the route."""
@@ -189,9 +192,35 @@ ms.top_margin, ms.bottom_margin = Inches(0.55), Inches(0.5)
 header_footer(ms)
 label(f"Section {num('map')}")
 h = doc.add_heading(heading("map"), level=2); h.paragraph_format.space_before = Pt(0); bookmark(h, "map")
-doc.add_picture(f"{DOC}/map.jpg", height=Inches(8.2 if MAP_PORTRAIT else 6.0))
+def app_box(cell_qr, cell_text_):
+    """The app's QR code, with the advice to use its live map on the trail."""
+    shade(cell_qr, WASH)
+    if cell_text_ is not cell_qr: shade(cell_text_, WASH)
+    p = cell_qr.paragraphs[0]; p.paragraph_format.space_after = Pt(4); p.paragraph_format.space_before = Pt(4)
+    p.add_run().add_picture(APP_QR, width=Inches(1.1 if MAP_PORTRAIT else 1.4))
+    p = cell_text_.paragraphs[0] if cell_text_ is not cell_qr else cell_text_.add_paragraph()
+    p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(3)
+    r = p.add_run(APP_NOTE[0]); r.font.name = HEAD; r.font.size = Pt(11); r.font.all_caps = True; r.font.color.rgb = ACCENT
+    for t, size, color in ((APP_NOTE[1], 9.5, INK), (APP_NOTE[2], 8.5, MUTED)):
+        p = cell_text_.add_paragraph(); p.paragraph_format.space_after = Pt(3); r = p.add_run(t); r.font.size = Pt(size); r.font.color.rgb = color
+
+def app_table(widths):
+    tb = doc.add_table(rows=1, cols=2); tb.autofit = False; tb.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for c, gc, w in zip(tb.rows[0].cells, tb._tbl.tblGrid.findall(qn("w:gridCol")), widths):
+        c.width = Inches(w); gc.set(qn("w:w"), str(int(w * 1440)))
+    return tb.rows[0].cells
+
+if APP_NOTE and not MAP_PORTRAIT:  # wide page: the app box sits beside the map
+    left, right = app_table((7.1, 2.8))
+    p = left.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.add_run().add_picture(f"{DOC}/map.jpg", height=Inches(5.65))
+    app_box(right, right)
+else:
+    doc.add_picture(f"{DOC}/map.jpg", height=Inches((6.5 if APP_NOTE else 8.2) if MAP_PORTRAIT else 6.0))
+    if APP_NOTE: doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
 para(MAP_LEGEND + " " + LIFT_NOTE
-     + MAP_CREDIT + " Use the GPX file on your phone for navigation.", MUTED, 8, after=0)
+     + MAP_CREDIT + " " + MAP_USE, MUTED, 8, after=6 if APP_NOTE else 0)
+if APP_NOTE and MAP_PORTRAIT:
+    app_box(*app_table((1.4, 5.9)))
 
 # ---------- 3. Before and after ----------
 portrait(True)

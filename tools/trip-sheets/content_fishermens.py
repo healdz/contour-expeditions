@@ -161,6 +161,10 @@ def build(key):
         COVER_H={"alentejo": None, "algarve": 3.0, "full": 2.2}[key],
         SECTIONS=sections, num=num, heading=lambda k: f"{num(k)}. {dict(sections)[k]}", TRIP_NOUN="walk", MAP_PORTRAIT=key != "full",
         CONFIRM_NOTE="Your GPX route file, guesthouse bookings and transfer times are sent separately.",
+        # The QR code is a placeholder (owner, 2026-12-25): app-qr.png opens the app section of the website until the app can be downloaded.
+        APP_NOTE=("Use the live map in our app",
+                  "The maps in this trip sheet are here for planning and as a backup. For each day on the trail, we strongly recommend using the live map in the Contour Expeditions app: it shows where you are on the route, even without phone signal.",
+                  PLACEHOLDER + " Scan to download the app. The final code will be added when the app launches."),
         MAP_LEGEND=("Red line: the route on marked trails. Red dots: overnight villages. White dots: places on the way. Black dots: start and finish. Red circles: notable stops."
                     + (" North half on the left, south half on the right." if key == "full" else "")),
         PACK_LEAD="Your main bag travels by van, so you only carry a day pack of 20–25 litres.",
