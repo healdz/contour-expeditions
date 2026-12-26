@@ -17,7 +17,7 @@ const readMail = raw => {
 /** A stand-in for a Google Sheet: rows of cells, with dates read back as dates like Google does. */
 const fakeSheet = () => {
   const cells = [], any = new Proxy({}, { get: (_, k) => k === 'setValues' ? v => { cells[0] = v[0].slice(); return any; } : () => any });
-  const s = { cells, getSheets: () => [s], getId: () => 'sheet1', getUrl: () => 'https://sheet', getParent: () => s, setSpreadsheetTimeZone() {}, setName: () => s, setFrozenRows() {}, setColumnWidth() {},
+  const s = { cells, getSheets: () => [s], getId: () => 'sheet1', getUrl: () => 'https://sheet', getParent: () => s, setSpreadsheetTimeZone() {}, setName: () => s, setFrozenRows() {}, setColumnWidth() {}, setConditionalFormatRules() {},
     getDataRange: () => ({ getValues: () => cells.map(r => r.map(v => /^\d{4}-\d\d-\d\d$/.test(v) ? new Date(v + 'T07:00:00Z') : v)) }),
     getRange: (row, col, h) => h ? any : { setValue: v => { cells[row - 1][col - 1] = v; } },
     appendRow: r => cells.push(r.slice()) };
@@ -38,7 +38,7 @@ const fakeForm = title => {
 };
 const chain = new Proxy({}, { get: () => () => chain });
 const env = {
-  SpreadsheetApp: { create: () => sheet = fakeSheet(), openById: () => sheet, flush() {}, newDataValidation: () => chain },
+  SpreadsheetApp: { create: () => sheet = fakeSheet(), openById: () => sheet, flush() {}, newDataValidation: () => chain, newConditionalFormatRule: () => chain },
   FormApp: { create: fakeForm, openById: id => forms[id], createTextValidation: () => chain, PageNavigationType: { SUBMIT: 'SUBMIT' } },
   Date: FakeDate, console: { log() {} },
   PropertiesService: { getScriptProperties: () => ({
@@ -102,7 +102,7 @@ const tests = {
     confirmReady({}, false); cell('Email', 'Send to guest'); env.checkConfirmations();
     env.confirmationsLive(); cell('Email', 'Send test to Zane'); env.checkConfirmations(); env.checkConfirmations();
     assert.equal(mails.length, 2); assert(mails.every(m => m.to === 'zane@contour-expeditions.com' && !m.bcc && m.subject.startsWith('[TEST]')));
-    assert.equal(cell('Email'), 'Not sent yet');
+    assert.equal(cell('Email'), 'Test sent');
   },
   'confirmation: Vajolet, solo, paid in full, close to the start'() {
     confirmReady({ Trip: 'Vajolet Towers, Hut to Hut', Travelers: 1, Paid: 'In full', 'Start date': '2027-01-14', 'App code': '', 'Night 1 booking code': '' });
@@ -119,19 +119,28 @@ const tests = {
       reset(); confirmReady(); f(); cell('Email', 'Send to guest'); env.checkConfirmations(); assert.equal(mails.length, 0); assert(cell('What happened').startsWith('NOT SENT'));
     }
   },
+  'a guest who has the email stays marked as sent after a test or a failed resend'() {
+    confirmReady(); cell('Email', 'Send to guest'); run(); const first = cell('What happened');
+    for (let i = 0; i < 2; i++) { cell('Email', 'Send test to Zane'); run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').startsWith(first + '\nLatest: Test sent')); }
+    failSend = true; cell('Email', 'Send to guest'); run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').startsWith(first + '\nLatest: NOT SENT')); assert.equal(mails.length, 3);
+  },
+  'every status has one color'() {
+    const all = env.COLORS.flatMap(c => [...c[1]]); assert.equal(new Set(all).size, all.length);
+    for (const s of ['WAITING', 'SEND_TEST', 'SEND_GUEST', 'MAKE_DRAFT', 'DRAFT', 'SENDING', 'TESTED', 'SENT']) assert(all.includes(env[s]), s);
+  },
   'draft: waits in Gmail for Zane, who edits and sends it'() {
     confirmReady(); cell('Email', 'Make a Gmail draft'); run(); run();
     assert.equal(mails.length, 0); assert.equal(Object.keys(drafts).length, 1); const [id, m] = Object.entries(drafts)[0];
     assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'zane@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>'); assert(!m.subject.includes('TEST')); assert.equal(m.attach.length, 1); assert(m.htmlBody.includes(cell('App code')));
     assert.equal(cell('Email'), 'Draft ready'); failSend = true; run(); assert.equal(cell('Email'), 'Draft ready'); failSend = false;
-    for (const again of ['Send to guest', 'Make a Gmail draft']) { cell('Email', again); run(); assert.equal(mails.length, 0); assert.equal(Object.keys(drafts).length, 1); assert(cell('What happened').includes('already a draft')); }
-    cell('Email', 'Draft ready'); delete drafts[id]; run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').includes('If you deleted it'));
+    for (const again of ['Send to guest', 'Make a Gmail draft']) { cell('Email', again); run(); assert.equal(mails.length, 0); assert.equal(Object.keys(drafts).length, 1); assert(cell('What happened').includes('already a draft')); assert.equal(cell('Email'), 'Draft ready'); }
+    delete drafts[id]; run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').includes('If you deleted it'));
     run(); assert.equal(cell('Traveler forms'), '0 of 2'); assert.equal(mails.length, 0);
   },
   'draft: in test mode it is addressed to Zane'() {
     confirmReady({}, false); cell('Email', 'Make a Gmail draft'); run(); const [id, m] = Object.entries(drafts)[0];
     assert.equal(m.to, 'zane@contour-expeditions.com'); assert(!m.bcc); assert(m.subject.startsWith('[TEST]')); assert(cell('What happened').includes('test mode'));
-    delete drafts[id]; run(); assert.equal(cell('Email'), 'Not sent yet'); assert(cell('What happened').includes('NOT emailed')); assert.equal(mails.length, 0);
+    delete drafts[id]; run(); assert.equal(cell('Email'), 'Test sent'); assert(cell('What happened').includes('NOT emailed')); assert.equal(mails.length, 0);
   },
   'app badges: real links replace the placeholders, and a store without a link is left out'() {
     env.APP_LINKS.iphone = 'https://apps.apple.com/x'; try { confirmReady(); cell('Email', 'Send to guest'); env.checkConfirmations(); } finally { env.APP_LINKS.iphone = ''; }
