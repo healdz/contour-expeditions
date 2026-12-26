@@ -198,7 +198,7 @@ def build(key):
         PACKING=[
             ("Each day", ["Lunch — buy it in the village before you set off; many stretches have no cafés", "Water, 1.5–2.5 litres — little shade and few taps on the trail", "Trail snacks"]),
             ("Clothing", ["Light windproof and waterproof jacket", "Fleece or light insulated jacket for windy cliff tops and evenings", "2–3 quick-dry walking tops", "Walking shorts or light trousers", "Sun hat with a strap (it's windy)", "Swimwear", "Clothes for the evenings"]),
-            ("Footwear", ["Light walking shoes or trail runners with good grip, broken in", "Low gaiters — keep the sand out", "Sandals for the evenings", "Good walking socks, 3–4 pairs"]),
+            ("Footwear", ["Light walking shoes or trail runners with good grip, broken in", "Sandals or comfortable shoes for the evenings", "Good walking socks, 3–4 pairs"]),
             ("Gear", ["Day pack, 20–25 litres", "Trekking poles (optional; " + ("handy in soft sand" if key == "alentejo" else "useful on the steep descents of the Algarve days") + ")", "Sunglasses", "Sunscreen (SPF 50) and lip balm", "Phone with the app and offline map, plus a power bank"]),
             ("Health and safety", ["Blister care — sand and heat make blisters more likely", "Painkillers and personal medication", "Travel insurance details"]),
             ("Documents and money", ["Passport", "Booking confirmations (we'll send these)", "Credit card and some euros in cash for small cafés"]),
