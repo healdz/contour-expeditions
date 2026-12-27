@@ -17,7 +17,13 @@ Everything happens in the Google Sheet **Contour Expeditions: guest bookings**, 
    - **Send test to Zane:** see it first.
    - **Make a Gmail draft:** the finished email, with the PDF, waits in the Drafts of zane@. Open it, change anything or add a personal message, and press **Send**. The row changes to **Sent** within 5 minutes of the draft leaving Drafts (also if you delete it, so choose **Make a Gmail draft** again if you did).
    - **Send to guest:** sends it as it is.
-4. **What happened** says if it worked, or why not.
+4. The **Email** column then shows the result, and it stays there:
+   - **Sent:** the guest's email has gone. It stays Sent even if you send yourself another test later.
+   - **Test sent:** only zane@ got it, not the guest. Until `confirmationsLive` is run, "Send to guest" ends here too.
+   - **Draft ready:** a draft is waiting in Gmail.
+   - **Not sent yet:** nothing has gone, or the send failed.
+
+   Rows are light red when not sent yet, light yellow when in progress or testing, and light green when sent. **What happened** says more, or why it failed.
 5. **Traveler forms** and **Insurance** count the people we have answers for ("1 of 2", by name, so a name spelled two ways counts twice). **Travel plans** says if they've been received. zane@ gets a short note each time. The answers stay in the Google Forms.
 
 Claude can do steps 1 to 3 too: the sheet was made with the Google account connected to Claude and shared with zane@ (2026-12-24).
@@ -53,3 +59,4 @@ If `Confirmation.gs` was already added to the **Booking emails** project, undo t
 - `node tools/trip-confirmation-email/test.js [preview folder]` tests it with made-up bookings. It also checks prices against `payments.py`, and that the code copied from `tools/booking-email/Code.gs` (Stripe, dates, signature, trips) is still the same in both. Change a price, trip or shared helper in both places.
 - The copy in Google doesn't update itself. Update it with `clasp` on Zane's Mac (see CLAUDE.md, "Updating the email scripts in Google"), or ask Zane to paste the change.
 - Guests see bookings@ as the sender (`SENDER`). Copies, alerts, tests and drafts are with zane@ (`OWNER`), because Gmail doesn't put mail you send to your own alias in the inbox.
+- The row colors and the Email list live in the sheet itself (conditional formatting and data validation), set 2026-12-26. `makeSheet` only sets them on a new sheet. The Email list refuses anything not on it, so add a new status to the sheet before updating the script.
