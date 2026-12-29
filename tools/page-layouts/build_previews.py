@@ -178,14 +178,15 @@ def layout_d():
         return out
     n = len(V)
     # Owner, 2026-12-29: the walks are cards at the top, as in B, so the title text says so and the Choose Your Walk section goes
-    hero = swap(r'<p class="subtitle">.*?</p>', '<p class="subtitle">Choose from three options on Portugal\'s coast</p><p class="tl-herosub">Walk the best-known part, the southern half, or the whole trail from Porto Covo to Lagos.</p>', hero, 1)
+    hero = swap(r'<p class="subtitle">.*?</p>', '<p class="subtitle">Choose from three options on Portugal\'s coast</p><p class="tl-herosub">See the best-known part, the southern half, or the whole trail from Porto Covo to Lagos.</p>', hero, 1)
     hero = swap(r'<div class="hero-actions">.*?</div>', "", hero, 1)  # small header: the section links right below do this job
     rest = swap(r'<section class="section" id="choose-trek".*?</section>', "", rest, 1)
-    # The panel shows the price and buttons, so the black price box would repeat it
-    rest = swap(r'<aside class="price-box">.*?</aside>', "", rest, n)
-    # One stats box under At a Glance, as in A, instead of the legend and the itinerary's own box (owner, 2026-12-29)
-    boxes = iter(V)
-    rest = swap(r'<div class="glance">\s*<div class="legend">.*?</dl>\s*</div>\s*</div>', lambda m: stats(*next(boxes)), rest, n)
+    # Overview and At a Glance in one section with one stats box, as in A, keeping the photo (owner, 2026-12-29).
+    # The black price box goes too: the panel shows the price and buttons.
+    rest = swap(r'<hr class="route-divider">', "", rest, 1)
+    rest = swap(r'<section class="section" aria-labelledby="glance-h-.*?</section>', "", rest, n)
+    rest = swap(r'<span class="label">Overview</span>\s*<p class="overview">.*?</p>(\s*</div><figure.*?</figure>\s*</div>)',
+                lambda m: '<h2>Overview</h2>' + OVERVIEW + SUMMARY + m[1] + '<div class="container">' + per(stats) + "</div>", rest, 1)
     rest = swap(r'<div class="trip-stats">.*?</dl>.*?</div>', "", rest, n)
     # Map instead of the itinerary photo; the separate route map section goes
     rest = swap(r'(</div>)<figure class="side-photo">(?:(?!</figure>).)*</figure>(\s*</div>\s*</div>\s*</section>\s*<section class="section" aria-labelledby="map-h-)',
@@ -193,7 +194,7 @@ def layout_d():
     rest = swap(r'<section class="section" aria-labelledby="map-h-.*?</section>', "", rest, n)
     for anchor, sec, k in (('<section class="section section-panel">', "overview", 1), ('<section class="section section-panel" aria-labelledby="itin-h-', "days", n),
                            ('<section class="section section-panel" aria-labelledby="inc-h-', "included", n), ('<section class="section section-wash" aria-labelledby="dates-h-', "dates", n),
-                           ('<section class="section" aria-labelledby="faq-h"', "faq", 1)):
+                           ('<section class="section" aria-labelledby="faq-h"', "faq", 1), ('<section class="section" id="gallery"', "photos", 1)):
         assert rest.count(anchor) == k, (sec, rest.count(anchor))
         rest = rest.replace(anchor, anchor.replace("<section", f'<section data-sec="{sec}"'))
     parts = re.split(r'(<div class="accordion itinerary">)', rest)
@@ -201,11 +202,18 @@ def layout_d():
         c = iter(range(1, 99))
         a, b = parts[j].split('<div class="side-map">', 1)
         parts[j] = re.sub("<details>", lambda m: f'<details data-day="{next(c)}">', a) + '<div class="side-map">' + b
-    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("days", "Itinerary &amp; Map"), ("included", "Included"), ("dates", "Dates &amp; Prices"), ("faq", "Questions")))
+    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("days", "Itinerary &amp; Map"), ("included", "Included"), ("dates", "Dates &amp; Prices"), ("faq", "FAQ"), ("photos", "Photos")))
+    out = "".join(parts)
+    # The thing you book is a "trip", not a "walk" (owner, 2026-12-29). Sentences about walking itself stay.
+    for a, b in (("Common <em>Questions</em>", "FAQ"), ("Which walk should", "Which trip should"), ("This walk is for", "This trip is for"), ("for your walk under", "for your trip under"),
+                 ("to the start of the walk", "to the start of your route"), ("what you need for the walk", "what you need for the day"), ("Map of the walk", "Map of the route")):
+        assert a in out, a
+        out = out.replace(a, b)
+    trip = lambda x: x.replace("Choose your walk", "Choose your trip").replace("Book this walk", "Book this trip").replace("Reserve Your Walk", "Reserve Your Trip")
     return f'''<main id="main" class="tl-d">{hero}
-<div class="tl-in">{cards()}</div>
-<div class="tl-wrap"><div class="tl-main"><nav class="tl-nav" aria-label="On this page">{nav}</nav>{"".join(parts)}</div>
-<aside class="tl-side tl">{PANEL}</aside></div>
+<div class="tl-in">{trip(cards())}</div>
+<div class="tl-wrap"><div class="tl-main"><nav class="tl-nav" aria-label="On this page">{nav}</nav>{out}</div>
+<aside class="tl-side tl">{trip(PANEL)}</aside></div>
 {cta}</main>{bar("tl-bar-phone")}{DIALOG.replace('class="tl-dialog"', 'class="tl-dialog tl"')}'''
 
 

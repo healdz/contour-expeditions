@@ -183,8 +183,8 @@
 
 /* D: the current page with the panel beside it. Gaps are 60% of the live page's (clamp(3.5rem, 8vw, 6.5rem)). */
 .tl-d { --gap: clamp(2.1rem, 4.8vw, 3.9rem); }
-/* Header picture: 30% taller than the one in B (290px, 270px on phones) (owner, 2026-12-29) */
-.tl-d .hero { min-height: 377px; }
+/* Header picture: B is 290px (270px on phones); 30% taller, then 30% taller again (owner, 2026-12-29) */
+.tl-d .hero { min-height: 490px; }
 .tl-d .hero .container { padding-bottom: 5rem; }
 .tl-d .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); }
 .tl-d .hero .subtitle { margin: .2rem 0 .3rem; font-size: 1.3rem; }
@@ -200,7 +200,11 @@
 .tl-d .cta-band { padding: var(--gap) 0; }
 .tl-d .tl-main h2 .todo { font-size: .45em; }
 .tl-d .media-split-reverse { align-items: start; }
-.tl-d .route-divider { height: 28px; }
+.tl-d [data-sec=overview] p { font-size: 1.02rem; line-height: 1.6; margin: 0 0 .9rem; }
+.tl-d [data-sec=overview] p.tl-fine { font-size: .8rem; margin: .6rem 0 0; }
+.tl-d [data-sec=overview] h2 { margin-bottom: .6rem; }
+.tl-d .tl-stats { margin-top: 1.5rem; }
+@media (min-width: 761px) { .tl-d [data-sec=overview] .media-split { grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: stretch; } .tl-d [data-sec=overview] .photo-open, .tl-d [data-sec=overview] .side-photo img { height: 100%; aspect-ratio: auto; } .tl-d [data-sec=overview] .side-photo { position: relative; } .tl-d [data-sec=overview] .photo-open { position: absolute; inset: 0; } }
 .tl-d .media-split-wide { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 1.75rem; }
 .tl-d .side-map { position: sticky; top: calc(var(--header-h) + 65px); }
 .tl-d .tl-map { height: min(540px, calc(100vh - 220px)); }
@@ -262,7 +266,7 @@
   .tl-d .media-split-wide { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
   .tl-d .side-map { display: contents; }
   .tl-d .tl-map { height: 210px; flex: none; position: sticky; top: calc(var(--header-h) + 50px); z-index: 5; order: -1; }
-  .tl-d .hero { min-height: 351px; }
+  .tl-d .hero { min-height: 456px; }
   .tl-d .hero .container { padding-bottom: 1.25rem; }
   .tl-d .hero-meta { display: none; }
   .tl-d .itinerary details { scroll-margin-top: 260px; }
