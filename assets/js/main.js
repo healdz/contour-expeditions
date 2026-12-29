@@ -1362,7 +1362,7 @@
     if (!box) return;
     var slides = [].slice.call(box.querySelectorAll(".hp-slide")), toggle = box.querySelector(".hp-toggle"), now = 0, shown = 0;
     var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var EVERY = 6000;
+    var EVERY = 10000;
 
     // Un-hiding a photo is what makes the browser load it, one ahead of when it's needed
     function ready(n) { slides[n].hidden = false; }
