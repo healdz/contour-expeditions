@@ -1351,6 +1351,48 @@
     spy();
   })();
 
+  /* ---------- Home page rotating photos ---------- */
+  (function () {
+    var box = document.querySelector(".home-photos");
+    if (!box) return;
+    var slides = [].slice.call(box.querySelectorAll(".hp-slide")), toggle = box.querySelector(".hp-toggle"), now = 0, shown = 0;
+    var playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var EVERY = 6000;
+
+    // Un-hiding a photo is what makes the browser load it, one ahead of when it's needed
+    function ready(n) { slides[n].hidden = false; }
+    function label() {
+      box.classList.toggle("is-paused", !playing);
+      toggle.setAttribute("aria-label", playing ? "Pause photos" : "Play photos");
+    }
+    // Don't change the photo while someone is searching or about to click the trip's name
+    function busy() {
+      return document.hidden || document.querySelector(".hero-home .trip-search:focus-within, .hp-trip:hover, .hp-trip:focus-visible");
+    }
+    function tick() {
+      if (!playing || busy()) return;
+      shown += 500;
+      if (shown < EVERY) return;
+      var next = (now + 1) % slides.length, img = slides[next].querySelector("img");
+      ready(next);
+      if (!img.complete) return;
+      shown = 0;
+      if (img.naturalWidth) slides[now].classList.remove("is-on");
+      else { slides.splice(next, 1); if (next < now) now--; return; } // photo didn't load: leave it out
+      now = next;
+      slides[now].classList.add("is-on");
+      ready((now + 1) % slides.length);
+    }
+    toggle.addEventListener("click", function () { playing = !playing; if (playing) { shown = EVERY - 500; ready((now + 1) % slides.length); } label(); });
+    function start() {
+      toggle.hidden = false;
+      label();
+      if (playing) ready(1);
+      setInterval(tick, 500);
+    }
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  })();
+
   /* ---------- Home trip search ---------- */
   (function () {
     var form = document.querySelector(".trip-search");

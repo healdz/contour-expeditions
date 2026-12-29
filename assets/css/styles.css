@@ -1214,8 +1214,25 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .hero-home { align-items: center; overflow: visible; z-index: 2; }
 .hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
 .hero-home .container { padding: 10rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
-/* Keeps the hut in the photo just below the search bar at every window shape */
-.hero-home > img { object-position: 60% min(0px, max(min(82vh, 760px) - 66.7vw, min(72vh, 669px) - 49.3vw)); }
+.hero-home .container { z-index: 2; pointer-events: none; } /* clicks beside the search reach the trip link */
+.hero-home .container > * { pointer-events: auto; }
+/* Rotating photos with the trip's name and link (owner, 2026-12-29); positions are set in HOME_PHOTOS in build.py */
+.hp-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); opacity: 0; transition: opacity 1.2s ease; }
+.hp-slide.is-on img { opacity: 1; }
+.home-photos::after { content: ""; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(0deg, rgba(20, 24, 27, 0.6), rgba(20, 24, 27, 0)); }
+.hp-trip, .hp-toggle { position: absolute; z-index: 1; bottom: 1.25rem; }
+.hp-trip { right: calc(max(1.25rem, (100% - 1180px) / 2) + 60px); min-height: 44px; display: flex; flex-direction: column; justify-content: center; text-align: right; line-height: 1.4; color: #fff; text-decoration: none; text-shadow: 0 1px 6px rgba(20, 24, 27, 0.8); visibility: hidden; opacity: 0; transition: opacity 0.6s ease; }
+.hp-slide.is-on .hp-trip { visibility: visible; opacity: 1; }
+.hp-trip span { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.hp-trip:hover span { text-decoration-thickness: 2px; }
+.hp-trip small { font-size: 0.88rem; }
+.hp-toggle { right: max(1.25rem, (100% - 1180px) / 2); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 50%; background: rgba(20, 24, 27, 0.5); cursor: pointer; }
+.hp-toggle[hidden], .hp-slide[hidden] { display: none; }
+.hp-toggle:hover { background: rgba(20, 24, 27, 0.8); }
+.hp-trip:focus-visible, .hp-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hp-toggle svg { width: 16px; height: 16px; fill: #fff; }
+.hp-play, .is-paused .hp-pause { display: none; }
+.is-paused .hp-play { display: inline; }
 .hero-home h1 { max-width: 19em; margin: 0 0 0.6em; font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.2; text-wrap: balance; }
 .trip-search { position: relative; max-width: 800px; }
 .ts-example { display: none; margin: 0.7rem 0 0 1.4rem; font-size: 0.95rem; }
@@ -1236,7 +1253,10 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 @media (max-width: 900px) {
   .ts-example { display: block; }
   .hero-home { align-items: flex-start; } /* text at the top, so the hut shows under it */
-  .hero-home .container { padding-top: 2.75rem; }
+  .hero-home .container { padding: 2.75rem 0 6rem; } /* room for the trip name at the bottom */
+  .hp-slide img { object-position: var(--pos-small); }
+  .hp-trip { left: 1.25rem; right: 80px; align-items: flex-start; text-align: left; }
+  .hp-trip span { max-width: 100%; }
 }
 @media (max-width: 640px) {
   .ts-example { margin-left: 1rem; }
