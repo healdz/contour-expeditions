@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 78
+VER = 79
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -880,14 +880,8 @@ def build_trip(t):
 
     def why_grid(items):
         return '<ul class="tl-points">' + "".join(f'<li><strong>{e(h)}</strong><p>{e(p)}</p></li>' for h, p in items) + "</ul>"
-    overview = "".join(f'<p>{e(x)}</p>' for x in [t["overview"], *t.get("overview_more", [])])
     kind = "Guided Expedition" if guided else "Self-Guided Adventure"
     ad = t.get("addon")
-
-    def option(v, tv):  # the chosen option gets its own heading, apart from the general overview (owner, 2026-12-29)
-        name, days = option_names(t, v)
-        return (f'<span class="label">Your Selected Option</span><h3>{e(name)} <em>Option</em> <small>{e(days)}</small></h3>'
-                f'<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>{stats_box(tv, root)}')
 
     if variants:
         default = t["picker"]["default"]
@@ -901,12 +895,14 @@ def build_trip(t):
                 tv["inc_extra"] = f'<li class="addon-link"><a href="#acclimatization">{e(ad["name"])} ({ad["days"]} days) is included. See details →</a></li>'
             views.append((v, tv))
         per = lambda fn: "\n".join(f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n{fn(v, tv)}\n    </div>' for v, tv in views)
-        about = f'<div class="container tl-option">{per(option)}</div>'
+        about = per(lambda v, tv: stats_box(tv, root))
+        over_text = per(lambda v, tv: f'<h3 class="tl-optname">{e(option_names(t, v)[0])} <small>{e(option_names(t, v)[1])}</small></h3><p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>')
         days_html = per(lambda v, tv: itinerary_section(tv, root, "-" + v["key"]))
         inc_html = per(lambda v, tv: included_section(tv, root, photos if "photos" not in v else v["photos"], "-" + v["key"]))
         dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v)) + ("\n\n" + addon_section(t, default) if ad else "")
     else:
-        about = f'<div class="container tl-option"><h3>At a <em>Glance</em></h3><p>{e(SUMMARIES[t["slug"]])}</p>{stats_box(t, root)}</div>'
+        about = stats_box(t, root)
+        over_text = f'<p>{e(SUMMARIES[t["slug"]])}</p>'
         days_html, inc_html, dates_html = itinerary_section(t, root), included_section(t, root, photos), dates_section(t, root)
     # The itinerary photo made way for the map, so it goes in the gallery if it wasn't there
     shown = [k for k, _ in t.get("gallery", [])]
@@ -918,7 +914,11 @@ def build_trip(t):
     anchor = lambda i: f'<div id="{i}" class="tl-anchor"></div>'
     nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos")) if k != "gallery" or tg["gallery"])
     panel, bar = booking_panel(t)
-    sub = f'<p class="subtitle">{e(t["choose"][0])}</p>\n        <p class="tl-herosub">{e(t["choose"][1])}</p>' if variants else f'<p class="subtitle">{e(t["subtitle"])}</p>'
+    # The picture describes the whole area, the Overview only the picked option (owner, 2026-12-29)
+    sub = f'<p class="tl-area">{e(t["overview"])}</p>'
+    if variants:
+        noun = t["picker"].get("noun", "Trek").lower()
+        sub += f'\n        <p class="tl-pick">Pick your {"trip" if noun == "walk" else noun} below</p>'
     body = f'''    <div class="tl-d{"" if variants else " tl-single"}"><section class="hero">
       <img{f' style="object-position: {t["hero_pos"]}"' if t.get("hero_pos") else ""} src="{img(t, root)}" alt="{e(t.get("alt", t["name"] + " landscape"))}">
       <div class="container">
@@ -933,8 +933,8 @@ def build_trip(t):
     <div class="tl-wrap"><div class="tl-main">
     {anchor("overview")}<section class="section" data-sec="overview" aria-labelledby="over-h">
       <div class="container{" media-split" if "overview" in photos else ""}">
-        <div><h2 id="over-h">Overview</h2>{overview}</div>{side_photo(t, root, "overview") if "overview" in photos else ""}
-      </div><div class="container">{why_grid(t["why"])}</div>{about}
+        <div><h2 id="over-h">Overview</h2>{over_text}</div>{side_photo(t, root, "overview") if "overview" in photos else ""}
+      </div><div class="container">{why_grid(t["why"])}{about}</div>
     </section>
 
     {anchor("itinerary")}{days_html}
