@@ -1,7 +1,7 @@
 // Renders the clean base maps and the routes (in map pixels) for the page layout previews.
 // Serve a folder on port 8770 holding base_maps.html (as base.html), node_modules/maplibre-gl and pmtiles, packs/ (the two
 // portugal-fishermens-trail .pmtiles files from the maps branch), app (link) and style.json (the app style with {MAP} and {MAPFILES} replaced).
-// Usage: node base_maps.js <output folder>
+// Usage: node base_maps.js <output folder>. Then run base_maps_large.js for the zoomed-in pieces (maps/detail).
 const {chromium}=require('playwright'),fs=require('fs');
 const R=__dirname+'/../trip-sheets/',OUT=process.argv[2];
 (async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const res={};

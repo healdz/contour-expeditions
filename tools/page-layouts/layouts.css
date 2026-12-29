@@ -191,8 +191,35 @@
 .tl-d .tl-herosub { max-width: none; margin: 0 0 .8rem; font-size: 1.02rem; }
 .tl-d .hero-meta { margin: 0; }
 .tl-d .tl-in { width: min(100% - 2.5rem, 1260px); }
-.tl-d .tl-wrap { margin-top: .75rem; margin-bottom: 0; }
-.tl-d .tl-side { position: sticky; top: calc(var(--header-h) + 1.25rem); margin-top: 1.25rem; }
+.tl-d .tl-wrap { margin-top: 0; margin-bottom: 0; }
+/* Section links across the whole page, as in B (owner, 2026-12-29) */
+.tl-navrow { position: sticky; top: var(--header-h); z-index: 20; margin-top: .75rem; background: #fff; border-bottom: 1.5px solid var(--ink); }
+.tl-navrow .tl-nav { position: static; border: 0; gap: 0; justify-content: space-between; scrollbar-width: none; }
+.tl-navrow .tl-nav a { flex: 1 0 auto; text-align: center; font-size: .95rem; padding: .85rem 1rem .7rem; }
+/* Map you can enlarge, zoom and drag */
+.tl-d .side-map .tl-map { cursor: zoom-in; }
+.tl-map-big { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tl-d .tl-map.live, .tl-map-big.live { cursor: grabbing; }
+.tl-map.live .lay, .tl-map.live .pin { transition: none; }
+.tl-map img { pointer-events: none; }
+.tl-map .lay img.piece { width: 250.3px; height: 312.8px; inset: auto; opacity: 0; transition: opacity .25s; }
+.tl-map.close-up .lay img.piece { opacity: 1; }
+.tl-zoom { position: absolute; right: .6rem; bottom: .6rem; z-index: 3; display: grid; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--ink); gap: 1px; }
+.tl-zoom button { width: 38px; height: 38px; border: 0; background: #fff; color: var(--ink); font: 500 1.4rem/1 var(--font-body); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.tl-zoom button:hover { background: var(--wash); }
+.tl-zoom button:disabled { color: #b9c0c6; cursor: default; }
+.tl-zoom button:focus-visible { outline-offset: -3px; }
+.tl-zoom svg { position: static; width: 20px; height: 20px; }
+.tl-zoom svg path { stroke: currentColor; stroke-width: 1.8; }
+.tl-mapdlg { border: 0; padding: 0; background: none; width: min(94vw, 105vh); height: 90vh; height: 90dvh; max-width: none; max-height: none; overflow: hidden; border-radius: var(--radius); }
+.tl-mapdlg::backdrop { background: rgba(20,24,27,.8); }
+.tl-mapdlg .tl-map { width: 100%; height: 100%; }
+.tl-mapdlg .tl-x { right: .6rem; top: .6rem; width: 44px; height: 44px; background: #fff; border: 1.5px solid var(--ink); border-radius: var(--radius); }
+.tl-mapdlg .tl-credit { position: absolute; left: 1.5px; bottom: 1.5px; margin: 0; padding: .15rem .5rem; font-size: .7rem; background: rgba(255,255,255,.85); }
+.tl-mapdlg .tl-zoom button { width: 44px; height: 44px; }
+.tl-d .tl-side { position: sticky; top: calc(var(--header-h) + 50px + 1rem); margin-top: 1.25rem; }
+@media (max-height: 800px) { .tl-d .tl-side { top: calc(var(--header-h) + 50px + .5rem); } }
+@media (max-height: 720px) { .tl-d .tl-cal .hut-cal-grid .day { height: 24px; } .tl-d .tl-panel { gap: .4rem; padding: .6rem 1rem; } }
 .lay-d .site-header .container, .tl-d .hero .container { width: min(100% - 2.5rem, 1260px); }
 .tl-d .tl-main .section { padding: var(--gap) 0; scroll-margin-top: 0; }
 .tl-d .tl-main .section-panel, .tl-d .tl-main .section-wash { background: none; }
@@ -269,6 +296,13 @@
   .tl-d .hero { min-height: 456px; }
   .tl-d .hero .container { padding-bottom: 1.25rem; }
   .tl-d .hero-meta { display: none; }
+  .tl-navrow .tl-in { width: 100%; }
+  .tl-navrow .tl-nav { padding: 0 .4rem; }
+  .tl-navrow .tl-nav a { flex: none; padding: .8rem .75rem .65rem; font-size: .9rem; }
+  .tl-d .side-map .tl-zoom { right: .4rem; bottom: .4rem; }
+  .tl-d .side-map .js-zin, .tl-d .side-map .js-zout { display: none; } /* on phones, tap the map to open it, then pinch */
+  .tl-mapdlg { width: 100vw; height: 100dvh; border-radius: 0; }
+  .tl-mapdlg .tl-map { border-radius: 0; border: 0; }
   .tl-d .itinerary details { scroll-margin-top: 260px; }
   .tl-d .itinerary summary .meta { padding-left: 0; }
   .tl-d .itinerary .content { padding-left: .5rem; }

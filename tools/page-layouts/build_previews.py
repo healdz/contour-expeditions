@@ -205,14 +205,15 @@ def layout_d():
     nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("days", "Itinerary &amp; Map"), ("included", "Included"), ("dates", "Dates &amp; Prices"), ("faq", "FAQ"), ("photos", "Photos")))
     out = "".join(parts)
     # The thing you book is a "trip", not a "walk" (owner, 2026-12-29). Sentences about walking itself stay.
-    for a, b in (("Common <em>Questions</em>", "FAQ"), ("Which walk should", "Which trip should"), ("This walk is for", "This trip is for"), ("for your walk under", "for your trip under"),
+    for a, b in (("Tap a day to see its stretch of the coast.", "Choose a day to see its stretch of the coast. Open the map to zoom in."), ("Common <em>Questions</em>", "FAQ"), ("Which walk should", "Which trip should"), ("This walk is for", "This trip is for"), ("for your walk under", "for your trip under"),
                  ("to the start of the walk", "to the start of your route"), ("what you need for the walk", "what you need for the day"), ("Map of the walk", "Map of the route")):
         assert a in out, a
         out = out.replace(a, b)
     trip = lambda x: x.replace("Choose your walk", "Choose your trip").replace("Book this walk", "Book this trip").replace("Reserve Your Walk", "Reserve Your Trip")
     return f'''<main id="main" class="tl-d">{hero}
 <div class="tl-in">{trip(cards())}</div>
-<div class="tl-wrap"><div class="tl-main"><nav class="tl-nav" aria-label="On this page">{nav}</nav>{out}</div>
+<div class="tl-navrow"><nav class="tl-nav tl-in" aria-label="On this page">{nav}</nav></div>
+<div class="tl-wrap"><div class="tl-main">{out}</div>
 <aside class="tl-side tl">{trip(PANEL)}</aside></div>
 {cta}</main>{bar("tl-bar-phone")}{DIALOG.replace('class="tl-dialog"', 'class="tl-dialog tl"')}'''
 
@@ -251,6 +252,8 @@ for f in used | {"assets/js/main.js", "assets/css/styles.css", "assets/img/conto
     open(os.path.join(OUT, f), "wb").write(live(f))
 for w in DATA:
     shutil.copy(os.path.join(HERE, "maps", f"map-{w}.jpg"), OUT)
+    for x in range(16):
+        shutil.copy(os.path.join(HERE, "maps", "detail", f"map-{w}-{x % 4}{x // 4}.jpg"), OUT)
 for f in ("layouts.css", "layouts.js", "index.html"):
     shutil.copy(os.path.join(HERE, f), OUT)
 print(len(used), "files,", OUT)
