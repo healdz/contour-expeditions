@@ -27,6 +27,8 @@ _ECU_COMBINED = _dep([(d, 4) for d in _ECU], shift=-4)
 TRIPS = [
   {
     "slug": "peru-huayhuash", "type": "guided",
+    "choose": ("Choose from three treks in the Peruvian Andes",
+               "Walk for 5 days over the two highest passes, 8 days with two more passes, or 14 days around the whole range."),  # header text (owner, 2026-12-29)
     "name": "Peruvian Trekking", "subtitle": "The Huayhuash Circuit",
     "nav": "Peru | The Huayhuash", "navsub": "5, 8 or 14 days · High-altitude trekking",
     "coords": "10.27°S 76.91°W", "max_elev": "5,050 m",
@@ -47,6 +49,7 @@ TRIPS = [
     "variants": [
       {
         "key": "5-day", "alias": ["5"], "value": "peru-huayhuash-5-day",
+        "card_line": "Over the two highest passes",
         "label": "5 Days", "name": "Highlights Trek",
         "blurb": "The shortest trek. You spend four nights on the trail, camp at Carhuacocha and cross the two highest passes.",
         "tags": ["4 nights camping", "Finishes at Huayllapa"],
@@ -86,6 +89,7 @@ TRIPS = [
       },
       {
         "key": "8-day", "alias": ["7-day", "7", "8"], "value": "peru-huayhuash-8-day",
+        "card_line": "Two more passes and a rest day",
         "label": "8 Days", "name": "Heart of the Range",
         "blurb": "You start at the northern end and finish at Huayllapa. The pace is slower than on the 5-day trek, with a rest day at Carhuacocha.",
         "tags": ["7 nights on trail", "Finishes at Huayllapa"],
@@ -128,6 +132,7 @@ TRIPS = [
       },
       {
         "key": "14-day", "alias": ["13-day", "14", "13", "full", "full-circuit"], "value": "peru-huayhuash-14-day",
+        "card_line": "The whole loop, with acclimatization",
         "label": "14 Days", "name": "Full Circuit",
         "blurb": "You walk the whole loop. The trek starts with three days in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
         "tags": ["Acclimatization included", "Complete circuit"],
@@ -234,6 +239,8 @@ TRIPS = [
   },
   {
     "slug": "ecuador-mountaineering", "type": "guided",
+    "choose": ("Choose from three climbs in Ecuador",
+               "Climb Chimborazo or Cotopaxi in two days, or both volcanoes in six."),  # header text (owner, 2026-12-29)
     "name": "Mountaineering Ecuador", "subtitle": "The Avenue of the Volcanoes",
     "nav": "Ecuador | Mountaineering", "navsub": "2 or 6 days · Glaciated volcanoes",
     "coords": "1.47°S 78.82°W", "max_elev": "6,263 m",
@@ -423,6 +430,7 @@ TRIPS = [
   },
   {
     "slug": "dolomites-multisport", "type": "guided",
+    "start_dates": {"starts": ["2027-07-03", "2027-09-04"]},  # the calendar in the booking panel; keep in line with "dates"
     "name": "Dolomites Multisport", "subtitle": "Hike · Ferrata · Ride · Climb",
     "nav": "Italy | Dolomites Multisport", "navsub": "8 days · Hike, bike, via ferrata",
     "coords": "46.54°N 12.14°E", "max_elev": "2,778 m",
@@ -486,6 +494,8 @@ TRIPS = [
   },
   {
     "slug": "dolomites-hut-to-hut", "type": "unguided",
+    "choose": ("Choose from three routes in the Italian Dolomites",
+               "Walk a four-day loop past the Vajolet Towers, or one of two long routes, the Alta Via 1 or the Alta Via 2."),  # header text (owner, 2026-12-29)
     "name": "Dolomites Hut to Hut", "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Italy | Dolomites Hut to Hut", "navsub": "3 to 13 days · Self-guided trekking",
@@ -574,6 +584,7 @@ TRIPS = [
       },
       {
         "key": "alta-via-1", "alias": ["av1", "9-day"], "value": "dolomites-hut-to-hut-alta-via-1",
+        "soon": "Route details for this trip are coming soon. Join the waitlist and we'll tell you when dates open.",
         "label": "Alta Via 1 · 9 Days", "name": "Braies to Belluno", "head": "Alta Via 1 ",
         "blurb": "The best-known long walk in the Dolomites. It runs south from Lago di Braies to Belluno.",
         "tags": ["Coming soon", "Classic traverse"],
@@ -614,6 +625,7 @@ TRIPS = [
       },
       {
         "key": "alta-via-2", "alias": ["av2", "13-day"], "value": "dolomites-hut-to-hut-alta-via-2",
+        "soon": "Route details for this trip are coming soon. Join the waitlist and we'll tell you when dates open.",
         "label": "Alta Via 2 · 13 Days", "name": "Bressanone to Feltre", "head": "Alta Via 2 ",
         "blurb": "Higher and harder than the Alta Via 1. It runs from Bressanone to Feltre over Piz Boè and through the Pale di San Martino.",
         "tags": ["Coming soon", "Via ferrata sections"],
@@ -677,6 +689,7 @@ TRIPS = [
   },
   {
     "slug": "morocco-surf-safari", "type": "guided",
+    "start_dates": {"windows": [("2027-10-01", "2028-03-24")]},  # preferred start date, within the season in "dates"
     "name": "Moroccan Surf Safari", "subtitle": "Taghazout & the Atlantic Coast",
     "nav": "Morocco | Surf Safari", "navsub": "8 days · Guided surf trip",
     "coords": "30.54°N 9.71°W", "max_elev": "Sea level",
@@ -742,6 +755,7 @@ TRIPS = [
   },
   {
     "slug": "balkans-bikepacking", "type": "unguided",
+    "start_dates": {"windows": [("2027-05-15", "2027-06-30"), ("2027-09-01", "2027-10-10")]},  # keep in line with "dates"
     "name": "Balkans Bike Backpacking", "subtitle": "Sarajevo · Kotor · Durmitor",
     "nav": "Balkans | Bike Backpacking", "navsub": "14 days · Self-guided gravel",
     "coords": "43.16°N 19.12°E", "max_elev": "1,907 m",
@@ -810,6 +824,8 @@ TRIPS = [
   },
   {
     "slug": "picos-de-europa", "type": "unguided",
+    "choose": ("Choose from three loops in northern Spain",
+               "Walk from refuge to refuge for 3, 5 or 8 days. Every loop starts and ends at the lakes of Covadonga."),  # header text (owner, 2026-12-29)
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Anillo de Picos", "subtitle": "Walking between mountain refuges in the Picos de Europa",
     "nav": "Spain | Anillo de Picos", "navsub": "3 to 8 days · Self-guided trekking",
@@ -991,6 +1007,8 @@ TRIPS = [
   },
   {
     "slug": "portugal-fishermens-trail", "type": "unguided",
+    "choose": ("Choose from three options on Portugal's coast",
+               "See the best-known part, the southern half, or the whole trail from Porto Covo to Lagos."),  # header text (owner, 2026-12-29)
     "solo_faq": "Yes, but we recommend going with at least one other person for safety. You'll have your own private room every night, and you pay the same price per person as everyone else.",
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Fishermen's Trail", "subtitle": "Walking inn to inn on Portugal's Atlantic coast",
@@ -1036,6 +1054,7 @@ TRIPS = [
     "variants": [
       {
         "key": "alentejo", "alias": ["5-day", "4-night", "alentejo-coast"], "value": "portugal-fishermens-trail-alentejo",
+        "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
         "label": "Alentejo Coast · 5 Days", "name": "Vila Nova de Milfontes to Odeceixe", "head": "Alentejo Coast ",
         "blurb": "Three days of walking on the best-known part of the trail. You pass the storks' nests at Cabo Sardão and finish in Odeceixe.",
         "tags": ["4 nights", "Moderate"],
@@ -1071,10 +1090,11 @@ TRIPS = [
           "Local tourist taxes, paid at some guesthouses",
           "Travel insurance",
         ],
-        "fitness": "This walk is for people who walk regularly. You cover 16–22 km a day, which takes 4–7 hours. There's little climbing, but there are long stretches of soft sand, which is tiring to walk on. You carry only a daypack.",
+        "fitness": "This trip is for people who walk regularly. You cover 16–22 km a day, which takes 4–7 hours. There's little climbing, but there are long stretches of soft sand, which is tiring to walk on. You carry only a daypack.",
       },
       {
         "key": "algarve", "alias": ["8-day", "7-night", "southern-half", "algarve-coast"], "value": "portugal-fishermens-trail-algarve",
+        "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
         "label": "Algarve Coast · 8 Days", "name": "Aljezur to Lagos", "head": "Algarve Coast ",
         "blurb": "Six days of walking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
         "tags": ["7 nights", "Moderate–Challenging"],
@@ -1113,10 +1133,11 @@ TRIPS = [
           "Local tourist taxes, paid at some guesthouses",
           "Travel insurance",
         ],
-        "fitness": "This walk is for fit people who walk regularly. You walk for six days, 15–23 km and 4–6 hours each day. There's more climbing than on the Alentejo Coast, because the trail goes in and out of valleys and coves. Some stretches are soft sand. You carry only a daypack.",
+        "fitness": "This trip is for fit people who walk regularly. You walk for six days, 15–23 km and 4–6 hours each day. There's more climbing than on the Alentejo Coast, because the trail goes in and out of valleys and coves. Some stretches are soft sand. You carry only a daypack.",
       },
       {
         "key": "full", "alias": ["13-day", "12-night", "full-trail"], "value": "portugal-fishermens-trail-full",
+        "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
         "label": "Full Trail · 13 Days", "name": "Porto Covo to Lagos", "head": "Full Trail ",
         "blurb": "Eleven days of walking, from Porto Covo to Lagos. This is the Alentejo and Algarve walks together, with extra days at the start and in between.",
         "tags": ["12 nights", "Moderate–Challenging"],
@@ -1160,7 +1181,7 @@ TRIPS = [
           "Local tourist taxes, paid at some guesthouses",
           "Travel insurance",
         ],
-        "fitness": "This walk is for fit people who walk regularly. You walk for eleven days in a row, 15–23 km and 4–7 hours each day. The second half has more climbing, because the trail goes in and out of valleys and coves. There's soft sand all along the trail. You might want to add a rest day. Ask us when you book.",
+        "fitness": "This trip is for fit people who walk regularly. You walk for eleven days in a row, 15–23 km and 4–7 hours each day. The second half has more climbing, because the trail goes in and out of valleys and coves. There's soft sand all along the trail. You might want to add a rest day. Ask us when you book.",
       },
     ],
     "why": [
@@ -1169,14 +1190,14 @@ TRIPS = [
       ("Good in Spring and Autumn", "The weather is mild and the beaches are quiet in the months when there's too much snow to walk in the Alps."),
     ],
     "extra_faqs": [
-      ("Which walk should I choose?", "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."),
+      ("Which trip should I choose?", "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."),
       ("Which meals are included?", "Breakfast is included every morning. You pay for your own lunches and dinners. Every place you stay has cafés and restaurants, and on most days you pass a café or shop where you can buy lunch. We send you a list of places we like."),
-      ("How do the airport transfers work?", "A private driver meets you at Lisbon or Faro airport and takes you to the start of the walk. At the end, a driver takes you back to the airport, or to a hotel in Lisbon or the Algarve. If you haven't booked your flights yet, tick the box when you book and send us the times later."),
+      ("How do the airport transfers work?", "A private driver meets you at Lisbon or Faro airport and takes you to the start of your route. At the end, a driver takes you back to the airport, or to a hotel in Lisbon or the Algarve. If you haven't booked your flights yet, tick the box when you book and send us the times later."),
       ("Is this a hut-to-hut trip?", "No. You stay in guesthouses and small hotels, in a private room with your own bathroom. We move your luggage each day, so you carry only a daypack."),
       ("How hard is the walking?", "There's little climbing, but much of the trail is soft sand, which is slow and tiring to walk on. Allow an hour for every 4 km or so. Wear trail shoes or light boots. Gaiters help keep the sand out."),
     ],
-    "included_faq": "The price covers your room and breakfast every night, luggage transfers, private airport transfers, route notes, GPX files and a 24/7 support line. It doesn't cover flights, lunches, dinners or travel insurance. You'll find the full list for your walk under What's Included above.",
-    "fitness": "Fitness requirements vary by walk. See each walk's details above.",
+    "included_faq": "The price covers your room and breakfast every night, luggage transfers, private airport transfers, route notes, GPX files and a 24/7 support line. It doesn't cover flights, lunches, dinners or travel insurance. You'll find the full list for your trip under What's Included above.",
+    "fitness": "Fitness requirements vary by trip. See each trip's details above.",
     "loop_note": "The faint line shows the whole trail, from Porto Covo to Lagos.",
     "map_fit": "route",  # zoom to each walk's own stretch (owner, 2026-12-21)
     "dates": [],
@@ -1188,6 +1209,8 @@ TRIPS = [
   },
   {
     "slug": "slovenia-julian-alps", "type": "unguided",
+    "choose": ("Choose from three treks in Slovenia",
+               "Walk up to the Triglav Lakes, go around Triglav, or go to the summit."),  # header text (owner, 2026-12-29)
     "app_faq": "On the Triglav Summit trek, the",  # which versions are in the Contour app (support answer)
     "name": "Julian Alps Hut to Hut", "subtitle": "Triglav National Park, Slovenia",
     "nav": "Slovenia | Julian Alps", "navsub": "3 to 6 days · Hut-to-hut trekking",
@@ -1227,6 +1250,7 @@ TRIPS = [
     "variants": [
       {
         "key": "lakes", "alias": ["3-day", "2-night", "seven-lakes"], "value": "slovenia-julian-alps-lakes", "no_loop": True,
+        "start_dates": {"windows": [("2027-06-25", "2027-09-28")]},  # preferred start date, within the season in "dates"
         "label": "Seven Lakes · 3 Days", "name": "Seven Lakes Loop", "head": "Seven Lakes Loop ",
         "blurb": "Three days with two nights in huts. You walk up to the Valley of the Seven Triglav Lakes and come back down past the Black Lake.",
         "tags": ["2 hut nights", "Moderate–Challenging"],
@@ -1262,6 +1286,7 @@ TRIPS = [
       },
       {
         "key": "traverse", "alias": ["5-day", "4-night", "triglav-traverse"], "value": "slovenia-julian-alps-traverse", "no_loop": True,
+        "start_dates": {"windows": [("2027-07-01", "2027-09-11")]},  # preferred start date, within the season in "dates"
         "label": "Triglav Traverse · 5 Days", "name": "Around Triglav", "head": "Triglav Traverse ",
         "blurb": "Five days around Triglav with four nights in high huts. You cross the Hribarice plateau and come back through the Seven Lakes valley.",
         "tags": ["4 hut nights", "Challenging"],
@@ -1299,6 +1324,7 @@ TRIPS = [
       },
       {
         "key": "summit", "alias": ["6-day", "5-night", "triglav-summit"], "value": "slovenia-julian-alps-summit", "no_loop": True,
+        "start_dates": {"windows": [("2027-07-01", "2027-09-10")]},  # preferred start date, within the season in "dates"
         "label": "Triglav Summit · 6 Days", "name": "Traverse and Summit", "head": "Triglav Summit ",
         "blurb": "The Triglav Traverse with one more night, at Dom Planika. From there, you climb Triglav (2,864 m) at sunrise on a via ferrata, a route with steel cables that you clip into.",
         "tags": ["5 hut nights", "Strenuous", "Via ferrata"],
@@ -1359,6 +1385,8 @@ TRIPS = [
   },
   {
     "slug": "swiss-via-alpina", "type": "unguided",
+    "choose": ("Choose from three options in Switzerland",
+               "Walk for 4 days between mountain huts, 6 days from Meiringen, or 23 days across the whole country."),  # header text (owner, 2026-12-29)
     "name": "Swiss Alps: Via Alpina", "subtitle": "On Foot Across the Swiss Alps",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
@@ -1445,6 +1473,7 @@ TRIPS = [
       },
       {
         "key": "bernese", "alias": ["6-day", "5-night", "7-day", "bernese-oberland"], "value": "swiss-via-alpina-bernese", "no_loop": True,
+        "start_dates": {"windows": [("2027-06-25", "2027-09-10")]},  # preferred start date, within the season in "dates"
         "why": [
           ('Every Night in the Mountains', 'You spend two nights at mountain inns and three in mountain huts. We book all of them for you.'),
           ('Below the Eiger', 'You walk below the Wetterhorn on Day 1. On Day 2, you sleep at Alpiglen, at the foot of the Eiger North Face.'),
@@ -1496,6 +1525,7 @@ TRIPS = [
       },
       {
         "key": "full", "alias": ["23-day", "22-night", "22-day", "full-via-alpina"], "value": "swiss-via-alpina-full", "no_loop": True,
+        "start_dates": {"windows": [("2027-06-25", "2027-09-08")]},  # preferred start date, within the season in "dates"
         "why": [
           ('Across Switzerland on Foot', 'You start in Vaduz, in Liechtenstein, and finish on the shore of Lake Geneva 23 days later.'),
           ('14 Alpine Passes', 'On most days, you cross a pass and walk down into the next valley.'),
