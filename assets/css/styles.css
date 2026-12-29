@@ -54,7 +54,7 @@ h1, h2, h3, h4 {
 h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
 h3 { font-size: 1.35rem; }
-h2 em, h1 em { font-style: italic; font-weight: 600; }
+h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics in titles (owner) */
 
 .skip-link {
   position: absolute; left: -9999px; top: 0;
