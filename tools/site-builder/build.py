@@ -1126,7 +1126,7 @@ def build_home():
           <!-- Guest quotes go here once real guests give them (with permission). Never a placeholder. -->
           <div class="stats">
             <div><strong>{len(TRIPS)}</strong><span>Trips</span></div>
-            <div><strong>7</strong><span>Countries</span></div>
+            <div><strong>10</strong><span>Countries</span></div>
             <div><strong>6,263 m</strong><span>Highest Summit</span></div>
           </div>
         </div>
