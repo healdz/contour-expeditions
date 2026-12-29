@@ -27,8 +27,6 @@ _ECU_COMBINED = _dep([(d, 4) for d in _ECU], shift=-4)
 TRIPS = [
   {
     "slug": "peru-huayhuash", "type": "guided",
-    "choose": ("Choose from three treks in the Peruvian Andes",
-               "Walk for 5 days over the two highest passes, 8 days with two more passes, or 14 days around the whole range."),  # header text (owner, 2026-12-29)
     "name": "Peruvian Trekking", "subtitle": "The Huayhuash Circuit",
     "nav": "Peru | The Huayhuash", "navsub": "5, 8 or 14 days · High-altitude trekking",
     "coords": "10.27°S 76.91°W", "max_elev": "5,050 m",
@@ -40,7 +38,7 @@ TRIPS = [
     "image": "peru-huayhuash.jpg", "thumb": "peru-huayhuash-card.jpg",
     "alt": "A turquoise glacial lake below the snow-covered peaks of the Cordillera Huayhuash",
     "card": "A guided camping trek in Peru's Cordillera Huayhuash. You cross passes above 5,000 m and camp below 6,000-metre peaks. Choose 5, 8 or 14 days.",
-    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You walk with an experienced local guide, and a cook makes hot meals in camp. Local mule drivers, called arrieros, load the tents, the food and your overnight gear onto burros (donkeys). You carry only a daypack with water, snacks and extra layers.",
+    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You walk with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack.",
     "picker": {
       "title": "Choose Your Trek",
       "intro": "All three treks follow the same loop. The 5-day trek takes in Laguna Carhuacocha, the Huayhuash camp and the two highest passes. The 8-day trek starts at the northern end, so it has two more passes, and it includes a rest day at Carhuacocha. Both of these finish at the village of Huayllapa. The 14-day trek goes all the way around. It starts with time in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
@@ -196,7 +194,7 @@ TRIPS = [
     },
     "why": [
       ("You Walk with a Guide", "An experienced local partner guide is with you for the whole trek. A cook comes too, and makes all your meals on the trail."),
-      ("You Carry Only a Daypack", "Local arrieros and their burros move the camp each day, along with your overnight gear."),
+      ("You Carry Only a Daypack", "Local arrieros and their burros move the camp each day, along with your overnight gear. Your daypack holds water, snacks and extra layers."),
       ("Time to Get Used to the Altitude", "The treks start above 4,000 m. You can spend three days in Huaraz first, so the high passes are easier on your body."),
     ],
     "extra_faqs": [
@@ -239,8 +237,6 @@ TRIPS = [
   },
   {
     "slug": "ecuador-mountaineering", "type": "guided",
-    "choose": ("Choose from three climbs in Ecuador",
-               "Climb Chimborazo or Cotopaxi in two days, or both volcanoes in six."),  # header text (owner, 2026-12-29)
     "name": "Mountaineering Ecuador", "subtitle": "The Avenue of the Volcanoes",
     "nav": "Ecuador | Mountaineering", "navsub": "2 or 6 days · Glaciated volcanoes",
     "coords": "1.47°S 78.82°W", "max_elev": "6,263 m",
@@ -269,7 +265,7 @@ TRIPS = [
     ],
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both with a local mountain guide. Both volcanoes have glaciers and are above 5,800 m.",
-    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides, and we arrange the equipment, permits, meals on the mountain and transport from Quito. You don't need climbing experience, but you do need to be fit. You climb through the night to reach the summit around sunrise.",
+    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides.",
     "picker": {
       "title": "Choose Your Climb",
       "eyebrow": "Three Climbs",
@@ -456,7 +452,7 @@ TRIPS = [
       ("towers-dusk", "Tre Cime di Lavaredo in the last light of the day"),
     ],
     "card": "A guided week in the Dolomites with a different activity most days. You hike, ride the Sella Ronda, try rock climbing and climb via ferratas, which are routes with fixed steel cables.",
-    "overview": "On this trip, you do something different almost every day. You stay first in Cortina d'Ampezzo and then in Val Gardena. You hike around the Tre Cime di Lavaredo, cycle the four passes of the Sella Ronda, and try rock climbing with a guide. You also climb via ferratas, which are mountain routes with steel cables that you clip into. One of them goes through tunnels dug in the First World War. You spend one night in a mountain rifugio at 2,752 m and the others in small hotels that serve local food.",
+    "overview": "On this trip, you do something different almost every day. You stay first in Cortina d'Ampezzo and then in Val Gardena. You hike around the Tre Cime di Lavaredo, cycle the four passes of the Sella Ronda, and try rock climbing with a guide. You also climb via ferratas, which are mountain routes with steel cables that you clip into.",
     "itinerary": [
       ("Arrive in Cortina d'Ampezzo", "1,224 m", "We drive you from Venice to Cortina, and you have a welcome dinner in town."),
       ("Tre Cime di Lavaredo circuit", "2,454 m", "You hike the loop around the three rock towers of the Tre Cime and stop for lunch at Rifugio Locatelli."),
@@ -494,8 +490,6 @@ TRIPS = [
   },
   {
     "slug": "dolomites-hut-to-hut", "type": "unguided",
-    "choose": ("Choose from three routes in the Italian Dolomites",
-               "Walk a four-day loop past the Vajolet Towers, or one of two long routes, the Alta Via 1 or the Alta Via 2."),  # header text (owner, 2026-12-29)
     "name": "Dolomites Hut to Hut", "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Italy | Dolomites Hut to Hut", "navsub": "3 to 13 days · Self-guided trekking",
@@ -531,7 +525,7 @@ TRIPS = [
       ("cirque", "A rifugio dwarfed by a vast rock cirque and scree slopes"),
     ],
     "card": "Three self-guided walks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
-    "overview": "The Dolomites are a good place to walk from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You can walk a four-day loop past the Vajolet Towers, in the Catinaccio (Rosengarten) mountains, or cross the whole range on the Alta Via 1 or 2. We book every rifugio, give you route notes and GPX tracks, and answer the phone if you need us. You walk without a guide.",
+    "overview": "The Dolomites are a good place to walk from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You walk without a guide, and we book every rifugio for you.",
     "picker": {
       "title": "Choose Your Route",
       "eyebrow": "Three Routes",
@@ -717,7 +711,7 @@ TRIPS = [
     # Guided since 2026-12-24 (owner): a partner organization runs daily surf trips from Taghazout; transport from Agadir can be provided.
     # Length, price, group size, inclusions and the daily plan are proposals until the partner confirms them.
     "card": "A guided surf week in Taghazout, Morocco. Each day, a local guide takes you to the beach with the best waves for your level.",
-    "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level. Some days, that's a few minutes from your door. On others, you drive up the coast to the long waves at Imsouane. We can arrange transport from Agadir, so you don't need to rent a car.",
+    "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
     "itinerary": [
       ("Arrive in Taghazout", "", "You fly into Agadir and travel up the coast to Taghazout. We can arrange the transport. At the guesthouse, you meet your guide and get your surfboard and wetsuit."),
       ("Warm-up day around Tamraght", "", "You start on the easier waves just south of the village, at places such as Banana Point and Devil's Rock. This gives your guide a chance to see how well everyone surfs."),
@@ -782,7 +776,7 @@ TRIPS = [
       ("tara-bridge", "The tall concrete arches of the Đurđevića Tara Bridge above a forested canyon"),
     ],
     "card": "A self-guided bike loop of approx. 700 km through Bosnia and Herzegovina and Montenegro, on gravel and quiet roads.",
-    "overview": "This loop starts and ends in Sarajevo. You ride without a guide, on quiet roads, gravel tracks and old railway lines, and carry your gear on your bike. The route goes through Mostar, down to the Bay of Kotor on the coast, then back over the Durmitor mountains. You sleep in family guesthouses. We book them for you and give you GPX tracks and notes for each day. If your bike breaks, we can put you in touch with a local mechanic.",
+    "overview": "This loop starts and ends in Sarajevo. You ride without a guide, on quiet roads, gravel tracks and old railway lines, and carry your gear on your bike. The route goes through Mostar, down to the Bay of Kotor on the coast, then back over the Durmitor mountains.",
     "itinerary": [
       ("Arrive in Sarajevo", "", "We pick you up at the airport. You put your bike together or collect your rental, and in the evening we go over the route with you in the old town."),
       ("Sarajevo to Konjic", "65 km · +1,100 m", "You climb over the foothills of Bjelašnica, then ride down to the Neretva river."),
@@ -824,8 +818,6 @@ TRIPS = [
   },
   {
     "slug": "picos-de-europa", "type": "unguided",
-    "choose": ("Choose from three loops in northern Spain",
-               "Walk from refuge to refuge for 3, 5 or 8 days. Every loop starts and ends at the lakes of Covadonga."),  # header text (owner, 2026-12-29)
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Anillo de Picos", "subtitle": "Walking between mountain refuges in the Picos de Europa",
     "nav": "Spain | Anillo de Picos", "navsub": "3 to 8 days · Self-guided trekking",
@@ -860,7 +852,7 @@ TRIPS = [
       ("Cattle above the lakes", "Robot8A", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lagos_de_Covadonga_Ago_2020_22_16_26_275000.jpeg", "https://creativecommons.org/licenses/by-sa/4.0/"),
     ],
     "card": "Three self-guided walks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
-    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a walking route that links the staffed mountain huts there, called refuges. All three of our walks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. The longest walk also takes you through the Cares Gorge and to a refuge below the Naranjo de Bulnes, the best-known peak in the Picos.",
+    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a walking route that links the staffed mountain huts there, called refuges. All three of our walks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast.",
     "picker": {
       "title": "Choose Your Loop",
       "eyebrow": "Three Loops",
@@ -1007,8 +999,6 @@ TRIPS = [
   },
   {
     "slug": "portugal-fishermens-trail", "type": "unguided",
-    "choose": ("Choose from three options on Portugal's coast",
-               "See the best-known part, the southern half, or the whole trail from Porto Covo to Lagos."),  # header text (owner, 2026-12-29)
     "solo_faq": "Yes, but we recommend going with at least one other person for safety. You'll have your own private room every night, and you pay the same price per person as everyone else.",
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Fishermen's Trail", "subtitle": "Walking inn to inn on Portugal's Atlantic coast",
@@ -1036,7 +1026,7 @@ TRIPS = [
       ("walker", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
     ],
     "card": "A self-guided walk along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
-    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You walk on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. Every night, you have a private room in a guesthouse or small hotel, with breakfast. A van takes your bag to the next stop, so you carry only a daypack. We pick you up at the airport and drive you back at the end. The best times to go are spring and autumn, when the weather is mild.",
+    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You walk on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild.",
     "picker": {
       "title": "Choose Your Walk",
       "eyebrow": "Three Walks",
@@ -1209,8 +1199,6 @@ TRIPS = [
   },
   {
     "slug": "slovenia-julian-alps", "type": "unguided",
-    "choose": ("Choose from three treks in Slovenia",
-               "Walk up to the Triglav Lakes, go around Triglav, or go to the summit."),  # header text (owner, 2026-12-29)
     "app_faq": "On the Triglav Summit trek, the",  # which versions are in the Contour app (support answer)
     "name": "Julian Alps Hut to Hut", "subtitle": "Triglav National Park, Slovenia",
     "nav": "Slovenia | Julian Alps", "navsub": "3 to 6 days · Hut-to-hut trekking",
@@ -1236,7 +1224,7 @@ TRIPS = [
       ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
     ],
     "card": "A self-guided walk between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
-    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. The trails take you through the Valley of the Seven Triglav Lakes and past trenches from the First World War. The two longer treks go around Triglav, Slovenia's highest mountain, which is also on the national flag. The longest one climbs to the top.",
+    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Treks",
@@ -1385,8 +1373,6 @@ TRIPS = [
   },
   {
     "slug": "swiss-via-alpina", "type": "unguided",
-    "choose": ("Choose from three options in Switzerland",
-               "Walk for 4 or 6 days in the Bernese Oberland, or 23 days across the whole country."),  # header text (owner, 2026-12-29)
     "name": "Swiss Alps: Via Alpina", "subtitle": "On Foot Across the Swiss Alps",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
@@ -1401,11 +1387,6 @@ TRIPS = [
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
     "card": "A self-guided walk between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or walk the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
     "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day.",
-    # History checked 2026-12-23: cipra.org ("Via Alpina: 20 years"), en.wikipedia.org (Via Alpina, Alpine Pass Route), myswitzerland.com
-    "overview_more": [
-        "Given its size, the Via Alpina offers several different lengths and difficulties. You can walk the most dramatic stretch of the Bernese Oberland in four days, spend six days beneath the Wetterhorn and the Eiger, or cross the whole country in 23. Pick your trek below. We book every night and hand you the route.",
-        "The trail itself is part of something much bigger. In 2000, Alpine associations and local authorities set out to connect all eight Alpine countries on foot, from Trieste to Monaco, and to bring lasting, low-impact tourism to remote mountain areas. The result is a network of five routes and more than 5,000 km of paths. The Swiss section builds on a route hikers already knew as the Alpine Pass Route, and today it is Switzerland's National Route 1.",
-    ],
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Lengths",
@@ -1587,6 +1568,8 @@ TRIPS = [
       ("Which trek should I choose?", "If you have less than a week, choose the Best of the Bernese Oberland, our 4-day trek. It's also the only one with a calendar that shows which dates the huts have beds. The Full Bernese Oberland is a 6-day trek. It has two more days, below the Wetterhorn and the Eiger, and you stay at mountain inns on those nights. The Full Via Alpina takes 23 days. It crosses the whole of Switzerland and is for very fit, experienced hikers."),
       ("What does half board mean?", "Half board means the price includes breakfast and dinner at every hut and hotel. You pay for your own lunches, snacks and drinks. The huts and mountain inns sell drinks and often packed lunches."),
       ("Can my luggage be moved?", "We can't send luggage to the mountain huts, because there are no roads to them. You carry your own pack on those days. On the 23-day trek, luggage can be sent ahead between most of the valley hotels, so ask us when you book."),
+        # History checked 2026-12-23: cipra.org ("Via Alpina: 20 years"), en.wikipedia.org (Via Alpina, Alpine Pass Route), myswitzerland.com
+        ("What is the history of the Via Alpina?", "The trail itself is part of something much bigger. In 2000, Alpine associations and local authorities set out to connect all eight Alpine countries on foot, from Trieste to Monaco, and to bring lasting, low-impact tourism to remote mountain areas. The result is a network of five routes and more than 5,000 km of paths. The Swiss section builds on a route hikers already knew as the Alpine Pass Route, and today it is Switzerland's National Route 1."),
     ],
     "included_faq": "The price covers your accommodation with half board (breakfast and dinner), route notes, GPX files and a 24/7 support line. It doesn't cover train tickets or travel insurance. You'll find the full list for your trek under What's Included above.",
     "fitness": "Fitness requirements vary by trek. See each trek's details above.",
