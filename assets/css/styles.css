@@ -1214,6 +1214,8 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .hero-home { align-items: center; overflow: visible; z-index: 2; }
 .hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
 .hero-home .container { padding: 10rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
+/* Keeps the hut in the photo just below the search bar at every window shape */
+.hero-home > img { object-position: 60% min(0px, max(min(82vh, 760px) - 66.7vw, min(72vh, 669px) - 49.3vw)); }
 .hero-home h1 { max-width: 19em; margin: 0 0 0.6em; font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.2; text-wrap: balance; }
 .trip-search { position: relative; max-width: 800px; }
 .ts-example { display: none; margin: 0.7rem 0 0 1.4rem; font-size: 0.95rem; }
@@ -1231,7 +1233,11 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .ts-results strong { display: block; font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.3; }
 .ts-results span { display: block; font-size: 0.88rem; line-height: 1.4; color: var(--slate); }
 .ts-results .ts-custom { margin-top: 0.4rem; padding: 0.85rem 1.5rem; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--accent-dark); }
-@media (max-width: 900px) { .ts-example { display: block; } }
+@media (max-width: 900px) {
+  .ts-example { display: block; }
+  .hero-home { align-items: flex-start; } /* text at the top, so the hut shows under it */
+  .hero-home .container { padding-top: 2.75rem; }
+}
 @media (max-width: 640px) {
   .ts-example { margin-left: 1rem; }
   .ts-results { top: 4.1rem; }

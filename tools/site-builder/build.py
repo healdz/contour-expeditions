@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 84
+VER = 85
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1055,7 +1055,7 @@ def build_home():
     by_slug = {t["slug"]: t for t in TRIPS}
     featured = "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in FEATURED)
     body = f'''    <section class="hero hero-home">
-      <img style="object-position: 50% 15%" src="assets/img/photos/home-hero.jpg?v=2" alt="Frosted scree slopes below a sheer, snow-capped Andean peak" fetchpriority="high">
+      <img src="assets/img/photos/dolomites-hut-to-hut-cirque.jpg" alt="A mountain hut below tall rock walls and scree slopes in the Dolomites" fetchpriority="high">
       <div class="container">
         <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
 {trip_search(root)}
