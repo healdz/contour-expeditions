@@ -11,6 +11,7 @@ import payments
 from trip_stats import stats_for, STAY
 from trip_summaries import SUMMARIES
 import trip_emails
+import catalog
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -27,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 87
+VER = 88
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -117,6 +118,13 @@ ICON_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></svg>'
 ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4l2-4 2 4h4L10 2zm5 12-2 4-2-4H9l4 8 4-8h-2z" fill="currentColor"/></svg>'
 
+# The About menu (owner, 2026-12-29): (row attributes, page, label)
+ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
+               ("", "trip-catalog.html", "Our Full Trip Catalog<span>Search and filter every trip</span>"),
+               ("", "merchandise.html", "Contour Merchandise<span>Coming soon</span>"),
+               ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
+
+
 def nav(root, active):
     # Clicking the name opens the page; hovering, or the small arrow on touch screens and keyboards, opens the list (owner, 2026-12-29).
     def dd(key, title, href, items):
@@ -148,7 +156,7 @@ def nav(root, active):
           {dd("unguided", "Unguided Adventures", "unguided-trips.html", trip_items(UNGUIDED, "unguided-trips.html", "All Unguided Adventures"))}
           {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "All Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
-          {link("about", "about.html", "About")}
+          {dd("about", "About", "about.html", ABOUT_ITEMS)}
           {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
         </ul>
       </nav>
@@ -196,7 +204,10 @@ def footer(root):
           <h4>Explore</h4>
           <ul>
             <li><a href="{root}customize.html">Customize Your Adventure</a></li>
-            <li><a href="{root}about.html">About</a></li>
+            <li><a href="{root}trip-catalog.html">Our Full Trip Catalog</a></li>
+            <li><a href="{root}about.html">About Contour Expeditions</a></li>
+            <li><a href="{root}merchandise.html">Contour Merchandise</a></li>
+            <li><a href="{root}photo-gallery.html">Photo Gallery</a></li>
             <li><a href="{root}contact.html">Contact</a></li>
             <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
             <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
@@ -264,10 +275,12 @@ def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=
         f.write(doc)
 
 # ------------------------------------------------------------------- components
+DIFFICULTY = {1: "Easy", 2: "Moderate", 3: "Moderate–Challenging", 4: "Challenging", 5: "Strenuous"}
+
+
 def difficulty(n):
     rings = "".join(f'<circle cx="{6 + i*13}" cy="9" r="5" fill="{"#c8553d" if i < n else "none"}" stroke="{"#c8553d" if i < n else "#b9c0c6"}" stroke-width="1.5"/>' for i in range(5))
-    names = {1: "Easy", 2: "Moderate", 3: "Moderate–Challenging", 4: "Challenging", 5: "Strenuous"}
-    return f'<span class="difficulty"><svg viewBox="0 0 64 18" role="img" aria-label="Difficulty {n} of 5">{rings}</svg>{names[n]}</span>'
+    return f'<span class="difficulty"><svg viewBox="0 0 64 18" role="img" aria-label="Difficulty {n} of 5">{rings}</svg>{DIFFICULTY[n]}</span>'
 
 def badge(t):
     return f'<span class="badge badge-{t["type"]}">{"Guided" if t["type"] == "guided" else "Self-guided"}</span>'
@@ -1015,19 +1028,27 @@ SEARCH_PLACE = {
 }
 
 
+def search_words(t, v=None):
+    """What a trip (or one version, on top of its trip) can be found by, on the home page and in the catalog."""
+    x = v or t
+    words = f'{t["name"]} {SEARCH_WORDS[t["slug"]]} {"Guided" if t["type"] == "guided" else "Unguided"}'
+    if v:
+        words = f'{option_names(t, v)[0]} {v["name"]}'
+    if v or not t.get("variants"):  # length as single words: "4 Days / 3 Nights" is "4day 3night"
+        words += " " + " ".join(n + u.lower() for n, u in _re.findall(r"(\d+) (Day|Night)", x["duration"]))
+        words += " " + " ".join(p if isinstance(p, str) else p[2] for p in x["route"]) + " " + x["activities"]
+    return words
+
+
 def trip_search(root):
     """The search bar on the home page. Every trip and version is a link in the list; main.js shows the ones that match."""
     def row(t, v=None):
         kind = "Guided" if t["type"] == "guided" else "Unguided"
         x, href = v or t, f'{root}trips/{t["slug"]}.html' + (f'#{v["key"]}' if v else "")
         title = t["name"]
-        words = f'{t["name"]} {SEARCH_WORDS[t["slug"]]} {kind}'
+        words = search_words(t, v)
         if v:
             title = option_names(t, v)[0]
-            words = f'{title} {v["name"]}'
-        if v or not t.get("variants"):  # length as single words: "4 Days / 3 Nights" is "4day 3night"
-            words += " " + " ".join(n + u.lower() for n, u in _re.findall(r"(\d+) (Day|Night)", x["duration"]))
-            words += " " + " ".join(p if isinstance(p, str) else p[2] for p in x["route"]) + " " + x["activities"]
         sub = [t["name"]] if v else []
         sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
         return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""} data-words="{e(words)}"><a href="{href}">'
@@ -1035,7 +1056,7 @@ def trip_search(root):
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
     rows += (f'\n            <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="{root}customize.html">'
              '<strong>Customize Your Own Adventure</strong><span>We plan a trip with you from scratch</span></a></li>')
-    return f'''        <form class="trip-search" role="search" action="{root}unguided-trips.html">
+    return f'''        <form class="trip-search" role="search" action="{root}trip-catalog.html">
           <div class="ts-bar">
             <label class="visually-hidden" for="trip-q">Search our trips</label>
             <input id="trip-q" type="search" placeholder="Search by Trail, Country, or Trip Type e.g. Unguided Treks in Switzerland" data-short="Trail, Country, or Trip Type" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -1047,6 +1068,7 @@ def trip_search(root):
             <ul>
             {rows}
             </ul>
+            <a class="ts-custom ts-all" href="{root}trip-catalog.html">Search and filter in our full trip catalog →</a>
             <a class="ts-custom" href="{root}customize.html">Have something else in mind? Plan a custom trip →</a>
           </div>
         </form>'''
@@ -1319,6 +1341,149 @@ def build_listing(kind):
 {app_section() if kind == "unguided" else ""}
 {cta("Don't See Your Dream Trip?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
     page(f"{kind}-trips.html", title, intro, kind, body)
+
+
+def build_catalog():
+    """Every trip on one page with a search bar and filters (owner, 2026-12-29). The filter details are in catalog.py;
+    the "Trip catalog" block in main.js does the filtering. Searches with no match on the home page land here."""
+    data, cards = [], ""
+    for t in UNGUIDED + GUIDED:
+        places = catalog.COUNTRIES[t["slug"]]
+        opts, rows = [], ""
+        for v in t.get("variants") or [None]:
+            x, key = v or t, f'{t["slug"]}/{v["key"]}' if v else t["slug"]
+            types, sleep = catalog.KIND[key]
+            days = int(_re.match(r"\d+", x["duration"])[0])
+            cal = panel_calendar(t, v) or {}
+            kind = "departures" if v and v.get("departures") and not v.get("availability") else "huts" if cal.get("src") else "windows" if cal.get("windows") else "starts" if cal.get("starts") else ""
+            opts.append({"words": search_words(t, v) if v else "", "days": days, "level": x["difficulty"], "price": _usd(x["price"]), "types": types, "sleep": sleep,
+                         "max": t.get("max_group", 10), "kind": kind, **({"src": cal["src"].replace("../", "", 1)} if cal.get("src") else {}),
+                         **{k: cal[k] for k in ("windows", "starts") if cal.get(k)}})
+            name, length = option_names(t, v) if v else (t["subtitle"], t["duration"])
+            line = length + " · " + DIFFICULTY[x["difficulty"]] + " · " + STAY[key][4]
+            rows += (f'<li><a href="trips/{t["slug"]}.html{"#" + v["key"] if v else ""}"><span class="cat-on"><strong>{e(name)}</strong><small>{e(line)}</small><small class="cat-fit" hidden></small></span>'
+                     f'<span class="cat-op">{x["price"]}</span></a></li>')
+        data.append({"words": search_words(t), "style": t["type"], "countries": places, "options": opts})
+        cards += f'''<li class="cat-card">
+              <a class="cat-img" href="trips/{t["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="{img(t, "", "thumb")}" alt="" loading="lazy">{badge(t)}</a>
+              <div class="cat-body">
+                <span class="coords">{e(" · ".join(places))}</span>
+                <h2><a href="trips/{t["slug"]}.html">{e(t["name"])}</a></h2>
+                <p>{e(t["card"])}</p>
+                <ul class="cat-opts">{rows}</ul>
+              </div>
+            </li>'''
+
+    def checks(name, title, rows, is_open=True):
+        boxes = "".join(f'<label><input type="checkbox" name="{name}" value="{e(str(k))}"><span>{e(a)}</span><i></i></label>' for k, a in rows)
+        return f'<details class="cat-group"{" open" if is_open else ""}><summary>{title}</summary><div role="group" aria-label="{title}">{boxes}</div></details>'
+    countries = sorted({c for t in TRIPS for c in catalog.COUNTRIES[t["slug"]]})
+    levels = sorted({o["level"] for d in data for o in d["options"]})
+    n_opts = sum(len(d["options"]) for d in data)
+    sizes = "".join(f'<option value="{n}">{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7">7 or more</option>'
+    filters = (checks("country", "Country", [(c, c) for c in countries])
+               + checks("length", "Trip Length", [(k, a) for k, a, _, _ in catalog.LENGTHS])
+               + f'''<details class="cat-group" open><summary>Available Dates</summary><div role="group" aria-label="Available Dates">
+                <label class="cat-line">Leave on or after <input type="date" name="from"></label>
+                <label class="cat-line">Back by <input type="date" name="to"></label>
+                <label class="cat-line">Group size <select name="group"><option value="">Any size</option>{sizes}</select></label>
+                <p class="cat-hint" role="status" hidden></p></div></details>'''
+               + checks("level", "Difficulty", [(n, DIFFICULTY[n]) for n in levels])
+               + checks("type", "Trip Type", catalog.TYPES)
+               + checks("style", "Guided or Unguided", [("unguided", "Unguided"), ("guided", "Guided")])
+               + checks("sleep", "Where You Sleep", catalog.SLEEP, False)
+               + checks("price", "Price Per Person", [(k, a) for k, a, _, _ in catalog.PRICES], False))
+    payload = {"trips": data, "lengths": {k: [a, b] for k, _, a, b in catalog.LENGTHS}, "prices": {k: [a, b] for k, _, a, b in catalog.PRICES}}
+    final = [f'{t["name"]}, {option_names(t, v)[0]}' for t in UNGUIDED + GUIDED for v in t.get("variants", []) if v.get("price_confirmed")]
+    body = f'''    <section class="page-intro cat-intro">
+      <div class="container">
+        <span class="label">Unguided and Guided</span>
+        <h1>Our Full Trip <em>Catalog</em></h1>
+        <p class="lead">All our trips are on this page. Most of them come in more than one length, so pick the option that suits you. Use the search and filters to narrow the list.</p>
+      </div>
+    </section>
+
+    <section class="section cat-section" aria-label="All trips">
+      <div class="container cat">
+        <form class="cat-side" autocomplete="off" role="search">
+          <label class="cat-h" for="cat-q">Search</label>
+          <div class="cat-q"><input id="cat-q" type="search" placeholder="e.g. Switzerland" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn btn-small" type="submit">Search</button></div>
+          <button type="button" class="btn btn-outline btn-small cat-toggle" aria-expanded="false" aria-controls="cat-filters">Filters <span></span></button>
+          <div class="cat-filters" id="cat-filters">
+            {filters}
+            <button type="button" class="btn btn-small cat-show">Show Trips</button>
+          </div>
+        </form>
+        <div class="cat-main" id="cat-results">
+          <div class="cat-none" tabindex="-1" hidden></div>
+          <div class="cat-head"><p class="cat-count" role="status">{len(TRIPS)} trips, {n_opts} options</p>
+            <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="level">Easiest first</option></select></label></div>
+          <div class="cat-chips" hidden></div>
+          <ul class="cat-list">
+            {cards}
+          </ul>
+          <p class="cat-fine">Prices are per person. The prices for {e(" and ".join(final))} are final. The others are samples and may change.</p>
+          <a class="question-box" href="customize.html">
+            <div><h3>Don't See Your Dream Trip?</h3><p>Work with us to create your own customized adventure.</p></div>
+            <span class="text-link">Plan a custom trip →</span>
+          </a>
+        </div>
+      </div>
+      <script type="application/json" id="catalog-data">{json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")}</script>
+      <noscript><style>.cat {{ display: block }} .cat-side, .cat-head label {{ display: none }}</style></noscript>
+    </section>'''
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Contour Expeditions trips",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": abs_url(f'trips/{t["slug"]}.html')} for i, t in enumerate(UNGUIDED + GUIDED)]}
+    page("trip-catalog.html", "Full Trip Catalog", "Every Contour Expeditions trip on one page. Search and filter by country, length, dates, difficulty and trip type.", "about", body, ld=ld)
+
+
+def build_gallery():
+    """Every photo on the trip pages, each with its trip's name linked to the trip page, where guests book (owner, 2026-12-29).
+    New trips and photos are picked up from trips.py."""
+    items, credits = "", ""
+    for t in UNGUIDED + GUIDED:
+        shots = {"": t.get("alt") or t["name"] + " landscape"} if t.get("image") else {}
+        for k, alt in t.get("gallery", []):
+            shots[k] = alt
+        for group in [t.get("photos") or {}] + [v.get("photos") or {} for v in t.get("variants", [])]:
+            for k, alt, *_ in group.values():
+                shots.setdefault(k, alt)
+        for k, alt in shots.items():
+            items += f'''
+          <figure><button class="gallery-item" type="button" data-full="{photo(t, "", k, "full")}" aria-label="View larger: {e(alt)}"><img src="{photo(t, "", k) if k else img(t, "", "thumb")}" alt="{e(alt)}" loading="lazy"></button>
+            <figcaption><a class="text-link" href="trips/{t["slug"]}.html">{e(t["name"])}</a></figcaption></figure>'''
+        credits += photo_credits(t)
+    body = f'''    <section class="page-intro cat-intro">
+      <div class="container">
+        <span class="label">All Our Trips</span>
+        <h1>Photo <em>Gallery</em></h1>
+        <p class="lead">Select a photo to see it larger. The name under each photo takes you to that trip, where you can see the dates and book.</p>
+      </div>
+    </section>
+
+    <section class="section cat-section" aria-label="Photos">
+      <div class="container">
+        <div class="pg-grid">{items}
+        </div>
+      </div>
+    </section>
+
+{credits}
+{cta("Found a Trip <em>You Like</em>?", "Search and filter all our trips by country, length, dates and difficulty.", "trip-catalog.html", "See the Full Trip Catalog")}'''
+    page("photo-gallery.html", "Photo Gallery", "Photos from all Contour Expeditions trips: the Alps, the Dolomites, the Andes, the Balkans, and the coasts of Portugal and Morocco.", "about", body)
+
+
+def build_merchandise():
+    """Placeholder until the shop is built (owner, 2026-12-29). Not in the sitemap, and nothing is for sale."""
+    body = '''    <section class="page-intro" style="min-height:55vh">
+      <div class="container narrow">
+        <span class="label">Coming Soon</span>
+        <h1>Contour <em>Merchandise</em></h1>
+        <p class="lead">We're working on Contour clothing, stickers and other gear that you'll be able to buy here. The shop isn't open yet.</p>
+        <a class="btn" href="trip-catalog.html">See Our Trips →</a>
+      </div>
+    </section>'''
+    page("merchandise.html", "Contour Merchandise", "Contour Expeditions clothing, stickers and other gear. Coming soon.", "about", body, index=False)
 
 
 def form_open(fid, subject, done_title, done_text):
@@ -1916,8 +2081,11 @@ if __name__ == "__main__":
     build_home()
     build_listing("guided")
     build_listing("unguided")
+    build_catalog()
     build_customize()
     build_about()
+    build_merchandise()
+    build_gallery()
     build_contact()
     build_contact("enquire")
     build_checkout()

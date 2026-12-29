@@ -34,8 +34,9 @@
     var menu = document.getElementById(btn.getAttribute("aria-controls"));
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      // With hover the menu is already open, so a click keeps it open instead of closing it.
-      var open = btn.getAttribute("aria-expanded") === "true" && !(window.matchMedia("(hover: hover) and (min-width: 1024px)").matches);
+      // With a mouse the list is already open from hovering, so a click on the arrow opens the page, like a click on the name (owner, 2026-12-29).
+      if (e.detail && hoverNav.matches) { btn.previousElementSibling.click(); return; }
+      var open = btn.getAttribute("aria-expanded") === "true";
       closeDropdowns(btn);
       btn.setAttribute("aria-expanded", String(!open));
       menu.classList.toggle("open", !open);
@@ -648,7 +649,7 @@
       var src = el.getAttribute("data-full");
       var thumb = el.querySelector("img");
       var alt = el.getAttribute("data-alt") || (thumb ? thumb.alt : "");
-      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt });
+      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt, link: el.parentNode.querySelector("figcaption a") });
     };
     document.querySelectorAll(".gallery-item").forEach(addPhoto);
     document.querySelectorAll(".photo-open").forEach(addPhoto);
@@ -657,7 +658,7 @@
     box.className = "lightbox";
     box.setAttribute("aria-label", "Photo viewer");
     box.innerHTML =
-      '<figure><img alt=""></figure>' +
+      '<figure><img alt=""><figcaption hidden></figcaption></figure>' +
       '<button class="lb-prev" type="button" aria-label="Previous photo">&#8249;</button>' +
       '<button class="lb-next" type="button" aria-label="Next photo">&#8250;</button>' +
       '<button class="lb-close" type="button" aria-label="Close">&times;</button>' +
@@ -665,6 +666,7 @@
     document.body.appendChild(box);
     var boxImg = box.querySelector("img");
     var boxCount = box.querySelector(".lb-count");
+    var boxCaption = box.querySelector("figcaption"); // the trip's name and link, on the photo gallery page
     var current = 0, opener = null;
     if (photos.length < 2) {
       box.querySelector(".lb-prev").hidden = true;
@@ -675,6 +677,9 @@
       current = (i + photos.length) % photos.length;
       boxImg.src = photos[current].src;
       boxImg.alt = photos[current].alt;
+      boxCaption.hidden = !photos[current].link;
+      boxCaption.textContent = "";
+      if (photos[current].link) boxCaption.appendChild(photos[current].link.cloneNode(true));
       boxCount.textContent = (current + 1) + " / " + photos.length;
     };
 
@@ -690,7 +695,7 @@
     box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
     // clicking anywhere except the photo, its caption or a button closes the viewer
     box.addEventListener("click", function (e) {
-      if (!e.target.closest("img, button, .lb-count")) box.close();
+      if (!e.target.closest("img, button, a, .lb-count")) box.close();
     });
     box.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") showPhoto(current - 1);
@@ -1393,12 +1398,43 @@
     if (document.readyState === "complete") start(); else window.addEventListener("load", start);
   })();
 
+  /* ---------- Trip search: how words are matched (home page and trip catalog) ---------- */
+  var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|trails?|routes?|adventures?|expeditions?)$/;
+  // Lower case, no accents, "self-guided" is "unguided", and "5 days" or "5-day" is one word: "5day".
+  function words(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/self[\s-]*guided/g, "unguided")
+      .replace(/(\d+)[\s-]*(day|night)s?\b/g, "$1$2").split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  // The words that count in what someone typed.
+  function searchFor(text) { return words(text).filter(function (w) { return !SKIP.test(w); }); }
+  // Number of letters to change to turn one word into the other.
+  function typos(a, b) {
+    var row = [], i, j, prev, tmp;
+    for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      prev = row[0]; row[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        tmp = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return row[b.length];
+  }
+  function hit(q, list, loose) {
+    return list.some(function (w) {
+      if (/^\d/.test(q)) return w === q || w === q + "day";
+      if (w.indexOf(q) === 0 || (w.length > 3 && q.indexOf(w) === 0 && q.length - w.length < 4)) return true;
+      return loose && q.length > 3 && typos(q, w) <= (q.length > 7 ? 2 : 1);
+    });
+  }
+
   /* ---------- Home trip search ---------- */
   (function () {
     var form = document.querySelector(".trip-search");
     if (!form) return;
     var input = form.querySelector("input"), box = form.querySelector(".ts-results"), count = form.querySelector(".ts-count");
-    var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|trails?|routes?|adventures?|expeditions?)$/;
+    var all = form.querySelector(".ts-all"), catalog = all.getAttribute("href");
 
     // The full hint is too long for small screens: they get a short one, with the example under the bar.
     var small = window.matchMedia("(max-width: 900px)"), hint = input.placeholder;
@@ -1406,11 +1442,6 @@
     setHint();
     small.addEventListener("change", setHint);
 
-    // Lower case, no accents, "self-guided" is "unguided", and "5 days" or "5-day" is one word: "5day".
-    function words(s) {
-      return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/self[\s-]*guided/g, "unguided")
-        .replace(/(\d+)[\s-]*(day|night)s?\b/g, "$1$2").split(/[^a-z0-9]+/).filter(Boolean);
-    }
     var trips = [];
     form.querySelectorAll("li").forEach(function (li) {
       var item = { li: li, words: words(li.getAttribute("data-words")) };
@@ -1418,27 +1449,6 @@
       else { item.versions = []; trips.push(item); }
     });
 
-    // Number of letters to change to turn one word into the other.
-    function typos(a, b) {
-      var row = [], i, j, prev, tmp;
-      for (j = 0; j <= b.length; j++) row[j] = j;
-      for (i = 1; i <= a.length; i++) {
-        prev = row[0]; row[0] = i;
-        for (j = 1; j <= b.length; j++) {
-          tmp = row[j];
-          row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-          prev = tmp;
-        }
-      }
-      return row[b.length];
-    }
-    function hit(q, list, loose) {
-      return list.some(function (w) {
-        if (/^\d/.test(q)) return w === q || w === q + "day";
-        if (w.indexOf(q) === 0 || (w.length > 3 && q.indexOf(w) === 0 && q.length - w.length < 4)) return true;
-        return loose && q.length > 3 && typos(q, w) <= (q.length > 7 ? 2 : 1);
-      });
-    }
     // A trip that fits as a whole is one row. If only some of its versions fit, those are the rows.
     function find(q, loose) {
       var out = [];
@@ -1453,13 +1463,16 @@
       return out;
     }
     function update() {
-      var q = words(input.value).filter(function (w) { return !SKIP.test(w); });
+      var q = searchFor(input.value);
       var found = find(q, false);
       if (!found.length) found = find(q, true);
       form.querySelectorAll("li").forEach(function (li) { li.hidden = found.indexOf(li) < 0; });
       count.textContent = !q.length ? "All our trips" : found.length ? found.length + (found.length === 1 ? " match" : " matches")
         : "We don't have a trip that matches “" + input.value.trim() + "” yet.";
       box.scrollTop = 0;
+      // After "#", so what people type never reaches a server.
+      all.href = catalog + (q.length ? "#q=" + encodeURIComponent(input.value.trim()) : "");
+      all.textContent = q.length && !found.length ? "See all the trips we have →" : "Search and filter in our full trip catalog →";
       return q.length ? found : [];
     }
     function open() {
@@ -1482,6 +1495,7 @@
       e.preventDefault();
       var found = update();
       if (found.length === 1) { close(); found[0].querySelector("a").click(); return; }
+      if (!found.length && searchFor(input.value).length) { all.click(); return; } // nothing fits: the catalog says so and shows every trip (owner, 2026-12-29)
       open();
       if (document.activeElement !== input) input.focus();
     });
@@ -1496,5 +1510,219 @@
     });
     document.addEventListener("pointerdown", function (e) { if (!form.contains(e.target)) close(); });
     form.addEventListener("focusout", function (e) { if (e.relatedTarget && !form.contains(e.relatedTarget)) close(); });
+  })();
+
+  /* ---------- Trip catalog (owner, 2026-12-29) ----------
+     Search and filters. Each trip is a card with one row per option (version); only the options that fit are shown.
+     The choices are kept in the address after "#", so Back works and a filtered list can be shared. */
+  (function () {
+    var form = document.querySelector(".cat-side");
+    if (!form) return;
+    var data = JSON.parse(document.getElementById("catalog-data").textContent);
+    var main = document.querySelector(".cat-main"), list = main.querySelector(".cat-list"), none = main.querySelector(".cat-none");
+    var count = main.querySelector(".cat-count"), chips = main.querySelector(".cat-chips"), sort = main.querySelector(".cat-sort");
+    var search = document.getElementById("cat-q"), toggle = form.querySelector(".cat-toggle"), panel = form.querySelector(".cat-filters");
+    var showBtn = form.querySelector(".cat-show"), hint = form.querySelector(".cat-hint");
+    var from = form.elements.from, to = form.elements.to, group = form.elements.group;
+    var BOXES = ["country", "length", "level", "type", "style", "sleep", "price"], LINES = ["from", "to", "group"];
+    var asked = ""; // the search in use: the text when Search was last pressed or typing paused
+
+    data.trips.forEach(function (t, i) {
+      t.el = list.children[i]; t.order = i; t.w = words(t.words);
+      t.options.forEach(function (o, k) { o.el = t.el.querySelectorAll(".cat-opts > li")[k]; o.w = t.w.concat(words(o.words)); });
+    });
+    var options = [].concat.apply([], data.trips.map(function (t) { return t.options.map(function (o) { o.trip = t; return o; }); }));
+
+    /* Dates: hut beds and group departures come from the same files as the trip pages' calendars, loaded when first needed. */
+    var files = {}, now = new Date();
+    function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function plus(day, n) { var p = day.split("-"); return iso(new Date(+p[0], p[1] - 1, +p[2] + n)); }
+    var today = iso(now);
+    from.min = to.min = today;
+    function needDates() { return !!(from.value || to.value || group.value); }
+    function loadDates() {
+      options.forEach(function (o) {
+        if (!o.src || files[o.src]) return;
+        files[o.src] = { wait: true };
+        fetch(o.src, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (j) { files[o.src] = { days: j.days }; }, function () { files[o.src] = { failed: true }; }).then(render);
+      });
+    }
+    // Text to show on an option that fits the dates and group size, or "" if it doesn't fit.
+    function dateFit(o) {
+      var size = +group.value || 1, first = from.value > today ? from.value : today, last = to.value ? plus(to.value, 1 - o.days) : "9999";
+      if (size > o.max && !(size === 7 && o.max >= 7)) return "";
+      function many(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
+      if (o.kind === "windows") {
+        var open = o.windows.some(function (w) { return (w[0] > first ? w[0] : first) <= (w[1] < last ? w[1] : last); });
+        return open ? "You choose the start date. We confirm it when you book." : "";
+      }
+      if (o.kind === "starts") {
+        var fits = o.starts.filter(function (d) { return d >= first && d <= last; });
+        return fits.length ? many(fits.length, "sample start date") + ", still to be confirmed" : "";
+      }
+      if (!o.src) return "";
+      var f = files[o.src] || {};
+      if (f.failed) return "We couldn't load the dates. Check them on the trip page.";
+      if (!f.days) return "Checking dates…";
+      var n = Object.keys(f.days).filter(function (d) {
+        return d >= first && d <= last && f.days[d].every(function (beds) { return beds === null || beds >= size; });
+      }).length;
+      if (!n) return "";
+      return o.kind === "huts" ? many(n, "possible start date") + ". We confirm the beds when you book." : many(n, "sample departure") + ", still to be confirmed";
+    }
+
+    function picked(name) { return [].filter.call(form.querySelectorAll('[name="' + name + '"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+    function within(n, r) { return n >= r[0] && n <= r[1]; }
+    var has = {
+      country: function (o, v) { return o.trip.countries.indexOf(v) >= 0; },
+      style: function (o, v) { return o.trip.style === v; },
+      length: function (o, v) { return within(o.days, data.lengths[v]); },
+      price: function (o, v) { return within(o.price, data.prices[v]); },
+      level: function (o, v) { return o.level === +v; },
+      type: function (o, v) { return o.types.indexOf(v) >= 0; },
+      sleep: function (o, v) { return o.sleep.indexOf(v) >= 0; }
+    };
+    function searched() {
+      var q = searchFor(asked);
+      if (!q.length) return options;
+      function fits(loose) { return options.filter(function (o) { return q.every(function (w) { return hit(w, o.w, loose); }); }); }
+      var out = fits(false);
+      return out.length ? out : fits(true);
+    }
+    function tripsIn(opts) { return data.trips.filter(function (t) { return opts.some(function (o) { return o.trip === t; }); }); }
+    function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
+
+    function chip(label, off) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.setAttribute("aria-label", "Remove filter: " + label);
+      b.addEventListener("click", function () { off(); changed(); count.focus(); });
+      chips.appendChild(b);
+    }
+    function nice(day) { var p = day.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+    function link(href, text) { var a = document.createElement("a"); a.href = href; a.textContent = text; return a; }
+
+    function render() {
+      var on = {}, active = 0;
+      BOXES.forEach(function (n) { on[n] = picked(n); active += on[n].length; });
+      LINES.forEach(function (n) { if (form.elements[n].value) active++; });
+      var dates = needDates();
+      if (dates) loadDates();
+      var wrong = !!(from.value && to.value && to.value < from.value);
+      hint.hidden = !dates;
+      hint.textContent = wrong ? "The second date is before the first one." : "Most dates are samples or still to be confirmed. Trips without dates yet are left out.";
+
+      var base = searched(), missed = !base.length; // a search that finds nothing shows every trip, with a message on top
+      if (missed) base = options;
+      var fitText = new Map();
+      if (dates) base = base.filter(function (o) { var s = dateFit(o); fitText.set(o, s); return s; });
+      function pass(skip) {
+        return base.filter(function (o) {
+          return BOXES.every(function (n) { return n === skip || !on[n].length || on[n].some(function (v) { return has[n](o, v); }); });
+        });
+      }
+      var show = pass(), trips = tripsIn(show);
+
+      // How many trips each box would show
+      BOXES.forEach(function (n) {
+        var pool = pass(n);
+        form.querySelectorAll('[name="' + n + '"]').forEach(function (b) {
+          var c = tripsIn(pool.filter(function (o) { return has[n](o, b.value); })).length;
+          b.parentNode.querySelector("i").textContent = c;
+          b.parentNode.classList.toggle("is-empty", !c && !b.checked);
+        });
+      });
+
+      options.forEach(function (o) {
+        o.el.hidden = show.indexOf(o) < 0;
+        var s = o.el.querySelector(".cat-fit"); s.hidden = !dates; s.textContent = fitText.get(o) || "";
+      });
+      data.trips.forEach(function (t) {
+        t.el.hidden = trips.indexOf(t) < 0;
+        t.rank = Math.min.apply(null, t.options.filter(function (o) { return !o.el.hidden; }).map(function (o) { return sort.value ? o[sort.value] : 0; }));
+      });
+      var order = data.trips.slice().sort(function (a, b) { return a.rank === b.rank ? a.order - b.order : a.rank - b.rank; });
+      if (order.some(function (t, i) { return list.children[i] !== t.el; })) order.forEach(function (t) { list.appendChild(t.el); });
+
+      count.textContent = trips.length ? plural(trips.length, "trip") + ", " + plural(show.length, "option") : "No trips";
+      toggle.querySelector("span").textContent = active ? "(" + active + ")" : "";
+      showBtn.textContent = trips.length ? "Show " + plural(trips.length, "Trip") : "No Trips Fit";
+
+      chips.textContent = "";
+      if (asked && !missed) chip("“" + asked + "”", function () { search.value = asked = ""; });
+      BOXES.forEach(function (n) {
+        form.querySelectorAll('[name="' + n + '"]').forEach(function (b) {
+          if (b.checked) chip(b.parentNode.querySelector("span").textContent, function () { b.checked = false; });
+        });
+      });
+      if (from.value) chip("From " + nice(from.value), function () { from.value = ""; });
+      if (to.value) chip("Back by " + nice(to.value), function () { to.value = ""; });
+      if (group.value) chip(group.options[group.selectedIndex].text, function () { group.value = ""; });
+      if (chips.children.length > 1) {
+        var all = document.createElement("button");
+        all.type = "button"; all.className = "cat-clear"; all.textContent = "Clear all";
+        all.addEventListener("click", clear);
+        chips.appendChild(all);
+      }
+      chips.hidden = !chips.children.length;
+
+      // Nothing found: the owner's message (2026-12-29)
+      none.hidden = !missed && trips.length > 0;
+      none.textContent = "";
+      if (!none.hidden) {
+        var h = document.createElement("h2"), p = document.createElement("p");
+        h.textContent = "Sorry, No Matching Trips";
+        p.append(missed ? "We apologize. Your search for “" + asked + "” didn't match any of our existing trips. Please "
+          : "We apologize. None of our existing trips fit all your filters. Try taking one away, or ");
+        p.append(link("contact", "reach out"), " and we'd love to help you ", link("customize", "build your dream trip"), ".");
+        if (missed && trips.length) p.append(" Otherwise, please see our available trips below.");
+        none.append(h, p);
+      }
+    }
+
+    function save() {
+      var p = new URLSearchParams();
+      if (asked) p.set("q", asked);
+      BOXES.forEach(function (n) { if (picked(n).length) p.set(n, picked(n).join(",")); });
+      LINES.forEach(function (n) { if (form.elements[n].value) p.set(n, form.elements[n].value); });
+      if (sort.value) p.set("sort", sort.value);
+      var s = p.toString();
+      history.replaceState(null, "", window.location.pathname + window.location.search + (s ? "#" + s : ""));
+    }
+    function restore() {
+      var p = new URLSearchParams(window.location.hash.slice(1));
+      search.value = asked = (p.get("q") || "").trim().slice(0, 80);
+      BOXES.forEach(function (n) {
+        var v = (p.get(n) || "").split(",");
+        form.querySelectorAll('[name="' + n + '"]').forEach(function (b) { b.checked = v.indexOf(b.value) >= 0; if (b.checked) b.closest("details").open = true; });
+      });
+      LINES.forEach(function (n) { form.elements[n].value = p.get(n) || ""; });
+      sort.value = p.get("sort") || "";
+      if (sort.selectedIndex < 0) sort.value = "";
+      if (group.selectedIndex < 0) group.value = "";
+      render();
+    }
+    function changed() { save(); render(); }
+    function clear() {
+      form.reset(); search.value = asked = "";
+      LINES.forEach(function (n) { form.elements[n].value = ""; });
+      changed(); count.focus();
+    }
+    function openPanel(open) { toggle.setAttribute("aria-expanded", String(open)); panel.classList.toggle("open", open); }
+
+    count.tabIndex = -1;
+    panel.addEventListener("change", changed);
+    sort.addEventListener("change", changed);
+    toggle.addEventListener("click", function () { openPanel(toggle.getAttribute("aria-expanded") !== "true"); });
+    showBtn.addEventListener("click", function () { openPanel(false); main.scrollIntoView(); count.focus({ preventScroll: true }); });
+    // Emptying the box (or its ×) brings every trip back straight away; a new search waits for Search or Enter.
+    search.addEventListener("input", function () { if (!search.value.trim() && asked) { asked = ""; changed(); } });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      asked = search.value.trim(); changed();
+      if (window.innerWidth <= 900) { openPanel(false); search.blur(); main.scrollIntoView(); }
+    });
+    window.addEventListener("hashchange", function () { if (window.location.hash.indexOf("=") > 0 || !window.location.hash) restore(); });
+    restore();
   })();
 })();
