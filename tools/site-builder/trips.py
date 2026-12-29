@@ -570,7 +570,7 @@ TRIPS = [
           "Drinks (available to buy at each hut)",
           "Travel insurance with mountain rescue cover",
         ],
-        "fitness": "This is a moderate trek for people who hike regularly. You walk 2–5 hours a day on rocky mountain trails with a light pack. The most you climb in a day is approx. 650 m, and there's a long descent on the last day. The climb to Passo delle Coronelle is steep and rocky, with cables in places, so you need to be comfortable with heights.",
+        "fitness": "This is a moderate trek for people who hike regularly. You walk 2–5 hours a day on rocky mountain trails with a light pack. The most you climb in a day is approx. 900 m, on Day 2, and there's a long descent on the last day. The climb to Passo delle Coronelle is steep and rocky, with cables in places, so you need to be comfortable with heights.",
       },
       {
         "key": "alta-via-1", "alias": ["av1", "9-day"], "value": "dolomites-hut-to-hut-alta-via-1",
