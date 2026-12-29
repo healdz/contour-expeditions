@@ -1524,7 +1524,7 @@
     var search = document.getElementById("cat-q"), toggle = form.querySelector(".cat-toggle"), panel = form.querySelector(".cat-filters");
     var showBtn = form.querySelector(".cat-show"), hint = form.querySelector(".cat-hint");
     var from = form.elements.from, to = form.elements.to, group = form.elements.group;
-    var BOXES = ["country", "length", "level", "type", "style", "sleep", "price"], LINES = ["from", "to", "group"];
+    var BOXES = ["price", "length", "type", "country", "level", "style", "sleep"], LINES = ["from", "to", "group"];
     var asked = ""; // the search in use: the text when Search was last pressed or typing paused
 
     data.trips.forEach(function (t, i) {
