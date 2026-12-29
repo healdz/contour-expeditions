@@ -56,7 +56,9 @@ If `Confirmation.gs` was already added to the **Booking emails** project, undo t
 
 ## For Claude
 
-- `node tools/trip-confirmation-email/test.js [preview folder]` tests it with made-up bookings. It also checks prices against `payments.py`, and that the code copied from `tools/booking-email/Code.gs` (Stripe, dates, signature, trips) is still the same in both. Change a price, trip or shared helper in both places.
+- `node tools/trip-confirmation-email/test.js [preview folder]` tests it with made-up bookings. It also checks prices against `payments.py`, and that the code copied from `tools/booking-email/Code.gs` (trip list, Stripe, dates, signature) is still the same in both. Change a shared helper in both places.
+- Trips come from the website's list (`tools/site-builder/trip_emails.py`, published as `assets/data/trips.json`), also the huts, facts and trip sheet name. Nothing about a trip is typed in here.
+- The sheet's **Trip ID** column ties a row to its trip. The script fills it in from the Trip column. After a rename on the website, `syncTrips` updates the Trip list and the names in the rows. Rows typed in by Claude only need the Trip name, as it is now. A trip with more nights gets its own booking code columns.
 - The copy in Google doesn't update itself. Update it with `clasp` on Zane's Mac (see CLAUDE.md, "Updating the email scripts in Google"), or ask Zane to paste the change.
 - Guests see bookings@ as the sender (`SENDER`). Copies, alerts, tests and drafts are with zane@ (`OWNER`), because Gmail doesn't put mail you send to your own alias in the inbox.
 - The row colors and the Email list live in the sheet itself (conditional formatting and data validation), set 2026-12-26. `makeSheet` only sets them on a new sheet. The Email list refuses anything not on it, so add a new status to the sheet before updating the script.

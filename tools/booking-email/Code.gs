@@ -11,7 +11,7 @@
  * this file is also in a public repo. The key only needs "Checkout Sessions: Read".
  * With a test key (rk_test_...) every email goes to OWNER instead of the guest.
  *
- * Setup steps: README.md in this folder. Prices must match tools/site-builder/payments.py (test.js checks).
+ * Trip names, prices and huts come from the website at every check (loadTrips). Setup steps: README.md in this folder.
  */
 
 var SENDER = 'bookings@contour-expeditions.com'; // guests see and reply to this one; must be under "Send mail as" in Gmail
@@ -25,16 +25,10 @@ var SLOW_BANK_DAYS = 8;     // tell OWNER when a bank payment is still not paid 
 var BALANCE_DAYS = 45;
 var FULL_REFUND_DAYS = 90;
 
-var TRIPS = {
-  'swiss-via-alpina': {
-    name: 'Swiss Via Alpina, Best of the Bernese Oberland', short: 'Via Alpina',
-    days: 4, price: 850, deposit: 200, huts: 'all three mountain huts'
-  },
-  'dolomites-hut-to-hut-vajolet': {
-    name: 'Vajolet Towers, Hut to Hut', short: 'Vajolet Towers',
-    days: 4, price: 789, deposit: 200, huts: 'all three rifugios'
-  }
-};
+// Every trip's name, price, huts and trip sheet, by its fixed ID. Comes from the website (loadTrips), which makes the list from its own
+// trip data: tools/site-builder/trip_emails.py. Never type trips in here.
+var TRIP_LIST = SITE + '/assets/data/trips.json';
+var TRIPS = {};
 
 /* ---------- Run these from the editor ---------- */
 
@@ -44,6 +38,7 @@ function turnOn() {
   var key = props.getProperty('STRIPE_KEY');
   if (!key) throw new Error('Add STRIPE_KEY in Project Settings > Script Properties first.');
   stripeSessions(key, nowSeconds() - 3600); // stops here with Stripe's message if the key doesn't work
+  loadTrips(props);
   if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
   turnOff();
   ScriptApp.newTrigger('checkBookings').timeBased().everyMinutes(5).create();
@@ -59,6 +54,7 @@ function turnOff() {
 
 /** Sends OWNER one example of each email, with a made-up guest. Doesn't need Stripe. */
 function sendSamples() {
+  loadTrips(PropertiesService.getScriptProperties());
   var start = addDays(todayIso(), 200);
   [['deposit', 'paid'], ['deposit', 'unpaid'], ['full', 'paid']].forEach(function (c) {
     Object.keys(TRIPS).forEach(function (slug) {
@@ -80,6 +76,7 @@ function checkBookings() {
   try {
     var props = PropertiesService.getScriptProperties();
     var key = props.getProperty('STRIPE_KEY');
+    loadTrips(props);
     var from = Math.max(Number(props.getProperty('START')), nowSeconds() - LOOK_BACK_DAYS * 86400);
     var failed = null;
     stripeSessions(key, from).forEach(function (s) {
@@ -141,7 +138,7 @@ function once(props, id, value, before, action) {
 /** Turns a Stripe checkout into booking details, or {problem} when something doesn't add up. */
 function readBooking(s, today) {
   var meta = s.metadata, guest = s.customer_details || {}, trip = TRIPS[meta.trip];
-  if (!trip) return { problem: 'This trip isn\'t set up in the booking email script (' + meta.trip + ').' };
+  if (!trip) return { problem: 'This trip isn\'t in the website\'s trip list (' + meta.trip + ').' };
   if (!/^[^\s@,;:<>"]+@[^\s@,;:<>"]+$/.test(guest.email || '')) return { problem: 'There is no usable email address on this booking.' };
   var ref = /^(.+)_(\d{4}-\d{2}-\d{2})_g(\d+)$/.exec(s.client_reference_id || '');
   if (!ref || !isDate(ref[2])) return { problem: 'The start date is missing from this booking.' };
@@ -154,6 +151,58 @@ function readBooking(s, today) {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
     amount: amount, first: firstName(guest.name), email: guest.email
   };
+}
+
+/* ---------- The trip list from the website ---------- */
+
+/**
+ * Fills TRIPS from the website, so a trip's new name, price, hut or trip sheet needs no change here. The same in both email scripts.
+ * A copy of each trip is kept in Script Properties. If the website can't be read, or its list has anything missing, the last good
+ * copy is used, and OWNER is told once when that has lasted a day. Without a copy it stops, and the next check tries again.
+ */
+function loadTrips(props) {
+  var saved = {}, all = props.getProperties(), problem = '';
+  Object.keys(all).forEach(function (k) { if (k.indexOf('trip_') === 0) saved[k.slice(5)] = JSON.parse(all[k]); });
+  try {
+    var res = UrlFetchApp.fetch(TRIP_LIST, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('the website answered with error ' + res.getResponseCode());
+    TRIPS = checkTrips(JSON.parse(res.getContentText()).trips);
+  } catch (e) {
+    problem = e.message;
+  }
+  if (problem) {
+    if (!Object.keys(saved).length) throw new Error('The trip list on the website couldn\'t be read, so no emails were sent. The next check tries again. (' + problem + ')');
+    TRIPS = saved;
+    var down = all.LIST_DOWN;
+    if (!down) props.setProperty('LIST_DOWN', String(nowSeconds()));
+    else if (down !== 'told' && nowSeconds() - down > 86400) {
+      send(OWNER, 'The emails can\'t read the trip list', { text: 'The guest emails haven\'t been able to read the trip list on the website for a day. They still go out, with the trip details from before that, so a newer name, price or trip sheet won\'t show in them yet.\n\nPlease ask Claude to look at ' + TRIP_LIST + '\n\nProblem: ' + problem }, false);
+      props.setProperty('LIST_DOWN', 'told');
+    }
+    return;
+  }
+  if (all.LIST_DOWN) props.deleteProperty('LIST_DOWN');
+  Object.keys(TRIPS).forEach(function (id) {
+    var text = JSON.stringify(TRIPS[id]);
+    if (all['trip_' + id] !== text) props.setProperty('trip_' + id, text);
+  });
+  Object.keys(saved).forEach(function (id) { if (!TRIPS[id]) props.deleteProperty('trip_' + id); });
+}
+
+/** Returns the trips, or stops with the reason if any detail an email needs is missing. */
+function checkTrips(trips) {
+  var ids = Object.keys(trips || {}), text = function (x) { return typeof x === 'string' && x.trim() !== ''; };
+  if (!ids.length) throw new Error('the list is empty');
+  ids.forEach(function (id) {
+    var t = trips[id], bad = ['name', 'short', 'code', 'sheet', 'huts', 'meals'].filter(function (k) { return !text(t[k]); });
+    if (!/^[A-Z]{2}$/.test(t.code)) bad.push('code');
+    if (!(t.price > 0)) bad.push('price');
+    if (!(t.deposit > 0 && t.deposit < t.price)) bad.push('deposit');
+    if (!Array.isArray(t.nights) || !t.nights.length || !t.nights.every(text) || t.days !== t.nights.length + 1) bad.push('nights');
+    if (!Array.isArray(t.facts) || !t.facts.every(function (f) { return Array.isArray(f) && text(f[0]) && text(f[1]); })) bad.push('facts');
+    if (bad.length) throw new Error(id + ' has a problem with: ' + bad.join(', '));
+  });
+  return trips;
 }
 
 /* ---------- The email ---------- */

@@ -1,0 +1,73 @@
+{
+ "about": "Read by Contour's guest emails. Made by tools/site-builder/trip_emails.py: edit it there.",
+ "trips": {
+  "dolomites-hut-to-hut-vajolet": {
+   "name": "Vajolet Towers, Hut to Hut",
+   "short": "Vajolet Towers",
+   "code": "VT",
+   "sheet": "Vajolet Towers 4-Day Loop Trip Sheet.pdf",
+   "huts": "all three rifugios",
+   "meals": "Dinner and breakfast at all three rifugios",
+   "nights": [
+    "Rifugio Roda di Vael",
+    "Rifugio Vajolet",
+    "Rifugio Antermoia"
+   ],
+   "facts": [
+    [
+     "Start",
+     "Vigo di Fassa, Italy. We recommend spending the night before here."
+    ],
+    [
+     "Finish",
+     "Mazzin, a 10-minute bus ride from Vigo di Fassa"
+    ],
+    [
+     "Walking",
+     "Approx. 25 km (15.5 miles) over 4 days"
+    ],
+    [
+     "Airports",
+     "Venice (VCE), Verona (VRN), Innsbruck (INN) or Munich (MUC)"
+    ]
+   ],
+   "days": 4,
+   "price": 789,
+   "deposit": 200
+  },
+  "swiss-via-alpina": {
+   "name": "Swiss Via Alpina, Best of the Bernese Oberland",
+   "short": "Via Alpina",
+   "code": "VA",
+   "sheet": "Via Alpina Trip Sheet.pdf",
+   "huts": "all three mountain huts",
+   "meals": "Dinner and breakfast at all three mountain huts",
+   "nights": [
+    "Rotstockhütte",
+    "Gspaltenhornhütte",
+    "Blüemlisalphütte"
+   ],
+   "facts": [
+    [
+     "Start",
+     "Lauterbrunnen, Switzerland. We recommend spending the night before nearby."
+    ],
+    [
+     "Finish",
+     "Kandersteg, Switzerland"
+    ],
+    [
+     "Walking",
+     "Approx. 39 km (24 miles) over 4 days"
+    ],
+    [
+     "Airports",
+     "Zurich (ZRH) or Geneva (GVA)"
+    ]
+   ],
+   "days": 4,
+   "price": 850,
+   "deposit": 200
+  }
+ }
+}

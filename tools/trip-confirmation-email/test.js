@@ -4,6 +4,8 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const { execFileSync } = require('child_process');
 
 const DAY = 86400;
+const SITE_LIST = JSON.parse(fs.readFileSync(path.join(__dirname, '../../assets/data/trips.json'), 'utf8')).trips; // what the website publishes
+let list, listDown; // the website's list in the test being run, and an error code or 'offline'
 let now = Date.parse('2027-01-10T18:00:00Z') / 1000;
 let n = 0, mails, store, sessions, failSend, stripeCode, sheet, forms, sheetFile, drafts;
 class FakeDate extends Date { constructor(...a) { a.length ? super(...a) : super(now * 1000); } static now() { return now * 1000; } }
@@ -17,9 +19,11 @@ const readMail = raw => {
 /** A stand-in for a Google Sheet: rows of cells, with dates read back as dates like Google does. */
 const fakeSheet = () => {
   const cells = [], any = new Proxy({}, { get: (_, k) => k === 'setValues' ? v => { cells[0] = v[0].slice(); return any; } : () => any });
-  const s = { cells, getSheets: () => [s], getId: () => 'sheet1', getUrl: () => 'https://sheet', getParent: () => s, setSpreadsheetTimeZone() {}, setName: () => s, setFrozenRows() {}, setColumnWidth() {}, setConditionalFormatRules() {},
+  const s = { cells, getMaxRows: () => 500, cols: 16, getMaxColumns: () => s.cols, insertColumnAfter: () => { s.cols++; }, getSheets: () => [s], getId: () => 'sheet1', getUrl: () => 'https://sheet', getParent: () => s, setSpreadsheetTimeZone() {}, setName: () => s, setFrozenRows() {}, setColumnWidth() {}, setConditionalFormatRules() {},
     getDataRange: () => ({ getValues: () => cells.map(r => r.map(v => /^\d{4}-\d\d-\d\d$/.test(v) ? new Date(v + 'T07:00:00Z') : v)) }),
-    getRange: (row, col, h) => h ? any : { setValue: v => { cells[row - 1][col - 1] = v; } },
+    getRange: (row, col, h) => { assert(col <= s.getMaxColumns(), 'outside the sheet'); return h ? any : { setValue: v => { 
+      if (row > 1 && cells[0][col - 1] === 'Trip' && s.menu) assert(s.menu.includes(v), 'the sheet refuses a name not in its list: ' + v); // like Google does
+      cells[row - 1][col - 1] = v; } }; },
     appendRow: r => cells.push(r.slice()) };
   return s;
 };
@@ -38,11 +42,11 @@ const fakeForm = title => {
 };
 const chain = new Proxy({}, { get: () => () => chain });
 const env = {
-  SpreadsheetApp: { create: () => sheet = fakeSheet(), openById: () => sheet, flush() {}, newDataValidation: () => chain, newConditionalFormatRule: () => chain },
+  SpreadsheetApp: { create: (name, rows, cols) => { sheet = fakeSheet(); sheet.cols = cols; return sheet; }, openById: () => sheet, flush() {}, newDataValidation: () => ({ requireValueInList: v => { if (sheet && !v.includes('Sent') && !v.includes('Deposit')) sheet.menu = [...v]; return chain; } }), newConditionalFormatRule: () => chain },
   FormApp: { create: fakeForm, openById: id => forms[id], createTextValidation: () => chain, PageNavigationType: { SUBMIT: 'SUBMIT' } },
   Date: FakeDate, console: { log() {} },
   PropertiesService: { getScriptProperties: () => ({
-    getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
+    getProperties: () => ({ ...store }), getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getOAuthToken: () => 'token', getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
   Utilities: { Charset: { UTF_8: 'utf8' }, getUuid: () => 'x' + ++n, base64Encode: s => Buffer.from(s).toString('base64'),
@@ -60,18 +64,22 @@ const env = {
       const f = path.join(__dirname, '../trip-sheets/output', decodeURIComponent(url.slice(env.TRIP_SHEETS.length)));
       return { getResponseCode: () => sheetFile && fs.existsSync(f) ? 200 : 404, getContent: () => fs.readFileSync(f).subarray(0, 5000) };
     }
+    if (url === env.TRIP_LIST) {
+      if (listDown === 'offline') throw new Error('DNS error');
+      return { getResponseCode: () => listDown || 200, getContentText: () => typeof list === 'string' ? list : JSON.stringify({ trips: list }) };
+    }
     const q = new URL(url).searchParams, since = +q.get('created[gte]'), after = q.get('starting_after');
-    let list = sessions.filter(s => s.created >= since);
-    if (after) list = list.slice(list.findIndex(s => s.id === after) + 1);
+    let found = sessions.filter(s => s.created >= since);
+    if (after) found = found.slice(found.findIndex(s => s.id === after) + 1);
     return { getResponseCode: () => stripeCode, getContentText: () => JSON.stringify(stripeCode === 200
-      ? { data: list.slice(0, 100), has_more: list.length > 100 } : { error: { message: 'bad key' } }) };
+      ? { data: found.slice(0, 100), has_more: found.length > 100 } : { error: { message: 'bad key' } }) };
   } },
 };
 vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 const realSheet = env.BOOKINGS_SHEET; env.BOOKINGS_SHEET = ''; // most tests start from a fresh sheet
 
-const reset = (key = 'rk_live_x') => { mails = []; drafts = {}; forms = {}; sheet = null; sheetFile = true; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; };
+const reset = (key = 'rk_live_x') => { mails = []; drafts = {}; forms = {}; sheet = null; sheetFile = true; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; list = JSON.parse(JSON.stringify(SITE_LIST)); listDown = 0; env.TRIPS = list; };
 const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
@@ -105,7 +113,7 @@ const tests = {
     assert.equal(cell('Email'), 'Test sent');
   },
   'confirmation: Vajolet, solo, paid in full, close to the start'() {
-    confirmReady({ Trip: 'Vajolet Towers, Hut to Hut', Travelers: 1, Paid: 'In full', 'Start date': '2027-01-14', 'App code': '', 'Night 1 booking code': '' });
+    confirmReady({ Trip: 'Vajolet Towers, Hut to Hut', 'Trip ID': '', Travelers: 1, Paid: 'In full', 'Start date': '2027-01-14', 'App code': '', 'Night 1 booking code': '' });
     cell('Email', 'Send to guest'); env.checkConfirmations(); const t = mails[0].text;
     for (const x of ['Night 1: Rifugio Roda di Vael, January 14\n', 'Paid in full', 'by January 13, 2027', 'Before you go, we', cell('App code')]) assert(t.includes(x), x);
     assert(!/Balance|whole group|Everyone/.test(t)); assert(cell('App code').startsWith('VT-')); assert(mails[0].attach[0][0].startsWith('Vajolet'));
@@ -206,7 +214,7 @@ const tests = {
   },
   'setting up twice changes nothing; remaking the forms keeps the sheet'() {
     env.setUpConfirmations(); const s = sheet, before = { ...store }; env.setUpConfirmations(); assert.equal(sheet, s); assert.deepEqual(store, before); env.remakeForms(); assert.equal(sheet, s);
-    sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Travel plans');
+    sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Trip ID');
   },
   'every title in the email has its image'() {
     confirmReady(); cell('Email', 'Send to guest'); run(); const h = mails[0].htmlBody, titles = h.match(/<h[12][^>]*>.*?<\/h[12]>/g); assert.equal(titles.length, 5);
@@ -214,7 +222,7 @@ const tests = {
   },
   'trip facts match the trip sheets'() {
     for (const [slug, app] of [['swiss-via-alpina', 'swiss-via-alpina'], ['dolomites-hut-to-hut-vajolet', 'vajolet-loop']]) {
-      const trip = JSON.parse(fs.readFileSync(path.join(__dirname, '../../app/src/data/trips', app + '.json'), 'utf8')), c = env.CONFIRM[slug], g = Object.fromEntries(trip.glance);
+      const trip = JSON.parse(fs.readFileSync(path.join(__dirname, '../../app/src/data/trips', app + '.json'), 'utf8')), c = SITE_LIST[slug], g = Object.fromEntries(trip.glance);
       const over = trip.days.map(d => (Object.fromEntries(d.stats).Overnight || '').split(',')[0]).filter(Boolean);
       assert.deepEqual([...c.nights], over); assert(c.facts.find(f => f[0] === 'Walking')[1].startsWith(g.Distance), g.Distance);
       assert(fs.existsSync(path.join(__dirname, '../trip-sheets/output', c.sheet)));
@@ -223,13 +231,44 @@ const tests = {
   'prices match the website'() {
     const py = 'import sys,json;sys.path.insert(0,sys.argv[1]);from payments import PAYMENTS;print(json.dumps({k:[v["price"],v["deposit"],v["balance"],v["balance_days"]] for k,v in PAYMENTS.items()}))';
     const site = JSON.parse(execFileSync('python3', ['-c', py, path.join(__dirname, '../site-builder')], { encoding: 'utf8' }));
-    const here = Object.fromEntries(Object.entries(env.TRIPS).map(([k, t]) => [k, [t.price, t.deposit, t.price - t.deposit, env.BALANCE_DAYS]]));
+    const here = Object.fromEntries(Object.entries(env.TRIPS).filter(([k]) => site[k]).map(([k, t]) => [k, [t.price, t.deposit, t.price - t.deposit, env.BALANCE_DAYS]]));
     assert.deepStrictEqual(JSON.parse(JSON.stringify(here)), site);
   },
   'shared code and trip details match the booking email script'() {
     const booking = {}; vm.createContext(booking); vm.runInContext(fs.readFileSync(path.join(__dirname, '../booking-email/Code.gs'), 'utf8'), booking);
-    for (const f of ['signature', 'titleImage', 'readBooking', 'stripeSessions', 'isTestKey', 'money', 'esc', 'firstName', 'isDate', 'addDays', 'longDate']) assert.equal(String(env[f]), String(booking[f]), f);
-    for (const v of ['SENDER', 'OWNER', 'PHONE', 'SITE', 'BALANCE_DAYS', 'TRIPS', 'TITLES']) assert.equal(JSON.stringify(env[v]), JSON.stringify(booking[v]), v);
+    for (const f of ['loadTrips', 'checkTrips', 'signature', 'titleImage', 'readBooking', 'stripeSessions', 'isTestKey', 'money', 'esc', 'firstName', 'isDate', 'addDays', 'longDate']) assert.equal(String(env[f]), String(booking[f]), f);
+    for (const v of ['SENDER', 'OWNER', 'PHONE', 'SITE', 'BALANCE_DAYS', 'TRIP_LIST', 'TITLES']) assert.equal(JSON.stringify(env[v]), JSON.stringify(booking[v]), v);
+  },
+  'a renamed trip: rows, the Trip list and the email all get the new name'() {
+    confirmReady(); run(); assert.equal(cell('Trip ID'), 'swiss-via-alpina');
+    list['swiss-via-alpina'].name = 'New Name'; cell('Email', 'Send to guest'); run();
+    assert.equal(cell('Trip'), 'New Name'); assert.deepEqual(sheet.menu, ['Vajolet Towers, Hut to Hut', 'New Name'].sort((a, b) => Object.values(list).findIndex(t => t.name === a) - Object.values(list).findIndex(t => t.name === b)));
+    assert.equal(mails.length, 1); assert(mails[0].text.includes('Trip: New Name (4 days')); assert.equal(cell('Email'), 'Sent');
+  },
+  'older rows: no Trip ID column yet, or an old name with its ID typed in'() {
+    confirmReady({ Trip: 'Swiss Via Alpina, Hut to Hut', 'Trip ID': 'swiss-via-alpina' }); cell('Email', 'Send test to Zane'); run();
+    assert.equal(cell('Trip'), 'Swiss Via Alpina, Best of the Bernese Oberland'); assert.equal(mails.length, 1);
+    reset(); confirmReady(); const c = env.COLUMNS.indexOf('Trip ID'); for (const r of sheet.cells) r.length = c; sheet.cols = c; run();
+    assert.equal(sheet.cells[0][c], 'Trip ID'); assert.equal(cell('Trip ID'), 'swiss-via-alpina'); assert.equal(cell('Trip'), 'Swiss Via Alpina, Best of the Bernese Oberland');
+  },
+  'choosing another trip in the sheet changes the ID; clearing it clears the ID'() {
+    confirmReady(); run(); cell('Trip', 'Vajolet Towers, Hut to Hut'); run(); assert.equal(cell('Trip ID'), 'dolomites-hut-to-hut-vajolet'); assert.equal(cell('Trip'), 'Vajolet Towers, Hut to Hut');
+    cell('Trip', ''); run(); assert.equal(cell('Trip ID'), '');
+  },
+  'two trips that swap names keep their own bookings'() {
+    confirmReady(); run(); const a = list['swiss-via-alpina'], b = list['dolomites-hut-to-hut-vajolet']; [a.name, b.name] = [b.name, a.name]; run(); run();
+    assert.equal(cell('Trip ID'), 'swiss-via-alpina'); assert.equal(cell('Trip'), a.name);
+  },
+  'a new trip with more nights gets its own booking code columns'() {
+    const n = ['A', 'B', 'C', 'D', 'E']; list.long = { ...list['swiss-via-alpina'], name: 'Long One', short: 'Long', code: 'LO', nights: n, days: 6, meals: 'Breakfast' }; env.TRIPS = list;
+    confirmReady({ Trip: 'Long One', 'Trip ID': '', 'App code': '' }); run(); const c = sheet.cells[0].indexOf('Night 5 booking code'); assert(c > 0); sheet.cells[1][c] = '007';
+    cell('Email', 'Send to guest'); run(); for (const x of ['Night 5: E, July 16 (booking code 007)', 'Night 4: D, July 15\n', 'Meals: Breakfast\n', '6 days / 5 nights']) assert(mails[0].text.includes(x), x); assert(cell('App code').startsWith('LO-'));
+  },
+  'website down: the last good copy is used; with no copy nothing is sent until it is back'() {
+    confirmReady(); listDown = 500; cell('Email', 'Send to guest'); run(); assert.equal(mails.length, 1); assert(mails[0].text.includes('Rotstockhütte'));
+    reset(); confirmReady(); for (const k in store) if (k.startsWith('trip_')) delete store[k];
+    listDown = 'offline'; cell('Email', 'Send to guest'); assert.throws(run, /no emails were sent/); assert.equal(mails.length, 0); assert.equal(cell('Email'), 'Send to guest');
+    listDown = 0; run(); run(); assert.equal(mails.length, 1);
   },
   'names'() {
     const f = env.firstName;
