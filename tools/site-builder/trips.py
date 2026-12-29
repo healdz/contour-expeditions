@@ -294,7 +294,7 @@ TRIPS = [
       {
         "key": "chimborazo", "alias": ["chimborazo-2-day", "chimborazo-climb", "2-day"], "value": "ecuador-mountaineering-chimborazo",
         "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water")},
-        "label": "Chimborazo · 2 Days", "name": "Chimborazo Climb", "head": "Chimborazo Climb ",
+        "label": "Chimborazo · 2 Days", "name": "Chimborazo Climb",
         "blurb": "You sleep at high camp (approx. 5,300 m), then climb Ecuador's highest mountain in time for sunrise.",
         "tags": ["High camp", "Summit 6,263 m"],
         "duration": "2 Days / 1 Night", "difficulty": 5, "max_elev": "6,263 m",
@@ -331,7 +331,7 @@ TRIPS = [
       {
         "key": "cotopaxi", "alias": ["cotopaxi-2-day", "cotopaxi-climb"], "value": "ecuador-mountaineering-cotopaxi",
         "photos": {"itinerary": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"), "included": ("cotopaxi-steps", "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind")},
-        "label": "Cotopaxi · 2 Days", "name": "Cotopaxi Climb", "head": "Cotopaxi Climb ",
+        "label": "Cotopaxi · 2 Days", "name": "Cotopaxi Climb",
         "blurb": "You sleep at the José Rivas refuge, then climb one of the highest active volcanoes in the world.",
         "tags": ["Mountain refuge", "Summit 5,897 m"],
         "duration": "2 Days / 1 Night", "difficulty": 4, "max_elev": "5,897 m",
@@ -368,7 +368,7 @@ TRIPS = [
       {
         "key": "combined", "alias": ["both", "cotopaxi-chimborazo", "6-day"], "value": "ecuador-mountaineering-combined",
         "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi")},
-        "label": "Cotopaxi & Chimborazo · 6 Days", "name": "Two Volcanoes", "head": "Two-Volcano Climb ",
+        "label": "Cotopaxi & Chimborazo · 6 Days", "name": "Two Volcanoes",
         "blurb": "You climb Cotopaxi first, rest for a day at a mountain lodge, then climb Chimborazo from high camp.",
         "tags": ["Two summits", "Lodge rest day"],
         "duration": "6 Days / 5 Nights", "difficulty": 5, "max_elev": "6,263 m",
@@ -536,7 +536,7 @@ TRIPS = [
     "variants": [
       {
         "key": "vajolet", "alias": ["vajolet-towers", "violet-towers", "3-day"], "value": "dolomites-hut-to-hut-vajolet",
-        "label": "Vajolet Towers · 4 Days", "name": "Catinaccio Loop", "head": "Vajolet Towers ",
+        "label": "Vajolet Towers · 4 Days", "name": "Catinaccio Loop",
         "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, walk below the Vajolet Towers and spend three nights in rifugios.",
         "tags": ["3 rifugio nights", "Moderate"],
         "duration": "4 Days / 3 Nights", "difficulty": 2, "max_elev": "2,770 m",
@@ -579,7 +579,7 @@ TRIPS = [
       {
         "key": "alta-via-1", "alias": ["av1", "9-day"], "value": "dolomites-hut-to-hut-alta-via-1",
         "soon": "Route details for this trip are coming soon. Join the waitlist and we'll tell you when dates open.",
-        "label": "Alta Via 1 · 9 Days", "name": "Braies to Belluno", "head": "Alta Via 1 ",
+        "label": "Alta Via 1 · 9 Days", "name": "Braies to Belluno",
         "blurb": "The best-known long walk in the Dolomites. It runs south from Lago di Braies to Belluno.",
         "tags": ["Coming soon", "Classic traverse"],
         "duration": "9 Days / 8 Nights", "difficulty": 3, "max_elev": "2,752 m",
@@ -620,7 +620,7 @@ TRIPS = [
       {
         "key": "alta-via-2", "alias": ["av2", "13-day"], "value": "dolomites-hut-to-hut-alta-via-2",
         "soon": "Route details for this trip are coming soon. Join the waitlist and we'll tell you when dates open.",
-        "label": "Alta Via 2 · 13 Days", "name": "Bressanone to Feltre", "head": "Alta Via 2 ",
+        "label": "Alta Via 2 · 13 Days", "name": "Bressanone to Feltre",
         "blurb": "Higher and harder than the Alta Via 1. It runs from Bressanone to Feltre over Piz Boè and through the Pale di San Martino.",
         "tags": ["Coming soon", "Via ferrata sections"],
         "duration": "13 Days / 12 Nights", "difficulty": 4, "max_elev": "3,152 m",
@@ -863,7 +863,7 @@ TRIPS = [
     "variants": [
       {
         "key": "lakes", "alias": ["3-day", "2-night"], "value": "picos-de-europa-lakes",
-        "label": "Lakes Loop · 3 Days", "name": "Covadonga Lakes Loop", "head": "Lakes Loop ",
+        "label": "Lakes Loop · 3 Days", "name": "Covadonga Lakes Loop",
         "blurb": "Three days in the Western Massif with two nights in refuges. You visit the Ordiales viewpoint and the high pastures of Ario.",
         "tags": ["2 refuge nights", "Moderate–Challenging"],
         "duration": "3 Days / 2 Nights", "difficulty": 3, "max_elev": "1,750 m",
@@ -900,7 +900,7 @@ TRIPS = [
       },
       {
         "key": "vindio", "alias": ["5-day", "4-night", "vindio-ring"], "value": "picos-de-europa-vindio",
-        "label": "Vindio Ring · 5 Days", "name": "Western Massif Ring", "head": "Vindio Ring ",
+        "label": "Vindio Ring · 5 Days", "name": "Western Massif Ring",
         "blurb": "Five days around the Western Massif, with three nights in refuges and one in the village of Caín.",
         "tags": ["4 nights", "Challenging"],
         "duration": "5 Days / 4 Nights", "difficulty": 4, "max_elev": "2,133 m",
@@ -938,7 +938,7 @@ TRIPS = [
       },
       {
         "key": "grand", "alias": ["8-day", "7-night", "grand-ring"], "value": "picos-de-europa-grand",
-        "label": "Grand Ring · 8 Days", "name": "Western and Central Massifs", "head": "Grand Ring ",
+        "label": "Grand Ring · 8 Days", "name": "Western and Central Massifs",
         "blurb": "The Vindio Ring, plus the whole of the Cares Gorge, the village of Bulnes, which has no road, and a night below the Naranjo de Bulnes.",
         "tags": ["7 nights", "Challenging"],
         "duration": "8 Days / 7 Nights", "difficulty": 4, "max_elev": "2,133 m",
@@ -1045,7 +1045,7 @@ TRIPS = [
       {
         "key": "alentejo", "alias": ["5-day", "4-night", "alentejo-coast"], "value": "portugal-fishermens-trail-alentejo",
         "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
-        "label": "Alentejo Coast · 5 Days", "name": "Vila Nova de Milfontes to Odeceixe", "head": "Alentejo Coast ",
+        "label": "Alentejo Coast · 5 Days", "name": "Vila Nova de Milfontes to Odeceixe",
         "blurb": "Three days of walking on the best-known part of the trail. You pass the storks' nests at Cabo Sardão and finish in Odeceixe.",
         "tags": ["4 nights", "Moderate"],
         "duration": "5 Days / 4 Nights", "difficulty": 2, "max_elev": "approx. 100 m",
@@ -1085,7 +1085,7 @@ TRIPS = [
       {
         "key": "algarve", "alias": ["8-day", "7-night", "southern-half", "algarve-coast"], "value": "portugal-fishermens-trail-algarve",
         "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
-        "label": "Algarve Coast · 8 Days", "name": "Aljezur to Lagos", "head": "Algarve Coast ",
+        "label": "Algarve Coast · 8 Days", "name": "Aljezur to Lagos",
         "blurb": "Six days of walking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
         "tags": ["7 nights", "Moderate–Challenging"],
         "duration": "8 Days / 7 Nights", "difficulty": 3, "max_elev": "approx. 150 m",
@@ -1128,7 +1128,7 @@ TRIPS = [
       {
         "key": "full", "alias": ["13-day", "12-night", "full-trail"], "value": "portugal-fishermens-trail-full",
         "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
-        "label": "Full Trail · 13 Days", "name": "Porto Covo to Lagos", "head": "Full Trail ",
+        "label": "Full Trail · 13 Days", "name": "Porto Covo to Lagos",
         "blurb": "Eleven days of walking, from Porto Covo to Lagos. This is the Alentejo and Algarve walks together, with extra days at the start and in between.",
         "tags": ["12 nights", "Moderate–Challenging"],
         "duration": "13 Days / 12 Nights", "difficulty": 3, "max_elev": "approx. 150 m",
@@ -1239,7 +1239,7 @@ TRIPS = [
       {
         "key": "lakes", "alias": ["3-day", "2-night", "seven-lakes"], "value": "slovenia-julian-alps-lakes", "no_loop": True,
         "start_dates": {"windows": [("2027-06-25", "2027-09-28")]},  # preferred start date, within the season in "dates"
-        "label": "Seven Lakes · 3 Days", "name": "Seven Lakes Loop", "head": "Seven Lakes Loop ",
+        "label": "Seven Lakes · 3 Days", "name": "Seven Lakes Loop",
         "blurb": "Three days with two nights in huts. You walk up to the Valley of the Seven Triglav Lakes and come back down past the Black Lake.",
         "tags": ["2 hut nights", "Moderate–Challenging"],
         "duration": "3 Days / 2 Nights", "difficulty": 3, "max_elev": "1,685 m",
@@ -1275,7 +1275,7 @@ TRIPS = [
       {
         "key": "traverse", "alias": ["5-day", "4-night", "triglav-traverse"], "value": "slovenia-julian-alps-traverse", "no_loop": True,
         "start_dates": {"windows": [("2027-07-01", "2027-09-11")]},  # preferred start date, within the season in "dates"
-        "label": "Triglav Traverse · 5 Days", "name": "Around Triglav", "head": "Triglav Traverse ",
+        "label": "Triglav Traverse · 5 Days", "name": "Around Triglav",
         "blurb": "Five days around Triglav with four nights in high huts. You cross the Hribarice plateau and come back through the Seven Lakes valley.",
         "tags": ["4 hut nights", "Challenging"],
         "duration": "5 Days / 4 Nights", "difficulty": 4, "max_elev": "2,401 m",
@@ -1313,7 +1313,7 @@ TRIPS = [
       {
         "key": "summit", "alias": ["6-day", "5-night", "triglav-summit"], "value": "slovenia-julian-alps-summit", "no_loop": True,
         "start_dates": {"windows": [("2027-07-01", "2027-09-10")]},  # preferred start date, within the season in "dates"
-        "label": "Triglav Summit · 6 Days", "name": "Traverse and Summit", "head": "Triglav Summit ",
+        "label": "Triglav Summit · 6 Days", "name": "Traverse and Summit",
         "blurb": "The Triglav Traverse with one more night, at Dom Planika. From there, you climb Triglav (2,864 m) at sunrise on a via ferrata, a route with steel cables that you clip into.",
         "tags": ["5 hut nights", "Strenuous", "Via ferrata"],
         "duration": "6 Days / 5 Nights", "difficulty": 5, "max_elev": "2,864 m",
@@ -1406,7 +1406,7 @@ TRIPS = [
           'Can my luggage be moved?': 'No. There are no roads to the huts, so you carry your own pack for all four days.',
           'What support do I get on the trip?': "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.",
         },
-        "label": "Best of the Bernese Oberland · 4 Days", "name": "Lauterbrunnen to Kandersteg", "head": "Best of the Bernese Oberland ",  # names: owner, 2026-12-29
+        "label": "Best of the Bernese Oberland · 4 Days", "name": "Lauterbrunnen to Kandersteg",  # names: owner, 2026-12-29
         "blurb": "From Lauterbrunnen to Kandersteg over two high passes, the Sefinenfurgge and the Hohtürli, with three nights in mountain huts.",
         "tags": ["3 hut nights", "Challenging"],
         "duration": "4 Days / 3 Nights", "difficulty": 4, "max_elev": "2,840 m",
@@ -1458,7 +1458,7 @@ TRIPS = [
           'Can my luggage be moved?': 'Not on this trek. There are no roads to the three huts, so you carry your own pack for all six days.',
           'What support do I get on the trip?': "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.",
         },
-        "label": "Full Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg", "head": "Full Bernese Oberland ",
+        "label": "Full Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg",
         "blurb": "From Meiringen to Kandersteg. You spend two nights at mountain inns below the Wetterhorn and the Eiger, then three nights in mountain huts.",
         "tags": ["5 mountain nights", "Challenging"],
         "duration": "6 Days / 5 Nights", "difficulty": 4, "max_elev": "2,840 m",
@@ -1505,7 +1505,7 @@ TRIPS = [
           'Can my luggage be moved?': 'On some days, yes. Luggage can be sent ahead between most of the valley hotels, so ask us when you book. There are no roads to the mountain huts, so you carry your own pack on those days.',
           'What support do I get on the trip?': "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.",
         },
-        "label": "Full Via Alpina · 23 Days", "name": "Liechtenstein to Lake Geneva", "head": "Full Via Alpina ",
+        "label": "Full Via Alpina · 23 Days", "name": "Liechtenstein to Lake Geneva",
         "blurb": "The whole Swiss route, from Vaduz in Liechtenstein over 14 passes to Montreux on Lake Geneva. It includes the three huts on our 4-day trek.",
         "tags": ["22 nights", "Strenuous"],
         "duration": "23 Days / 22 Nights", "difficulty": 5, "max_elev": "2,840 m",
