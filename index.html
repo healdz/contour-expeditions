@@ -146,7 +146,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=87">
+  <link rel="stylesheet" href="assets/css/styles.css?v=88">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -174,7 +174,12 @@
           </ul>
         </li>
           <li><a href="customize">Customize Your Adventure</a></li>
-          <li><a href="about">About</a></li>
+          <li class="has-dropdown">
+          <a class="nav-top" href="about">About</a><button class="dropdown-toggle" aria-expanded="false" aria-controls="dd-about" aria-label="About: show the list"><svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <ul class="dropdown" id="dd-about">
+            <li><a href="about">About Contour Expeditions<span>Who we are and how we work</span></a></li><li><a href="trip-catalog">Our Full Trip Catalog<span>Search and filter every trip</span></a></li><li><a href="merchandise">Contour Merchandise<span>Coming soon</span></a></li><li><a href="photo-gallery">Photo Gallery<span>Photos from all our trips</span></a></li>
+          </ul>
+        </li>
           <li class="nav-cta"><a href="contact">Contact</a></li>
         </ul>
       </nav>
@@ -212,7 +217,7 @@
       </div>
       <div class="container">
         <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
-        <form class="trip-search" role="search" action="unguided-trips.html">
+        <form class="trip-search" role="search" action="trip-catalog.html">
           <div class="ts-bar">
             <label class="visually-hidden" for="trip-q">Search our trips</label>
             <input id="trip-q" type="search" placeholder="Search by Trail, Country, or Trip Type e.g. Unguided Treks in Switzerland" data-short="Trail, Country, or Trip Type" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -255,6 +260,7 @@
             <li hidden data-trip="morocco-surf-safari" data-words="Moroccan Surf Safari morocco moroccan africa taghazout agadir atlantic coast surf surfing beach beaches ocean yoga hammam guide Guided 8day Agadir Anza Tamraght Taghazout Tamri Imsouane Guided surfing • Optional yoga and hammam"><a href="trips/morocco-surf-safari"><strong>Moroccan Surf Safari</strong><span>Morocco · 8 Days · Guided</span></a></li>
             <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="customize"><strong>Customize Your Own Adventure</strong><span>We plan a trip with you from scratch</span></a></li>
             </ul>
+            <a class="ts-custom ts-all" href="trip-catalog">Search and filter in our full trip catalog →</a>
             <a class="ts-custom" href="customize">Have something else in mind? Plan a custom trip →</a>
           </div>
         </form>
@@ -439,7 +445,10 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="customize">Customize Your Adventure</a></li>
-            <li><a href="about">About</a></li>
+            <li><a href="trip-catalog">Our Full Trip Catalog</a></li>
+            <li><a href="about">About Contour Expeditions</a></li>
+            <li><a href="merchandise">Contour Merchandise</a></li>
+            <li><a href="photo-gallery">Photo Gallery</a></li>
             <li><a href="contact">Contact</a></li>
             <li><a href="mailto:info@contour-expeditions.com">info@contour-expeditions.com</a></li>
             <li><a href="tel:+19702793439">+1 (970) 279-3439</a></li>
@@ -454,6 +463,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=87"></script>
+  <script src="assets/js/main.js?v=88"></script>
 </body>
 </html>
