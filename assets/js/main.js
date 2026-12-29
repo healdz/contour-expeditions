@@ -42,7 +42,7 @@
     });
   });
 
-  // Desktop: open on hover as well as click (owner, 2026-12-17). Not used in the mobile menu.
+  // Desktop: open on hover (owner, 2026-12-17); the name itself is a link to the page (owner, 2026-12-29). Not used in the mobile menu.
   var hoverNav = window.matchMedia("(hover: hover) and (min-width: 1024px)");
   dropdownToggles.forEach(function (btn) {
     var item = btn.closest(".has-dropdown");
