@@ -8,6 +8,8 @@
  * "Make a Gmail draft" puts the same email in OWNER's Gmail Drafts instead, to edit and send by hand.
  *
  * Until confirmationsLive is run, every confirmation goes to OWNER only. Run it when the waiver has been approved.
+ * Trip names, prices, huts and trip sheets come from the website at every check (loadTrips). A row is tied to its trip by the
+ * fixed ID in its "Trip ID" column, which the script fills in, so a trip can be renamed without losing its bookings (syncTrips).
  * This is its own Google project, separate from the first booking email (tools/booking-email), which it doesn't touch.
  * This file is in a public repo: no guest details or keys here. The optional Stripe key goes in Project Settings > Script Properties as
  * STRIPE_KEY and only needs "Checkout Sessions: Read". Setup steps: README.md.
@@ -22,17 +24,10 @@ var SITE = 'https://contour-expeditions.com';
 var LOOK_BACK_DAYS = 21; // how far back to look for paid website bookings; long enough for a slow bank payment to clear
 var BALANCE_DAYS = 45;
 
-// Prices must match tools/site-builder/payments.py (test.js checks).
-var TRIPS = {
-  'swiss-via-alpina': {
-    name: 'Swiss Via Alpina, Best of the Bernese Oberland', short: 'Via Alpina',
-    days: 4, price: 850, deposit: 200, huts: 'all three mountain huts'
-  },
-  'dolomites-hut-to-hut-vajolet': {
-    name: 'Vajolet Towers, Hut to Hut', short: 'Vajolet Towers',
-    days: 4, price: 789, deposit: 200, huts: 'all three rifugios'
-  }
-};
+// Every trip's name, price, huts and trip sheet, by its fixed ID. Comes from the website (loadTrips), which makes the list from its own
+// trip data: tools/site-builder/trip_emails.py. Never type trips in here.
+var TRIP_LIST = SITE + '/assets/data/trips.json';
+var TRIPS = {};
 
 // Fill these in when the app is published. While both are empty, the email says the download link will follow,
 // and both store badges go to the app section of the website, like the placeholder badges there.
@@ -45,22 +40,8 @@ var TRIP_SHEETS = 'https://raw.githubusercontent.com/healdz/contour-expeditions/
 var FORMS_DUE_DAYS = 60; // forms are due this many days before the start, or a week after the email if that is later
 var MAX_TRAVELERS = 6;   // how many people one traveler form can hold; bigger groups send it twice
 
-// Facts match the trip sheets (GLANCE and GETTING in tools/trip-sheets/content*.py).
-var CONFIRM = {
-  'swiss-via-alpina': {
-    code: 'VA', sheet: 'Via Alpina Trip Sheet.pdf', nights: ['Rotstockhütte', 'Gspaltenhornhütte', 'Blüemlisalphütte'],
-    facts: [['Start', 'Lauterbrunnen, Switzerland. We recommend spending the night before nearby.'], ['Finish', 'Kandersteg, Switzerland'],
-      ['Walking', 'Approx. 39 km (24 miles) over 4 days'], ['Airports', 'Zurich (ZRH) or Geneva (GVA)']]
-  },
-  'dolomites-hut-to-hut-vajolet': {
-    code: 'VT', sheet: 'Vajolet Towers 4-Day Loop Trip Sheet.pdf', nights: ['Rifugio Roda di Vael', 'Rifugio Vajolet', 'Rifugio Antermoia'],
-    facts: [['Start', 'Vigo di Fassa, Italy. We recommend spending the night before here.'], ['Finish', 'Mazzin, a 10-minute bus ride from Vigo di Fassa'],
-      ['Walking', 'Approx. 25 km (15.5 miles) over 4 days'], ['Airports', 'Venice (VCE), Verona (VRN), Innsbruck (INN) or Munich (MUC)']]
-  }
-};
-
 var COLUMNS = ['Email', 'Guest name', 'Guest email', 'Trip', 'Start date', 'Travelers', 'Paid', 'Night 1 booking code', 'Night 2 booking code',
-  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans'];
+  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans', 'Trip ID'];
 var FORMS = ['TRAVELER', 'INSURANCE', 'PLANS'];
 var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', MAKE_DRAFT = 'Make a Gmail draft', DRAFT = 'Draft ready', SENDING = 'Sending', TESTED = 'Test sent', SENT = 'Sent';
 // Row colors in the sheet, by Email: not sent, in progress or testing, sent. Each new status needs a color and a place in the Email list (makeSheet).
@@ -71,6 +52,7 @@ var COLORS = [['#f9dcd9', [WAITING, '']], ['#fff4cc', [SEND_TEST, MAKE_DRAFT, SE
 /** Run once. Connects the bookings sheet, makes the three forms, and starts the 5-minute check. Safe to run again. */
 function setUpConfirmations() {
   var props = PropertiesService.getScriptProperties();
+  loadTrips(props);
   if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', BOOKINGS_SHEET || makeSheet().getId());
   addMissingColumns(bookingsSheet(props));
   if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
@@ -109,7 +91,11 @@ function checkConfirmations() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   try {
-    var props = PropertiesService.getScriptProperties(), sheet = bookingsSheet(props), rows = readRows(sheet);
+    var props = PropertiesService.getScriptProperties(), sheet = bookingsSheet(props);
+    loadTrips(props);
+    addMissingColumns(sheet);
+    var rows = readRows(sheet);
+    syncTrips(sheet, rows, props);
     rows.forEach(function (row) {
       if (row.Email === SEND_TEST || row.Email === SEND_GUEST || row.Email === MAKE_DRAFT) sendConfirmation(sheet, row, props);
       else if (row.Email === DRAFT) checkDraft(sheet, row, props);
@@ -133,14 +119,14 @@ function sendConfirmation(sheet, row, props) {
   try {
     write(sheet, row, 'Email', SENDING);
     var b = readRow(row);
-    if (!row['App code']) write(sheet, row, 'App code', b.code = newCode(CONFIRM[b.slug].code));
+    if (!row['App code']) write(sheet, row, 'App code', b.code = newCode(b.trip.code));
     hasDraft = (draft || toGuest) && draftExists(props, b.code);
     if (hasDraft) throw new Error('There is already a draft for this guest in Gmail. Send it or delete it first.');
     SpreadsheetApp.flush();
     var mail = buildConfirmation(b, todayIso(), {
       traveler: formLink(props, 'TRAVELER', b), insurance: formLink(props, 'INSURANCE', b), plans: formLink(props, 'PLANS', b)
     });
-    mail.attach = tripSheet(CONFIRM[b.slug].sheet);
+    mail.attach = tripSheet(b.trip.sheet);
     if (draft) { // in test mode the draft is addressed to OWNER, so it can't reach the guest by accident
       props.setProperty('draft_' + b.code, (live ? 'live ' : 'test ') +
         send(live ? b.email : OWNER, (live ? '' : '[TEST] ') + mail.subject, mail, live, true));
@@ -190,8 +176,8 @@ function checkDraft(sheet, row, props) {
 
 /** Checks a row and turns it into booking details. Errors show in the row's "What happened". */
 function readRow(row) {
-  var slug = Object.keys(TRIPS).filter(function (k) { return TRIPS[k].name === row.Trip; })[0];
-  if (!slug) throw new Error('Choose a trip from the list.');
+  var trip = TRIPS[row['Trip ID']]; // syncTrips keeps this in step with the Trip column
+  if (!trip) throw new Error('Choose a trip from the list.');
   var d = row['Start date'], start = d && d.getTime ? Utilities.formatDate(d, 'America/Denver', 'yyyy-MM-dd') : String(d).trim();
   if (!isDate(start)) throw new Error('The start date is missing or isn\'t a date.');
   if (start <= todayIso()) throw new Error('The start date isn\'t in the future.');
@@ -202,8 +188,8 @@ function readRow(row) {
   if (code && !/^[A-Z]{2}-[A-Z2-9]{6}$/.test(code)) throw new Error('Empty the App code cell and a new code will be made.');
   if (row.Paid !== 'Deposit' && row.Paid !== 'In full') throw new Error('Set Paid to Deposit or In full.');
   return {
-    slug: slug, trip: TRIPS[slug], start: start, group: group, full: row.Paid === 'In full', email: email, first: firstName(row['Guest name']),
-    code: code, refs: [1, 2, 3].map(function (n) { return String(row['Night ' + n + ' booking code']).trim(); })
+    trip: trip, start: start, group: group, full: row.Paid === 'In full', email: email, first: firstName(row['Guest name']),
+    code: code, refs: trip.nights.map(function (_, i) { var ref = row[nightColumn(i + 1)]; return ref == null ? '' : String(ref).trim(); })
   };
 }
 
@@ -220,8 +206,8 @@ function addWebsiteBookings(sheet, props) {
     props.setProperty(id, 'yes');
     try {
       appendBooking(sheet, {
-        'Guest name': s.customer_details.name, 'Guest email': b.email, Trip: b.trip.name, 'Start date': b.start, Travelers: b.group, Paid: kind === 'full' ? 'In full' : 'Deposit',
-        'App code': newCode(CONFIRM[s.metadata.trip].code), 'What happened': (isTestKey(key) ? 'From a TEST payment. ' : '') + 'Paid. Waiting for the huts.'
+        'Guest name': s.customer_details.name, 'Guest email': b.email, Trip: b.trip.name, 'Trip ID': s.metadata.trip, 'Start date': b.start, Travelers: b.group, Paid: kind === 'full' ? 'In full' : 'Deposit',
+        'App code': newCode(b.trip.code), 'What happened': (isTestKey(key) ? 'From a TEST payment. ' : '') + 'Paid. Waiting for the huts.'
       });
     } catch (e) {
       props.deleteProperty(id); // tried again at the next check
@@ -268,11 +254,63 @@ function countForms(sheet, rows, props) {
   });
 }
 
+/* ---------- The trip list from the website ---------- */
+
+/**
+ * Fills TRIPS from the website, so a trip's new name, price, hut or trip sheet needs no change here. The same in both email scripts.
+ * A copy of each trip is kept in Script Properties. If the website can't be read, or its list has anything missing, the last good
+ * copy is used, and OWNER is told once when that has lasted a day. Without a copy it stops, and the next check tries again.
+ */
+function loadTrips(props) {
+  var saved = {}, all = props.getProperties(), problem = '';
+  Object.keys(all).forEach(function (k) { if (k.indexOf('trip_') === 0) saved[k.slice(5)] = JSON.parse(all[k]); });
+  try {
+    var res = UrlFetchApp.fetch(TRIP_LIST, { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('the website answered with error ' + res.getResponseCode());
+    TRIPS = checkTrips(JSON.parse(res.getContentText()).trips);
+  } catch (e) {
+    problem = e.message;
+  }
+  if (problem) {
+    if (!Object.keys(saved).length) throw new Error('The trip list on the website couldn\'t be read, so no emails were sent. The next check tries again. (' + problem + ')');
+    TRIPS = saved;
+    var down = all.LIST_DOWN;
+    if (!down) props.setProperty('LIST_DOWN', String(nowSeconds()));
+    else if (down !== 'told' && nowSeconds() - down > 86400) {
+      send(OWNER, 'The emails can\'t read the trip list', { text: 'The guest emails haven\'t been able to read the trip list on the website for a day. They still go out, with the trip details from before that, so a newer name, price or trip sheet won\'t show in them yet.\n\nPlease ask Claude to look at ' + TRIP_LIST + '\n\nProblem: ' + problem }, false);
+      props.setProperty('LIST_DOWN', 'told');
+    }
+    return;
+  }
+  if (all.LIST_DOWN) props.deleteProperty('LIST_DOWN');
+  Object.keys(TRIPS).forEach(function (id) {
+    var text = JSON.stringify(TRIPS[id]);
+    if (all['trip_' + id] !== text) props.setProperty('trip_' + id, text);
+  });
+  Object.keys(saved).forEach(function (id) { if (!TRIPS[id]) props.deleteProperty('trip_' + id); });
+}
+
+/** Returns the trips, or stops with the reason if any detail an email needs is missing. */
+function checkTrips(trips) {
+  var ids = Object.keys(trips || {}), text = function (x) { return typeof x === 'string' && x.trim() !== ''; };
+  if (!ids.length) throw new Error('the list is empty');
+  ids.forEach(function (id) {
+    var t = trips[id], bad = ['name', 'short', 'code', 'sheet', 'huts', 'meals'].filter(function (k) { return !text(t[k]); });
+    if (!/^[A-Z]{2}$/.test(t.code)) bad.push('code');
+    if (!(t.price > 0)) bad.push('price');
+    if (!(t.deposit > 0 && t.deposit < t.price)) bad.push('deposit');
+    if (!Array.isArray(t.nights) || !t.nights.length || !t.nights.every(text) || t.days !== t.nights.length + 1) bad.push('nights');
+    if (!Array.isArray(t.facts) || !t.facts.every(function (f) { return Array.isArray(f) && text(f[0]) && text(f[1]); })) bad.push('facts');
+    if (bad.length) throw new Error(id + ' has a problem with: ' + bad.join(', '));
+  });
+  return trips;
+}
+
 /* ---------- The email ---------- */
 
 /** Returns {subject, html, text}. links: {traveler, insurance, plans}. */
 function buildConfirmation(b, today, links) {
-  var t = b.trip, c = CONFIRM[b.slug], solo = b.group === 1;
+  var t = b.trip, solo = b.group === 1;
   var due = function (days) { // never sooner than a week from now, never later than the day before the start
     return longDate([[addDays(b.start, -days), addDays(today, 7)].sort()[1], addDays(b.start, -1)].sort()[0]);
   };
@@ -282,9 +320,9 @@ function buildConfirmation(b, today, links) {
     ['Trip', t.name + ' (' + t.days + ' days / ' + (t.days - 1) + ' nights)'],
     ['Dates', longDate(b.start) + ' to ' + longDate(addDays(b.start, t.days - 1))],
     ['Travelers', String(b.group)]
-  ].concat(c.nights.map(function (hut, i) {
+  ].concat(t.nights.map(function (hut, i) {
     return ['Night ' + (i + 1), hut + ', ' + longDate(addDays(b.start, i)).replace(/, \d+$/, '') + (b.refs[i] ? ' (booking code ' + b.refs[i] + ')' : '')];
-  }), [['Meals', 'Dinner and breakfast at ' + t.huts]], c.facts);
+  }), [['Meals', t.meals]], t.facts);
   if (b.full) rows.push(['Payment', 'Paid in full']);
   else if (chargeDay > today) rows.push(['Balance', money(b.group * (t.price - t.deposit)) + ', charged ' + longDate(chargeDay)]);
 
@@ -458,12 +496,45 @@ function appendBooking(sheet, values) {
   sheet.appendRow(titles.map(function (c) { return String(values[c] == null ? '' : values[c]).replace(/^[=+]/, '\'$&'); }));
 }
 
-/** Adds columns that came later to a sheet made by an earlier version. */
+function nightColumn(n) { return 'Night ' + n + ' booking code'; }
+function tripNames() { return Object.keys(TRIPS).map(function (id) { return TRIPS[id].name; }); }
+
+/** Adds columns that came later to a sheet made by an earlier version, and a booking code column for every night of the longest trip. */
 function addMissingColumns(sheet) {
-  var titles = sheet.getDataRange().getValues()[0];
-  COLUMNS.forEach(function (c) {
-    if (titles.indexOf(c) < 0) sheet.getRange(1, titles.push(c)).setValue(c);
+  var titles = sheet.getDataRange().getValues()[0], wanted = COLUMNS.slice();
+  Object.keys(TRIPS).forEach(function (id) {
+    TRIPS[id].nights.forEach(function (_, i) { if (wanted.indexOf(nightColumn(i + 1)) < 0) wanted.push(nightColumn(i + 1)); });
   });
+  wanted.forEach(function (c) {
+    if (titles.indexOf(c) >= 0) return;
+    if (titles.length >= sheet.getMaxColumns()) sheet.insertColumnAfter(sheet.getMaxColumns());
+    sheet.getRange(1, titles.push(c)).setValue(c);
+    if (/^Night/.test(c)) sheet.getRange(2, titles.length, sheet.getMaxRows() - 1, 1).setNumberFormat('@'); // keeps leading zeros
+  });
+}
+
+/**
+ * Keeps the sheet in step with the trip list. People choose a trip by name; the script notes its ID in "Trip ID", and after a trip is
+ * renamed on the website it updates the Trip list and the name in every row. MENU is the list as it was at the last check: what the
+ * names in the rows meant when they were chosen, even if another trip has since been given the same name.
+ */
+function syncTrips(sheet, rows, props) {
+  var saved = props.getProperty('MENU'), before = JSON.parse(saved || '{}'), now = {};
+  Object.keys(TRIPS).forEach(function (id) { now[TRIPS[id].name] = id; });
+  var menu = JSON.stringify(now), titles = sheet.getDataRange().getValues()[0];
+  if (menu !== saved) { // first, because the sheet refuses a name that isn't in its list
+    sheet.getRange(2, titles.indexOf('Trip') + 1, sheet.getMaxRows() - 1, 1)
+      .setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(tripNames(), true).setAllowInvalid(false).build());
+  }
+  rows.forEach(function (row) {
+    var name = String(row.Trip).trim(), id = row['Trip ID'];
+    if (!name) id = '';
+    else if (TRIPS[before[name]]) id = before[name];
+    else if (!TRIPS[id]) id = now[name] || '';
+    if (row['Trip ID'] !== id) write(sheet, row, 'Trip ID', id);
+    if (id && row.Trip !== TRIPS[id].name) write(sheet, row, 'Trip', TRIPS[id].name);
+  });
+  if (menu !== saved) props.setProperty('MENU', menu); // last, so a crash halfway is put right at the next check
 }
 
 function makeSheet() {
@@ -477,7 +548,7 @@ function makeSheet() {
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight('bold').setBackground('#eef0f1').setWrap(true);
   sheet.setFrozenRows(1);
   list('Email', [WAITING, SEND_TEST, MAKE_DRAFT, SEND_GUEST, SENDING, DRAFT, TESTED, SENT]);
-  list('Trip', Object.keys(CONFIRM).map(function (k) { return TRIPS[k].name; }));
+  list('Trip', tripNames());
   list('Paid', ['Deposit', 'In full']);
   column('Start date').setNumberFormat('mmm d, yyyy');
   [1, 2, 3].forEach(function (n) { column('Night ' + n + ' booking code').setNumberFormat('@'); }); // keeps leading zeros
@@ -488,7 +559,7 @@ function makeSheet() {
       .setRanges([sheet.getRange(2, 1, 499, COLUMNS.length)]).build();
   }));
   appendBooking(sheet, {
-    'Guest name': 'Sample Guest', 'Guest email': OWNER, Trip: TRIPS['swiss-via-alpina'].name, 'Start date': addDays(todayIso(), 200), Travelers: 2, Paid: 'Deposit',
+    'Guest name': 'Sample Guest', 'Guest email': OWNER, Trip: TRIPS['swiss-via-alpina'].name, 'Trip ID': 'swiss-via-alpina', 'Start date': addDays(todayIso(), 200), Travelers: 2, Paid: 'Deposit',
     'Night 1 booking code': 'SAMPLE-1', 'Night 2 booking code': 'SAMPLE-2', 'Night 3 booking code': 'SAMPLE-3', 'App code': newCode('VA'),
     'What happened': 'Sample for testing. Set Email to "' + SEND_TEST + '".'
   });
@@ -505,7 +576,7 @@ function newCode(prefix) {
 /** Turns a Stripe checkout into booking details, or {problem} when something doesn't add up. */
 function readBooking(s, today) {
   var meta = s.metadata, guest = s.customer_details || {}, trip = TRIPS[meta.trip];
-  if (!trip) return { problem: 'This trip isn\'t set up in the booking email script (' + meta.trip + ').' };
+  if (!trip) return { problem: 'This trip isn\'t in the website\'s trip list (' + meta.trip + ').' };
   if (!/^[^\s@,;:<>"]+@[^\s@,;:<>"]+$/.test(guest.email || '')) return { problem: 'There is no usable email address on this booking.' };
   var ref = /^(.+)_(\d{4}-\d{2}-\d{2})_g(\d+)$/.exec(s.client_reference_id || '');
   if (!ref || !isDate(ref[2])) return { problem: 'The start date is missing from this booking.' };

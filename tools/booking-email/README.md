@@ -33,8 +33,8 @@ The email offers a different card or paying early. The automatic charge always u
 
 ## For Claude
 
-- `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing a price, deposit or trip, and ask Zane to paste the new `Code.gs`: the copy in Google doesn't update itself.
+- `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing `Code.gs`, then update the copy in Google (CLAUDE.md, "Updating the email scripts in Google"): it doesn't update itself.
 - Keep the wording in line with the booking received page, the Terms (3 business days, 45-day balance) and the cancellation policy (90 days).
 - Sender (owner, 2026-12-23): guests see bookings@ as the sender, in the sign-off and as the reply address (`SENDER`). Copies, alerts and test emails go to zane@ (`OWNER`), not info@: Gmail doesn't put mail you send to your own alias in the inbox. It uses the Gmail advanced service with the send-only permission in `appsscript.json`; `GmailApp` would need full access to the inbox.
-- A new payable trip needs an entry in `TRIPS`.
+- Trip names, prices and huts come from https://contour-expeditions.com/assets/data/trips.json at every check (`loadTrips`), made from `tools/site-builder/trip_emails.py`. A new or renamed trip needs no change here. If the list can't be read, the last good copy (in Script Properties, `trip_...`) is used; with no copy, nothing is sent and the next check tries again.
 - Google Workspace allows 1,500 recipients a day; the script needs far less than its daily running time.

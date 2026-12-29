@@ -4,6 +4,8 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const { execFileSync } = require('child_process');
 
 const DAY = 86400;
+const SITE_LIST = JSON.parse(fs.readFileSync(path.join(__dirname, '../../assets/data/trips.json'), 'utf8')).trips; // what the website publishes
+let list, listDown; // the website's list in the test being run, and an error code or 'offline'
 let now = Date.parse('2027-01-10T18:00:00Z') / 1000;
 let n = 0, mails, store, sessions, failSend, stripeCode;
 class FakeDate extends Date { constructor(...a) { a.length ? super(...a) : super(now * 1000); } static now() { return now * 1000; } }
@@ -17,7 +19,7 @@ const readMail = raw => {
 const env = {
   Date: FakeDate, console: { log() {} },
   PropertiesService: { getScriptProperties: () => ({
-    getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
+    getProperties: () => ({ ...store }), getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
   Utilities: { Charset: { UTF_8: 'utf8' }, getUuid: () => 'x' + ++n, base64Encode: s => Buffer.from(s, 'utf8').toString('base64'),
@@ -25,17 +27,21 @@ const env = {
     formatDate: d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(d) },
   Gmail: { Users: { Messages: { send: (m, me) => { assert.equal(me, 'me'); if (failSend) throw new Error('mail down'); mails.push(readMail(m.raw)); } } } },
   UrlFetchApp: { fetch: url => {
+    if (url === env.TRIP_LIST) {
+      if (listDown === 'offline') throw new Error('DNS error');
+      return { getResponseCode: () => listDown || 200, getContentText: () => typeof list === 'string' ? list : JSON.stringify({ trips: list }) };
+    }
     const q = new URL(url).searchParams, since = +q.get('created[gte]'), after = q.get('starting_after');
-    let list = sessions.filter(s => s.created >= since);
-    if (after) list = list.slice(list.findIndex(s => s.id === after) + 1);
+    let found = sessions.filter(s => s.created >= since);
+    if (after) found = found.slice(found.findIndex(s => s.id === after) + 1);
     return { getResponseCode: () => stripeCode, getContentText: () => JSON.stringify(stripeCode === 200
-      ? { data: list.slice(0, 100), has_more: list.length > 100 } : { error: { message: 'bad key' } }) };
+      ? { data: found.slice(0, 100), has_more: found.length > 100 } : { error: { message: 'bad key' } }) };
   } },
 };
 vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 
-const reset = (key = 'rk_live_x') => { mails = []; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; };
+const reset = (key = 'rk_live_x') => { mails = []; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; list = JSON.parse(JSON.stringify(SITE_LIST)); listDown = 0; env.TRIPS = list; };
 const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
@@ -48,7 +54,7 @@ const tests = {
   'prices match the website'() {
     const py = 'import sys,json;sys.path.insert(0,sys.argv[1]);from payments import PAYMENTS;print(json.dumps({k:[v["price"],v["deposit"],v["balance"],v["balance_days"]] for k,v in PAYMENTS.items()}))';
     const site = JSON.parse(execFileSync('python3', ['-c', py, path.join(__dirname, '../site-builder')], { encoding: 'utf8' }));
-    const here = Object.fromEntries(Object.entries(env.TRIPS).map(([k, t]) => [k, [t.price, t.deposit, t.price - t.deposit, env.BALANCE_DAYS]]));
+    const here = Object.fromEntries(Object.entries(env.TRIPS).filter(([k]) => site[k]).map(([k, t]) => [k, [t.price, t.deposit, t.price - t.deposit, env.BALANCE_DAYS]]));
     assert.deepStrictEqual(JSON.parse(JSON.stringify(here)), site);
   },
   'card deposit: one email, right figures, never repeated'() {
@@ -103,6 +109,22 @@ const tests = {
   'every title in the emails has its image'() {
     env.sendSamples(); for (const m of mails) { const titles = m.htmlBody.match(/<h[12][^>]*>.*?<\/h[12]>/g); assert(titles.length >= 2);
       for (const t of titles) assert(fs.existsSync(path.join(__dirname, '../..', /assets\/img\/email\/[a-z-]+\.png/.exec(t)[0])), t); }
+  },
+  'a new name, price or trip on the website reaches the emails by itself'() {
+    list['swiss-via-alpina'].name = 'Swiss Via Alpina, New Name'; list['swiss-via-alpina'].price = 900; list.other = { ...list['swiss-via-alpina'], name: 'Other', short: 'Other Trek', code: 'OT' }; env.TRIPS = list;
+    sessions = [booking(), booking({ trip: 'other' })]; run();
+    assert(mails[0].text.includes('Swiss Via Alpina, New Name (4 days') && mails[0].text.includes('$1,400, charged')); assert(mails[1].text.includes('4-Day Other Trek'));
+  },
+  'website down or its list broken: the last good copy is used, and Zane is told once after a day'() {
+    run(); const bad = [['down', 500], ['offline', 'offline']], broken = f => { const l = JSON.parse(JSON.stringify(SITE_LIST)); f(l); return l; };
+    for (const l of ['<html>oops', '{}', '{"trips":{}}', ...['name', 'short', 'huts', 'meals', 'sheet', 'code', 'price', 'deposit', 'nights', 'facts', 'days'].map(k => broken(x => { delete x['swiss-via-alpina'][k]; })), broken(x => { x['swiss-via-alpina'].nights.pop(); })]) bad.push([l, 0]);
+    for (const [l, down] of bad) { mails = []; list = l; listDown = down; const b = booking(); sessions = [b]; run(); assert.equal(mails.length, 1, String(l)); assert.equal(mails[0].to, 'guest@example.com'); assert(mails[0].text.includes('Best of the Bernese Oberland (4 days / 3 nights)')); }
+    mails = []; sessions = []; now += 2 * DAY; run(); run(); assert.equal(mails.length, 1); assert.equal(mails[0].to, 'zane@contour-expeditions.com'); assert(mails[0].text.includes('trip list'));
+    list = SITE_LIST; listDown = 0; run(); assert(!store.LIST_DOWN); assert.equal(mails.length, 1);
+  },
+  'no list and no copy yet: nothing is sent, and the guest gets the email once the list is back'() {
+    sessions = [booking()]; listDown = 'offline'; assert.throws(run, /no emails were sent.*DNS error/); assert.equal(mails.length, 0);
+    listDown = 0; run(); run(); assert.equal(mails.length, 1); assert.equal(mails[0].to, 'guest@example.com');
   },
   'names'() {
     const f = env.firstName;

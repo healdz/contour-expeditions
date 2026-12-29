@@ -10,6 +10,7 @@ from trips import TRIPS
 import payments
 from trip_stats import stats_for
 from trip_summaries import SUMMARIES
+import trip_emails
 
 SITE = sys.argv[1]
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
@@ -1782,6 +1783,16 @@ def build_404():
     page("404.html", "Page Not Found", "Page not found.", "", body, root="/", index=False)
 
 
+def build_trip_list():
+    """assets/data/trips.json: names, prices, huts and trip sheets for the guest emails and the bookings Sheet (trip_emails.py)."""
+    f = os.path.join(SITE, "assets/data/trips.json")
+    before = json.load(open(f, encoding="utf-8"))["trips"] if os.path.exists(f) else {}
+    data = trip_emails.trip_list(TRIPS, payments.PAYMENTS, lambda t, v: option_names(t, v)[0], _usd,
+                                 os.path.join(SITE, "tools/trip-sheets/output"), before)
+    with open(f, "w", encoding="utf-8") as out:
+        json.dump(data, out, ensure_ascii=False, indent=1)
+
+
 def build_favicon():
     with open(os.path.join(SITE, "assets/img/favicon.svg"), "w") as f:
         f.write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("currentColor", "#1f2326") + "\n")
@@ -1791,6 +1802,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(SITE, "assets/img/placeholders"), exist_ok=True)
     make_placeholders()
     os.makedirs(os.path.join(SITE, "assets/data"), exist_ok=True)
+    build_trip_list()  # first: it stops the build when a bookable trip is missing something
     for t in TRIPS:
         for v in t.get("variants", []):
             if v.get("season_window") and v["availability"]["data"].startswith("/assets/"):
