@@ -1103,7 +1103,6 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .tl-d .itinerary summary .day { min-width: 3.6rem; }
 .tl-d .itinerary summary .meta { flex: 0 0 100%; order: 3; text-align: left; white-space: normal; padding-left: 4.5rem; }
 .tl-d .itinerary .content { padding-left: 5rem; }
-.tl-d .itinerary details[open] { background: var(--wash); }
 .tl-d .tl-main .dates-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
 .tl-d .difficulty { flex-wrap: wrap; gap: 0 .6rem; }
 .tl-d .tl-main h2 + .media-split-wide { margin-top: 1rem; }
