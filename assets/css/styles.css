@@ -1307,6 +1307,7 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-line input, .cat-line select { width: 100%; min-height: 42px; appearance: auto; }
 .cat-hint { margin: 0.3rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--slate); }
 .cat-main { scroll-margin-top: calc(var(--header-h) + 12px); }
+@media (min-width: 901px) { .cat-main { position: sticky; top: calc(var(--header-h) + 12px); } } /* a short list stays in view beside the filters */
 .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .cat-head p { margin: 0; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.03em; }
 .cat-count:focus { outline: 0; }
