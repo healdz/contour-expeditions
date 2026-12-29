@@ -588,14 +588,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .lightbox .lb-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
 
-/* Home hero: tagline is display text; the descriptive line is the real H1 */
-.hero-title {
-  font-family: var(--font-display); font-weight: 500; text-transform: uppercase;
-  letter-spacing: 0.02em; line-height: 1.1; font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 0 0 0.15em;
-}
-.hero-title em { font-style: italic; font-weight: 600; }
-.hero h1.subtitle { text-transform: none; font-weight: 400; line-height: 1.35; letter-spacing: 0.04em; }
-
 /* ---------- Hut availability calendar ---------- */
 /* Two equal columns: prices and payment facts on the left, the calendar on the right (owner, 2026-12-23) */
 .dates-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: stretch; }
@@ -1215,4 +1207,36 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 @media (max-width: 640px) {
   .tl-d .hero .container { display: flex; flex-direction: column; align-items: flex-start; }
   .tl-d .hero .tl-pick { order: 9; margin-top: 1rem; }
+}
+
+/* ---------- Home trip search (owner, 2026-12-29) ---------- */
+.hero-home { align-items: center; overflow: visible; z-index: 2; }
+.hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
+.hero-home .container { padding: 3rem 0; }
+.hero-home h1 { max-width: 19em; margin: 0 0 0.6em; font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.2; text-wrap: balance; }
+.trip-search { position: relative; max-width: 800px; }
+.ts-example { display: none; margin: 0.7rem 0 0 1.4rem; font-size: 0.95rem; }
+.ts-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: #fff; border-radius: 999px; box-shadow: 0 8px 28px rgba(20, 24, 27, 0.28); }
+.ts-bar:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ts-bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 0.6rem 0.5rem 0.6rem 1.4rem; font: inherit; font-size: 1rem; color: var(--ink); appearance: none; -webkit-appearance: none; text-overflow: ellipsis; }
+.ts-bar input::placeholder { color: var(--slate-light); opacity: 1; }
+.ts-bar .btn { border-radius: 999px; }
+.ts-results { position: absolute; top: 4.75rem; left: 0; right: 0; max-height: 350px; overflow-y: auto; overscroll-behavior: contain; background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 12px 36px rgba(20, 24, 27, 0.3); }
+.ts-results[hidden] { display: none; }
+.ts-count { margin: 0; padding: 0.9rem 1.5rem 0.5rem; font-size: 0.88rem; color: var(--slate-light); }
+.ts-results ul { list-style: none; margin: 0; padding: 0; }
+.ts-results a { display: block; padding: 0.65rem 1.5rem; text-decoration: none; }
+.ts-results a:hover, .ts-results a:focus-visible { background: var(--wash); outline: 0; box-shadow: inset 3px 0 0 var(--accent); }
+.ts-results strong { display: block; font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.3; }
+.ts-results span { display: block; font-size: 0.88rem; line-height: 1.4; color: var(--slate); }
+.ts-results .ts-custom { margin-top: 0.4rem; padding: 0.85rem 1.5rem; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--accent-dark); }
+@media (max-width: 900px) { .ts-example { display: block; } }
+@media (max-width: 640px) {
+  .ts-example { margin-left: 1rem; }
+  .ts-results { top: 4.1rem; }
+  .ts-bar input::placeholder { font-size: 0.93rem; }
+  .hero-home::after { background: rgba(20, 24, 27, 0.5); }
+  .ts-bar { gap: 0.2rem; padding: 0.35rem; }
+  .ts-bar input { padding-left: 1rem; font-size: 1rem; }
+  .ts-bar .btn { padding: 0.75em 1.1em; font-size: 0.88rem; letter-spacing: 0.08em; }
 }
