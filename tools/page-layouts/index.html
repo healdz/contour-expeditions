@@ -19,7 +19,7 @@ p{margin:0;flex:1 1 260px;font-size:14px}main{flex:1;min-height:0;display:flex;j
 const notes={a:"The booking calendar stays on the right as you scroll.",b:"Pick a tab to swap what's shown, with almost no scrolling.",c:"The map stays put. Open a day to see its stretch of coast.",d:"The current page with the booking panel, section links on top, the map beside the itinerary and smaller gaps."};
 const f=document.getElementById("f"),L=[...document.querySelectorAll("[data-l]")],S=[...document.querySelectorAll("[data-s]")];
 let cur="";
-const show=l=>{if(!notes[l])l="a";if(l===cur)return;cur=l;f.src=l+".html";document.getElementById("note").textContent=notes[l];L.forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};
+const show=l=>{if(!notes[l])l="d";if(l===cur)return;cur=l;f.src=l+".html";document.getElementById("note").textContent=notes[l];L.forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};
 const size=s=>{document.body.className=s;S.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s))};
 L.forEach(b=>b.onclick=()=>{show(b.dataset.l);history.replaceState(null,"","#"+b.dataset.l)});S.forEach(b=>b.onclick=()=>size(b.dataset.s));
 addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));size("");
