@@ -25,7 +25,7 @@ var BALANCE_DAYS = 45;
 // Prices must match tools/site-builder/payments.py (test.js checks).
 var TRIPS = {
   'swiss-via-alpina': {
-    name: 'Swiss Via Alpina, Hut to Hut', short: 'Via Alpina',
+    name: 'Swiss Via Alpina, Best of the Bernese Oberland', short: 'Via Alpina',
     days: 4, price: 850, deposit: 200, huts: 'all three mountain huts'
   },
   'dolomites-hut-to-hut-vajolet': {

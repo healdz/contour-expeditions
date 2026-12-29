@@ -189,7 +189,7 @@ const tests = {
   'a paid website booking is added to the sheet once it has cleared, and only once'() {
     env.setUpConfirmations(); const b = booking({ raw: { payment_status: 'unpaid', customer_details: { name: '=HYPERLINK("x")', email: 'guest@example.com' } } }); sessions = [b]; run(); assert.equal(sheet.cells.length, 2);
     b.payment_status = 'paid'; run(); run(); assert.equal(sheet.cells.length, 3); assert.equal(mails.length, 0);
-    assert.equal(cell('Trip', undefined, 2), 'Swiss Via Alpina, Hut to Hut'); assert.equal(cell('Start date', undefined, 2), '2027-07-12'); assert.equal(cell('Paid', undefined, 2), 'Deposit');
+    assert.equal(cell('Trip', undefined, 2), 'Swiss Via Alpina, Best of the Bernese Oberland'); assert.equal(cell('Start date', undefined, 2), '2027-07-12'); assert.equal(cell('Paid', undefined, 2), 'Deposit');
     assert.equal(cell('Email', undefined, 2), 'Not sent yet'); assert(cell('Guest name', undefined, 2).startsWith("'=")); assert.match(cell('App code', undefined, 2), /^VA-/); assert(!cell('What happened', undefined, 2).includes('TEST'));
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', kind: 'full', group: 3 }), ...sessions]; run();
     assert.equal(sheet.cells.length, 4); assert.equal(cell('Paid', undefined, 3), 'In full'); assert.equal(cell('Travelers', undefined, 3), '3'); assert.match(cell('App code', undefined, 3), /^VT-/);

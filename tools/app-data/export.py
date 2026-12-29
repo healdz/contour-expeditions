@@ -144,7 +144,7 @@ def via_alpina():
     return {
         "slug": "swiss-via-alpina",
         "name": "Swiss Alps: Via Alpina",
-        "subtitle": "Hut to Hut Beneath the Jungfrau",
+        "subtitle": "Best of the Bernese Oberland",
         "glance": c.GLANCE,
         "overview": c.OVERVIEW_ROWS,
         "days": days,
