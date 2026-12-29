@@ -1519,7 +1519,7 @@
     var form = document.querySelector(".cat-side");
     if (!form) return;
     var data = JSON.parse(document.getElementById("catalog-data").textContent);
-    var main = document.querySelector(".cat-main"), list = main.querySelector(".cat-list"), none = main.querySelector(".cat-none");
+    var main = document.querySelector(".cat-main"), list = main.querySelector(".cat-list"), none = main.querySelector(".cat-none"), top = document.querySelector(".cat-none-top");
     var count = main.querySelector(".cat-count"), chips = main.querySelector(".cat-chips"), sort = main.querySelector(".cat-sort");
     var search = document.getElementById("cat-q"), toggle = form.querySelector(".cat-toggle"), panel = form.querySelector(".cat-filters");
     var showBtn = form.querySelector(".cat-show"), hint = form.querySelector(".cat-hint");
@@ -1666,18 +1666,22 @@
       }
       chips.hidden = !chips.children.length;
 
-      // Nothing found: the owner's message (2026-12-29)
-      none.hidden = !missed && trips.length > 0;
-      none.textContent = "";
-      if (!none.hidden) {
-        var h = document.createElement("h2"), p = document.createElement("p");
-        h.textContent = "Sorry, No Matching Trips";
-        p.append(missed ? "We apologize. Your search for “" + asked + "” didn't match any of our existing trips. Please "
-          : "We apologize. None of our existing trips fit all your filters. Try taking one away, or ");
-        p.append(link("contact", "reach out"), " and we'd love to help you ", link("customize", "build your dream trip"), ".");
-        if (missed && trips.length) p.append(" Otherwise, please see our available trips below.");
-        none.append(h, p);
-      }
+      // Nothing found: the owner's message (2026-12-29). A search with no match shows it across the page, above the search
+      // box; filters that leave nothing show it where the trips would be, next to the boxes being ticked.
+      top.hidden = !missed;
+      none.hidden = trips.length > 0;
+      sorry(top, "Your search for “" + asked + "” didn't match any of our existing trips.", " Otherwise, please see our available trips below.");
+      sorry(none, "None of our existing trips fit all your filters. Try taking one away.", "");
+    }
+    function sorry(box, why, end) {
+      box.textContent = "";
+      if (box.hidden) return;
+      var text = document.createElement("div"), h = document.createElement("h2"), p = document.createElement("p"), btn = link("customize", "Customize Your Adventure →");
+      h.textContent = "Sorry, No Matching Trips";
+      p.append("We apologize. " + why + " Please ", link("contact", "reach out"), " and we'd love to help you build your dream trip." + end);
+      btn.className = "btn";
+      text.append(h, p);
+      box.append(text, btn);
     }
 
     function save() {
@@ -1720,7 +1724,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       asked = search.value.trim(); changed();
-      if (window.innerWidth <= 900) { openPanel(false); search.blur(); main.scrollIntoView(); }
+      if (window.innerWidth <= 900) { openPanel(false); search.blur(); }
+      if (!top.hidden) { top.scrollIntoView(); top.focus({ preventScroll: true }); }
+      else if (window.innerWidth <= 900) main.scrollIntoView();
     });
     window.addEventListener("hashchange", function () { if (window.location.hash.indexOf("=") > 0 || !window.location.hash) restore(); });
     restore();

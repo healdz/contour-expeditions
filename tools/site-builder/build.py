@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 91
+VER = 92
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1405,6 +1405,7 @@ def build_catalog():
     </section>
 
     <section class="section cat-section" aria-label="All trips">
+      <div class="container"><div class="cat-none cat-none-top" tabindex="-1" hidden></div></div>
       <div class="container cat">
         <form class="cat-side" autocomplete="off" role="search">
           <label class="cat-h" for="cat-q">Search</label>
@@ -1416,7 +1417,7 @@ def build_catalog():
           </div>
         </form>
         <div class="cat-main" id="cat-results">
-          <div class="cat-none" tabindex="-1" hidden></div>
+          <div class="cat-none" hidden></div>
           <div class="cat-head"><p class="cat-count" role="status">{len(TRIPS)} trips, {n_opts} options</p>
             <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="level">Easiest first</option></select></label></div>
           <div class="cat-chips" hidden></div>
