@@ -233,6 +233,7 @@ Optional trip fields:
   - No praise words the reader can't check (iconic, unforgettable, stunning, wild, hidden). Give the fact instead.
 - **The owner's own words, don't rewrite them:** the itineraries, included lists and getting-there line of the 4-day Via Alpina and Vajolet Towers; the Via Alpina Overview; "Let Curiosity Chart the Course"; the founder bio; the trip pages' closing bar; "Don't See Your Dream Trip?"; the top of the booking received page; the "Change of dates" line.
 - Not rewritten: the legal pages (changes need the owner's OK), the app, the guest emails and the trip sheets.
+- **Owner's own edits (set up 2026-12-29):** the owner edits the wording by hand in the Claude Doc "Website wording: every page" (one tab per page, plus "On every trip page" for repeated text), then says which tabs are ready. Compare each tab with its starting copy in the project folder (`website-wording/doc-baseline/`, with the scripts that made it), put the changes into the generator, `trips.py`, `trip_summaries.py` or `main.js`, and rebuild. Wording the owner writes there is theirs: don't rewrite it later. A changed price, route or safety line also needs the app and trip sheets updated.
 
 ## Working preferences
 - **Facts first (owner, 2026-12-22):** before building a new trip, or changing a trip's route, nights or price, write a one-page brief (route, nights, price, what's included, season) and get the owner's OK. Then update the website, app, trip sheet and route files together.
