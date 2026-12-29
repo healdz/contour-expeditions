@@ -1356,7 +1356,13 @@
     var form = document.querySelector(".trip-search");
     if (!form) return;
     var input = form.querySelector("input"), box = form.querySelector(".ts-results"), count = form.querySelector(".ts-count");
-    var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|adventures?|expeditions?)$/;
+    var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|trails?|routes?|adventures?|expeditions?)$/;
+
+    // The full hint is too long for small screens: they get a short one, with the example under the bar.
+    var small = window.matchMedia("(max-width: 900px)"), hint = input.placeholder;
+    function setHint() { input.placeholder = small.matches ? input.getAttribute("data-short") : hint; }
+    setHint();
+    small.addEventListener("change", setHint);
 
     // Lower case, no accents, "self-guided" is "unguided", and "5 days" or "5-day" is one word: "5day".
     function words(s) {

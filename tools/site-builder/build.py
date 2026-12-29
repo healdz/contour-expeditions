@@ -996,7 +996,7 @@ SEARCH_WORDS = {
     "morocco-surf-safari": "morocco moroccan africa taghazout agadir atlantic coast surf surfing beach beaches ocean yoga hammam guide",
     "balkans-bikepacking": "balkans bosnia herzegovina montenegro sarajevo kotor durmitor europe bike biking bikepacking cycling gravel mountains",
     "picos-de-europa": "picos europa spain spanish asturias europe hut huts refuge refugio trek trekking hike hiking walking mountains",
-    "portugal-fishermens-trail": "portugal portuguese fishermens fisherman rota vicentina atlantic coast coastal europe inn inns hike hiking walking beach beaches ocean",
+    "portugal-fishermens-trail": "portugal portuguese fishermens fisherman rota vicentina atlantic coast coastal europe inn inns trek trekking hike hiking walking beach beaches ocean",
     "slovenia-julian-alps": "slovenia slovenian julian alps triglav bohinj europe hut huts trek trekking hike hiking walking mountains lakes",
     "swiss-via-alpina": "switzerland swiss alps via alpina europe hut huts trek trekking hike hiking walking backpacking mountains",
 }
@@ -1030,9 +1030,10 @@ def trip_search(root):
     return f'''        <form class="trip-search" role="search" action="{root}unguided-trips.html">
           <div class="ts-bar">
             <label class="visually-hidden" for="trip-q">Search our trips</label>
-            <input id="trip-q" type="search" placeholder="Try Italy or 5 days" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <input id="trip-q" type="search" placeholder="Search by Trail, Country, or Trip Type e.g. Unguided Treks in Switzerland" data-short="Trail, Country, or Trip Type" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
             <button class="btn" type="submit">Search</button>
           </div>
+          <p class="ts-example">e.g. Unguided Treks in Switzerland</p>
           <div class="ts-results" hidden>
             <p class="ts-count" role="status"></p>
             <ul>
