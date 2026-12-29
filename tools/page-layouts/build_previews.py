@@ -119,7 +119,7 @@ def layout_a():
     <section id="overview">{head("Overview")}{OVERVIEW}{SUMMARY}{per(stats)}</section>
     <section id="days">{per(lambda v, tv: head(e(short(v)[0]) + " <em>Itinerary</em>"))}<div class="tl-two"><div>{per(days)}</div><div>{MAP}</div></div></section>
     <section id="included">{head("What's <em>Included</em>")}{per(included)}</section>
-    <section id="why">{head("Why You'll Love <em>This Trip</em>")}{WHY}</section>
+    <section id="why">{head("What This Trip <em>Is Like</em>")}{WHY}</section>
     <section id="payment">{per(pay)}</section>
     <section id="faq">{head("Common <em>Questions</em>")}{FAQ}</section>
     {CTA}
