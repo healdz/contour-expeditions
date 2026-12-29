@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 92
+VER = 93
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -223,6 +223,9 @@ def footer(root):
   </footer>'''
 
 def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=None, og_image=DEFAULT_OG, ld=None, index=True):
+    # Titles are never in italics, not even one word (owner, 2026-12-29).
+    if _re.search(r"<h([1-6])\b[^>]*>(?:(?!</h\1>).)*<(?:em|i)\b", body, _re.S):
+        raise SystemExit(f"{path}: a title has italics (<em> or <i>). Take them out.")
     depth = path.count("/")
     root = root if root is not None else "../" * depth
     full_title = f"{title} | Contour Expeditions" if title else "Contour Expeditions | Guided & Self-Guided Adventure Travel"
@@ -451,7 +454,7 @@ def date_fields(t, v=None, checkout=False):
               <dialog class="date-dialog" aria-labelledby="dd-title-{slug}">
                 <div class="hut-cal hut-cal-picker" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
                   <div class="hut-cal-head">
-                    <h3 id="dd-title-{slug}">Available <em>Dates</em></h3>
+                    <h3 id="dd-title-{slug}">Available Dates</h3>
                     <button type="button" class="date-dialog-close" aria-label="Close">×</button>
                   </div>{body}
                   <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
@@ -576,7 +579,7 @@ def pay_facts(t, price, deposit, root):
             ("Change of dates", "If something comes up, we'll work with you to move your dates as availability allows, or push your trip to a future year.")]
     items = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
     return f'''        <div class="pay-facts">
-          <h3>How Payment <em>Works</em></h3>
+          <h3>How Payment Works</h3>
           <dl>{items}</dl>
         </div>
 '''
@@ -625,7 +628,7 @@ def addon_section(t, default):
     return f'''    <section class="section section-panel" id="acclimatization" aria-labelledby="accl-h">
       <div class="container">
         <span class="label">Optional Add-On</span>
-        <h2 id="accl-h">{e(ad["name"]).replace("Acclimatization", "<em>Acclimatization</em>")}{vspans(t, {True: " – Optional", False: " – Included"})}</h2>
+        <h2 id="accl-h">{e(ad["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h2>
         {vblocks(t, {True: f'<p class="lead">{e(ad["text"])}</p>', False: f'<p class="lead">{e(ad["text_included"])}</p>'})}
         <div class="grid grid-2 addon-grid">
           <div>
@@ -975,7 +978,7 @@ def build_trip(t):
 
 {gallery(tg, root).replace('<section class="section" id="gallery"', '<section class="section" id="gallery" data-sec="gallery"') if tg["gallery"] else ""}{photo_credits(t)}    </div>
     <aside class="tl-side">{panel}</aside></div>
-{cta("Still Have <em>Questions</em>?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}
+{cta("Still Have Questions?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}
     {bar}</div>'''
     traced = map_data(t["slug"])
     leaflet = not all(v["key"] in traced for v in variants) if variants else True
@@ -1127,7 +1130,7 @@ def build_home():
       <div class="container">
         <div class="section-head center">
           <span class="label">How It Works</span>
-          <h2 id="ways-h">Three Ways to <em>Travel</em></h2>
+          <h2 id="ways-h">Three Ways to Travel</h2>
           <p class="lead">You can go on your own with our planning and support, join a small group with an experienced local guide, or ask us to plan a trip from scratch.</p>
         </div>
         <div class="grid grid-3">
@@ -1162,7 +1165,7 @@ def build_home():
       <div class="container">
         <div class="section-head">
           <span class="label">Our Trips</span>
-          <h2 id="feat-h">Featured <em>Trips</em></h2>
+          <h2 id="feat-h">Featured Trips</h2>
         </div>
         <div class="grid grid-3">
           {featured}
@@ -1174,7 +1177,7 @@ def build_home():
       <div class="container">
         <div class="section-head">
           <span class="label">How We Work</span>
-          <h2 id="approach-h">What You Can <em>Expect</em></h2>
+          <h2 id="approach-h">What You Can Expect</h2>
         </div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>A Plan for Each Day</h3><p>Before you go, we send you a day-by-day plan. You'll know where you're heading and where you'll sleep each night.</p></div>
@@ -1189,7 +1192,7 @@ def build_home():
         <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
         <div>
           <span class="label">The Contour App</span>
-          <h2 id="home-app-h">Your Trip on <em>Your Phone</em></h2>
+          <h2 id="home-app-h">Your Trip on Your Phone</h2>
           <p class="lead">Our Unguided Adventures come with an app. It shows where you are on a topographic map, how much you'll climb each day, your route notes and your bookings. It also has the local emergency numbers. The maps work without a phone signal.</p>
           <p><a class="btn" href="unguided-trips.html#app">See How the App Works →</a></p>
           {store_badges("", "app-stores app-stores-left")}
@@ -1210,7 +1213,7 @@ def build_home():
       </div>
     </section>
 
-{cta("Ready to Choose <em>a Trip</em>?", "Look through our guided trips, or tell us where you've always wanted to go.", "guided-trips.html", "See Guided Trips")}'''
+{cta("Ready to Choose a Trip?", "Look through our guided trips, or tell us where you've always wanted to go.", "guided-trips.html", "See Guided Trips")}'''
     home_ld = {
         "@type": "TravelAgency",
         "@id": SITE_URL + "#organization",
@@ -1262,7 +1265,7 @@ def app_section():
     feats = "".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in APP_FEATURES)
     return f'''    <section class="section app-feature" id="app">
       <div class="container">
-        <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip on <em>Your Phone</em></h2>
+        <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip on Your Phone</h2>
           <p class="lead">Our self-guided trips come with the Contour Expeditions app, for iPhone and Android. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p></div>
         <div class="app-layout">
           <div class="phones">{phones}</div>
@@ -1289,13 +1292,13 @@ def app_section():
 def build_listing(kind):
     trips = GUIDED if kind == "guided" else UNGUIDED
     if kind == "guided":
-        title, h1, intro = "Guided Expeditions", "Guided <em>Expeditions</em>", "On a guided expedition, you travel in a small group led by an experienced local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
+        title, h1, intro = "Guided Expeditions", "Guided Expeditions", "On a guided expedition, you travel in a small group led by an experienced local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
         points = [("Local Partner Guides", "Every expedition is led by an experienced guide from one of the local partner organizations we work with."),
                   ("Small Groups", "We take no more than 10 guests on a trip. On summit days, each guide has fewer people to look after."),
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("unguided-trips.html", "Would you rather go without a guide? See our Unguided Adventures →")
     else:
-        title, h1, intro = "Unguided Adventures", "Unguided <em>Adventures</em>", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
+        title, h1, intro = "Unguided Adventures", "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
         points = [("A Route to Follow", "You get GPX tracks for your phone or GPS watch, and notes for each day. You can read through the whole route before you leave."),
                   ("Bookings Made for You", "We book your huts or guesthouses before you leave home, along with any rentals and transfers your trip includes."),
                   ("24/7 Support", "If your plans change or something goes wrong, you can call us at any time and speak to a person.")]
@@ -1318,7 +1321,7 @@ def build_listing(kind):
 
     <section class="section" aria-labelledby="expect-h">
       <div class="container">
-        <div class="section-head"><span class="label">How It Works</span><h2 id="expect-h">What to <em>Expect</em></h2>
+        <div class="section-head"><span class="label">How It Works</span><h2 id="expect-h">What to Expect</h2>
           <p class="lead">{intro}</p>{app_jump if kind == "unguided" else ""}</div>
         <div class="grid grid-3 numbered">{pts}</div>
       </div>
@@ -1326,7 +1329,7 @@ def build_listing(kind):
 
     <section class="section section-panel" id="trips" aria-labelledby="trips-h">
       <div class="container">
-        <div class="section-head"><span class="label">{"Choose Your Expedition" if kind == "guided" else "Choose Your Adventure"}</span><h2 id="trips-h">{"Guided <em>Expeditions</em>" if kind == "guided" else "Unguided <em>Adventures</em>"}</h2></div>
+        <div class="section-head"><span class="label">{"Choose Your Expedition" if kind == "guided" else "Choose Your Adventure"}</span><h2 id="trips-h">{"Guided Expeditions" if kind == "guided" else "Unguided Adventures"}</h2></div>
         <div class="grid grid-3">
           {cards}
         </div>
@@ -1399,7 +1402,7 @@ def build_catalog():
     body = f'''    <section class="page-intro cat-intro">
       <div class="container">
         <span class="label">Unguided and Guided</span>
-        <h1>Our Full Trip <em>Catalog</em></h1>
+        <h1>Our Full Trip Catalog</h1>
         <p class="lead">All our trips are on this page. Most of them come in more than one length, so pick the option that suits you. Use the search and filters to narrow the list.</p>
       </div>
     </section>
@@ -1458,7 +1461,7 @@ def build_gallery():
     body = f'''    <section class="page-intro cat-intro">
       <div class="container">
         <span class="label">All Our Trips</span>
-        <h1>Photo <em>Gallery</em></h1>
+        <h1>Photo Gallery</h1>
         <p class="lead">Select a photo to see it larger. The name under each photo takes you to that trip, where you can see the dates and book.</p>
       </div>
     </section>
@@ -1471,7 +1474,7 @@ def build_gallery():
     </section>
 
 {credits}
-{cta("Found a Trip <em>You Like</em>?", "Search and filter all our trips by country, length, dates and difficulty.", "trip-catalog.html", "See the Full Trip Catalog")}'''
+{cta("Found a Trip You Like?", "Search and filter all our trips by country, length, dates and difficulty.", "trip-catalog.html", "See the Full Trip Catalog")}'''
     page("photo-gallery.html", "Photo Gallery", "Photos from all Contour Expeditions trips: the Alps, the Dolomites, the Andes, the Balkans, and the coasts of Portugal and Morocco.", "about", body)
 
 
@@ -1480,7 +1483,7 @@ def build_merchandise():
     body = '''    <section class="page-intro" style="min-height:55vh">
       <div class="container narrow">
         <span class="label">Coming Soon</span>
-        <h1>Contour <em>Merchandise</em></h1>
+        <h1>Contour Merchandise</h1>
         <p class="lead">We're working on Contour clothing, stickers and other gear that you'll be able to buy here. The shop isn't open yet.</p>
         <a class="btn" href="trip-catalog.html">See Our Trips →</a>
       </div>
@@ -1501,7 +1504,7 @@ def build_customize():
       <img style="object-position: 50% 40%" src="assets/img/photos/customize-hero.jpg" alt="Hikers following a trail through a high Andean valley toward a glaciated peak" fetchpriority="high">
       <div class="container">
         <span class="label">Custom Expeditions</span>
-        <h1>Customize Your <em>Adventure</em></h1>
+        <h1>Customize Your Adventure</h1>
         <p class="subtitle">Tell us where you want to go, and we'll help you plan it.</p>
         <div class="hero-actions"><a class="btn" href="#custom-form">Tell Us Your Idea →</a></div>
       </div>
@@ -1511,7 +1514,7 @@ def build_customize():
       <div class="container split">
         <div>
           <span class="label">What We Do</span>
-          <h2>A Trip Planned <em>for You</em></h2>
+          <h2>A Trip Planned for You</h2>
           <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups plan trips like these anywhere in the world.</p>
           <p>We work out the route, the timing, the permits and the travel with you. If you want a guide or need to rent gear, we can put you in touch with guiding organizations and outfitters. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
         </div>
@@ -1521,7 +1524,7 @@ def build_customize():
 
     <section class="section" aria-labelledby="how-h">
       <div class="container">
-        <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It <em>Works</em></h2></div>
+        <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It Works</h2></div>
         <ol class="steps">
           <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to tell us where you want to go, when, and what you want to do.</p></div></li>
           <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
@@ -1533,7 +1536,7 @@ def build_customize():
 
     <section class="section section-panel" aria-labelledby="svc-h">
       <div class="container">
-        <div class="section-head"><span class="label">Services</span><h2 id="svc-h">How We Can <em>Help</em></h2></div>
+        <div class="section-head"><span class="label">Services</span><h2 id="svc-h">How We Can Help</h2></div>
         <div class="grid grid-4 numbered">
           <div class="item"><h3>Route Planning</h3><p>We map each day, including time to acclimatize and ways to cut the route short if you need to.</p></div>
           <div class="item"><h3>Guide Connections</h3><p>We introduce you to guiding organizations and outfitters in the area you're visiting.</p></div>
@@ -1545,7 +1548,7 @@ def build_customize():
 
     <section class="section" id="custom-form" aria-labelledby="form-h">
       <div class="container narrow">
-        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your <em>Trip</em></h2></div>
+        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your Trip</h2></div>
         {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thank you for telling us about your trip. We'll be in touch to set up a planning call.")}
           <div class="form-row">
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
@@ -1584,7 +1587,7 @@ def build_about():
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
         <span class="label">About</span>
-        <h1>Let Curiosity Chart the <em>Course</em></h1>
+        <h1>Let Curiosity Chart the Course</h1>
         <p class="subtitle">Every trail you explore opens a door to the next.</p>
       </div>
     </section>
@@ -1593,7 +1596,7 @@ def build_about():
       <div class="container split">
         <div>
           <span class="label">Our Story</span>
-          <h2>Who <em>We Are</em></h2>
+          <h2>Who We Are</h2>
           <p class="lead">Contour lines are the lines on a map that show how steep the land is. We plan our trips the same way: we study the land first, then work out the route.</p>
           <p>Contour Expeditions is a small company based in {BASE_CITY}. It started with planning trips for friends in the Andes, the Alps and the Balkans.</p>
           <p>Our Guided Expeditions are led by experienced local partner guides. On our Unguided Adventures, we do the planning and booking, and you travel on your own. We also plan custom trips for people who already know where they want to go.</p>
@@ -1604,7 +1607,7 @@ def build_about():
 
     <section class="section why">
       <div class="container">
-        <div class="section-head"><span class="label">Why Contour</span><h2>Why Travel <em>with Us</em></h2></div>
+        <div class="section-head"><span class="label">Why Contour</span><h2>Why Travel with Us</h2></div>
         <ul class="why-list">
           <li><h3>A Real Person to Talk To</h3><p>When you contact us, Zane, the founder, answers you. That's true from your first email to the end of your trip.</p></li>
           <li><h3>Bookings Done for You</h3><p>We book your huts and other lodging before you leave home, and send you the reservation codes.</p></li>
@@ -1616,7 +1619,7 @@ def build_about():
 
     <section class="section section-panel">
       <div class="container">
-        <div class="section-head"><span class="label">Our Values</span><h2>What Matters <em>to Us</em></h2></div>
+        <div class="section-head"><span class="label">Our Values</span><h2>What Matters to Us</h2></div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>Safety First</h3><p>Every trip has an emergency plan. On guided trips, experienced local guides make cautious decisions and give you time to acclimatize.</p></div>
           <div class="item"><h3>Local Partners</h3><p>We work with local guides, hut keepers and hosts, and we pay them fairly.</p></div>
@@ -1631,7 +1634,7 @@ def build_about():
           <img style="aspect-ratio: 4 / 5" src="assets/img/photos/about-zane.jpg" alt="Zane, founder of Contour Expeditions, with another climber on a rocky summit above the clouds" loading="lazy">
           <div>
             <span class="label">The Founder</span>
-            <h2>Meet <em>Zane</em></h2>
+            <h2>Meet Zane</h2>
             <p class="lead">As the founder of Contour Expeditions, Zane is looking to share his lifelong passion for exploring the world's mountains with you.</p>
             {socials()}
           </div>
@@ -1639,7 +1642,7 @@ def build_about():
       </div>
     </section>
 
-{cta("Talk to <em>Us</em>", "Tell us which trip you're interested in, or what you'd like to plan.", "contact.html", "Get in Touch")}'''
+{cta("Talk to Us", "Tell us which trip you're interested in, or what you'd like to plan.", "contact.html", "Get in Touch")}'''
     page("about.html", "About", "Contour Expeditions is a small company in Golden, Colorado. We plan guided, self-guided and custom trips.", "about", body)
 
 
@@ -1704,7 +1707,7 @@ def build_contact(kind="contact"):
     enquire = kind == "enquire"
     opts = trip_options()
     if enquire:
-        intro = ("Questions", "Ask About a <em>Trip</em>",
+        intro = ("Questions", "Ask About a Trip",
                  "If you're interested in a trip but not ready to book, tell us which one, roughly when you'd like to go, and how many of you there are. "
                  "We'll answer your questions and check which dates are available.")
         trip_field = f'''<div class="field"><label for="trip-interest">Trip you're interested in <span class="req">*</span></label>
@@ -1716,7 +1719,7 @@ def build_contact(kind="contact"):
             {addon_fields()}'''
         form_id, subject, submit = "enquiry-form", "Trip question", "Send My Question →"
         done = ("Question received", "Thank you for your question. We'll reply with an answer and the dates that are available.")
-        side = f'''<h2>What Happens <em>Next</em></h2>
+        side = f'''<h2>What Happens Next</h2>
           <ol class="steps steps-compact">
             <li><span class="pin">1</span><div><h3>You Ask</h3><p>Choose the trip you're interested in and send us your questions.</p></div></li>
             <li><span class="pin">2</span><div><h3>We Reply</h3><p>We answer your questions and check availability for your dates.</p></div></li>
@@ -1726,13 +1729,13 @@ def build_contact(kind="contact"):
           <p>Something else? <a class="text-link" href="contact.html">Get in touch →</a></p>'''
         hint = '<p class="field-hint" id="f-msg-hint">For example, you could ask about fitness, gear, travel, dates or dietary needs.</p>'
     else:
-        intro = ("Contact", "Get in <em>Touch</em>",
+        intro = ("Contact", "Get in Touch",
                  "Send us a message about a trip, a custom expedition or anything else, and we'll get back to you.")
         trip_field = f'''<div class="field"><label for="trip-interest">Trip of interest</label>
               <select id="trip-interest" name="trip"><option value="">General enquiry</option>{opts}<option value="custom">Custom expedition</option></select></div>'''
         form_id, subject, submit = "contact-form", "Website enquiry", "Send Message →"
         done = ("Message received", "Thank you for your message. We'll get back to you.")
-        side = f'''<h2>Reach <em>Us</em></h2>
+        side = f'''<h2>Reach Us</h2>
           <ul class="contact-list">
             <li><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
             <li><strong>Phone</strong><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
@@ -1808,7 +1811,7 @@ def build_checkout():
     body = f'''    <section class="page-intro page-intro-tight">
       <div class="container">
         <span class="label">Reservations</span>
-        <h1>Book Your <em>Adventure</em></h1>
+        <h1>Book Your Adventure</h1>
         <p class="lead">Booking takes three steps. First you confirm your trip, then you tell us who's coming, then you fill in the billing details.</p>
       </div>
     </section>
@@ -1824,7 +1827,7 @@ def build_checkout():
           <div id="booking-form">
             {form_open("booking-form-el", "Booking request", "Booking request received", "We'll check availability, then email you to confirm your booking and deposit.").replace('class="form"', 'class="form checkout-form" novalidate')}
             <fieldset class="checkout-step" data-step="1">
-              <legend><h2 class="step-title" tabindex="-1">Confirm Your <em>Trip</em></h2></legend>
+              <legend><h2 class="step-title" tabindex="-1">Confirm Your Trip</h2></legend>
               <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
                 <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{trip_options()}</select></div>
               <div class="field"><label for="f-group">Number of travellers</label>
@@ -1841,7 +1844,7 @@ def build_checkout():
               <p class="not-ready">Not ready to book yet? <a class="text-link not-ready-link" href="enquire.html">Ask us about this trip →</a></p>
             </fieldset>
             <fieldset class="checkout-step" data-step="2" hidden>
-              <legend><h2 class="step-title" tabindex="-1">Traveller <em>Details</em></h2></legend>
+              <legend><h2 class="step-title" tabindex="-1">Traveller Details</h2></legend>
               <h3 class="step-sub">Lead traveller</h3>
               <div class="form-row">
                 <div class="field"><label for="f-name">Full name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
@@ -1936,7 +1939,7 @@ def build_booking_confirmed():
     body = f'''    <section class="page-intro">
       <div class="container narrow">
         <span class="label">Booking received</span>
-        <h1>Let the Adventures <em>Begin</em></h1>
+        <h1>Let the Adventures Begin</h1>
         <p class="lead pay-done" data-kind="deposit" hidden>Thank you! We have your booking deposit, and you will receive an email confirming your reservation shortly. The remainder of your balance will be charged automatically 45 days before your start date.</p>
         <p class="lead pay-done" data-kind="full" hidden>Thank you! We have your full payment, and you will receive an email confirming your reservation shortly.</p>
         <p class="lead pay-done" data-kind="">Thank you! We have your booking, and you will receive an email confirming your reservation shortly.</p>
@@ -1947,7 +1950,7 @@ def build_booking_confirmed():
 
     <section class="section" aria-labelledby="next-h">
       <div class="container">
-        <div class="section-head"><span class="label">After You Book</span><h2 id="next-h">What Happens <em>Next</em></h2></div>
+        <div class="section-head"><span class="label">After You Book</span><h2 id="next-h">What Happens Next</h2></div>
         <ol class="steps">
           <li><span class="pin">1</span><div><h3>We Book Your Huts</h3><p>We aim to confirm every hut within 3 business days. If a hut's booking season hasn't opened yet, we book as soon as it does.</p></div></li>
           <li><span class="pin">2</span><div><h3>Welcome Pack</h3><p>We send you a packing list, travel details, and access to the Contour app with your trip map (launching for the 2027 season). We'll also ask for your travel insurance details, medical form and signed waiver.</p></div></li>
@@ -1998,9 +2001,9 @@ def md_to_html(md):
 
 
 LEGAL_PAGES = [
-    ("terms", "Booking Terms", "Booking <em>Terms</em>", "Booking terms and conditions for Contour Expeditions guided and self-guided trips: deposits, balances, changes and your responsibilities."),
-    ("cancellation-policy", "Cancellation and Refund Policy", "Cancellation <em>Policy</em>", "Contour Expeditions cancellation and refund policy: deposits are fully refundable up to 90 days before departure."),
-    ("privacy", "Privacy Policy", "Privacy <em>Policy</em>", "How Contour Expeditions collects, uses and protects your personal information."),
+    ("terms", "Booking Terms", "Booking Terms", "Booking terms and conditions for Contour Expeditions guided and self-guided trips: deposits, balances, changes and your responsibilities."),
+    ("cancellation-policy", "Cancellation and Refund Policy", "Cancellation Policy", "Contour Expeditions cancellation and refund policy: deposits are fully refundable up to 90 days before departure."),
+    ("privacy", "Privacy Policy", "Privacy Policy", "How Contour Expeditions collects, uses and protects your personal information."),
 ]
 
 
@@ -2028,7 +2031,7 @@ def build_404():
     body = '''    <section class="page-intro" style="min-height:50vh">
       <div class="container narrow">
         <span class="label">404</span>
-        <h1>Page <em>Not Found</em></h1>
+        <h1>Page Not Found</h1>
         <p class="lead">This page doesn't exist, or it has moved.</p>
         <a class="btn" href="/index.html">Go to the Home Page →</a>
       </div>
