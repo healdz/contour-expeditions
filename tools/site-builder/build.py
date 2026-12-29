@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 79
+VER = 80
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -364,7 +364,7 @@ def gallery(t, root):
           </button>''' for k, alt in t["gallery"])
     return f'''    <section class="section" id="gallery" aria-labelledby="gallery-h">
       <div class="container">
-        <div class="section-head"><span class="label">Photos</span><h2 id="gallery-h">Photo <em>Gallery</em></h2></div>
+        <h2 id="gallery-h">Photos</h2>{vpanels(t, lambda v: option_line(t, v)) if t.get("variants") else ""}
         <div class="gallery">
 {items}
         </div>
@@ -467,7 +467,7 @@ def variant_view(t, v):
     tv["route"] = [by_label[l] for l in v["route"]]
     tv["loop"] = None if v.get("no_loop") else [[lat, lng] for lat, lng, _ in t["route"]]
     tv["dates"] = []
-    tv["head"] = v.get("head") or (v["label"].replace(" Days", "-Day") + " Trek ")
+    tv["option"] = option_line(t, v)
     return tv
 
 
@@ -646,6 +646,12 @@ def option_names(t, v):
     return (a, b) if b else (v["name"], v["label"])
 
 
+def option_line(t, v):
+    """The picked option under every section heading of a trip page (owner, 2026-12-29). Trips without versions have none."""
+    name, days = option_names(t, v)
+    return f'<h3 class="tl-optname">{e(name)} <small>{e(days)}</small></h3>'
+
+
 def stats_box(t, root):
     """At a Glance and the itinerary stats in one list (owner, 2026-12-29). Figures in trip_stats.py; rows without a figure are left out."""
     st = stats_for(t, t if t.get("variants") else None) or {}
@@ -705,8 +711,7 @@ def itinerary_section(t, root, sfx=""):
           </details>''' for i, (title, meta, text) in enumerate(t["itinerary"], 1))
     return f'''    <section class="section" data-sec="itinerary" aria-labelledby="itin-h{sfx}">
       <div class="container">
-        <span class="label">What You'll Do Each Day</span>
-        <h2 id="itin-h{sfx}">{t.get("head") or "Trip "}<em>Itinerary</em></h2>
+        <h2 id="itin-h{sfx}">Itinerary</h2>{t.get("option", "")}
         {note}<div class="media-split media-split-wide">
         <div class="accordion itinerary">
 {days}
@@ -717,12 +722,11 @@ def itinerary_section(t, root, sfx=""):
 
 
 def included_section(t, root, photos, sfx=""):
-    head = t.get("head", "")
     inc = "".join(f"<li>{e(x)}</li>" for x in t["included"]) + t.get("inc_extra", "")
     exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"]) + t.get("exc_extra", "")
     return f'''    <section class="section" data-sec="included" aria-labelledby="inc-h{sfx}">
       <div class="container">
-        <h2 id="inc-h{sfx}">{head.rstrip() + ": " if head else ""}What's <em>Included</em></h2>
+        <h2 id="inc-h{sfx}">What's Included</h2>{t.get("option", "")}
         <div class="{"media-split media-split-reverse" if "included" in photos else ""}">{side_photo(t, root, "included") if "included" in photos else ""}
         <div class="grid grid-2">
           <div><h3>Included</h3><ul class="checklist">{inc}</ul></div>
@@ -735,7 +739,7 @@ def included_section(t, root, photos, sfx=""):
 
 def dates_section(t, root, sfx="", variant=None):
     """Prices and how payment works. The calendar itself is in the booking panel."""
-    head, value = t.get("head", ""), t.get("value") or t["slug"]
+    value = t.get("value") or t["slug"]
     status_label = {"available": "Available", "limited": "Limited", "waitlist": "Waitlist"}
     if variant:
         options = [(label, e(p), s, href) for label, p, s, href in booking_options(t, variant, root)]
@@ -760,7 +764,7 @@ def dates_section(t, root, sfx="", variant=None):
     when = f'<p class="tl-when">{when + " " if when else ""}Don\'t see your dates? <a class="text-link" href="{contact}">Tell us when you\'re looking to go</a> and we may be able to help.</p>'
     return f'''    <section class="section" data-sec="dates-prices" aria-labelledby="dates-h{sfx}">
       <div class="container">
-        <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{"" if t.get("price_confirmed") else ' <span class="todo">Sample dates</span>'}</h2>
+        <h2 id="dates-h{sfx}">Dates &amp; Prices{"" if t.get("price_confirmed") else ' <span class="todo">Sample dates</span>'}</h2>{t.get("option", "")}
         <div class="dates-layout dates-layout-plain">
         <div class="dates-main">
         <div class="table-wrap">
@@ -896,7 +900,7 @@ def build_trip(t):
             views.append((v, tv))
         per = lambda fn: "\n".join(f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n{fn(v, tv)}\n    </div>' for v, tv in views)
         about = per(lambda v, tv: stats_box(tv, root))
-        over_text = per(lambda v, tv: f'<h3 class="tl-optname">{e(option_names(t, v)[0])} <small>{e(option_names(t, v)[1])}</small></h3><p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>')
+        over_text = per(lambda v, tv: f'{option_line(t, v)}<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>')
         days_html = per(lambda v, tv: itinerary_section(tv, root, "-" + v["key"]))
         inc_html = per(lambda v, tv: included_section(tv, root, photos if "photos" not in v else v["photos"], "-" + v["key"]))
         dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v)) + ("\n\n" + addon_section(t, default) if ad else "")
@@ -945,7 +949,7 @@ def build_trip(t):
 
     {anchor("faq")}<section class="section" data-sec="faq" aria-labelledby="faq-h">
       <div class="container">
-        <h2 id="faq-h">FAQ</h2>
+        <h2 id="faq-h">FAQ</h2>{vpanels(t, lambda v: option_line(t, v)) if variants else ""}
         <div class="accordion">
 {faq_html}
         </div>
