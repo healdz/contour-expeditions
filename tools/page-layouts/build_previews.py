@@ -1,0 +1,198 @@
+"""Builds the three trip page layout previews for the Fishermen's Trail (owner's choice pending, 2026-12-29).
+Nothing here is part of the live site. All wording comes from the site generator, so re-running picks up new text.
+Run from the repo root: python3 -I tools/page-layouts/build_previews.py <output folder>"""
+import json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.abspath(sys.argv[1])
+sys.path.insert(0, os.path.join(REPO, "tools", "site-builder"))
+sys.argv = ["build.py", REPO]
+import build as B
+from trip_stats import stats_for
+from trip_summaries import SUMMARIES
+
+e = B.e
+LIVE = "https://contour-expeditions.com/"
+SLUG = "portugal-fishermens-trail"
+t = next(x for x in B.TRIPS if x["slug"] == SLUG)
+V = [(v, B.variant_view(t, v)) for v in t["variants"]]
+DEF = t["picker"]["default"]
+live_html = open(os.path.join(REPO, "trips", SLUG + ".html")).read()
+
+
+def per(fn, tag="div"):
+    return "".join(f'<{tag} class="variant" data-variant="{v["key"]}"{"" if v["key"] == DEF else " hidden"}>{fn(v, tv)}</{tag}>' for v, tv in V)
+
+
+def short(v):
+    return v["label"].split(" · ")
+
+
+def ph(key, size="sm"):
+    return B.photo(t, "", key, size) if key else f"assets/img/photos/{t['image']}"
+
+
+def shot(i, cls="", big=False):
+    key, alt = t["gallery"][i]
+    return (f'<button class="gallery-item {cls}" type="button" data-full="{ph(key, "full")}" aria-label="View larger: {e(alt)}">'
+            f'<img src="{ph(key, "full" if big else "sm")}" alt="{e(alt)}"></button>')
+
+
+def stats(v, tv):
+    """At a Glance and the itinerary stats in one list, without the repeats."""
+    st = stats_for(tv, tv)
+    day, km, gain, note = st["longest"]
+    rows = [("Duration", e(tv["duration"])), ("Total Distance", B._dist(st["km"])), ("Elevation Gain", B._gain(st["gain"])),
+            ("Difficulty", B.difficulty(tv["difficulty"])), ("Each Day", e(st["daily"])),
+            ("Longest Day", f'{B._num(round(km * 0.621371, 1))} mi <small>Day {day}</small>'), ("High Point", B._elev(tv["max_elev"])),
+            ("Terrain", e(st["terrain"])), ("Group Size", e(tv["group"])), ("Start / End", e(tv["start_end"])),
+            ("Accommodation", e(tv["accommodation"])), ("Activities", e(tv["activities"]))]
+    return ('<dl class="tl-stats">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) +
+            '</dl><p class="tl-fine">Figures are approximate and may change as we finalize the route.</p>')
+
+
+def days(v, tv):
+    return '<div class="accordion tl-days">' + "".join(
+        f'<details data-day="{i}"><summary><span class="day">Day {i}</span><span class="tl-dt"><span class="title">{e(a)}</span><span class="meta">{e(b)}</span></span></summary>'
+        f'<div class="content"><p>{e(c)}</p></div></details>' for i, (a, b, c) in enumerate(tv["itinerary"], 1)) + "</div>"
+
+
+def included(v, tv):
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    return (f'<div class="tl-inc"><div><h3>Included</h3><ul class="checklist">{li(tv["included"])}</ul></div>'
+            f'<div><h3>Not Included</h3><ul class="checklist excluded">{li(tv["excluded"])}</ul></div></div>')
+
+
+def pay(v, tv):
+    return B.pay_facts(tv, v["price"], v["deposit"], LIVE)
+
+
+FAQ = re.search(r'aria-labelledby="faq-h">.*?<div class="accordion">(.*?)</div>\s*</div>\s*</section>', live_html, re.S).group(1).replace('href="../', f'href="{LIVE}')
+FAQ = f'<div class="accordion tl-faq">{FAQ}</div>'
+WHY = '<div class="tl-why">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"]) + "</div>"
+MAP = '<div class="tl-map" role="img" aria-label="Map of the walk"></div><p class="tl-fine tl-mapnote">Tap a day to see its stretch of the coast. © OpenStreetMap contributors · Elevation: Copernicus DEM</p>'
+CTA = f'<div class="tl-cta"><h2>Still Have <em>Questions</em>?</h2><p>Want to customize this trip to your needs? Reach out and we\'ll work with you to build your dream trip.</p><a class="btn" href="{LIVE}customize">Customize Your Adventure →</a></div>'
+OVERVIEW = f'<p>{e(t["overview"])}</p>'
+SUMMARY = per(lambda v, tv: f'<p class="tl-sum"><strong>{e(short(v)[0])}.</strong> {e(SUMMARIES[SLUG + "/" + v["key"]])}</p>')
+
+
+def seg():
+    return '<div class="tl-seg" role="group" aria-label="Choose your walk">' + "".join(
+        f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == DEF else "false"}">{e(short(v)[0])}<small>{e(short(v)[1])}</small></button>' for v, _ in V) + "</div>"
+
+
+def cards():
+    return '<div class="tl-cards" role="group" aria-label="Choose your walk">' + "".join(
+        f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == DEF else "false"}"><b>{e(v["label"])}</b><span>{e(v["name"])}</span>'
+        f'<span class="tl-cp">From {v["price"]} <em>per person</em> <i class="todo">Sample</i></span></button>' for v, _ in V) + "</div>"
+
+
+PANEL = f'''<section class="tl-panel" aria-label="Book this walk">
+  <div class="tl-phead"><div><span class="tl-from">From</span> <strong class="js-price"></strong> <span class="tl-pp">per person</span> <span class="todo">Sample</span></div><span class="js-dep"></span></div>
+  {seg()}
+  <div class="tl-cal"><div class="tl-calnav"><button type="button" class="js-prev" aria-label="Previous month">‹</button><span class="hut-cal-month js-month" aria-live="polite"></span><button type="button" class="js-next" aria-label="Next month">›</button></div><div class="hut-cal-grid js-grid"></div></div>
+  <p class="tl-sel js-sel" aria-live="polite"></p>
+  <label class="tl-group">Group size <select class="js-group">{"".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))}<option value="7">7 or more</option></select></label>
+  <a class="btn js-book" href="#">Reserve Your Walk →</a>
+  <a class="text-link js-ask" href="#">Not ready to book? Ask a question →</a>
+</section>'''
+
+
+def bar(extra=""):
+    return f'''<div class="tl-bar {extra}"><div class="tl-barin"><div><b class="js-name"></b><span>From <strong class="js-price"></strong> per person <i class="todo">Sample</i></span></div><button type="button" class="btn js-dates">Choose Dates</button></div></div>'''
+
+
+DIALOG = '<dialog class="tl-dialog" aria-label="Choose your dates"><button type="button" class="tl-x" aria-label="Close">×</button><div class="js-slot"></div></dialog>'
+
+
+def head(h, cls=""):
+    return f'<h2 class="{cls}">{h}</h2>'
+
+
+def layout_a():
+    return f'''<main id="main" class="tl tl-a"><div class="tl-wrap">
+  <div class="tl-main">
+    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+    <div class="tl-strip">{"".join(shot(i) for i in range(1, 5))}</div>
+    <nav class="tl-nav" aria-label="On this page"><a href="#overview">Overview</a><a href="#days">Itinerary &amp; Map</a><a href="#included">Included</a><a href="#payment">Payment</a><a href="#faq">Questions</a></nav>
+    <section id="overview">{head("Overview")}{OVERVIEW}{SUMMARY}{per(stats)}</section>
+    <section id="days">{per(lambda v, tv: head(e(short(v)[0]) + " <em>Itinerary</em>"))}<div class="tl-two"><div>{per(days)}</div><div>{MAP}</div></div></section>
+    <section id="included">{head("What's <em>Included</em>")}{per(included)}</section>
+    <section id="why">{head("Why You'll Love <em>This Trip</em>")}{WHY}</section>
+    <section id="payment">{per(pay)}</section>
+    <section id="faq">{head("Common <em>Questions</em>")}{FAQ}</section>
+    {CTA}
+  </div>
+  <aside class="tl-side">{PANEL}</aside>
+</div></main>{bar("tl-bar-phone")}{DIALOG}'''
+
+
+def layout_b():
+    tabs = [("overview", "Overview", f'<div class="tl-ov"><div>{OVERVIEW}{SUMMARY}</div>{shot(3)}</div>{per(stats)}{WHY}'),
+            ("days", "Itinerary &amp; Map", f'<div class="tl-two"><div>{per(days)}</div><div>{MAP}</div></div>'),
+            ("included", "What's Included", per(included)),
+            ("dates", "Dates &amp; Prices", f'<div class="tl-two tl-dp"><div>{PANEL}</div><div>{per(pay)}</div></div>'),
+            ("faq", "Questions", FAQ),
+            ("photos", "Photos", '<div class="tl-photos">' + "".join(shot(i, big=i == 0) for i in range(5)) + "</div>")]
+    return f'''<main id="main" class="tl tl-b">
+  <div class="tl-top"><img src="{ph("")}" alt="{e(t["alt"])}"><div class="tl-in"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+  <div class="tl-in">{cards()}
+    <div class="tl-tabs" role="tablist" aria-label="Trip details">{"".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{n}</button>' for i, (k, n, _) in enumerate(tabs))}</div>
+    {"".join(f'<div class="tl-tab" role="tabpanel" id="p-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>{h}</div>' for i, (k, n, h) in enumerate(tabs))}
+  </div></main>{bar()}'''
+
+
+def layout_c():
+    fold = lambda title, body: f'<details class="tl-fold"><summary>{title}</summary><div class="tl-foldin">{body}</div></details>'
+    return f'''<main id="main" class="tl tl-c">
+  <div class="tl-mapside"><div class="tl-map" role="img" aria-label="Map of the walk"></div><button type="button" class="tl-whole" hidden>Show whole walk</button><p class="tl-credit">© OpenStreetMap contributors · Elevation: Copernicus DEM</p></div>
+  <div class="tl-info">
+    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+    <div class="tl-pad">{seg()}{SUMMARY}
+    {per(lambda v, tv: head("Day by <em>Day</em>"))}
+    {per(days)}
+    <div class="tl-folds">
+    {fold("Overview", OVERVIEW + WHY)}{fold("Trip Details", per(stats))}{fold("What's Included", per(included))}{fold("How Payment Works", per(pay))}{fold("Common Questions", FAQ)}{fold("Photos", '<div class="tl-photos">' + "".join(shot(i) for i in range(1, 5)) + "</div>")}
+    </div>{CTA}</div>
+    {bar("tl-bar-in")}
+  </div></main>{DIALOG.replace('<div class="js-slot"></div>', '<div class="js-slot">' + PANEL + "</div>")}'''
+
+
+MAPS = json.load(open(os.path.join(HERE, "maps", "maps.json")))
+DIRS = json.load(open(os.path.join(REPO, "tools/trip-sheets/daymaps-fishermens-algarve.json")))["full"]["dirs"]
+DATA = {v["key"]: {"name": short(v)[0], "days": short(v)[1], "price": v["price"], "deposit": v["deposit"], "nights": v["nights"], "value": v["value"], "map": MAPS[v["key"]]} for v, _ in V}
+if os.path.isdir(OUT):
+    shutil.rmtree(OUT)
+os.makedirs(OUT)
+used = set()
+
+
+def doc(name, title, body):
+    root = LIVE
+    s = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{title}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="layouts.css"></head>
+<body data-root="{root}" class="lay-{name}">{B.nav(root, "unguided")}
+{body}
+{B.footer(root)}
+<script id="walks" type="application/json">{json.dumps(DATA, ensure_ascii=False)}</script>
+<script src="assets/js/main.js"></script><script src="layouts.js"></script></body></html>'''
+    s = s.replace(LIVE + "assets/", "assets/")
+    s = re.sub(r'(href="' + re.escape(LIVE) + r'[^"#?]*?)(?:index)?\.html', r"\1", s)
+    used.update(re.findall(r'(?:src|data-full)="(assets/[^"?]+)', s))
+    open(os.path.join(OUT, name + ".html"), "w").write(s)
+
+
+doc("a", "Layout A: booking panel", layout_a())
+doc("b", "Layout B: tabs", layout_b())
+doc("c", "Layout C: map and days", layout_c())
+for f in used | {"assets/css/styles.css", "assets/img/contours.svg"}:
+    os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True)
+    shutil.copy(os.path.join(REPO, f), os.path.join(OUT, f))
+for w in DATA:
+    shutil.copy(os.path.join(HERE, "maps", f"map-{w}.jpg"), OUT)
+for f in ("layouts.css", "layouts.js", "index.html"):
+    shutil.copy(os.path.join(HERE, f), OUT)
+print(len(used), "files,", OUT)

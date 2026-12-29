@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Trip page layouts</title>
+<meta name="claude:search" content="Three clickable layout options for a walking trip page: a booking panel that stays on the right while you scroll, a tabbed page, and a map beside the day list. Buttons switch between the layouts and between computer and phone size.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100dvh;font:15px/1.4 Inter,system-ui,sans-serif;color:#1f2326;background:#e4e7ea;color-scheme:light}
+header{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:8px 16px;background:#3e5c4d;color:#fff}
+.g{display:flex;gap:4px}button{font:500 15px Inter,system-ui,sans-serif;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:none;color:#fff;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}button[aria-pressed=true]{background:#fff;color:#1f2326}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+p{margin:0;flex:1 1 260px;font-size:14px}main{flex:1;min-height:0;display:flex;justify-content:center}iframe{border:0;width:100%;height:100%;background:#fff}
+.ph iframe{width:390px;max-height:844px;margin:auto;box-shadow:0 0 0 8px #1f2326;border-radius:6px}
+@media(max-width:760px){.size,p{display:none}header{padding:6px 10px}.g{flex:1}.g button{flex:1;padding:0 4px;font-size:14px}}
+</style></head><body>
+<header><div class="g" id="lay" role="group" aria-label="Layout"><button data-l="a">A: Side panel</button><button data-l="b">B: Tabs</button><button data-l="c">C: Map</button></div>
+<p id="note"></p><div class="g size" role="group" aria-label="Screen size"><button data-s="">Computer</button><button data-s="ph">Phone</button></div></header>
+<main><iframe id="f" title="Layout preview"></iframe></main>
+<script>{
+const notes={a:"The booking calendar stays on the right as you scroll.",b:"Pick a tab to swap what's shown, with almost no scrolling.",c:"The map stays put. Open a day to see its stretch of coast."};
+const f=document.getElementById("f"),L=[...document.querySelectorAll("[data-l]")],S=[...document.querySelectorAll("[data-s]")];
+let cur="";
+const show=l=>{if(!notes[l])l="a";if(l===cur)return;cur=l;f.src=l+".html";document.getElementById("note").textContent=notes[l];L.forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))};
+const size=s=>{document.body.className=s;S.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s))};
+L.forEach(b=>b.onclick=()=>{show(b.dataset.l);history.replaceState(null,"","#"+b.dataset.l)});S.forEach(b=>b.onclick=()=>size(b.dataset.s));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));size("");
+}</script></body></html>
