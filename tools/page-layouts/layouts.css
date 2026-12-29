@@ -54,11 +54,11 @@
 .tl-map .lay { position: absolute; left: 0; top: 0; width: 1000px; height: 1250px; transform-origin: 0 0; transition: transform .6s ease; }
 .tl-map .lay img { position: absolute; inset: 0; width: 1000px; height: 1250px; max-width: none; }
 .tl-map svg { position: absolute; inset: 0; width: 1000px; height: 1250px; overflow: visible; }
-.tl-map path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.tl-map .casing { stroke: #fff; stroke-width: 7; }
-.tl-map .line { stroke: var(--accent); stroke-width: 3.5; transition: opacity .3s; }
+.tl-map path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.tl-map .casing { stroke: #fff; stroke-width: calc(7px / var(--s, 1)); }
+.tl-map .line { stroke: var(--accent); stroke-width: calc(3.5px / var(--s, 1)); transition: opacity .3s; }
 .tl-map.has-day .line { opacity: .35; }
-.tl-map.has-day .line.on { opacity: 1; stroke-width: 5; }
+.tl-map.has-day .line.on { opacity: 1; stroke-width: calc(5px / var(--s, 1)); }
 .tl-map .pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); transition: left .6s ease, top .6s ease; }
 .tl-map .pin.end { background: var(--ink); border-color: #fff; box-shadow: 0 0 0 1.5px var(--ink); }
 .tl-map .pin span { position: absolute; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 6px; background: #fff; border: 1px solid var(--ink); border-radius: 3px; }
@@ -146,6 +146,8 @@
 .tl-b .tl-why { margin-top: 1.75rem; }
 .tl-b .tl-map { height: 540px; }
 .tl-b .tl-dp { grid-template-columns: 420px minmax(0,1fr); }
+#p-faq .tl-cta { margin-top: 1.75rem; }
+@media (min-width: 761px) { #p-days .tl-two > div:last-child { position: sticky; top: calc(var(--header-h) + 75px); } #p-days .tl-map { height: min(540px, calc(100vh - 290px)); } }
 .tl-b .tl-faq { columns: 2; column-gap: 2.5rem; border-top: 0; }
 .tl-b .tl-faq details { break-inside: avoid; }
 .tl-photos { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); grid-auto-rows: 220px; gap: .5rem; }
@@ -211,6 +213,7 @@
   .tl-c { display: block; }
   .tl-mapside { height: 36vh; height: 36dvh; z-index: 15; border-bottom: 1.5px solid var(--ink); }
   .tl-mapside .tl-map { border: 0; }
+  .tl p.tl-credit { max-width: 45%; font-size: .64rem; line-height: 1.3; }
   .tl-c .tl-hero { height: 190px; }
   .tl-whole { left: .5rem; top: .5rem; padding: .4rem .6rem; font-size: .78rem; }
   .tl-days .content { padding-left: .4rem; }

@@ -133,7 +133,7 @@ def layout_b():
             ("days", "Itinerary &amp; Map", f'<div class="tl-two"><div>{per(days)}</div><div>{MAP}</div></div>'),
             ("included", "What's Included", per(included)),
             ("dates", "Dates &amp; Prices", f'<div class="tl-two tl-dp"><div>{PANEL}</div><div>{per(pay)}</div></div>'),
-            ("faq", "Questions", FAQ),
+            ("faq", "Questions", FAQ + CTA),
             ("photos", "Photos", '<div class="tl-photos">' + "".join(shot(i, big=i == 0) for i in range(5)) + "</div>")]
     return f'''<main id="main" class="tl tl-b">
   <div class="tl-top"><img src="{ph("")}" alt="{e(t["alt"])}"><div class="tl-in"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
@@ -160,7 +160,6 @@ def layout_c():
 
 
 MAPS = json.load(open(os.path.join(HERE, "maps", "maps.json")))
-DIRS = json.load(open(os.path.join(REPO, "tools/trip-sheets/daymaps-fishermens-algarve.json")))["full"]["dirs"]
 DATA = {v["key"]: {"name": short(v)[0], "days": short(v)[1], "price": v["price"], "deposit": v["deposit"], "nights": v["nights"], "value": v["value"], "map": MAPS[v["key"]]} for v, _ in V}
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)

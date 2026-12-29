@@ -42,6 +42,7 @@
     if (1000 * s >= box.w) tx = Math.min(0, tx); else tx = box.w - 1000 * s;
     var ty = Math.min(0, Math.max(box.h - 1250 * s, box.h / 2 - s * (y0 + y1) / 2));
     el.querySelector(".lay").style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
+    el.style.setProperty("--s", s);
     var ends = idx < 0 ? null : [pts[0], pts[pts.length - 1]], placed = [];
     var pins = all(".pin", el);
     pins.forEach(function (n) {
