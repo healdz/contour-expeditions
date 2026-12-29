@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 77
+VER = 78
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -986,20 +986,72 @@ def build_trip(t):
     page(f"trips/{t['slug']}.html", title, t["card"], t["type"], body, leaflet_css if leaflet else "", leaflet_js if leaflet else "", og_image=og, ld=ld)
 
 
+# Words people may type in the home page search (owner, 2026-12-29), on top of each trip's name. A new trip needs an entry.
+# Words that fit only one version (Chimborazo, Alta Via 1, 5 days) come from that version's label, route and length.
+SEARCH_WORDS = {
+    "peru-huayhuash": "peru peruvian south america andes huayhuash circuit trek trekking hike hiking walking camping mountains lakes guide",
+    "ecuador-mountaineering": "ecuador south america andes volcano volcanoes mountaineering climb climbing summit glacier mountains guide",
+    "dolomites-multisport": "dolomites italy italian alps europe multisport hike hiking via ferrata bike biking cycling ebike rock climb climbing mountains guide",
+    "dolomites-hut-to-hut": "dolomites italy italian alps europe hut huts rifugio trek trekking hike hiking walking mountains",
+    "morocco-surf-safari": "morocco moroccan africa taghazout agadir atlantic coast surf surfing beach beaches ocean yoga hammam guide",
+    "balkans-bikepacking": "balkans bosnia herzegovina montenegro sarajevo kotor durmitor europe bike biking bikepacking cycling gravel mountains",
+    "picos-de-europa": "picos europa spain spanish asturias europe hut huts refuge refugio trek trekking hike hiking walking mountains",
+    "portugal-fishermens-trail": "portugal portuguese fishermens fisherman rota vicentina atlantic coast coastal europe inn inns hike hiking walking beach beaches ocean",
+    "slovenia-julian-alps": "slovenia slovenian julian alps triglav bohinj europe hut huts trek trekking hike hiking walking mountains lakes",
+    "swiss-via-alpina": "switzerland swiss alps via alpina europe hut huts trek trekking hike hiking walking backpacking mountains",
+}
+SEARCH_PLACE = {
+    "peru-huayhuash": "Peru", "ecuador-mountaineering": "Ecuador", "dolomites-multisport": "Italy", "dolomites-hut-to-hut": "Italy",
+    "morocco-surf-safari": "Morocco", "balkans-bikepacking": "Bosnia and Montenegro", "picos-de-europa": "Spain",
+    "portugal-fishermens-trail": "Portugal", "slovenia-julian-alps": "Slovenia", "swiss-via-alpina": "Switzerland",
+}
+
+
+def trip_search(root):
+    """The search bar on the home page. Every trip and version is a link in the list; main.js shows the ones that match."""
+    def row(t, v=None):
+        kind = "Guided" if t["type"] == "guided" else "Unguided"
+        x, href = v or t, f'{root}trips/{t["slug"]}.html' + (f'#{v["key"]}' if v else "")
+        title = t["name"]
+        words = f'{t["name"]} {SEARCH_WORDS[t["slug"]]} {kind}'
+        if v:
+            title = option_names(t, v)[0]
+            words = f'{title} {v["name"]}'
+        if v or not t.get("variants"):  # length as single words: "4 Days / 3 Nights" is "4day 3night"
+            words += " " + " ".join(n + u.lower() for n, u in _re.findall(r"(\d+) (Day|Night)", x["duration"]))
+            words += " " + " ".join(p if isinstance(p, str) else p[2] for p in x["route"]) + " " + x["activities"]
+        sub = [t["name"]] if v else []
+        sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
+        return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""} data-words="{e(words)}"><a href="{href}">'
+                f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
+    rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
+    rows += (f'\n            <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="{root}customize.html">'
+             '<strong>Customize Your Own Adventure</strong><span>We plan a trip with you from scratch</span></a></li>')
+    return f'''        <form class="trip-search" role="search" action="{root}unguided-trips.html">
+          <div class="ts-bar">
+            <label class="visually-hidden" for="trip-q">Search our trips</label>
+            <input id="trip-q" type="search" placeholder="Try Italy or 5 days" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="btn" type="submit">Search</button>
+          </div>
+          <div class="ts-results" hidden>
+            <p class="ts-count" role="status"></p>
+            <ul>
+            {rows}
+            </ul>
+            <a class="ts-custom" href="{root}customize.html">Have something else in mind? Plan a custom trip →</a>
+          </div>
+        </form>'''
+
+
 def build_home():
     root = ""
     by_slug = {t["slug"]: t for t in TRIPS}
     featured = "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in FEATURED)
-    body = f'''    <section class="hero">
+    body = f'''    <section class="hero hero-home">
       <img style="object-position: 50% 15%" src="assets/img/photos/home-hero.jpg?v=2" alt="Frosted scree slopes below a sheer, snow-capped Andean peak" fetchpriority="high">
       <div class="container">
-        <span class="label">Contour Expeditions</span>
-        <p class="hero-title">Let Curiosity Chart the <em>Course</em></p>
-        <h1 class="subtitle">Guided and self-guided trips in Peru, Ecuador, the Alps and beyond. We plan the route and book the places you'll stay.</h1>
-        <div class="hero-actions">
-          <a class="btn" href="#ways">See Our Trips →</a>
-          <a class="btn btn-light" href="customize.html">Plan a Custom Trip</a>
-        </div>
+        <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
+{trip_search(root)}
       </div>
     </section>
 

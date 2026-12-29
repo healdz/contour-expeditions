@@ -1350,4 +1350,103 @@
     pick(fromHash() || key);
     spy();
   })();
+
+  /* ---------- Home trip search ---------- */
+  (function () {
+    var form = document.querySelector(".trip-search");
+    if (!form) return;
+    var input = form.querySelector("input"), box = form.querySelector(".ts-results"), count = form.querySelector(".ts-count");
+    var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|adventures?|expeditions?)$/;
+
+    // Lower case, no accents, "self-guided" is "unguided", and "5 days" or "5-day" is one word: "5day".
+    function words(s) {
+      return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/self[\s-]*guided/g, "unguided")
+        .replace(/(\d+)[\s-]*(day|night)s?\b/g, "$1$2").split(/[^a-z0-9]+/).filter(Boolean);
+    }
+    var trips = [];
+    form.querySelectorAll("li").forEach(function (li) {
+      var item = { li: li, words: words(li.getAttribute("data-words")) };
+      if (li.hasAttribute("data-version")) trips[trips.length - 1].versions.push(item);
+      else { item.versions = []; trips.push(item); }
+    });
+
+    // Number of letters to change to turn one word into the other.
+    function typos(a, b) {
+      var row = [], i, j, prev, tmp;
+      for (j = 0; j <= b.length; j++) row[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        prev = row[0]; row[0] = i;
+        for (j = 1; j <= b.length; j++) {
+          tmp = row[j];
+          row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return row[b.length];
+    }
+    function hit(q, list, loose) {
+      return list.some(function (w) {
+        if (/^\d/.test(q)) return w === q || w === q + "day";
+        if (w.indexOf(q) === 0 || (w.length > 3 && q.indexOf(w) === 0 && q.length - w.length < 4)) return true;
+        return loose && q.length > 3 && typos(q, w) <= (q.length > 7 ? 2 : 1);
+      });
+    }
+    // A trip that fits as a whole is one row. If only some of its versions fit, those are the rows.
+    function find(q, loose) {
+      var out = [];
+      trips.forEach(function (t) {
+        if (!q.length && t.li.getAttribute("data-trip") === "custom") return; // the full list already ends with a link to it
+        function fits(list) { return q.every(function (w) { return hit(w, list, loose); }); }
+        if (fits(t.words)) { out.push(t.li); return; }
+        var some = t.versions.filter(function (v) { return fits(t.words.concat(v.words)); });
+        if (some.length && some.length === t.versions.length) out.push(t.li);
+        else some.forEach(function (v) { out.push(v.li); });
+      });
+      return out;
+    }
+    function update() {
+      var q = words(input.value).filter(function (w) { return !SKIP.test(w); });
+      var found = find(q, false);
+      if (!found.length) found = find(q, true);
+      form.querySelectorAll("li").forEach(function (li) { li.hidden = found.indexOf(li) < 0; });
+      count.textContent = !q.length ? "All our trips" : found.length ? found.length + (found.length === 1 ? " match" : " matches")
+        : "We don't have a trip that matches “" + input.value.trim() + "” yet.";
+      box.scrollTop = 0;
+      return q.length ? found : [];
+    }
+    function open() {
+      if (box.hidden) {
+        box.hidden = false;
+        // Make room for the list under the bar, also above a phone's keyboard.
+        var top = form.getBoundingClientRect().top;
+        if (window.innerWidth < 641 || box.getBoundingClientRect().bottom > window.innerHeight) {
+          var room = window.innerWidth < 641 ? top - 90 : Math.min(top - 90, box.getBoundingClientRect().bottom - window.innerHeight + 16);
+          if (room > 0) window.scrollBy({ top: room, behavior: "smooth" });
+        }
+      }
+    }
+    function close() { box.hidden = true; }
+
+    input.addEventListener("focus", function () { update(); open(); });
+    input.addEventListener("click", open);
+    input.addEventListener("input", function () { update(); open(); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var found = update();
+      if (found.length === 1) { close(); found[0].querySelector("a").click(); return; }
+      open();
+      if (document.activeElement !== input) input.focus();
+    });
+    form.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { input.focus(); close(); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      if (box.hidden) { open(); return; }
+      var stops = [input].concat([].filter.call(box.querySelectorAll("a"), function (a) { return a.offsetParent; }));
+      var i = stops.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+      if (stops[i]) stops[i].focus();
+    });
+    document.addEventListener("pointerdown", function (e) { if (!form.contains(e.target)) close(); });
+    form.addEventListener("focusout", function (e) { if (e.relatedTarget && !form.contains(e.relatedTarget)) close(); });
+  })();
 })();
