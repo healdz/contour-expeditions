@@ -991,6 +991,7 @@ TRIPS = [
   },
   {
     "slug": "portugal-fishermens-trail", "type": "unguided",
+        "side_layout": {"season": 2027},  # booking panel down the right side (owner, 2026-12-29); calendar takes any start date in the season until real dates arrive
     "solo_faq": "Yes, but we recommend going with at least one other person for safety. You'll have your own private room every night, and you pay the same price per person as everyone else.",
     "app_faq": "The",  # which versions are in the Contour app (support answer)
     "name": "Fishermen's Trail", "subtitle": "Walking inn to inn on Portugal's Atlantic coast",

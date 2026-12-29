@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 70
+VER = 71
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -885,6 +885,96 @@ def hero_photos_btn(t, root):
 '''
 
 
+def side_layout(t, root, kind, overview, why, faq_html):
+    """Trip page with a booking panel down the right side (owner, 2026-12-29). Turn it on with `side_layout` in trips.py:
+    season (year the calendar covers). Needs assets/data/maps/<slug>.json and assets/img/maps/<slug>-<version>.jpg
+    (tools/page-layouts/base_maps.js). Styles: `.tl-` in styles.css; behaviour: `.tl-panel` in main.js."""
+    default, noun_ = t["picker"]["default"], t["picker"]["noun"]
+    season = t["side_layout"]["season"]
+    views = [(v, variant_view(t, v)) for v in t["variants"]]
+    dv = next(v for v in t["variants"] if v["key"] == default)
+    names = {v["key"]: v["label"].split(" · ") for v in t["variants"]}
+    per = lambda f: "".join(f'<div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{f(v, tv)}</div>' for v, tv in views)
+    sample = lambda v: "" if v.get("price_confirmed") else ' <span class="todo">Sample</span>'
+
+    def shot(i, cls="", big=False):
+        key, alt = t["gallery"][i]
+        src = photo(t, root, key, "full" if big else "sm")
+        return (f'<button class="gallery-item{cls}" type="button" data-full="{photo(t, root, key, "full")}" aria-label="View larger: {e(alt)}">'
+                f'<img src="{src}" alt="{e(alt)}"></button>')
+
+    def stats(v, tv):  # At a Glance and the itinerary stats in one list
+        st = stats_for(tv, tv)
+        day, km, gain, _ = st["longest"]
+        rows = [("Duration", tv["duration"]), ("Total Distance", _dist(st["km"])), ("Elevation Gain", _gain(st["gain"])), ("Difficulty", difficulty(tv["difficulty"])),
+                ("Each Day", e(st["daily"])), ("Longest Day", f'{_num(round(km * 0.621371, 1))} mi <small>Day {day}</small>'), ("High Point", _elev(tv["max_elev"])),
+                ("Terrain", e(st["terrain"])), ("Group Size", e(tv["group"])), ("Start / End", e(tv["start_end"])), ("Accommodation", e(tv["accommodation"])), ("Activities", e(tv["activities"]))]
+        cells = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
+        note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
+        return f'<dl class="tl-stats">{cells}</dl><p class="tl-fine">{note}</p>'
+
+    def days(v, tv):
+        rows = "".join(f'''
+          <details data-day="{i}">
+            <summary><span class="day">Day {i}</span><span class="tl-dt"><span class="title">{e(a)}</span>{f'<span class="meta">{e(b)}</span>' if b else ""}</span></summary>
+            <div class="content">{"".join(f"<p>{e(x)}</p>" for x in c.split(chr(10) * 2))}</div>
+          </details>''' for i, (a, b, c) in enumerate(tv["itinerary"], 1))
+        return f'<div class="accordion tl-days">{rows}</div>{transport_line(tv, root)}'
+
+    def included(v, tv):
+        li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+        return (f'<div class="tl-inc"><div><h3>Included</h3><ul class="checklist">{li(tv["included"])}</ul></div>'
+                f'<div><h3>Not Included</h3><ul class="checklist excluded">{li(tv["excluded"])}</ul></div></div>')
+
+    def payment(v, tv):
+        later = "".join(f'<p class="tl-season">{label}: price {"to be confirmed" if price == "TBD" else price}. <a class="text-link" href="{href}">Join the waitlist →</a></p>'
+                        for label, price, s, href in booking_options(t, v, root) if s == "waitlist")
+        return pay_facts(tv, v["price"], v["deposit"], root) + later
+
+    seg = "".join(f'<button type="button" data-pick="{k}" aria-pressed="{"true" if k == default else "false"}">{e(n[0])}<small>{e(n[1])}</small></button>' for k, n in names.items())
+    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))
+    walks = {v["key"]: {"name": names[v["key"]][0], "days": names[v["key"]][1], "price": v["price"], "deposit": v["deposit"], "nights": v["nights"], "value": v["value"],
+                        "alias": v.get("alias", []), "map": f'assets/img/maps/{t["slug"]}-{v["key"]}.jpg'} for v in t["variants"]}
+    return f'''    <div class="tl"><div class="tl-wrap">
+      <div class="tl-main">
+        <div class="tl-hero">{shot(0, " tl-hero-img", True)}<div class="tl-hero-t"><span class="label">{kind}</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+        <div class="tl-strip">{"".join(shot(i) for i in range(1, 5))}</div>
+        <nav class="tl-nav" aria-label="On this page"><a href="#overview">Overview</a><a href="#itinerary">Itinerary &amp; Map</a><a href="#included">Included</a><a href="#dates-prices">Payment</a><a href="#questions">Questions</a></nav>
+        <section id="overview"><h2>Overview</h2>
+          {overview.replace(' class="overview"', "")}
+          {per(lambda v, tv: f'<p><strong>{e(names[v["key"]][0])}.</strong> {e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>' + stats(v, tv))}
+        </section>
+        <section id="itinerary">{per(lambda v, tv: f'<h2>{e(names[v["key"]][0])} <em>Itinerary</em></h2>')}
+          <div class="tl-two"><div>{per(days)}</div>
+          <div><div class="tl-map" data-src="{root}assets/data/maps/{t["slug"]}.json" role="img" aria-label="Map of the {e(t["name"])} route"></div>
+          <p class="tl-fine">Open a day to see it on the map. The route is approximate. © OpenStreetMap contributors · Elevation: Copernicus DEM</p></div></div>
+        </section>
+        <section id="included"><h2>What's <em>Included</em></h2>{per(included)}</section>
+        <section id="why"><h2>What This Trip <em>Is Like</em></h2>{why}</section>
+        <section id="dates-prices">{per(payment)}</section>
+        <section id="questions"><h2>Common <em>Questions</em></h2><div class="accordion tl-faq">
+{faq_html}
+        </div></section>
+        <div class="tl-cta"><h2>Still Have <em>Questions</em>?</h2><p>Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.</p><a class="btn" href="{root}customize.html">Customize Your Adventure →</a></div>
+      </div>
+      <aside class="tl-side"><section class="tl-panel" aria-label="Book this {noun_.lower()}" data-default="{default}" data-season="{season}">
+        <div class="tl-phead"><div><span>From</span> <strong class="tl-price">{dv["price"]}</strong> <span>per person</span>{sample(dv)}</div><span class="tl-dep">{dv["deposit"]} deposit per person</span></div>
+        <div class="tl-seg" role="group" aria-label="{e(t["picker"]["title"])}">{seg}</div>
+        <div class="tl-cal"><div class="tl-calnav"><button type="button" class="tl-prev" aria-label="Previous month">‹</button><span class="hut-cal-month tl-month" aria-live="polite"></span><button type="button" class="tl-next" aria-label="Next month">›</button></div><div class="hut-cal-grid tl-grid"></div></div>
+        <p class="tl-sel" aria-live="polite"></p>
+        <label class="tl-group">Group size <select class="tl-size">{groups}<option value="7">7 or more</option></select></label>
+        <a class="btn tl-book" href="{root}reserve.html?trip={dv["value"]}#booking-form">Reserve Your {noun_} →</a>
+        <p class="tl-note">We'll confirm your dates before you pay.</p>
+        <a class="text-link tl-ask" href="{root}enquire.html?trip={dv["value"]}#enquiry-form">Not ready to book? Ask a question →</a>
+      </section></aside>
+    </div></div>
+    <div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b class="tl-name">{e(dv["label"])}</b><span>From <strong class="tl-price">{dv["price"]}</strong> per person{sample(dv)}</span></div><button type="button" class="btn tl-dates">Choose Dates</button></div></div>
+    <dialog class="tl-dialog" aria-label="Choose your dates"><button type="button" class="tl-x" aria-label="Close">×</button></dialog>
+    <script type="application/json" id="side-walks">{json.dumps(walks, ensure_ascii=False)}</script>
+    <noscript><style>.variant[hidden]{{display:block}}.tl-cal,.tl-group{{display:none}}</style></noscript>
+'''
+
+
 def build_trip(t):
     root = "../"
     photos = t.get("photos", {})
@@ -1002,6 +1092,11 @@ def build_trip(t):
 
 {gallery(t, root) if t.get("gallery") else ""}{photo_credits(t)}{cta("Still Have <em>Questions</em>?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}'''
 
+    side = bool(t.get("side_layout"))
+    if side:
+        side_why = '<div class="tl-why">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"]) + "</div>"
+        body = side_layout(t, root, kind, overview, side_why, faq_html) + photo_credits(t)
+
     leaflet_css = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">'
     leaflet_js = '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>'
     url = abs_url(f"trips/{t['slug']}.html")
@@ -1026,7 +1121,7 @@ def build_trip(t):
                         "availability": "https://schema.org/InStock", "url": url}
     title = f"{t['name']} – {t['subtitle']}" if ":" in t["name"] else f"{t['name']}: {t['subtitle']}"
     og = "assets/img/photos/" + t["image"] if t.get("image") else DEFAULT_OG
-    page(f"trips/{t['slug']}.html", title, t["card"], t["type"], body, leaflet_css, leaflet_js, og_image=og, ld=ld)
+    page(f"trips/{t['slug']}.html", title, t["card"], t["type"], body, "" if side else leaflet_css, "" if side else leaflet_js, og_image=og, ld=ld)
 
 
 def build_home():
