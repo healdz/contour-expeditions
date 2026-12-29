@@ -1386,7 +1386,7 @@ TRIPS = [
   {
     "slug": "swiss-via-alpina", "type": "unguided",
     "choose": ("Choose from three options in Switzerland",
-               "Walk for 4 days between mountain huts, 6 days from Meiringen, or 23 days across the whole country."),  # header text (owner, 2026-12-29)
+               "Walk for 4 or 6 days in the Bernese Oberland, or 23 days across the whole country."),  # header text (owner, 2026-12-29)
     "name": "Swiss Alps: Via Alpina", "subtitle": "On Foot Across the Swiss Alps",
     "app_faq": "On the 4-day trek, the",  # which versions are in the Contour app (support answer)
     "nav": "Switzerland | Via Alpina", "navsub": "4 to 23 days · Hut-to-hut backpacking",
@@ -1430,19 +1430,19 @@ TRIPS = [
           'Can my luggage be moved?': 'No. There are no roads to the huts, so you carry your own pack for all four days.',
           'What support do I get on the trip?': "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.",
         },
-        "label": "Hut to Hut · 4 Days", "name": "Lauterbrunnen to Kandersteg", "head": "Hut to Hut ",
+        "label": "Best of the Bernese Oberland · 4 Days", "name": "Lauterbrunnen to Kandersteg", "head": "Best of the Bernese Oberland ",  # names: owner, 2026-12-29
         "blurb": "From Lauterbrunnen to Kandersteg over two high passes, the Sefinenfurgge and the Hohtürli, with three nights in mountain huts.",
         "tags": ["3 hut nights", "Challenging"],
         "duration": "4 Days / 3 Nights", "difficulty": 4, "max_elev": "2,840 m",
         "start_end": "Lauterbrunnen ⟶ Kandersteg (by train via Interlaken)",
         "accommodation": "Three mountain huts (half board) • Shared dormitories",
         "activities": "Hut-to-hut backpacking • High alpine passes",
-        "price": "$850", "deposit": "$200", "price_confirmed": True, "nights": 3, "short": "the Via Alpina",
+        "price": "$850", "deposit": "$200", "price_confirmed": True, "nights": 3, "short": "the Best of the Bernese Oberland trek",
         "dates": [("June – September 2027: any available start date", "$850 USD pp", "available"), ("2028 season", "TBD", "waitlist")],
         "route": ["Lauterbrunnen", "Mürren", "Rotstockhütte", "Sefinenfurgge", "Gspaltenhornhütte", "Hohtürli", "Blüemlisalphütte", "Oeschinensee", "Kandersteg"],
         # Live hut beds (tools/hut_availability.py, every 6 hours). Value stays "swiss-via-alpina" so
         # Stripe payments (payments.py), the app and old links keep working.
-        "availability": {"data": "/assets/data/huts/swiss-via-alpina.json", "nights": 3, "short": "the Via Alpina"},
+        "availability": {"data": "/assets/data/huts/swiss-via-alpina.json", "nights": 3, "short": "the Best of the Bernese Oberland trek"},
         "itinerary": [
           ("Lauterbrunnen to Rotstockhütte", "~12.5 km · +1,350 m / −100 m", "Start by taking the train from Interlaken Ost to Lauterbrunnen, where the trek begins with a steep climb past waterfalls to the car-free village of Mürren. From Mürren, the trail continues up before snaking through rolling Swiss pastures to the Rotstockhütte (2,039 m). At the Rotstockhütte, you'll enjoy a traditional Swiss mountain meal and watch the sunset light up the Eiger and the Jungfrau, with the option to sample some of the hut's very own mountain gin.\n\n"
            "Starting from Lauterbrunnen, the first day is the longest and offers a full day of hiking. If you'd like an easier start to the trip, you can skip the first climb and take the cable car and mountain train up to Mürren (ticket not included), where the route continues as planned to the Rotstockhütte."),
@@ -1487,7 +1487,7 @@ TRIPS = [
           'Can my luggage be moved?': 'Not on this trek. There are no roads to the three huts, so you carry your own pack for all six days.',
           'What support do I get on the trip?': "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.",
         },
-        "label": "Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg", "head": "Bernese Oberland ",
+        "label": "Full Bernese Oberland · 6 Days", "name": "Meiringen to Kandersteg", "head": "Full Bernese Oberland ",
         "blurb": "From Meiringen to Kandersteg. You spend two nights at mountain inns below the Wetterhorn and the Eiger, then three nights in mountain huts.",
         "tags": ["5 mountain nights", "Challenging"],
         "duration": "6 Days / 5 Nights", "difficulty": 4, "max_elev": "2,840 m",
@@ -1495,7 +1495,7 @@ TRIPS = [
         # Owner (2026-12-21): hut to hut as much as possible, no town nights. Mountain inns on the passes, then mountain huts.
         "accommodation": "Mountain inns at the Grosse Scheidegg and Alpiglen, then three mountain huts, half board throughout",
         "activities": "Hut-to-hut backpacking • High alpine passes • Eiger North Face",
-        "price": "$1,295", "deposit": "$300", "nights": 5, "short": "the Bernese Oberland trek",
+        "price": "$1,295", "deposit": "$300", "nights": 5, "short": "the Full Bernese Oberland trek",
         "dates": [("Late June – mid-September 2027: choose your start date", "$1,295 USD per person", "available"), ("2028 season", "TBD", "waitlist")],
         "route": ["Meiringen", "Grosse Scheidegg", "Grindelwald", "Alpiglen", "Kleine Scheidegg", "Lauterbrunnen", "Mürren", "Rotstockhütte", "Sefinenfurgge", "Gspaltenhornhütte", "Hohtürli", "Blüemlisalphütte", "Oeschinensee", "Kandersteg"],
         "itinerary": [
@@ -1599,7 +1599,7 @@ TRIPS = [
       ("A Hard Trek", "You climb approx. 3,350 m over 39 km, and some of the descents are steep with big drops. This trek is for strong hikers."),
     ],
     "extra_faqs": [
-      ("Which trek should I choose?", "If you have less than a week, choose the 4-day trek. It's also the only one with a calendar that shows which dates the huts have beds. The 6-day trek has two more days, below the Wetterhorn and the Eiger, and you stay at mountain inns on those nights. The 23-day trek crosses the whole of Switzerland and is for very fit, experienced hikers."),
+      ("Which trek should I choose?", "If you have less than a week, choose the Best of the Bernese Oberland, our 4-day trek. It's also the only one with a calendar that shows which dates the huts have beds. The Full Bernese Oberland is a 6-day trek. It has two more days, below the Wetterhorn and the Eiger, and you stay at mountain inns on those nights. The Full Via Alpina takes 23 days. It crosses the whole of Switzerland and is for very fit, experienced hikers."),
       ("What does half board mean?", "Half board means the price includes breakfast and dinner at every hut and hotel. You pay for your own lunches, snacks and drinks. The huts and mountain inns sell drinks and often packed lunches."),
       ("Can my luggage be moved?", "We can't send luggage to the mountain huts, because there are no roads to them. You carry your own pack on those days. On the 23-day trek, luggage can be sent ahead between most of the valley hotels, so ask us when you book."),
     ],
@@ -1735,7 +1735,7 @@ GETTING_THERE = {
         "travel": [
             ("To the start", "For the 4-day trek, take the train to Interlaken Ost, then the short mountain train to Lauterbrunnen (approx. 20 minutes)."),
             ("From the finish", "Trains leave Kandersteg every hour, via Spiez to Bern, Zurich and Geneva."),
-            ("Longer versions", "The Bernese Oberland trek starts in Meiringen (approx. 2 hours by train from Zurich). The Full Via Alpina starts in Vaduz, Liechtenstein (train to Sargans, then bus, approx. 1.5 hours from Zurich) and finishes in Montreux, approx. 1 hour by train from Geneva airport."),
+            ("Longer versions", "The Full Bernese Oberland trek starts in Meiringen (approx. 2 hours by train from Zurich). The Full Via Alpina starts in Vaduz, Liechtenstein (train to Sargans, then bus, approx. 1.5 hours from Zurich) and finishes in Montreux, approx. 1 hour by train from Geneva airport."),
         ],
     },
 }
