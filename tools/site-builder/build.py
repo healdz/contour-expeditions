@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 90
+VER = 91
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1104,7 +1104,7 @@ def home_photos(root):
         slides += f'''
         <div class="hp-slide{" is-on" if n == 0 else ""}"{"" if n == 0 else " hidden"} style="--pos: {pos}; --pos-small: {small or pos}">
           <img src="{root}assets/img/photos/{photo}" alt="{e(alt)}" {load}>
-          <a class="hp-trip" href="{root}trips/{slug}.html{"#" + key if key else ""}"><span>{e(name)} →</span><small>{e(place)}</small></a>
+          <a class="hp-trip" href="{root}trips/{slug}.html{"#" + key if key else ""}"><span>{e(name)} <i>→</i></span><small>{e(place)}</small></a>
         </div>'''
     return f'''      <div class="home-photos">{slides}
         <button type="button" class="hp-toggle" aria-label="Pause photos" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hp-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="hp-play" d="M4 2l10 6-10 6z"/></svg></button>
