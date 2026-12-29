@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 72
+VER = 73
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -831,7 +831,7 @@ def booking_panel(t):
 
 
 def option_cards(t):
-    """The trip options at the top of the page, over the bottom of the header picture."""
+    """The trip options, inside the bottom of the header picture, which runs down to the section links."""
     default = t["picker"]["default"]
     out = ""
     for v in t["variants"]:
@@ -927,11 +927,11 @@ def build_trip(t):
       <div class="container">
         <span class="label">{kind}</span>
         <h1>{e(t["name"])}</h1>
+        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
         {sub}
-{hero_photos_btn(t, root)}        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
-      </div>
+{hero_photos_btn(t, root)}      </div>
+      {option_cards(t) if variants else ""}
     </section>
-    {option_cards(t) if variants else ""}
     <div class="tl-navrow"><nav class="tl-nav tl-in" aria-label="On this page">{nav}</nav></div>
     <div class="tl-wrap"><div class="tl-main">
     {anchor("overview")}<section class="section" data-sec="overview" aria-labelledby="over-h">
