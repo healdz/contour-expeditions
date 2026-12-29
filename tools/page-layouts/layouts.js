@@ -131,17 +131,12 @@
     walk = k; day = 0;
     all("details[data-day][open]").forEach(function (o) { o.open = false; });
     all(".variant").forEach(function (v) { v.hidden = v.getAttribute("data-variant") !== k; });
-    treks.forEach(function (o) { var on = o.getAttribute("data-variant") === k; o.setAttribute("aria-checked", String(on)); o.classList.toggle("is-selected", on); });
     panel(); redraw();
   }
-  // D also has the page's own cards for choosing a walk. Changing the walk must not move what the guest is reading.
-  var treks = all(".trek-option");
-  treks.forEach(function (o) {
-    new MutationObserver(function () { var k = o.getAttribute("data-variant"); if (o.getAttribute("aria-checked") === "true" && k !== walk) pick(k); }).observe(o, { attributes: true, attributeFilter: ["aria-checked"] });
-  });
+  // D: changing the walk must not move what the guest is reading
   all("[data-pick]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var sec = treks.length && all("[data-sec]").filter(function (x) { var r = x.getBoundingClientRect(); return r.height && r.top < 200 && r.bottom > 200; })[0];
+      var sec = all("[data-sec]").filter(function (x) { var r = x.getBoundingClientRect(); return r.height && r.top < 200 && r.bottom > 200; })[0];
       var name = sec && sec.getAttribute("data-sec"), top = sec && sec.getBoundingClientRect().top;
       pick(b.getAttribute("data-pick"));
       if (!sec) return;

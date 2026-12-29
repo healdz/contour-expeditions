@@ -90,7 +90,7 @@ def seg():
 
 def cards():
     return '<div class="tl-cards" role="group" aria-label="Choose your walk">' + "".join(
-        f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == DEF else "false"}"><b>{e(v["label"])}</b><span>{e(v["name"])}</span>'
+        f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == DEF else "false"}"><b>{e(short(v)[0])}<i> · </i><u>{e(short(v)[1])}</u></b><span>{e(v["name"])}</span>'
         f'<span class="tl-cp">From {v["price"]} <em>per person</em> <i class="todo">Sample</i></span></button>' for v, _ in V) + "</div>"
 
 
@@ -177,8 +177,16 @@ def layout_d():
         assert k == n, (pattern, k)
         return out
     n = len(V)
+    # Owner, 2026-12-29: the walks are cards at the top, as in B, so the title text says so and the Choose Your Walk section goes
+    hero = swap(r'<p class="subtitle">.*?</p>', '<p class="subtitle">Choose from three options on Portugal\'s coast</p><p class="tl-herosub">Walk the best-known part, the southern half, or the whole trail from Porto Covo to Lagos.</p>', hero, 1)
+    hero = swap(r'<div class="hero-actions">.*?</div>', "", hero, 1)  # small header: the section links right below do this job
+    rest = swap(r'<section class="section" id="choose-trek".*?</section>', "", rest, 1)
     # The panel shows the price and buttons, so the black price box would repeat it
     rest = swap(r'<aside class="price-box">.*?</aside>', "", rest, n)
+    # One stats box under At a Glance, as in A, instead of the legend and the itinerary's own box (owner, 2026-12-29)
+    boxes = iter(V)
+    rest = swap(r'<div class="glance">\s*<div class="legend">.*?</dl>\s*</div>\s*</div>', lambda m: stats(*next(boxes)), rest, n)
+    rest = swap(r'<div class="trip-stats">.*?</dl>.*?</div>', "", rest, n)
     # Map instead of the itinerary photo; the separate route map section goes
     rest = swap(r'(</div>)<figure class="side-photo">(?:(?!</figure>).)*</figure>(\s*</div>\s*</div>\s*</section>\s*<section class="section" aria-labelledby="map-h-)',
                 lambda m: m[1] + '<div class="side-map">' + MAP + "</div>" + m[2], rest, n)
@@ -195,6 +203,7 @@ def layout_d():
         parts[j] = re.sub("<details>", lambda m: f'<details data-day="{next(c)}">', a) + '<div class="side-map">' + b
     nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("days", "Itinerary &amp; Map"), ("included", "Included"), ("dates", "Dates &amp; Prices"), ("faq", "Questions")))
     return f'''<main id="main" class="tl-d">{hero}
+<div class="tl-in">{cards()}</div>
 <div class="tl-wrap"><div class="tl-main"><nav class="tl-nav" aria-label="On this page">{nav}</nav>{"".join(parts)}</div>
 <aside class="tl-side tl">{PANEL}</aside></div>
 {cta}</main>{bar("tl-bar-phone")}{DIALOG.replace('class="tl-dialog"', 'class="tl-dialog tl"')}'''
