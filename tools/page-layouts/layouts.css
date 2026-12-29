@@ -180,7 +180,36 @@
 .tl-bar-in { position: sticky; z-index: 30; }
 .tl-bar-in .tl-barin { width: auto; margin: 0 clamp(1.25rem, 3vw, 2.5rem); }
 
+/* D: the current page with the panel beside it. Gaps are 60% of the live page's (clamp(3.5rem, 8vw, 6.5rem)). */
+.tl-d { --gap: clamp(2.1rem, 4.8vw, 3.9rem); }
+.tl-d .tl-wrap { margin-top: 0; margin-bottom: 0; }
+.tl-d .tl-side { position: sticky; top: calc(var(--header-h) + 1.25rem); margin-top: 1.25rem; }
+.lay-d .site-header .container, .tl-d .hero .container { width: min(100% - 2.5rem, 1260px); }
+.tl-d .tl-main .section { padding: var(--gap) 0; scroll-margin-top: 0; }
+.tl-d .tl-main .section-panel, .tl-d .tl-main .section-wash { background: none; }
+.tl-d .tl-main .container { width: 100%; max-width: none; }
+.tl-d .cta-band { padding: var(--gap) 0; }
+.tl-d .tl-main h2 .todo { font-size: .45em; }
+.tl-d .media-split-reverse { align-items: start; }
+.tl-d .route-divider { height: 28px; }
+.tl-d .glance { grid-template-columns: minmax(0,1fr); }
+.tl-d .legend dl { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.tl-d .media-split-wide { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 1.75rem; }
+.tl-d .side-map { position: sticky; top: calc(var(--header-h) + 65px); }
+.tl-d .tl-map { height: min(540px, calc(100vh - 220px)); }
+.tl-d .itinerary summary { flex-wrap: wrap; gap: .2rem .9rem; position: relative; padding-right: 2rem; }
+.tl-d .itinerary summary::after { position: absolute; right: .4rem; top: .9rem; }
+.tl-d .itinerary summary .title { flex: 1 1 0; min-width: 0; }
+.tl-d .itinerary summary .day { min-width: 3.6rem; }
+.tl-d .itinerary summary .meta { flex: 0 0 100%; order: 3; text-align: left; white-space: normal; padding-left: 4.5rem; }
+.tl-d .itinerary .content { padding-left: 5rem; }
+.tl-d .itinerary details[open] { background: var(--wash); }
+.tl-d .tl-main .dates-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+.tl-d .section-head { margin-bottom: 1.5rem; }
+
 @media (max-width: 1060px) {
+  .tl-d .tl-side { display: none; }
+  .lay-d .site-footer { padding-bottom: 5.5rem; }
   .tl-wrap { grid-template-columns: minmax(0,1fr); width: min(100% - 2.5rem, 820px); }
   .tl-a .tl-side { display: none; }
   .tl-bar-phone { display: block; }
@@ -217,7 +246,20 @@
   .tl-c .tl-hero { height: 190px; }
   .tl-whole { left: .5rem; top: .5rem; padding: .4rem .6rem; font-size: .78rem; }
   .tl-days .content { padding-left: .4rem; }
-  .tl-barin { width: calc(100% - 2rem); } .tl-bar-in .tl-barin { margin: 0 1rem; }
+  .tl-d .tl-main > *:not(.tl-nav), .tl-d .tl-main .variant > * { min-width: 0; }
+  .tl-d .tl-main .container { width: calc(100% - 2.5rem); }
+  /* The map stays in view under the section links while the days scroll past, so opening a day visibly moves it */
+  .tl-d .media-split-wide { display: flex; flex-direction: column; align-items: stretch; gap: .5rem; }
+  .tl-d .side-map { display: contents; }
+  .tl-d .tl-map { height: 210px; flex: none; position: sticky; top: calc(var(--header-h) + 50px); z-index: 5; order: -1; }
+  .tl-d .itinerary details { scroll-margin-top: 260px; }
+  .tl-d .legend dl { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem 1.25rem; }
+  .tl-d .legend dl > div:nth-child(n+7) { grid-column: 1 / -1; }
+  .tl-d .trip-stats dl { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem 1.25rem; }
+  .tl-d .trip-stats { padding: 1.1rem 1.2rem .9rem; }
+  .tl-d .itinerary summary .meta { padding-left: 0; }
+  .tl-d .itinerary .content { padding-left: .5rem; }
+  .tl-barin { width: calc(100% - 2rem); } .tl-d ~ .tl-bar b { font-size: .92rem; } .tl-bar-in .tl-barin { margin: 0 1rem; }
   .tl-bar .btn { padding: .7em 1em; font-size: .88rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tl-map * { transition: none !important; } }

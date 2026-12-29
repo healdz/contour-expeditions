@@ -1,7 +1,7 @@
-"""Builds the three trip page layout previews for the Fishermen's Trail (owner's choice pending, 2026-12-29).
-Nothing here is part of the live site. All wording comes from the site generator, so re-running picks up new text.
+"""Builds the four trip page layout previews for the Fishermen's Trail (owner's choice pending, 2026-12-29).
+Nothing here is part of the live site: the page, styles and script come from origin/main (what guests see now). All wording comes from the site generator, so re-running picks up new text.
 Run from the repo root: python3 -I tools/page-layouts/build_previews.py <output folder>"""
-import json, os, re, shutil, sys
+import json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -18,7 +18,13 @@ SLUG = "portugal-fishermens-trail"
 t = next(x for x in B.TRIPS if x["slug"] == SLUG)
 V = [(v, B.variant_view(t, v)) for v in t["variants"]]
 DEF = t["picker"]["default"]
-live_html = open(os.path.join(REPO, "trips", SLUG + ".html")).read()
+
+
+def live(f):
+    return subprocess.run(["git", "-C", REPO, "show", "origin/main:" + f], capture_output=True, check=True).stdout
+
+
+live_html = live(f"trips/{SLUG}.html").decode()
 
 
 def per(fn, tag="div"):
@@ -159,6 +165,41 @@ def layout_c():
   </div></main>{DIALOG.replace('<div class="js-slot"></div>', '<div class="js-slot">' + PANEL + "</div>")}'''
 
 
+def layout_d():
+    """The current page, with the booking panel beside it, section links on top and the map next to the itinerary."""
+    body = re.search(r'<main id="main">(.*)</main>', live_html, re.S).group(1).replace('="../', f'="{LIVE}')
+    hero, rest = re.split(r"(?<=</section>)", body, maxsplit=1)
+    i = rest.index('<section class="section cta-band')
+    rest, cta = rest[:i], rest[i:]
+
+    def swap(pattern, new, text, n):
+        out, k = re.subn(pattern, new, text, flags=re.S)
+        assert k == n, (pattern, k)
+        return out
+    n = len(V)
+    # The panel shows the price and buttons, so the black price box would repeat it
+    rest = swap(r'<aside class="price-box">.*?</aside>', "", rest, n)
+    # Map instead of the itinerary photo; the separate route map section goes
+    rest = swap(r'(</div>)<figure class="side-photo">(?:(?!</figure>).)*</figure>(\s*</div>\s*</div>\s*</section>\s*<section class="section" aria-labelledby="map-h-)',
+                lambda m: m[1] + '<div class="side-map">' + MAP + "</div>" + m[2], rest, n)
+    rest = swap(r'<section class="section" aria-labelledby="map-h-.*?</section>', "", rest, n)
+    for anchor, sec, k in (('<section class="section section-panel">', "overview", 1), ('<section class="section section-panel" aria-labelledby="itin-h-', "days", n),
+                           ('<section class="section section-panel" aria-labelledby="inc-h-', "included", n), ('<section class="section section-wash" aria-labelledby="dates-h-', "dates", n),
+                           ('<section class="section" aria-labelledby="faq-h"', "faq", 1)):
+        assert rest.count(anchor) == k, (sec, rest.count(anchor))
+        rest = rest.replace(anchor, anchor.replace("<section", f'<section data-sec="{sec}"'))
+    parts = re.split(r'(<div class="accordion itinerary">)', rest)
+    for j in range(2, len(parts), 2):
+        c = iter(range(1, 99))
+        a, b = parts[j].split('<div class="side-map">', 1)
+        parts[j] = re.sub("<details>", lambda m: f'<details data-day="{next(c)}">', a) + '<div class="side-map">' + b
+    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("days", "Itinerary &amp; Map"), ("included", "Included"), ("dates", "Dates &amp; Prices"), ("faq", "Questions")))
+    return f'''<main id="main" class="tl-d">{hero}
+<div class="tl-wrap"><div class="tl-main"><nav class="tl-nav" aria-label="On this page">{nav}</nav>{"".join(parts)}</div>
+<aside class="tl-side tl">{PANEL}</aside></div>
+{cta}</main>{bar("tl-bar-phone")}{DIALOG.replace('class="tl-dialog"', 'class="tl-dialog tl"')}'''
+
+
 MAPS = json.load(open(os.path.join(HERE, "maps", "maps.json")))
 DATA = {v["key"]: {"name": short(v)[0], "days": short(v)[1], "price": v["price"], "deposit": v["deposit"], "nights": v["nights"], "value": v["value"], "map": MAPS[v["key"]]} for v, _ in V}
 if os.path.isdir(OUT):
@@ -187,9 +228,10 @@ def doc(name, title, body):
 doc("a", "Layout A: booking panel", layout_a())
 doc("b", "Layout B: tabs", layout_b())
 doc("c", "Layout C: map and days", layout_c())
-for f in used | {"assets/css/styles.css", "assets/img/contours.svg"}:
+doc("d", "Layout D: current page with booking panel", layout_d())
+for f in used | {"assets/js/main.js", "assets/css/styles.css", "assets/img/contours.svg"}:
     os.makedirs(os.path.dirname(os.path.join(OUT, f)), exist_ok=True)
-    shutil.copy(os.path.join(REPO, f), os.path.join(OUT, f))
+    open(os.path.join(OUT, f), "wb").write(live(f))
 for w in DATA:
     shutil.copy(os.path.join(HERE, "maps", f"map-{w}.jpg"), OUT)
 for f in ("layouts.css", "layouts.js", "index.html"):

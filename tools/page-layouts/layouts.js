@@ -67,17 +67,19 @@
   maps.forEach(function (m) { new ResizeObserver(function () { drawMap(m); }).observe(m); });
 
   /* ---- days: one open at a time, and the map follows ---- */
-  all(".tl-days details").forEach(function (d) {
+  all("details[data-day]").forEach(function (d) {
     d.addEventListener("toggle", function () {
       var n = +d.getAttribute("data-day");
       if (d.open) {
         all("details[open]", d.parentNode).forEach(function (o) { if (o !== d) o.open = false; });
         day = n; redraw();
+        // Closing the last day can pull this one up under the map that stays in view on phones (D)
+        if (one(".tl-d") && innerWidth <= 760 && d.getBoundingClientRect().top < 335) d.scrollIntoView();
       } else if (day === n) { day = 0; redraw(); }
     });
   });
   var whole = one(".tl-whole");
-  if (whole) whole.addEventListener("click", function () { all(".tl-days details[open]").forEach(function (o) { o.open = false; }); day = 0; redraw(); });
+  if (whole) whole.addEventListener("click", function () { all("details[data-day][open]").forEach(function (o) { o.open = false; }); day = 0; redraw(); });
 
   /* ---- calendar and panel ---- */
   var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
@@ -127,11 +129,26 @@
   /* ---- walk picker ---- */
   function pick(k) {
     walk = k; day = 0;
-    all(".tl-days details[open]").forEach(function (o) { o.open = false; });
+    all("details[data-day][open]").forEach(function (o) { o.open = false; });
     all(".variant").forEach(function (v) { v.hidden = v.getAttribute("data-variant") !== k; });
+    treks.forEach(function (o) { var on = o.getAttribute("data-variant") === k; o.setAttribute("aria-checked", String(on)); o.classList.toggle("is-selected", on); });
     panel(); redraw();
   }
-  all("[data-pick]").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-pick")); }); });
+  // D also has the page's own cards for choosing a walk. Changing the walk must not move what the guest is reading.
+  var treks = all(".trek-option");
+  treks.forEach(function (o) {
+    new MutationObserver(function () { var k = o.getAttribute("data-variant"); if (o.getAttribute("aria-checked") === "true" && k !== walk) pick(k); }).observe(o, { attributes: true, attributeFilter: ["aria-checked"] });
+  });
+  all("[data-pick]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sec = treks.length && all("[data-sec]").filter(function (x) { var r = x.getBoundingClientRect(); return r.height && r.top < 200 && r.bottom > 200; })[0];
+      var name = sec && sec.getAttribute("data-sec"), top = sec && sec.getBoundingClientRect().top;
+      pick(b.getAttribute("data-pick"));
+      if (!sec) return;
+      var now = section("#" + name).getBoundingClientRect();
+      scrollBy({ top: now.top - Math.max(top, 210 - now.height), behavior: "instant" });
+    });
+  });
 
   /* ---- tabs (B) ---- */
   var tabs = all("[role=tab]");
@@ -173,16 +190,17 @@
     dlg.addEventListener("close", function () { if (side) side.appendChild(one(".tl-panel")); });
   }
 
-  /* ---- section links (A) ---- */
+  /* ---- section links (A, D) ---- */
+  function section(h) { return all('[data-sec="' + h.slice(1) + '"]').filter(function (x) { return x.offsetParent; })[0] || one(h); }
   var links = all(".tl-nav a");
   if (links.length) {
     var spy = function () {
       var cur = links[0];
-      links.forEach(function (a) { if (one(a.getAttribute("href")).getBoundingClientRect().top < 190) cur = a; });
+      links.forEach(function (a) { if (section(a.getAttribute("href")).getBoundingClientRect().top < 190) cur = a; });
       links.forEach(function (a) { if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     };
     addEventListener("scroll", spy, { passive: true }); spy();
-    links.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); one(a.getAttribute("href")).scrollIntoView(); }); });
+    links.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); section(a.getAttribute("href")).scrollIntoView(); }); });
   }
 
   /* Links to the live site open in a new tab, so the preview stays put */
