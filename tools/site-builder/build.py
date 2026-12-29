@@ -1104,7 +1104,7 @@ def home_photos(root):
         slides += f'''
         <div class="hp-slide{" is-on" if n == 0 else ""}"{"" if n == 0 else " hidden"} style="--pos: {pos}; --pos-small: {small or pos}">
           <img src="{root}assets/img/photos/{photo}" alt="{e(alt)}" {load}>
-          <a class="hp-trip" href="{root}trips/{slug}.html{"#" + key if key else ""}"><span>{e(name)} →</span><small>{e(place)}</small></a>
+          <a class="hp-trip" href="{root}trips/{slug}.html{"#" + key if key else ""}"><span>{e(name)} <i>→</i></span><small>{e(place)}</small></a>
         </div>'''
     return f'''      <div class="home-photos">{slides}
         <button type="button" class="hp-toggle" aria-label="Pause photos" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hp-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="hp-play" d="M4 2l10 6-10 6z"/></svg></button>
