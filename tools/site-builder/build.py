@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 83
+VER = 84
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -656,7 +656,7 @@ def stats_box(t, root):
     """At a Glance and the itinerary stats in one list (owner, 2026-12-29). Figures in trip_stats.py; rows without a figure are left out."""
     st = stats_for(t, t if t.get("variants") else None) or {}
     extra = dict(st.get("extra", []))
-    rooms, rooms_more, meals, meals_more, where = STAY[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
+    rooms, rooms_more, meals, meals_more, when = STAY[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
     small = lambda a, b: f'{e(a)}<span class="stat-note">{e(b)}</span>'
     rows = [("Duration", e(t["duration"])), ("Accommodation", small(rooms, rooms_more)), ("Meals Included", small(meals, meals_more)),
             ("Difficulty", difficulty(t["difficulty"]))]
@@ -675,8 +675,7 @@ def stats_box(t, root):
     if st.get("terrain"):
         rows.append(("Terrain", e(st["terrain"])))
     rows.append(("Start / End", e(t["start_end"])))
-    if where:
-        rows.append(("Where You Stay", e(where)))
+    rows.append(("When to Go", e(when)))
     note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
     out = '<dl class="tl-stats">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + f'</dl><p class="tl-fine">{note}</p>'
     if t.get("altitude_note"):

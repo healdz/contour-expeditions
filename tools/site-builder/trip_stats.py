@@ -93,35 +93,36 @@ STATS = {
 
 # Rooms and meals, first in the stats box (owner, 2026-12-29): it must be clear at a glance whether you sleep in a dorm,
 # a private room or both, and which meals the price covers. Every trip and version needs an entry, or the build stops.
-# (accommodation, small line below, meals, small line below, "Where You Stay" or None). Say "private" only when it's confirmed.
+# (accommodation, small line below, meals, small line below, "When to Go"). Never list the huts here (owner, 2026-12-29);
+# keep the months in line with the trip's dates or departures. Say "private" only when it's confirmed.
 _HALF = ("Breakfast and dinner", "Half board. Lunch is on your own")
 _BB = ("Breakfast", "Lunch and dinner are on your own")
 _ALL = "All meals"
 STAY = {
-    "swiss-via-alpina/classic": ("Shared dorms", "3 nights in mountain huts", *_HALF, "Rotstockhütte, Gspaltenhornhütte and Blüemlisalphütte"),
-    "swiss-via-alpina/bernese": ("Inn rooms and shared dorms", "2 nights in mountain inns, 3 in huts", *_HALF, "Grosse Scheidegg, Alpiglen, Rotstockhütte, Gspaltenhornhütte and Blüemlisalphütte"),
-    "swiss-via-alpina/full": ("Hotel and inn rooms, some shared dorms", "Dorms in the mountain huts", *_HALF, "Mountain inns and huts where the route allows, village hotels elsewhere"),
-    "dolomites-hut-to-hut/vajolet": ("Shared rooms or dorms", "3 nights in rifugios (mountain huts)", *_HALF, "Rifugio Roda di Vael, Rifugio Vajolet and Rifugio Antermoia"),
-    "dolomites-hut-to-hut/alta-via-1": ("Shared rooms or dorms, 1 hotel night", "Rifugios (mountain huts) after the first night", "Breakfast and dinner", "Half board at the rifugios. Lunch is on your own", "Hotel at Lago di Braies, then rifugios"),
-    "dolomites-hut-to-hut/alta-via-2": ("Shared rooms or dorms, 1 hotel night", "Rifugios (mountain huts) after the first night", "Breakfast and dinner", "Half board at the rifugios. Lunch is on your own", "Hotel in Bressanone, then rifugios"),
-    "picos-de-europa/lakes": ("Shared bunk rooms", "2 nights in mountain refuges", *_HALF, "Refugio de Vegarredonda and Refugio de Vega de Ario"),
-    "picos-de-europa/vindio": ("Shared bunk rooms, 1 guesthouse night", "3 nights in mountain refuges", "Breakfast and dinner", "Half board at the refuges. Lunch, and dinner in Caín, are on your own", "Refugios de Vegarredonda, Vegabaño and Vega de Ario, guesthouse in Caín"),
-    "picos-de-europa/grand": ("Shared bunk rooms and guesthouse rooms", "Mountain refuges and village guesthouses", "Breakfast and dinner", "Half board at the refuges. Lunch, and dinner at guesthouses, are on your own", "Four mountain refuges, guesthouses in Caín, Bulnes and Poncebos"),
-    "portugal-fishermens-trail/alentejo": ("Private rooms", "4 nights in guesthouses and small hotels", *_BB, "Vila Nova de Milfontes, Almograve, Zambujeira do Mar and Odeceixe"),
-    "portugal-fishermens-trail/algarve": ("Private rooms", "7 nights in guesthouses and small hotels", *_BB, "Towns and villages from Aljezur to Lagos"),
-    "portugal-fishermens-trail/full": ("Private rooms", "12 nights in guesthouses and small hotels", *_BB, "Towns and villages from Porto Covo to Lagos"),
-    "slovenia-julian-alps/lakes": ("Shared rooms or dorms", "2 nights in mountain huts", *_HALF, "Dom na Komni and Koča pri Triglavskih jezerih"),
-    "slovenia-julian-alps/traverse": ("Shared rooms or dorms", "4 nights in mountain huts", *_HALF, "Vodnikov dom, Tržaška koča na Doliču, Koča pri Triglavskih jezerih and Dom na Komni"),
-    "slovenia-julian-alps/summit": ("Shared rooms or dorms", "5 nights in mountain huts", *_HALF, "Vodnikov dom, Dom Planika, Tržaška koča na Doliču, Koča pri Triglavskih jezerih and Dom na Komni"),
-    "peru-huayhuash/5-day": ("Tents", "3 nights camping, 1 in Huayllapa village", _ALL, "From lunch on Day 1 to breakfast on Day 5", None),
-    "peru-huayhuash/8-day": ("Tents", "6 nights camping, 1 in Huayllapa village", _ALL, "From lunch on Day 1 to breakfast on Day 8", None),
-    "peru-huayhuash/14-day": ("Tents and hotel rooms", "9 nights camping, 4 in a Huaraz hotel", "All meals on the trek", "Breakfast in Huaraz", None),
-    "ecuador-mountaineering/chimborazo": ("Tent", "1 night at high camp", _ALL, "Included on the mountain", None),
-    "ecuador-mountaineering/cotopaxi": ("Shared mountain refuge", "1 night at the José Rivas refuge", _ALL, "Included on the mountain", None),
-    "ecuador-mountaineering/combined": ("Hotel, lodge, refuge and tent", "5 nights", "Most meals", "All meals at the refuge, lodge and high camp. Breakfast in Quito", "Quito, the José Rivas refuge, a mountain lodge and Chimborazo high camp"),
-    "dolomites-multisport": ("Hotel rooms, 1 rifugio night", "6 nights in hotels, 1 in a mountain hut", "7 breakfasts and 5 dinners", "Lunch is on your own", "Cortina d'Ampezzo, Rifugio Lagazuoi and Val Gardena"),
-    "morocco-surf-safari": ("Guesthouse rooms", "7 nights in Taghazout", "Breakfast and packed lunches", "Lunch on surf days. Dinner is on your own", None),
-    "balkans-bikepacking": ("Guesthouse rooms", "13 nights in family guesthouses", *_BB, None),
+    "swiss-via-alpina/classic": ("Shared dorms", "3 nights in mountain huts", *_HALF, "June to September"),
+    "swiss-via-alpina/bernese": ("Inn rooms and shared dorms", "2 nights in mountain inns, 3 in huts", *_HALF, "Late June to mid-September"),
+    "swiss-via-alpina/full": ("Hotel and inn rooms, some shared dorms", "Dorms in the mountain huts", *_HALF, "Late June to September"),
+    "dolomites-hut-to-hut/vajolet": ("Shared rooms or dorms", "3 nights in rifugios (mountain huts)", *_HALF, "June to early October"),
+    "dolomites-hut-to-hut/alta-via-1": ("Shared rooms or dorms, 1 hotel night", "Rifugios (mountain huts) after the first night", "Breakfast and dinner", "Half board at the rifugios. Lunch is on your own", "June to September"),
+    "dolomites-hut-to-hut/alta-via-2": ("Shared rooms or dorms, 1 hotel night", "Rifugios (mountain huts) after the first night", "Breakfast and dinner", "Half board at the rifugios. Lunch is on your own", "July to September"),
+    "picos-de-europa/lakes": ("Shared bunk rooms", "2 nights in mountain refuges", *_HALF, "Mid-June to September"),
+    "picos-de-europa/vindio": ("Shared bunk rooms, 1 guesthouse night", "3 nights in mountain refuges", "Breakfast and dinner", "Half board at the refuges. Lunch, and dinner in Caín, are on your own", "Mid-June to September"),
+    "picos-de-europa/grand": ("Shared bunk rooms and guesthouse rooms", "Mountain refuges and village guesthouses", "Breakfast and dinner", "Half board at the refuges. Lunch, and dinner at guesthouses, are on your own", "Late June to mid-September"),
+    "portugal-fishermens-trail/alentejo": ("Private rooms", "4 nights in guesthouses and small hotels", *_BB, "All year, best in spring and autumn"),
+    "portugal-fishermens-trail/algarve": ("Private rooms", "7 nights in guesthouses and small hotels", *_BB, "All year, best in spring and autumn"),
+    "portugal-fishermens-trail/full": ("Private rooms", "12 nights in guesthouses and small hotels", *_BB, "All year, best in spring and autumn"),
+    "slovenia-julian-alps/lakes": ("Shared rooms or dorms", "2 nights in mountain huts", *_HALF, "Late June to September"),
+    "slovenia-julian-alps/traverse": ("Shared rooms or dorms", "4 nights in mountain huts", *_HALF, "July to mid-September"),
+    "slovenia-julian-alps/summit": ("Shared rooms or dorms", "5 nights in mountain huts", *_HALF, "July to mid-September"),
+    "peru-huayhuash/5-day": ("Tents", "3 nights camping, 1 in Huayllapa village", _ALL, "From lunch on Day 1 to breakfast on Day 5", "January to September"),
+    "peru-huayhuash/8-day": ("Tents", "6 nights camping, 1 in Huayllapa village", _ALL, "From lunch on Day 1 to breakfast on Day 8", "January to September"),
+    "peru-huayhuash/14-day": ("Tents and hotel rooms", "9 nights camping, 4 in a Huaraz hotel", "All meals on the trek", "Breakfast in Huaraz", "January to September"),
+    "ecuador-mountaineering/chimborazo": ("Tent", "1 night at high camp", _ALL, "Included on the mountain", "March to December"),
+    "ecuador-mountaineering/cotopaxi": ("Shared mountain refuge", "1 night at the José Rivas refuge", _ALL, "Included on the mountain", "March to December"),
+    "ecuador-mountaineering/combined": ("Hotel, lodge, refuge and tent", "5 nights", "Most meals", "All meals at the refuge, lodge and high camp. Breakfast in Quito", "March to December"),
+    "dolomites-multisport": ("Hotel rooms, 1 rifugio night", "6 nights in hotels, 1 in a mountain hut", "7 breakfasts and 5 dinners", "Lunch is on your own", "July and September"),
+    "morocco-surf-safari": ("Guesthouse rooms", "7 nights in Taghazout", "Breakfast and packed lunches", "Lunch on surf days. Dinner is on your own", "October to March"),
+    "balkans-bikepacking": ("Guesthouse rooms", "13 nights in family guesthouses", *_BB, "Mid-May to June, September to mid-October"),
 }
 
 
