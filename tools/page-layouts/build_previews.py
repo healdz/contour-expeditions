@@ -1,6 +1,5 @@
-"""Builds the four trip page layout previews for the Fishermen's Trail (owner's choice pending, 2026-12-29).
-Nothing here is part of the live site: the page, styles and script come from origin/main (what guests see now). All wording comes from the site generator, so re-running picks up new text.
-Run from the repo root: python3 -I tools/page-layouts/build_previews.py <output folder>"""
+"""HISTORIC: built the four layout previews (A to D) the owner chose from on 2026-12-29. Option D is now the live layout,
+in tools/site-builder/build.py. To rebuild the previews, check out commit eaa6be8 and point `origin/main` in this file at 71b4476."""
 import json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -26,7 +26,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 71
+VER = 72
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -401,39 +401,6 @@ def has_calendar(v):
     return bool(v.get("departures") or v.get("availability"))
 
 
-def hut_calendar(t, v=None):
-    """Browsable availability calendar for a trip page (hut beds, or scheduled departures for a trek version)."""
-    av = departure_av(v) if v else t["availability"]
-    slug = v["value"] if v else t["slug"]
-    huts = not v or v.get("availability")
-    top = 8 if huts else t.get("max_group", 10)
-    # Owner (2026-12-18): groups above 6 send a reservation request, so the size list stops at "7 or more"
-    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, min(top, 6) + 1))
-    if top > 6:
-        sizes += '<option value="7+">7 or more</option>'
-    sizes_note = '<p class="hut-cal-note group-large-note" hidden>For more than 6 people, please send a reservation request with your group size and preferred dates, and we&#39;ll be in touch to confirm availability.</p>' if top > 6 else ""
-    if not huts:
-        head = 'Check <em>Departures</em>'
-        note = "These are the dates our groups leave. Choose your group size, then select a highlighted date to see how many places are left."
-        body = cal_body("No departure", "Fully booked")
-    else:
-        head = 'Check Hut <em>Availability</em>'
-        note = f"The huts on this route are open from <strong>{av.get('season', 'June through September')}</strong>. A start date shows as available when every hut has enough beds for your group on the nights you need them."
-        if av.get("note"):
-            note += f'</p>\n          <p class="hut-cal-note">{e(av["note"])}'
-        body = cal_body()
-    return f'''
-        <div class="hut-cal" data-src="{av["data"]}" data-trip="{slug}" data-nights="{av["nights"]}">
-          <div class="hut-cal-head">
-            <h3>{head}</h3><label class="hut-cal-size">Group size <select>{sizes}</select></label>
-          </div>{sizes_note}
-          <p class="hut-cal-note">{note}</p>{body}
-          <div class="hut-cal-detail" aria-live="polite"></div>
-          <p class="cal-help">Don't see your dates? <a class="text-link" href="../contact.html?trip={slug}#contact-form">Tell us when you're looking to go</a> and we may be able to help.</p>
-          <noscript><p>This calendar needs JavaScript. Turn it on in your browser to see the dates.</p></noscript>
-        </div>'''
-
-
 def date_fields(t, v=None, checkout=False):
     """Start/end date fields for the booking and enquiry forms, with a pop-up availability calendar.
 
@@ -575,38 +542,6 @@ def _elev(text):
     return f'{"approx. " if m.group(1) else ""}{round(metres * 3.28084, -1):,.0f} ft <small>({metres:,} m)</small>'
 
 
-def trip_stats(t):
-    """'Trip at a Glance' stats panel at the top of the itinerary (data in trip_stats.py)."""
-    st = stats_for(t, t if t.get("variants") else None)
-    if not st:
-        return ""
-    items = []
-    if st.get("km"):
-        items.append(("Total Distance", _dist(st["km"])))
-    if st.get("gain"):
-        items.append(("Elevation Gain", _gain(st["gain"])))
-    if st.get("longest"):
-        day, km, gain, note = st["longest"]
-        bits = ([f"{_num(round(km * 0.621371, 1))} mi"] if km else []) + ([f"+{round(gain * 3.28084, -1):,.0f} ft"] if gain else [])
-        items.append(("Longest Day", (" · ".join(bits) or f"Day {day}") + f'<span class="stat-note">Day {day}: {e(note)}</span>'))
-    items += list(st.get("extra", []))
-    if st.get("daily"):
-        items.append(("Each Day", e(st["daily"])))
-    items.append(("High Point", _elev(t["max_elev"])))
-    items.append(("Difficulty", difficulty(t["difficulty"])))
-    if st.get("sleep"):
-        items.append(("Accommodation", e(st["sleep"])))
-    if st.get("terrain"):
-        items.append(("Terrain", e(st["terrain"])))
-    cells = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in items)
-    note = "These figures are approximate. They may change as we finalize the route." if st.get("estimate") else "These figures are approximate."
-    return f'''<div class="trip-stats">
-          <dl>{cells}</dl>
-          <p class="trip-stats-note">{note}</p>
-        </div>
-        '''
-
-
 def transport_line(t, root):
     """One line under the itinerary: how to get there, and a link to ask us to arrange transport."""
     g = t.get("getting_there")
@@ -614,96 +549,6 @@ def transport_line(t, root):
         return ""
     return (f'\n        <p class="itin-transport"><strong>Getting there:</strong> {e(g["fly"])} '
             f'<a class="text-link" href="{root}contact.html?trip={t.get("value") or t["slug"]}&amp;help=transport#contact-form">Ask us to arrange transport →</a></p>')
-
-
-def trip_blocks(t, root, photos, sfx="", main_anchor=True):
-    """Glance, itinerary, route map and included sections for a trip (or for one trek version)."""
-    guided = t["type"] == "guided"
-    head = t.get("head", "")
-    itin = "\n".join(f'''          <details>
-            <summary><span class="day">Day {i}</span><span class="title">{e(title)}</span>{f'<span class="meta">{e(meta)}</span>' if meta else ""}</summary>
-            <div class="content">{"".join(f"<p>{e(p)}</p>" for p in text.split(chr(10) * 2))}</div>
-          </details>''' for i, (title, meta, text) in enumerate(t["itinerary"], 1))
-    inc = "".join(f"<li>{e(x)}</li>" for x in t["included"]) + t.get("inc_extra", "")
-    exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"]) + t.get("exc_extra", "")
-    route_json = e(json.dumps(t["route"], ensure_ascii=False))
-    loop = f' data-loop="{e(json.dumps(t["loop"]))}"' if t.get("loop") else ""
-    itin_id = ' id="itinerary"' if main_anchor else ""
-    itin_note = ""
-    if t.get("addon") and t.get("addon_info"):
-        ad = t["addon_info"]
-        itin_note = (f'<p class="itin-addon"><strong>Optional add-on:</strong> spend {ad["days"]} days getting used to the altitude in {ad.get("place", "Huaraz")} before Day 1 '
-                     f'({ad["price"]} per person). <a class="text-link" href="{root}reserve.html?trip={t["value"]}&amp;addon=1#booking-form">Add it when you book →</a></p>\n        ')
-    extra = ""
-    if t.get("altitude_note"):
-        extra += f'\n            <p class="altitude-note"><strong>Altitude:</strong> {e(t["altitude_note"])}</p>'
-    if t.get("addon") and t.get("addon_info"):
-        ad = t["addon_info"]
-        extra += (f'\n            <p class="addon-note"><strong>Optional add-on:</strong> {e(ad["name"])} '
-                  f'({ad["days"]} days, {ad["price"]}). <a class="text-link" href="{root}reserve.html?trip={t["value"]}&amp;addon=1#booking-form">Add it when you book →</a></p>')
-    summary = SUMMARIES[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
-    contact = f'{root}contact.html?trip={t["value"] if t.get("value") else t["slug"]}#contact-form'
-    return f'''    <section class="section" aria-labelledby="glance-h{sfx}">
-      <div class="container">
-        <h2 id="glance-h{sfx}">{head}At a <em>Glance</em></h2>
-        <p class="overview">{e(summary)}</p>
-        <div class="glance">
-          <div class="legend">
-            <dl>
-              <div><dt>Trip Style</dt><dd>{badge(t)}</dd></div>
-              <div><dt>Duration</dt><dd>{t["duration"]}</dd></div>
-              <div><dt>Group Size</dt><dd>{e(t["group"])}</dd></div>
-              <div><dt>Difficulty</dt><dd>{difficulty(t["difficulty"])}</dd></div>
-              <div><dt>Max Elevation</dt><dd>{t["max_elev"]}</dd></div>
-              <div><dt>Start / End</dt><dd>{e(t["start_end"])}</dd></div>
-              <div><dt>Accommodation</dt><dd>{e(t["accommodation"])}</dd></div>
-              <div><dt>Activities</dt><dd>{e(t["activities"])}</dd></div>
-            </dl>{extra}
-          </div>
-          <aside class="price-box">
-            <div class="from">From{"" if t.get("price_confirmed") else ' <span class="todo">Sample</span>'}</div>
-            <div class="amount">{t["price"]} <small style="font-size:.4em">USD</small></div>
-            <div class="pp">per person</div>
-            <div class="terms">{t["deposit"]} deposit • Flexible payments</div>
-            <a class="btn" href="#dates-prices">Dates &amp; Prices</a>
-            <a class="btn btn-light" href="{contact}">Ask a Question</a>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-panel"{itin_id} aria-labelledby="itin-h{sfx}">
-      <div class="container">
-        <span class="label">What You'll Do Each Day</span>
-        <h2 id="itin-h{sfx}">{head if head else "Trip "}<em>Itinerary</em></h2>
-        {trip_stats(t)}{itin_note}<div class="{"media-split media-split-wide" if "itinerary" in photos else ""}">
-        <div class="accordion itinerary">
-{itin}
-        </div>{side_photo(t, root, "itinerary") if "itinerary" in photos else ""}
-        </div>{transport_line(t, root)}
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="map-h{sfx}">
-      <div class="container">
-        <span class="label">Where You'll Go</span>
-        <h2 id="map-h{sfx}">{head}Route <em>Map</em></h2>
-        <div class="route-map{" route-map-tall" if t.get("map_fit") == "route" else ""}" data-route="{route_json}"{loop}{(' data-focus="' + json.dumps(t["map_focus"]) + '"') if t.get("map_focus") else ""}{' data-fit="route"' if t.get("map_fit") == "route" else ""} role="img" aria-label="Map of the {e(t["name"])} route"></div>
-        <p class="map-note">This map shows the approximate route. Don't use it to find your way.{(" " + t.get("loop_note", "The faint line shows the full circuit.")) if loop else ""}<!-- TODO: replace waypoints with the real route or a GPX trace --></p>
-      </div>
-    </section>
-
-    <section class="section section-panel" aria-labelledby="inc-h{sfx}">
-      <div class="container">
-        <h2 id="inc-h{sfx}">{head.rstrip() + ": " if head else ""}What's <em>Included</em></h2>
-        <div class="{"media-split media-split-reverse" if "included" in photos else ""}">{side_photo(t, root, "included") if "included" in photos else ""}
-        <div class="grid grid-2">
-          <div><h3>Included</h3><ul class="checklist">{inc}</ul></div>
-          <div><h3>Not Included</h3><ul class="checklist excluded">{exc}</ul></div>
-        </div>
-        </div>
-      </div>
-    </section>'''
 
 
 def pay_facts(t, price, deposit, root):
@@ -719,60 +564,6 @@ def pay_facts(t, price, deposit, root):
           <dl>{items}</dl>
         </div>
 '''
-
-
-def dates_block(t, root, sfx="", main_anchor=True, variant=None):
-    guided = t["type"] == "guided"
-    head = t.get("head", "")
-    status_label = {"available": "Available", "limited": "Limited", "waitlist": "Waitlist"}
-    if variant:
-        rows = "".join(f'''
-              <tr>
-                <td>{label}</td>
-                <td>{e(p)}</td>
-                <td><span class="status status-{s}">{status_label[s]}</span></td>
-                <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{href}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
-              </tr>''' for label, p, s, href in booking_options(t, variant, root))
-        contact = f'{root}contact.html?trip={variant["value"]}#contact-form'
-        table_attrs = f' data-trip="{variant["value"]}"'
-        calendar = hut_calendar(t, variant) if has_calendar(variant) else ""
-        addon = ""
-        price, deposit, sample = variant["price"], variant["deposit"], not variant.get("price_confirmed")
-    else:
-        rows = "".join(f'''
-              <tr>
-                <td>{e(d)}</td>
-                <td>{e(pp(p))}</td>
-                <td><span class="status status-{s}">{status_label[s]}</span></td>
-                <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="#" data-todo="booking-link" data-trip="{t["slug"]}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
-              </tr>''' for d, p, s in t["dates"])
-        contact = f'{root}contact.html?trip={t["slug"]}#contact-form'
-        table_attrs = ""
-        calendar = hut_calendar(t) if t.get("availability") else ""
-        addon = ""
-        price, deposit, sample = t["price"], t["deposit"], not t.get("price_confirmed")
-    anchor = ' id="dates-prices"' if main_anchor else ""
-    return f'''    <section class="section section-wash"{anchor} aria-labelledby="dates-h{sfx}">
-      <div class="container">
-        <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{' <span class="todo">Sample dates</span>' if sample else ""}</h2>
-        <!-- TODO: replace sample dates/prices; paste booking URLs into the Reserve/Waitlist href="#" links -->
-        <div class="dates-layout{"" if calendar else " dates-layout-plain"}">
-        <div class="dates-main">
-        <div class="table-wrap">
-          <table class="dates-table"{table_attrs}>
-            <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
-            <tbody>{rows}
-            </tbody>
-          </table>
-        </div>
-{pay_facts(t, price, deposit, root) if calendar else ""}        <div class="dates-foot">
-          <span>From <strong>{price} USD per person</strong> · {deposit} deposit • Flexible payments</span>{addon}
-          <a class="text-link" href="{contact}">Not ready to book? Ask a question →</a>
-        </div>
-        </div>{calendar or chr(10) + pay_facts(t, price, deposit, root).rstrip()}
-        </div>
-      </div>
-    </section>'''
 
 
 def vspans(t, texts):
@@ -839,43 +630,6 @@ def addon_section(t, default):
     </section>'''
 
 
-def addon_callout(t):
-    return f'''<a class="addon-callout addon-callout-link" href="#acclimatization">
-          <span class="label">Optional Add-On</span>
-          <h3>{e(t["addon"]["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
-          <p>{e(t["addon"]["text"])} {t["addon"].get("callout_extra") or "You can add it to the 5- and 8-day treks for " + t["addon"]["price"] + " per person (" + str(t["addon"]["days"]) + " extra days). The 14-day trek already includes it."}</p>
-          <span class="text-link">See what the add-on includes →</span>
-        </a>'''
-
-
-def picker_html(t):
-    pk = t["picker"]
-    opts = ""
-    for v in t["variants"]:
-        sel = "true" if v["key"] == pk["default"] else "false"
-        tags = "".join(f"<span>{e(x)}</span>" for x in v["tags"])
-        opts += f'''
-          <button type="button" class="trek-option" role="radio" aria-checked="{sel}" data-variant="{v["key"]}" data-alias="{" ".join(v.get("alias", []))}">
-            <span class="trek-days">{e(v["label"])}</span>
-            <span class="trek-name">{e(v["name"])}</span>
-            <span class="trek-blurb">{e(v["blurb"])}</span>
-            <span class="trek-tags">{tags}</span>
-            {"" if not t.get("addon") else '<span class="trek-addon">' + ("Optional acclimatization add-on: " + t["addon"]["price"] + " per person" if v.get("addon") else "Acclimatization days included") + "</span>"}
-            <span class="trek-price">From {v["price"]} <small>USD per person</small>{"" if v.get("price_confirmed") else ' <span class="todo">Sample</span>'}</span>
-          </button>'''
-    return f'''    <section class="section" id="choose-trek" aria-labelledby="pick-h">
-      <div class="container">
-        <span class="label">{e(pk.get("eyebrow", "Three Lengths"))}</span>
-        <h2 id="pick-h">{e(pk["title"]).replace(pk.get("noun", "Trek"), "<em>" + pk.get("noun", "Trek") + "</em>")}</h2>
-        <p class="lead">{e(pk["intro"])}</p>
-        <div class="trek-picker" role="radiogroup" aria-labelledby="pick-h" data-default="{pk["default"]}">{opts}
-        </div>
-        {addon_callout(t) if t.get("addon") else ""}
-        <p class="trek-hint">When you choose a {noun(t)}, the rest of this page changes to show its route, itinerary, dates and what's included.</p>
-      </div>
-    </section>'''
-
-
 def hero_photos_btn(t, root):
     """A "View photos" button on a trip hero that opens the photo viewer (trips with real photos only)."""
     if not t.get("image"):
@@ -885,94 +639,208 @@ def hero_photos_btn(t, root):
 '''
 
 
-def side_layout(t, root, kind, overview, why, faq_html):
-    """Trip page with a booking panel down the right side (owner, 2026-12-29). Turn it on with `side_layout` in trips.py:
-    season (year the calendar covers). Needs assets/data/maps/<slug>.json and assets/img/maps/<slug>-<version>.jpg
-    (tools/page-layouts/base_maps.js). Styles: `.tl-` in styles.css; behaviour: `.tl-panel` in main.js."""
-    default, noun_ = t["picker"]["default"], t["picker"]["noun"]
-    season = t["side_layout"]["season"]
-    views = [(v, variant_view(t, v)) for v in t["variants"]]
-    dv = next(v for v in t["variants"] if v["key"] == default)
-    names = {v["key"]: v["label"].split(" · ") for v in t["variants"]}
-    per = lambda f: "".join(f'<div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>{f(v, tv)}</div>' for v, tv in views)
-    sample = lambda v: "" if v.get("price_confirmed") else ' <span class="todo">Sample</span>'
+def option_names(t, v):
+    """(name, length) of a trip version for its card, the panel and the headings: "Lakes Loop", "3 Days"."""
+    a, _, b = v["label"].partition(" · ")
+    return (a, b) if b else (v["name"], v["label"])
 
-    def shot(i, cls="", big=False):
-        key, alt = t["gallery"][i]
-        src = photo(t, root, key, "full" if big else "sm")
-        return (f'<button class="gallery-item{cls}" type="button" data-full="{photo(t, root, key, "full")}" aria-label="View larger: {e(alt)}">'
-                f'<img src="{src}" alt="{e(alt)}"></button>')
 
-    def stats(v, tv):  # At a Glance and the itinerary stats in one list
-        st = stats_for(tv, tv)
+def stats_box(t, root):
+    """At a Glance and the itinerary stats in one list (owner, 2026-12-29). Figures in trip_stats.py; rows without a figure are left out."""
+    st = stats_for(t, t if t.get("variants") else None) or {}
+    extra = dict(st.get("extra", []))
+    rows = [("Duration", e(t["duration"]))]
+    if st.get("km"):
+        rows.append(("Total Distance", _dist(st["km"])))
+    if st.get("gain"):
+        rows.append(("Elevation Gain", _gain(st["gain"])))
+    rows.append(("Difficulty", difficulty(t["difficulty"])))
+    if st.get("daily"):
+        rows.append(("Each Day", e(st["daily"])))
+    if st.get("longest") and (st["longest"][1] or st["longest"][2]):
         day, km, gain, _ = st["longest"]
-        rows = [("Duration", tv["duration"]), ("Total Distance", _dist(st["km"])), ("Elevation Gain", _gain(st["gain"])), ("Difficulty", difficulty(tv["difficulty"])),
-                ("Each Day", e(st["daily"])), ("Longest Day", f'{_num(round(km * 0.621371, 1))} mi <small>Day {day}</small>'), ("High Point", _elev(tv["max_elev"])),
-                ("Terrain", e(st["terrain"])), ("Group Size", e(tv["group"])), ("Start / End", e(tv["start_end"])), ("Accommodation", e(tv["accommodation"])), ("Activities", e(tv["activities"]))]
-        cells = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
-        note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
-        return f'<dl class="tl-stats">{cells}</dl><p class="tl-fine">{note}</p>'
+        far = f"{_num(round(km * 0.621371, 1))} mi" if km else f"+{round(gain * 3.28084, -1):,.0f} ft"
+        rows.append(("Longest Day", f"{far} <small>Day {day}</small>"))
+    rows += list(extra.items())
+    rows.append(("High Point", _elev(t["max_elev"])))
+    if st.get("terrain"):
+        rows.append(("Terrain", e(st["terrain"])))
+    rows += [("Group Size", e(t["group"])), ("Start / End", e(t["start_end"])), ("Accommodation", e(t["accommodation"])), ("Activities", e(t["activities"]))]
+    note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
+    out = '<dl class="tl-stats">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + f'</dl><p class="tl-fine">{note}</p>'
+    if t.get("altitude_note"):
+        out += f'<p class="altitude-note"><strong>Altitude:</strong> {e(t["altitude_note"])}</p>'
+    return out
 
-    def days(v, tv):
-        rows = "".join(f'''
-          <details data-day="{i}">
-            <summary><span class="day">Day {i}</span><span class="tl-dt"><span class="title">{e(a)}</span>{f'<span class="meta">{e(b)}</span>' if b else ""}</span></summary>
-            <div class="content">{"".join(f"<p>{e(x)}</p>" for x in c.split(chr(10) * 2))}</div>
-          </details>''' for i, (a, b, c) in enumerate(tv["itinerary"], 1))
-        return f'<div class="accordion tl-days">{rows}</div>{transport_line(tv, root)}'
 
-    def included(v, tv):
-        li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
-        return (f'<div class="tl-inc"><div><h3>Included</h3><ul class="checklist">{li(tv["included"])}</ul></div>'
-                f'<div><h3>Not Included</h3><ul class="checklist excluded">{li(tv["excluded"])}</ul></div></div>')
+def map_data(slug):
+    """Traced routes that have our own zoomable map: assets/data/maps/<slug>.json (tools/page-layouts/site_maps.js)."""
+    f = os.path.join(SITE, "assets/data/maps", slug + ".json")
+    return json.load(open(f)) if os.path.exists(f) else {}
 
-    def payment(v, tv):
-        later = "".join(f'<p class="tl-season">{label}: price {"to be confirmed" if price == "TBD" else price}. <a class="text-link" href="{href}">Join the waitlist →</a></p>'
-                        for label, price, s, href in booking_options(t, v, root) if s == "waitlist")
-        return pay_facts(tv, v["price"], v["deposit"], root) + later
 
-    seg = "".join(f'<button type="button" data-pick="{k}" aria-pressed="{"true" if k == default else "false"}">{e(n[0])}<small>{e(n[1])}</small></button>' for k, n in names.items())
-    groups = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7))
-    walks = {v["key"]: {"name": names[v["key"]][0], "days": names[v["key"]][1], "price": v["price"], "deposit": v["deposit"], "nights": v["nights"], "value": v["value"],
-                        "alias": v.get("alias", []), "map": f'assets/img/maps/{t["slug"]}-{v["key"]}.jpg'} for v in t["variants"]}
-    return f'''    <div class="tl"><div class="tl-wrap">
-      <div class="tl-main">
-        <div class="tl-hero">{shot(0, " tl-hero-img", True)}<div class="tl-hero-t"><span class="label">{kind}</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
-        <div class="tl-strip">{"".join(shot(i) for i in range(1, 5))}</div>
-        <nav class="tl-nav" aria-label="On this page"><a href="#overview">Overview</a><a href="#itinerary">Itinerary &amp; Map</a><a href="#included">Included</a><a href="#dates-prices">Payment</a><a href="#questions">Questions</a></nav>
-        <section id="overview"><h2>Overview</h2>
-          {overview.replace(' class="overview"', "")}
-          {per(lambda v, tv: f'<p><strong>{e(names[v["key"]][0])}.</strong> {e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>' + stats(v, tv))}
-        </section>
-        <section id="itinerary">{per(lambda v, tv: f'<h2>{e(names[v["key"]][0])} <em>Itinerary</em></h2>')}
-          <div class="tl-two"><div>{per(days)}</div>
-          <div><div class="tl-map" data-src="{root}assets/data/maps/{t["slug"]}.json" role="img" aria-label="Map of the {e(t["name"])} route"></div>
-          <p class="tl-fine">Open a day to see it on the map. The route is approximate. © OpenStreetMap contributors · Elevation: Copernicus DEM</p></div></div>
-        </section>
-        <section id="included"><h2>What's <em>Included</em></h2>{per(included)}</section>
-        <section id="why"><h2>What This Trip <em>Is Like</em></h2>{why}</section>
-        <section id="dates-prices">{per(payment)}</section>
-        <section id="questions"><h2>Common <em>Questions</em></h2><div class="accordion tl-faq">
-{faq_html}
-        </div></section>
-        <div class="tl-cta"><h2>Still Have <em>Questions</em>?</h2><p>Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.</p><a class="btn" href="{root}customize.html">Customize Your Adventure →</a></div>
+def route_panel(t, root):
+    """The map beside the itinerary: our own map if the route is traced, else the approximate one."""
+    label = f'Map of the {e(t["name"])} route'
+    if t.get("key") in map_data(t["slug"]):
+        return (f'<div class="side-map"><div class="tl-map" data-key="{t["key"]}" data-src="{root}assets/data/maps/{t["slug"]}.json" data-img="{root}assets/img/maps/{t["slug"]}-" role="group" aria-label="{label}"></div>'
+                '<p class="tl-fine">Choose a day to see it on the map. Open the map to zoom in. The route is approximate, so don\'t use it to find your way. © OpenStreetMap contributors · Elevation: Copernicus DEM</p></div>')
+    loop = f' data-loop="{e(json.dumps(t["loop"]))}"' if t.get("loop") else ""
+    focus = f' data-focus="{json.dumps(t["map_focus"])}"' if t.get("map_focus") else ""
+    fit = ' data-fit="route"' if t.get("map_fit") == "route" else ""
+    return (f'<div class="side-map"><div class="route-box"><div class="route-map" data-route="{e(json.dumps(t["route"], ensure_ascii=False))}"{loop}{focus}{fit} role="group" aria-label="{label}"></div>'
+            '<div class="tl-zoom"><button type="button" class="tl-big" aria-label="Open a larger map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg></button></div></div>'
+            f'<p class="tl-fine">This map shows the approximate route. Don\'t use it to find your way.{(" " + t.get("loop_note", "The faint line shows the full circuit.")) if loop else ""}</p></div>')
+
+
+def itinerary_section(t, root, sfx=""):
+    ad = t.get("addon_info") if t.get("addon") else None
+    book = f'{root}reserve.html?trip={t.get("value") or t["slug"]}&amp;addon=1#booking-form'
+    note = (f'<p class="itin-addon"><strong>Optional add-on:</strong> spend {ad["days"]} days getting used to the altitude in {ad.get("place", "Huaraz")} before Day 1 '
+            f'({ad["price"]} per person). <a class="text-link" href="{book}">Add it when you book →</a></p>') if ad else ""
+    days = "\n".join(f'''          <details data-day="{i}">
+            <summary><span class="day">Day {i}</span><span class="title">{e(title)}</span>{f'<span class="meta">{e(meta)}</span>' if meta else ""}</summary>
+            <div class="content">{"".join(f"<p>{e(x)}</p>" for x in text.split(chr(10) * 2))}</div>
+          </details>''' for i, (title, meta, text) in enumerate(t["itinerary"], 1))
+    return f'''    <section class="section" data-sec="itinerary" aria-labelledby="itin-h{sfx}">
+      <div class="container">
+        <span class="label">What You'll Do Each Day</span>
+        <h2 id="itin-h{sfx}">{t.get("head") or "Trip "}<em>Itinerary</em></h2>
+        {note}<div class="media-split media-split-wide">
+        <div class="accordion itinerary">
+{days}
+        </div>{route_panel(t, root)}
+        </div>{transport_line(t, root)}
       </div>
-      <aside class="tl-side"><section class="tl-panel" aria-label="Book this {noun_.lower()}" data-default="{default}" data-season="{season}">
-        <div class="tl-phead"><div><span>From</span> <strong class="tl-price">{dv["price"]}</strong> <span>per person</span>{sample(dv)}</div><span class="tl-dep">{dv["deposit"]} deposit per person</span></div>
-        <div class="tl-seg" role="group" aria-label="{e(t["picker"]["title"])}">{seg}</div>
-        <div class="tl-cal"><div class="tl-calnav"><button type="button" class="tl-prev" aria-label="Previous month">‹</button><span class="hut-cal-month tl-month" aria-live="polite"></span><button type="button" class="tl-next" aria-label="Next month">›</button></div><div class="hut-cal-grid tl-grid"></div></div>
+    </section>'''
+
+
+def included_section(t, root, photos, sfx=""):
+    head = t.get("head", "")
+    inc = "".join(f"<li>{e(x)}</li>" for x in t["included"]) + t.get("inc_extra", "")
+    exc = "".join(f"<li>{e(x)}</li>" for x in t["excluded"]) + t.get("exc_extra", "")
+    return f'''    <section class="section" data-sec="included" aria-labelledby="inc-h{sfx}">
+      <div class="container">
+        <h2 id="inc-h{sfx}">{head.rstrip() + ": " if head else ""}What's <em>Included</em></h2>
+        <div class="{"media-split media-split-reverse" if "included" in photos else ""}">{side_photo(t, root, "included") if "included" in photos else ""}
+        <div class="grid grid-2">
+          <div><h3>Included</h3><ul class="checklist">{inc}</ul></div>
+          <div><h3>Not Included</h3><ul class="checklist excluded">{exc}</ul></div>
+        </div>
+        </div>
+      </div>
+    </section>'''
+
+
+def dates_section(t, root, sfx="", variant=None):
+    """Prices and how payment works. The calendar itself is in the booking panel."""
+    head, value = t.get("head", ""), t.get("value") or t["slug"]
+    status_label = {"available": "Available", "limited": "Limited", "waitlist": "Waitlist"}
+    if variant:
+        options = [(label, e(p), s, href) for label, p, s, href in booking_options(t, variant, root)]
+    else:
+        options = [(e(d), e(pp(p)), s, f'{root}contact.html?trip={value}#contact-form' if s == "waitlist" else f'{root}reserve.html?trip={value}#booking-form') for d, p, s in t["dates"]]
+    rows = "".join(f'''
+              <tr>
+                <td>{label}</td>
+                <td>{price}</td>
+                <td><span class="status status-{s}">{status_label[s]}</span></td>
+                <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{href}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
+              </tr>''' for label, price, s, href in options)
+    av = variant.get("availability") if variant else t.get("availability")
+    contact = f'{root}contact.html?trip={value}#contact-form'
+    if av:
+        when = (f"The huts on this route are open from <strong>{av.get('season', 'June through September')}</strong>. A start date shows as available in the calendar when every hut has enough beds for your group on the nights you need them."
+                + (f' {e(av["note"])}' if av.get("note") else ""))
+    elif variant and variant.get("departures"):
+        when = "The calendar shows the dates our groups leave. Choose your group size, then select a highlighted date to see how many places are left."
+    else:
+        when = ""
+    when = f'<p class="tl-when">{when + " " if when else ""}Don\'t see your dates? <a class="text-link" href="{contact}">Tell us when you\'re looking to go</a> and we may be able to help.</p>'
+    return f'''    <section class="section" data-sec="dates-prices" aria-labelledby="dates-h{sfx}">
+      <div class="container">
+        <h2 id="dates-h{sfx}">{head}Dates &amp; <em>Prices</em>{"" if t.get("price_confirmed") else ' <span class="todo">Sample dates</span>'}</h2>
+        <div class="dates-layout dates-layout-plain">
+        <div class="dates-main">
+        <div class="table-wrap">
+          <table class="dates-table">
+            <thead><tr><th scope="col">Dates</th><th scope="col">Price</th><th scope="col">Availability</th><th scope="col"><span class="visually-hidden">Book</span></th></tr></thead>
+            <tbody>{rows}
+            </tbody>
+          </table>
+        </div>
+        {when}
+        </div>
+{pay_facts(t, t["price"], t["deposit"], root).rstrip()}
+        </div>
+      </div>
+    </section>'''
+
+
+def panel_calendar(t, v=None):
+    """What the booking panel's calendar shows for a trip or version: live beds or places (src), any start date in a
+    season (windows) or fixed start dates (starts). None means waitlist only."""
+    x = v or t
+    if (v and has_calendar(v)) or x.get("availability"):
+        av = departure_av(v) if v else t["availability"]
+        return {"src": "../" + av["data"].lstrip("/"), **({"note": av["note"]} if av.get("note") else {})}
+    return x.get("start_dates")
+
+
+def booking_panel(t):
+    """(panel, bar for small screens, dialog, data) on every trip page (owner, 2026-12-29)."""
+    vs = t.get("variants")
+    ad = t.get("addon")
+    opts = {}
+    for v in vs or [t]:
+        name, days = option_names(t, v) if vs else (t["name"], t["duration"])
+        nights = v.get("nights") or int(_re.match(r"\d+", t["duration"])[0]) - 1
+        opts[v["key"] if vs else "trip"] = {
+            "name": name, "days": days, "price": v["price"], "deposit": v.get("deposit", t["deposit"]), "nights": nights, "value": v.get("value", t["slug"]), "alias": v.get("alias", []),
+            "ok": bool(v.get("price_confirmed")), "cal": panel_calendar(t, v if vs else None),
+            **({"soon": v["soon"]} if v.get("soon") else {}), **({"addon": {"price": ad["price"], "days": ad["days"]}} if ad and v.get("addon") else {})}
+    default = t["picker"]["default"] if vs else "trip"
+    d = opts[default]
+    sample = f'<span class="todo tl-sample"{" hidden" if d["ok"] else ""}>Sample</span>'
+    seg = ""
+    if vs:
+        def btn(v):
+            a, b = v["label"].split(" · ") if " · " in v["label"] else (v["label"], v["name"])
+            return f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == default else "false"}">{e(a)}<small>{e(b)}</small></button>'
+        seg = f'<div class="tl-seg" role="group" aria-label="Choose your trip">{"".join(btn(v) for v in vs)}</div>'
+    top = t.get("max_group", 10)
+    sizes = "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} {"person" if n == 1 else "people"}</option>' for n in range(1, min(top, 6) + 1)) + ('<option value="7">7 or more</option>' if top > 6 else "")
+    panel = f'''<section class="tl-panel" aria-label="Book this trip" data-default="{default}">
+        <div class="tl-phead"><div><span>From</span> <strong class="tl-price">{d["price"]}</strong> <span>per person</span> {sample}</div><span class="tl-dep">{d["deposit"]} deposit per person</span></div>
+        {seg}
+        <div class="tl-cal"><div class="tl-calnav"><button type="button" class="tl-prev" aria-label="Previous month">‹</button><span class="hut-cal-month tl-month" aria-live="polite"></span><button type="button" class="tl-next" aria-label="Next month">›</button></div><div class="hut-cal-grid tl-grid"></div>
+        <ul class="hut-cal-legend" hidden><li><i class="available"></i>Available</li><li><i class="full"></i>Fully booked</li><li><i class="closed"></i>Closed</li></ul></div>
         <p class="tl-sel" aria-live="polite"></p>
-        <label class="tl-group">Group size <select class="tl-size">{groups}<option value="7">7 or more</option></select></label>
-        <a class="btn tl-book" href="{root}reserve.html?trip={dv["value"]}#booking-form">Reserve Your {noun_} →</a>
-        <p class="tl-note">We'll confirm your dates before you pay.</p>
-        <a class="text-link tl-ask" href="{root}enquire.html?trip={dv["value"]}#enquiry-form">Not ready to book? Ask a question →</a>
-      </section></aside>
-    </div></div>
-    <div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b class="tl-name">{e(dv["label"])}</b><span>From <strong class="tl-price">{dv["price"]}</strong> per person{sample(dv)}</span></div><button type="button" class="btn tl-dates">Choose Dates</button></div></div>
+        <details class="tl-nights" hidden><summary></summary><ul></ul></details>
+        <label class="tl-group">Group size <select class="tl-size">{sizes}</select></label>
+        <label class="tl-check" hidden><input type="checkbox" class="tl-addon"><span></span></label>
+        <a class="btn tl-book" href="../reserve.html?trip={d["value"]}#booking-form">Reserve Your Trip →</a>
+        <p class="tl-note" hidden></p>
+        <a class="text-link tl-ask" href="../enquire.html?trip={d["value"]}#enquiry-form">Not ready to book? Ask a question →</a>
+      </section>'''
+    bar = f'''<div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b class="tl-name">{e(d["name"])} · {e(d["days"])}</b><span>From <strong class="tl-price">{d["price"]}</strong> per person {sample}</span></div><button type="button" class="btn tl-dates">Choose Dates</button></div></div>
     <dialog class="tl-dialog" aria-label="Choose your dates"><button type="button" class="tl-x" aria-label="Close">×</button></dialog>
-    <script type="application/json" id="side-walks">{json.dumps(walks, ensure_ascii=False)}</script>
-    <noscript><style>.variant[hidden]{{display:block}}.tl-cal,.tl-group{{display:none}}</style></noscript>
-'''
+    <script type="application/json" id="trip-options">{json.dumps(opts, ensure_ascii=False).replace("</", "<\\/")}</script>
+    <noscript><style>.variant[hidden]{{display:block}}.tl-cal,.tl-group{{display:none}}</style></noscript>'''
+    return panel, bar
+
+
+def option_cards(t):
+    """The trip options at the top of the page, over the bottom of the header picture."""
+    default = t["picker"]["default"]
+    out = ""
+    for v in t["variants"]:
+        name, days = option_names(t, v)
+        line = v["name"] if v["name"] != name else v.get("card_line", "")
+        sample = "" if v.get("price_confirmed") else ' <i class="todo">Sample</i>'
+        out += (f'<button type="button" data-pick="{v["key"]}" aria-pressed="{"true" if v["key"] == default else "false"}"><b>{e(name)}<i> · </i><u>{e(days)}</u></b><span>{e(line)}</span>'
+                f'<span class="tl-cp">From {v["price"]} <em>per person</em>{sample}</span></button>')
+    return f'<div class="tl-in"><div class="tl-cards" role="group" aria-label="Choose your trip">{out}</div></div>'
 
 
 def build_trip(t):
@@ -1015,61 +883,66 @@ def build_trip(t):
         why = vpanels(t, lambda v: why_grid(v.get("why") or t["why"]))
     else:
         why = why_grid(t["why"])
-    overview = f'<p class="overview">{e(t["overview"])}</p>' + "".join(f'\n          <p>{e(x)}</p>' for x in t.get("overview_more", []))
+    overview = "".join(f'<p>{e(x)}</p>' for x in [t["overview"], *t.get("overview_more", [])])
     kind = "Guided Expedition" if guided else "Self-Guided Adventure"
+    ad = t.get("addon")
+
+    def option(v, tv):  # the chosen option gets its own heading, apart from the general overview (owner, 2026-12-29)
+        name, days = option_names(t, v)
+        return (f'<span class="label">Your Selected Option</span><h3>{e(name)} <em>Option</em> <small>{e(days)}</small></h3>'
+                f'<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>{stats_box(tv, root)}')
 
     if variants:
         default = t["picker"]["default"]
         views = []
         for v in variants:
             tv = variant_view(t, v)
-            tv["addon_info"] = t.get("addon")
-            ad = t.get("addon")
-            if not ad:
-                pass
-            elif v.get("addon"):
+            tv["addon_info"] = ad
+            if ad and v.get("addon"):
                 tv["exc_extra"] = f'<li class="addon-link"><a href="#acclimatization">{e(ad["name"])}: optional add-on, {ad["price"]} per person. See details →</a></li>'
-            else:
+            elif ad:
                 tv["inc_extra"] = f'<li class="addon-link"><a href="#acclimatization">{e(ad["name"])} ({ad["days"]} days) is included. See details →</a></li>'
             views.append((v, tv))
-        mains = "\n".join(
-            f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n'
-            + trip_blocks(tv, root, photos, "-" + v["key"], main_anchor=False) + "\n    </div>" for v, tv in views)
-        datess = "\n".join(
-            f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n'
-            + dates_block(tv, root, "-" + v["key"], main_anchor=False, variant=v) + "\n    </div>" for v, tv in views)
-        main_html = (picker_html(t) + '\n\n    <hr class="route-divider">\n\n    <div id="itinerary"></div>\n' + mains
-                     + '\n    <noscript><style>.variant[hidden]{display:block}</style></noscript>')
-        dates_html = '    <div id="dates-prices"></div>\n' + datess
-        if t.get("addon"):
-            dates_html += "\n\n" + addon_section(t, default)
+        per = lambda fn: "\n".join(f'    <div class="variant" data-variant="{v["key"]}"{"" if v["key"] == default else " hidden"}>\n{fn(v, tv)}\n    </div>' for v, tv in views)
+        about = f'<div class="container tl-option">{per(option)}</div>'
+        days_html = per(lambda v, tv: itinerary_section(tv, root, "-" + v["key"]))
+        inc_html = per(lambda v, tv: included_section(tv, root, photos if "photos" not in v else v["photos"], "-" + v["key"]))
+        dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v)) + ("\n\n" + addon_section(t, default) if ad else "")
     else:
-        main_html = '    <hr class="route-divider">\n\n' + trip_blocks(t, root, photos)
-        dates_html = dates_block(t, root)
-    body = f'''    <section class="hero">
+        about = f'<div class="container tl-option"><h3>At a <em>Glance</em></h3><p>{e(SUMMARIES[t["slug"]])}</p>{stats_box(t, root)}</div>'
+        days_html, inc_html, dates_html = itinerary_section(t, root), included_section(t, root, photos), dates_section(t, root)
+    # The itinerary photo made way for the map, so it goes in the gallery if it wasn't there
+    shown = [k for k, _ in t.get("gallery", [])]
+    spare = []
+    for x in [photos] + [v.get("photos", {}) for v in variants or []]:
+        if "itinerary" in x and x["itinerary"][0] not in shown:
+            shown.append(x["itinerary"][0]); spare.append(tuple(x["itinerary"][:2]))
+    tg = {**t, "gallery": list(t.get("gallery", [])) + spare}
+    anchor = lambda i: f'<div id="{i}" class="tl-anchor"></div>'
+    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos")) if k != "gallery" or tg["gallery"])
+    panel, bar = booking_panel(t)
+    sub = f'<p class="subtitle">{e(t["choose"][0])}</p>\n        <p class="tl-herosub">{e(t["choose"][1])}</p>' if variants else f'<p class="subtitle">{e(t["subtitle"])}</p>'
+    body = f'''    <div class="tl-d{"" if variants else " tl-single"}"><section class="hero">
       <img{f' style="object-position: {t["hero_pos"]}"' if t.get("hero_pos") else ""} src="{img(t, root)}" alt="{e(t.get("alt", t["name"] + " landscape"))}">
       <div class="container">
         <span class="label">{kind}</span>
         <h1>{e(t["name"])}</h1>
-        <p class="subtitle">{e(t["subtitle"])}</p>
+        {sub}
 {hero_photos_btn(t, root)}        <div class="hero-meta coords"><span>{t["coords"]}</span><span>Max elev. {t["max_elev"]}</span><span>{t["duration"]}</span></div>
-        <div class="hero-actions">
-          <a class="btn" href="#{"choose-trek" if variants else "dates-prices"}">{t["picker"]["title"] if variants else "Dates &amp; Prices"}</a>
-          <a class="btn btn-light" href="#{"dates-prices" if variants else "itinerary"}">{"Dates &amp; Prices" if variants else "View Itinerary"}</a>
-        </div>
       </div>
     </section>
-
-    <section class="section section-panel">
+    {option_cards(t) if variants else ""}
+    <div class="tl-navrow"><nav class="tl-nav tl-in" aria-label="On this page">{nav}</nav></div>
+    <div class="tl-wrap"><div class="tl-main">
+    {anchor("overview")}<section class="section" data-sec="overview" aria-labelledby="over-h">
       <div class="container{" media-split" if "overview" in photos else ""}">
-        <div>
-          <span class="label">Overview</span>
-          {overview}
-        </div>{side_photo(t, root, "overview") if "overview" in photos else ""}
-      </div>
+        <div><h2 id="over-h">Overview</h2>{overview}</div>{side_photo(t, root, "overview") if "overview" in photos else ""}
+      </div>{about}
     </section>
 
-{main_html}
+    {anchor("itinerary")}{days_html}
+
+    {anchor("included")}{inc_html}
 
     <section class="section" aria-labelledby="why-h">
       <div class="container">
@@ -1079,23 +952,23 @@ def build_trip(t):
       </div>
     </section>
 
-{dates_html}
+    {anchor("dates-prices")}{dates_html}
 
-    <section class="section" aria-labelledby="faq-h">
-      <div class="container narrow">
-        <h2 id="faq-h">Common <em>Questions</em></h2>
+    {anchor("faq")}<section class="section" data-sec="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <h2 id="faq-h">FAQ</h2>
         <div class="accordion">
 {faq_html}
         </div>
       </div>
     </section>
 
-{gallery(t, root) if t.get("gallery") else ""}{photo_credits(t)}{cta("Still Have <em>Questions</em>?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}'''
-
-    side = bool(t.get("side_layout"))
-    if side:
-        side_why = '<div class="tl-why">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in t["why"]) + "</div>"
-        body = side_layout(t, root, kind, overview, side_why, faq_html) + photo_credits(t)
+{gallery(tg, root).replace('<section class="section" id="gallery"', '<section class="section" id="gallery" data-sec="gallery"') if tg["gallery"] else ""}{photo_credits(t)}    </div>
+    <aside class="tl-side">{panel}</aside></div>
+{cta("Still Have <em>Questions</em>?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}
+    {bar}</div>'''
+    traced = map_data(t["slug"])
+    leaflet = not all(v["key"] in traced for v in variants) if variants else True
 
     leaflet_css = '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">'
     leaflet_js = '  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>'
@@ -1121,7 +994,7 @@ def build_trip(t):
                         "availability": "https://schema.org/InStock", "url": url}
     title = f"{t['name']} – {t['subtitle']}" if ":" in t["name"] else f"{t['name']}: {t['subtitle']}"
     og = "assets/img/photos/" + t["image"] if t.get("image") else DEFAULT_OG
-    page(f"trips/{t['slug']}.html", title, t["card"], t["type"], body, "" if side else leaflet_css, "" if side else leaflet_js, og_image=og, ld=ld)
+    page(f"trips/{t['slug']}.html", title, t["card"], t["type"], body, leaflet_css if leaflet else "", leaflet_js if leaflet else "", og_image=og, ld=ld)
 
 
 def build_home():

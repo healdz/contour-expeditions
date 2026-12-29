@@ -906,7 +906,7 @@
       });
   });
 
-  /* ---------- Route maps ---------- */
+  /* ---------- Approximate route maps (Leaflet), for routes that aren't traced yet ---------- */
   var maps = document.querySelectorAll(".route-map[data-route]");
   if (maps.length && window.L) {
     maps.forEach(function (el) {
@@ -914,8 +914,9 @@
       var latlngs = points.map(function (p) { return [p[0], p[1]]; });
       var loop = el.getAttribute("data-loop");
       var loopLatLngs = loop ? JSON.parse(loop) : null;
+      var touch = window.matchMedia("(pointer: coarse)").matches; // a finger on the small map scrolls the page
 
-      var map = L.map(el, { scrollWheelZoom: false, zoomSnap: el.hasAttribute("data-focus") || el.hasAttribute("data-fit") ? 0.25 : 1 });
+      var map = L.map(el, { scrollWheelZoom: false, dragging: !touch, touchZoom: !touch, zoomSnap: 0.25, zoomControl: !touch });
       L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
         maxZoom: 17,
         attribution:
@@ -949,101 +950,103 @@
         var f = JSON.parse(focus);
         bounds = L.latLngBounds([f[0] - f[2], f[1] - f[2]], [f[0] + f[2], f[1] + f[2]]).extend(bounds);
       }
-      map.fitBounds(bounds, { padding: [40, 40] });
+      map.fitBounds(bounds, { padding: [30, 30] });
       // Maps inside a hidden trek version have no size until it is shown
-      el._refit = function () { map.invalidateSize(); map.fitBounds(bounds, { padding: [40, 40] }); };
+      el._refit = function () { map.invalidateSize(); map.fitBounds(bounds, { padding: [30, 30] }); };
+
+      // Click to enlarge: the map moves into a dialog, and back when it closes
+      var box = el.closest(".route-box"), dlg = null;
+      if (!box) return;
+      var home = document.createComment("map");
+      var enlarge = function () {
+        if (dlg && dlg.open) return;
+        if (!dlg) {
+          dlg = document.createElement("dialog"); dlg.className = "tl-mapdlg"; dlg.setAttribute("aria-label", "Route map");
+          dlg.innerHTML = '<button type="button" class="tl-x" aria-label="Close map">×</button>';
+          document.body.appendChild(dlg);
+          dlg.querySelector(".tl-x").addEventListener("click", function () { dlg.close(); });
+          dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+          dlg.addEventListener("close", function () {
+            home.parentNode.replaceChild(box, home);
+            map.scrollWheelZoom.disable();
+            if (touch) { map.dragging.disable(); map.touchZoom.disable(); }
+            el._refit();
+          });
+        }
+        box.parentNode.replaceChild(home, box);
+        dlg.insertBefore(box, dlg.firstChild);
+        dlg.showModal();
+        map.scrollWheelZoom.enable(); map.dragging.enable(); map.touchZoom.enable();
+        el._refit();
+      };
+      map.on("click", enlarge);
+      box.querySelector(".tl-big").addEventListener("click", enlarge);
     });
   }
 
-  /* ---------- Trek picker (trips that come in several lengths) ---------- */
-  var picker = document.querySelector(".trek-picker");
-  if (picker) {
-    var options = Array.prototype.slice.call(picker.querySelectorAll(".trek-option"));
-    var panels = document.querySelectorAll(".variant");
-    var chooseTrek = function (key, fromUser) {
-      options.forEach(function (o) {
-        var on = o.getAttribute("data-variant") === key;
-        o.setAttribute("aria-checked", on ? "true" : "false");
-        o.classList.toggle("is-selected", on);
-      });
-      panels.forEach(function (p) { p.hidden = p.getAttribute("data-variant") !== key; });
-      document.querySelectorAll(".variant:not([hidden]) .route-map").forEach(function (m) { if (m._refit) m._refit(); });
-      if (fromUser && window.history && history.replaceState) history.replaceState(null, "", "#" + key);
-    };
-    var fromHash = function () {
-      var h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
-      var hit = options.filter(function (o) {
-        return o.getAttribute("data-variant") === h || (o.getAttribute("data-alias") || "").split(" ").indexOf(h) !== -1;
-      })[0];
-      return hit ? hit.getAttribute("data-variant") : null;
-    };
-    options.forEach(function (o, i) {
-      o.addEventListener("click", function () { chooseTrek(o.getAttribute("data-variant"), true); });
-      o.addEventListener("keydown", function (ev) {
-        var step = ev.key === "ArrowRight" || ev.key === "ArrowDown" ? 1 : ev.key === "ArrowLeft" || ev.key === "ArrowUp" ? -1 : 0;
-        if (!step) return;
-        ev.preventDefault();
-        var next = options[(i + step + options.length) % options.length];
-        next.focus();
-        chooseTrek(next.getAttribute("data-variant"), true);
-      });
-    });
-    chooseTrek(fromHash() || picker.getAttribute("data-default"), false);
-    window.addEventListener("hashchange", function () { var k = fromHash(); if (k) chooseTrek(k, false); });
-  }
-
-  /* ---------- Trip page with a booking panel on the right (owner, 2026-12-29) ----------
-     Walk picker, start date calendar and a map that follows the open day. The panel sits beside the
-     page on wide screens and opens from the bar at the bottom on small ones. */
-  var sidePage = document.querySelector(".tl-panel");
-  if (sidePage) (function () {
+  /* ---------- Trip pages (owner, 2026-12-29) ----------
+     Trip options, start date calendar, and a map that follows the open day. The booking panel sits beside
+     the page on wide screens and opens from the bar at the bottom on small ones. */
+  var tripPage = document.querySelector(".tl-panel");
+  if (tripPage) (function () {
     var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     var one = function (s) { return document.querySelector(s); };
-    var W = JSON.parse(document.getElementById("side-walks").textContent);
+    var OPT = JSON.parse(document.getElementById("trip-options").textContent);
     var root = document.body.getAttribute("data-root") || "";
-    var season = +sidePage.getAttribute("data-season");
-    var walk = sidePage.getAttribute("data-default"), day = 0, start = null, routes = null;
-    var now = new Date(), first = new Date(season, 0, 1);
-    if (first < now) first = new Date(now.getFullYear(), now.getMonth(), 1);
-    var month = new Date(season, 3, 1); if (month < first) month = first;
-    var mapEl = one(".tl-map");
+    var key = tripPage.getAttribute("data-default"), day = 0, start = null, routes = null;
 
-    // Map: a picture of our own map, with the traced route drawn over it (assets/data/maps/<slug>.json)
-    function drawMap() {
-      if (!routes || !mapEl.clientWidth) return;
-      var m = routes[walk], box = { w: mapEl.clientWidth, h: mapEl.clientHeight };
-      if (mapEl._walk !== walk) {
-        mapEl._walk = walk;
-        var d = m.lines.map(function (l) { return "M" + l.map(function (p) { return p[0] + " " + p[1]; }).join("L"); });
-        mapEl.innerHTML = '<div class="lay"><img alt="" src="' + root + W[walk].map + '"><svg viewBox="0 0 1000 1250" aria-hidden="true">' +
+    /* ---- map: a picture of our own map with the traced route over it (assets/data/maps/<slug>.json) ----
+       base = map pixels per unit in the first picture, piece = in the 16 detailed pieces shown close up */
+    var mapEls = all(".tl-map");
+    function spec(el) {
+      var m = routes[el.getAttribute("data-key")];
+      if (!m._w) {
+        m._w = m.size ? m.size[0] : 1000; m._h = m.size ? m.size[1] : 1250;
+        m._sea = !m.size;                    // the Portuguese maps have open sea on the left
+        m._max = m.size ? 3 : 5; m._day = m.size ? 1.9 : 2.4; m._close = m.size ? 1.25 : 2.45;
+      }
+      return m;
+    }
+    function least(m, box) { return m._sea ? box.h / m._h : Math.max(box.h / m._h, box.w / m._w); }
+    function drawMap(el) {
+      if (!routes || !el.clientWidth) return;
+      var m = spec(el), k = el.getAttribute("data-key"), box = { w: el.clientWidth, h: el.clientHeight };
+      if (el._drawn !== k) {
+        el._drawn = k;
+        var path = function (l) { return "M" + l.map(function (p) { return p[0] + " " + p[1]; }).join("L"); };
+        var d = m.lines.map(path);
+        all(".lay, .pin", el).forEach(function (x) { x.remove(); });
+        el.style.setProperty("--w", m._w + "px"); el.style.setProperty("--h", m._h + "px");
+        el.insertAdjacentHTML("afterbegin", '<div class="lay"><img alt="" src="' + el.getAttribute("data-img") + k + '.jpg"><svg viewBox="0 0 ' + m._w + " " + m._h + '" aria-hidden="true">' +
+          (m.lifts || []).map(function (l) { return '<path class="lift" d="' + path(l) + '"/>'; }).join("") +
           d.map(function (x) { return '<path class="casing" d="' + x + '"/>'; }).join("") +
-          d.map(function (x, i) { return '<path class="line" data-day="' + m.days[i] + '" d="' + x + '"/>'; }).join("") + "</svg></div>";
+          d.map(function (x, i) { return '<path class="line" data-day="' + m.days[i] + '" d="' + x + '"/>'; }).join("") + "</svg></div>");
         m.pts.forEach(function (p) {
           var pin = document.createElement("div");
-          pin.className = "pin" + (p[3] === "start" ? " end" : "");
+          pin.className = "pin" + (p[3] === "start" ? " end" : p[3] === "pass" ? " pass" : "");
           var s = document.createElement("span"); s.textContent = p[0]; pin.appendChild(s);
-          pin._p = p; mapEl.appendChild(pin);
+          pin._p = p; el.appendChild(pin);
         });
       }
       var idx = m.days.indexOf(day), pts = idx < 0 ? [].concat.apply([], m.lines) : m.lines[idx];
-      mapEl.classList.toggle("has-day", idx >= 0);
-      all(".line", mapEl).forEach(function (l) { l.classList.toggle("on", +l.getAttribute("data-day") === day); });
+      el.classList.toggle("has-day", idx >= 0);
+      all(".line", el).forEach(function (l) { l.classList.toggle("on", +l.getAttribute("data-day") === day); });
       var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
       var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
-      var padX = Math.min(110, box.w * .16), padY = Math.min(60, box.h * .1);
-      var cover = box.h / 1250; // the west side is open sea, so the map may stop short of the left edge
-      var s = Math.min((box.w - 2 * padX) / (x1 - x0), (box.h - 2 * padY) / (y1 - y0));
-      s = Math.max(cover, Math.min(s, 2.4));
-      var tx = Math.max(box.w - 1000 * s, box.w / 2 - s * (x0 + x1) / 2);
-      if (1000 * s >= box.w) tx = Math.min(0, tx); else tx = box.w - 1000 * s;
-      var ty = Math.min(0, Math.max(box.h - 1250 * s, box.h / 2 - s * (y0 + y1) / 2));
-      mapEl.querySelector(".lay").style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
-      mapEl.style.setProperty("--s", s);
-      var ends = idx < 0 ? null : [pts[0], pts[pts.length - 1]], placed = [];
-      var pins = all(".pin", mapEl);
+      if (!el._view) { // set by hand once a guest zooms or drags
+        var padX = Math.min(110, box.w * .16), padY = Math.min(60, box.h * .1);
+        var fit = Math.min((box.w - 2 * padX) / (x1 - x0 || 1), (box.h - 2 * padY) / (y1 - y0 || 1));
+        fit = Math.max(least(m, box), Math.min(fit, m._day));
+        el._view = { s: fit, x: box.w / 2 - fit * (x0 + x1) / 2, y: box.h / 2 - fit * (y0 + y1) / 2 };
+      }
+      var v = clampView(el, m, box), s = v.s, tx = v.x, ty = v.y;
+      el.querySelector(".lay").style.transform = "translate(" + tx + "px," + ty + "px) scale(" + s + ")";
+      el.style.setProperty("--s", s);
+      detail(el, m, k, box, v);
+      var ends = idx < 0 ? null : [pts[0], pts[pts.length - 1]], placed = [], pins = all(".pin", el);
       pins.forEach(function (n) {
         n.style.left = tx + s * n._p[1] + "px"; n.style.top = ty + s * n._p[2] + "px"; n.classList.remove("quiet");
-        n._rank = ends ? Math.min.apply(0, ends.map(function (q) { return Math.hypot(q[0] - n._p[1], q[1] - n._p[2]); })) : (n._p[3] === "start" ? 0 : 1);
+        n._rank = ends ? Math.min.apply(0, ends.map(function (q) { return Math.hypot(q[0] - n._p[1], q[1] - n._p[2]); })) : { start: 0, hut: 1, town: 2, pass: 3 }[n._p[3]];
       });
       // Leave out a label that would cover another one or run off the map
       pins.slice().sort(function (a, b) { return a._rank - b._rank; }).forEach(function (n) {
@@ -1052,106 +1055,299 @@
           return c === "left" ? [x - 20 - w, y - 13, x, y + 13] : c === "top" ? [x - w / 2, y - 20 - h, x + w / 2, y] : c === "right" ? [x, y - 13, x + 20 + w, y + 13] : [x - w / 2, y, x + w / 2, y + 20 + h];
         };
         var clear = function (r) { return r[0] > 2 && r[2] < box.w - 2 && r[1] > 0 && r[3] < box.h && !placed.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; }); };
-        var best = [n._p[4], "left", "right", "bottom", "top"].filter(function (c) { return clear(spot(c)); })[0];
+        var best = [n._p[4], "left", "right", "bottom", "top"].filter(function (c) { return c && clear(spot(c)); })[0];
         n.classList.remove("left", "right", "top", "bottom"); n.classList.add(best || "right");
         if (best) placed.push(spot(best)); else n.classList.add("quiet");
       });
     }
-    if (mapEl) {
-      fetch(mapEl.getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (r) { routes = r; drawMap(); })
+    function clampView(el, m, box) {
+      var v = el._view, low = least(m, box);
+      v.s = Math.max(low, Math.min(v.s, m._max));
+      v.x = m._w * v.s >= box.w ? Math.min(0, Math.max(box.w - m._w * v.s, v.x)) : box.w - m._w * v.s;
+      v.y = Math.min(0, Math.max(box.h - m._h * v.s, v.y));
+      all(".tl-zin", el).forEach(function (b) { b.disabled = v.s > m._max - .01; });
+      all(".tl-zout", el).forEach(function (b) { b.disabled = v.s < low + .001; });
+      return v;
+    }
+    // Close up, swap in the detailed pieces (paths, small roads, village names) that are in view
+    function detail(el, m, k, box, v) {
+      var on = v.s > m._close, lay = el.querySelector(".lay"), pw = m._w / 4, ph = m._h / 4, i, x, y, id;
+      el.classList.toggle("close-up", on);
+      if (!on) return;
+      for (i = 0; i < 16; i++) {
+        x = i % 4; y = i >> 2; id = "p" + x + y;
+        if (lay[id] || v.x + v.s * (x + 1) * pw < 0 || v.x + v.s * x * pw > box.w || v.y + v.s * (y + 1) * ph < 0 || v.y + v.s * y * ph > box.h) continue;
+        var t = lay[id] = new Image();
+        t.alt = ""; t.className = "piece"; t.style.left = x * pw + "px"; t.style.top = y * ph + "px";
+        t.src = el.getAttribute("data-img") + k + "-" + x + y + ".jpg";
+        lay.insertBefore(t, lay.querySelector("svg"));
+      }
+    }
+    function zoomBy(el, f, px, py) {
+      if (!el._view) return;
+      var v = el._view, s0 = v.s, w = el.clientWidth, h = el.clientHeight, m = spec(el);
+      if (px == null) { px = w / 2; py = h / 2; }
+      v.s = Math.max(least(m, { w: w, h: h }), Math.min(m._max, v.s * f));
+      v.x = px - (px - v.x) * v.s / s0; v.y = py - (py - v.y) * v.s / s0;
+      drawMap(el);
+    }
+    function hands(el, big) {
+      var ctl = document.createElement("div"); ctl.className = "tl-zoom";
+      ctl.innerHTML = '<button type="button" class="tl-zin" aria-label="Zoom in">+</button><button type="button" class="tl-zout" aria-label="Zoom out">–</button>' +
+        (big ? "" : '<button type="button" class="tl-big" aria-label="Open a larger map"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg></button>');
+      el.appendChild(ctl);
+      ctl.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var b = e.target.closest("button"); if (!b) return;
+        if (b.classList.contains("tl-big")) openBig(); else zoomBy(el, b.classList.contains("tl-zin") ? 1.6 : 1 / 1.6);
+      });
+      ctl.addEventListener("dblclick", function (e) { e.stopPropagation(); });
+      var pts = {}, moved = 0, frame = 0;
+      var at = function (e) { var r = el.getBoundingClientRect(); return [e.clientX - r.left - el.clientLeft, e.clientY - r.top - el.clientTop]; };
+      var paint = function () { if (!frame) frame = requestAnimationFrame(function () { frame = 0; drawMap(el); }); };
+      el.addEventListener("pointerdown", function (e) {
+        moved = 0;
+        if (!el._view || e.target.closest(".tl-zoom") || e.button || (!big && e.pointerType !== "mouse")) return; // on the small map a finger scrolls the page
+        pts[e.pointerId] = at(e);
+        try { el.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      el.addEventListener("pointermove", function (e) {
+        var old = pts[e.pointerId]; if (!old) return;
+        var now = at(e), ids = Object.keys(pts), v = el._view, m = spec(el);
+        moved += Math.abs(now[0] - old[0]) + Math.abs(now[1] - old[1]);
+        if (ids.length > 1) {
+          var o = pts[ids[0] === String(e.pointerId) ? ids[1] : ids[0]];
+          var d0 = Math.hypot(old[0] - o[0], old[1] - o[1]), d1 = Math.hypot(now[0] - o[0], now[1] - o[1]), s0 = v.s;
+          v.s = Math.max(least(m, { w: el.clientWidth, h: el.clientHeight }), Math.min(m._max, v.s * d1 / (d0 || 1)));
+          var mx = (now[0] + o[0]) / 2, my = (now[1] + o[1]) / 2, ox = (old[0] + o[0]) / 2, oy = (old[1] + o[1]) / 2;
+          v.x = mx - (ox - v.x) * v.s / s0; v.y = my - (oy - v.y) * v.s / s0;
+        } else { v.x += now[0] - old[0]; v.y += now[1] - old[1]; }
+        pts[e.pointerId] = now;
+        if (moved > 4) { el.classList.add("live"); paint(); }
+      });
+      var up = function (e) { delete pts[e.pointerId]; if (!Object.keys(pts).length) el.classList.remove("live"); };
+      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      if (!big) { el.addEventListener("click", function () { if (moved < 5) openBig(); }); return; }
+      el.addEventListener("wheel", function (e) {
+        e.preventDefault(); el.classList.add("live");
+        var p = at(e); zoomBy(el, Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .005)), p[0], p[1]);
+        clearTimeout(el._w); el._w = setTimeout(function () { el.classList.remove("live"); }, 150);
+      }, { passive: false });
+      el.addEventListener("dblclick", function (e) { var p = at(e); zoomBy(el, 1.8, p[0], p[1]); });
+      el.tabIndex = 0;
+      el.addEventListener("keydown", function (e) {
+        var k = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+        if (k) { el._view.x += k[0]; el._view.y += k[1]; drawMap(el); } else if (e.key === "+" || e.key === "=") zoomBy(el, 1.6); else if (e.key === "-") zoomBy(el, 1 / 1.6); else return;
+        e.preventDefault();
+      });
+    }
+    var bigDlg = null, bigMap = null;
+    function openBig() {
+      if (!routes) return;
+      if (!bigDlg) {
+        bigDlg = document.createElement("dialog"); bigDlg.className = "tl-mapdlg"; bigDlg.setAttribute("aria-label", "Route map");
+        bigDlg.innerHTML = '<div class="tl-map tl-map-big" role="group" aria-label="Route map. Use the arrow keys to move and + or - to zoom."></div><button type="button" class="tl-x" aria-label="Close map">×</button><p class="tl-credit">© OpenStreetMap contributors · Elevation: Copernicus DEM</p>';
+        document.body.appendChild(bigDlg);
+        bigMap = bigDlg.querySelector(".tl-map");
+        bigMap.setAttribute("data-img", mapEls[0].getAttribute("data-img"));
+        hands(bigMap, true); mapEls.push(bigMap);
+        new ResizeObserver(function () { drawMap(bigMap); }).observe(bigMap);
+        bigDlg.querySelector(".tl-x").addEventListener("click", function () { bigDlg.close(); });
+        bigDlg.addEventListener("click", function (e) { if (e.target === bigDlg) bigDlg.close(); });
+      }
+      bigMap.setAttribute("data-key", key);
+      bigMap._view = null;
+      bigDlg.showModal(); drawMap(bigMap); bigMap.focus({ preventScroll: true });
+    }
+    function refit() { mapEls.forEach(function (m) { m._view = null; drawMap(m); }); }
+    if (mapEls.length) {
+      fetch(mapEls[0].getAttribute("data-src")).then(function (r) { return r.json(); }).then(function (r) { routes = r; refit(); })
         .catch(function (err) { console.error("Route map failed:", err); });
-      if (window.ResizeObserver) new ResizeObserver(drawMap).observe(mapEl);
+      mapEls.slice().forEach(function (m) {
+        hands(m, false);
+        new ResizeObserver(function () { m._view = null; drawMap(m); }).observe(m);
+      });
     }
 
-    // One day open at a time, and the map zooms to it
-    all(".tl-days details").forEach(function (d) {
+    /* ---- one day open at a time, and the map zooms to it ---- */
+    all("details[data-day]").forEach(function (d) {
       d.addEventListener("toggle", function () {
         var n = +d.getAttribute("data-day");
         if (d.open) {
           all("details[open]", d.parentNode).forEach(function (o) { if (o !== d) o.open = false; });
-          day = n; drawMap();
-        } else if (day === n) { day = 0; drawMap(); }
+          day = n; refit();
+          // Closing the last day can pull this one up under the map that stays in view on phones
+          if (window.innerWidth <= 760 && d.getBoundingClientRect().top < 335 && d.closest(".media-split-wide").querySelector(".tl-map")) d.scrollIntoView();
+        } else if (day === n) { day = 0; refit(); }
       });
     });
 
+    /* ---- calendar ----
+       cal.src: live beds or places (see the hut calendar above). cal.windows: any start date in the season.
+       cal.starts: fixed start dates. No cal: waitlist only. */
     var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var parse = function (k) { return new Date(k + "T00:00:00"); };
     var plus = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
     var fmt = function (d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+    var today = iso(new Date()), months = {}, data = {}, size = one(".tl-size"), check = one(".tl-addon");
+    function people(n) { return n + (n === 1 ? " person" : " people"); }
+    function stateOf(k) {
+      var c = OPT[key].cal, n = +size.value;
+      if (k <= today) return "past";
+      if (c.windows) return c.windows.some(function (w) { return k >= w[0] && k <= w[1]; }) ? "available" : "closed";
+      if (c.starts) return c.starts.indexOf(k) >= 0 ? "available" : "closed";
+      var d = data[key], beds = d && d.days[k];
+      if (!beds || beds.indexOf(-1) !== -1) return "closed";
+      return beds.every(function (b) { return b === null || b >= n; }) ? "available" : "full";
+    }
+    function dates() { // first and last date the calendar covers, and the month it opens on
+      var c = OPT[key].cal, ks;
+      if (c.windows) ks = [c.windows[0][0], c.windows[c.windows.length - 1][1]];
+      else if (c.starts) ks = c.starts;
+      else ks = data[key] ? Object.keys(data[key].days).filter(function (k) { return k > today; }).sort() : [];
+      var open = c.open || (c.src ? ks.filter(function (k) { return stateOf(k) === "available"; })[0] : 0) || ks[0];
+      return ks.length ? { a: (ks[0] > today ? ks[0] : today).slice(0, 7), b: ks[ks.length - 1].slice(0, 7), open: (open > today ? open : today).slice(0, 7) } : null;
+    }
     function calendar() {
-      var grid = one(".tl-grid"), w = W[walk];
-      one(".tl-month").textContent = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      one(".tl-prev").disabled = month <= first; one(".tl-next").disabled = month.getFullYear() === season && month.getMonth() === 11;
+      var c = OPT[key].cal, box = one(".tl-cal"), grid = one(".tl-grid"), legend = one(".tl-panel .hut-cal-legend");
+      box.hidden = !c; if (!c) return;
+      legend.hidden = !c.src;
+      if (c.src) legend.lastElementChild.lastChild.textContent = (data[key] && data[key].closedLabel) || "Closed";
+      if (c.src && !data[key]) load(key);
+      var r = dates();
+      if (!r) { one(".tl-month").textContent = ""; grid.innerHTML = ""; one(".tl-prev").disabled = one(".tl-next").disabled = true; return; }
+      var m = months[key] = months[key] || r.open, first = parse(m + "-01");
+      one(".tl-month").textContent = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      one(".tl-prev").disabled = m <= r.a; one(".tl-next").disabled = m >= r.b;
       grid.innerHTML = ["M", "T", "W", "T", "F", "S", "S"].map(function (x) { return '<span class="dow">' + x + "</span>"; }).join("");
-      var pad = (month.getDay() + 6) % 7, n = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate(), i;
+      var pad = (first.getDay() + 6) % 7, n = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), i;
       for (i = 0; i < pad; i++) grid.appendChild(document.createElement("span"));
       for (i = 1; i <= n; i++) (function (d) {
-        var ok = d > now, b = document.createElement("button");
-        b.type = "button"; b.textContent = d.getDate(); b.disabled = !ok;
-        b.className = "day " + (ok ? "available" : "past");
-        b.setAttribute("aria-label", d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }));
-        if (start && +d === +start) { b.className += " selected"; b.setAttribute("aria-pressed", "true"); }
-        else if (start && d > start && d <= plus(start, w.nights)) b.className += " in-trip";
-        b.addEventListener("click", function () { start = d; panel(); });
+        var k = iso(d), st = stateOf(k), b = document.createElement("button");
+        b.type = "button"; b.textContent = d.getDate(); b.disabled = st !== "available" && st !== "full";
+        b.className = "day " + st;
+        b.setAttribute("aria-label", d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) + (st === "full" ? ", fully booked" : ""));
+        if (k === start) { b.className += " selected"; b.setAttribute("aria-pressed", "true"); }
+        else if (start && k > start && k <= iso(plus(parse(start), OPT[key].nights))) b.className += " in-trip";
+        b.addEventListener("click", function () { start = k; panel(); var again = one(".tl-grid .selected"); if (again) again.focus({ preventScroll: true }); });
         grid.appendChild(b);
-      })(new Date(month.getFullYear(), month.getMonth(), i));
+      })(new Date(first.getFullYear(), first.getMonth(), i));
       while (grid.children.length < 49) { var f = document.createElement("span"); f.className = "day"; grid.appendChild(f); }
     }
+    function load(k) {
+      var c = OPT[k].cal;
+      if (c.busy || c.failed) return;
+      c.busy = true;
+      fetch(c.src, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) { data[k] = j; }, function () { c.failed = true; })
+        .then(function () { c.busy = false; panel(); });
+    }
+    function step(n) {
+      var d = parse(months[key] + "-01");
+      months[key] = iso(new Date(d.getFullYear(), d.getMonth() + n, 1)).slice(0, 7); calendar();
+    }
+
+    /* ---- booking panel ---- */
+    function message(st) {
+      var o = OPT[key], c = o.cal, n = +size.value;
+      if (!c) return o.soon || "Dates aren't open yet.";
+      if (c.src && !data[key]) return c.failed ? "Availability couldn't be loaded right now. Contact us for dates." : "Loading availability…";
+      var big = n > 6 ? " For 7 or more people, send us a booking request and we'll confirm availability." : "";
+      if (!start) return (c.windows ? "Choose your preferred start date." : "Choose an available start date.") + big;
+      var span = fmt(parse(start)) + " – " + fmt(plus(parse(start), o.nights)) + ", " + plus(parse(start), o.nights).getFullYear();
+      if (st === "full") return span + " is fully booked for " + people(n) + ".";
+      var each = +o.price.replace(/\D/g, "") + (o.addon && check.checked ? +o.addon.price.replace(/\D/g, "") : 0);
+      return span + (n < 7 ? " · $" + (each * n).toLocaleString("en-US") + " for " + people(n) : "") + (n > 6 ? "." + big : "");
+    }
+    function nights() { // free beds on each night, or places left on a departure
+      var box = one(".tl-nights"), d = data[key], beds = start && d && d.days[start];
+      box.hidden = !beds; if (!beds) return;
+      box.querySelector("summary").textContent = d.unit ? "See places left" : "See each night's beds";
+      box.querySelector("ul").innerHTML = d.huts.map(function (h, i) {
+        var n = beds[i], unit = d.unit || "bed";
+        return "<li><strong>" + (d.rowLabel || "Night " + (i + 1)) + "</strong> · " + h.name + ": " +
+          (n === null ? h.note || "booking opens soon" : n === 0 ? "full" : n + " " + unit + (n === 1 ? "" : "s") + (d.unit ? " left" : " free")) + "</li>";
+      }).join("");
+    }
     function panel() {
-      var w = W[walk];
-      all(".tl-price").forEach(function (x) { x.textContent = w.price; });
-      all(".tl-name").forEach(function (x) { x.textContent = w.name + " · " + w.days + (start ? " · " + fmt(start) : ""); });
-      all(".tl-dates").forEach(function (x) { x.textContent = start ? "Reserve" : "Choose Dates"; });
-      all(".tl-dep").forEach(function (x) { x.textContent = w.deposit + " deposit per person"; });
-      all("[data-pick]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-pick") === walk)); });
-      var g = one(".tl-size");
-      var q = "trip=" + w.value + "&group=" + g.value + (start ? "&start=" + iso(start) : "");
-      var each = +w.price.replace(/\D/g, ""), k = +g.value;
-      one(".tl-sel").textContent = !start ? "Choose your preferred start date in " + season + "." :
-        fmt(start) + " – " + fmt(plus(start, w.nights)) + ", " + start.getFullYear() + (k < 7 ? " · $" + (each * k).toLocaleString("en-US") + " for " + k + (k === 1 ? " person" : " people") : "");
-      one(".tl-book").href = root + "reserve?" + q + "#booking-form";
+      var o = OPT[key], st = start && o.cal ? stateOf(start) : null;
+      if (st !== "available" && st !== "full" && !(o.cal && o.cal.busy)) { start = null; st = null; }
+      var go = start && st === "available";
+      all(".tl-price").forEach(function (x) { x.textContent = o.price; });
+      all(".tl-sample").forEach(function (x) { x.hidden = !!o.ok; });
+      all(".tl-name").forEach(function (x) { x.textContent = [o.name, o.days].filter(Boolean).join(" · ") + (go ? " · " + fmt(parse(start)) : ""); });
+      all(".tl-dates").forEach(function (x) { x.textContent = go ? "Reserve" : o.cal ? "Choose Dates" : "Join Waitlist"; });
+      all(".tl-dep").forEach(function (x) { x.textContent = o.deposit + " deposit per person"; });
+      all("[data-pick]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-pick") === key)); });
+      one(".tl-check").hidden = !o.addon;
+      if (o.addon) one(".tl-check span").textContent = "Add " + o.addon.days + " acclimatization days before the trip (" + o.addon.price + " per person)";
+      one(".tl-group").hidden = !o.cal;
+      var note = one(".tl-note"); note.hidden = !(o.cal && o.cal.note); note.textContent = (o.cal && o.cal.note) || "";
+      var sel = one(".tl-sel"); sel.textContent = message(st); sel.classList.toggle("full", st === "full");
+      nights();
+      var q = "trip=" + o.value + "&group=" + size.value + (go ? "&start=" + start : "");
+      var book = one(".tl-book");
+      book.textContent = o.cal ? "Reserve Your Trip →" : "Join the Waitlist →";
+      book.href = o.cal ? root + "reserve?" + q + (o.addon && check.checked ? "&addon=1" : "") + "#booking-form" : root + "contact?trip=" + o.value + "#contact-form";
       one(".tl-ask").href = root + "enquire?" + q + "#enquiry-form";
       calendar();
     }
-    if (one(".tl-grid")) {
-      one(".tl-prev").addEventListener("click", function () { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); calendar(); });
-      one(".tl-next").addEventListener("click", function () { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); calendar(); });
-      one(".tl-size").addEventListener("change", panel);
-    }
+    one(".tl-prev").addEventListener("click", function () { step(-1); });
+    one(".tl-next").addEventListener("click", function () { step(1); });
+    size.addEventListener("change", panel);
+    check.addEventListener("change", panel);
 
-
-    function pick(key, fromUser) {
-      walk = key; day = 0;
-      all(".tl-days details[open]").forEach(function (o) { o.open = false; });
-      all(".variant").forEach(function (v) { v.hidden = v.getAttribute("data-variant") !== key; });
-      panel(); drawMap();
-      if (fromUser && window.history && history.replaceState) history.replaceState(null, "", "#" + key);
+    /* ---- trip options: the cards at the top and the buttons in the panel ---- */
+    function pick(k) {
+      key = k; day = 0;
+      all("details[data-day][open]").forEach(function (o) { o.open = false; });
+      all(".variant").forEach(function (v) { v.hidden = v.getAttribute("data-variant") !== k; });
+      all(".variant:not([hidden]) .route-map").forEach(function (m) { if (m._refit) m._refit(); });
+      panel(); refit();
     }
-    all("[data-pick]").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-pick"), true); }); });
+    // Changing the option must not move what the guest is reading
+    all("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sec = all("[data-sec]").filter(function (x) { var r = x.getBoundingClientRect(); return r.height && r.top < 200 && r.bottom > 200; })[0];
+        var name = sec && sec.getAttribute("data-sec"), top = sec && sec.getBoundingClientRect().top;
+        pick(b.getAttribute("data-pick"));
+        if (window.history && history.replaceState) history.replaceState(null, "", "#" + key);
+        if (!sec) return;
+        var now = section("#" + name).getBoundingClientRect();
+        window.scrollBy({ top: now.top - Math.max(top, 210 - now.height), behavior: "instant" });
+      });
+    });
     var fromHash = function () {
       var h = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
-      return Object.keys(W).filter(function (k) { return k === h || W[k].alias.indexOf(h) !== -1; })[0];
+      return h && Object.keys(OPT).filter(function (k) { return k === h || OPT[k].alias.indexOf(h) !== -1; })[0];
     };
-    window.addEventListener("hashchange", function () { var k = fromHash(); if (k) pick(k, false); });
+    window.addEventListener("hashchange", function () { var k = fromHash(); if (k) pick(k); });
 
-    // Small screens: the bar opens the panel in a dialog, or goes on to booking once a date is chosen
+    /* ---- small screens: the bar opens the panel, or goes on to booking once a date is chosen ---- */
     var dlg = one(".tl-dialog"), side = one(".tl-side");
     one(".tl-dates").addEventListener("click", function () {
-      if (start) { one(".tl-book").click(); return; }
-      dlg.appendChild(sidePage);
+      if (!OPT[key].cal || (start && stateOf(start) === "available")) { one(".tl-book").click(); return; }
+      dlg.appendChild(tripPage);
       dlg.showModal();
     });
-    one(".tl-x").addEventListener("click", function () { dlg.close(); });
+    dlg.querySelector(".tl-x").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener("close", function () { side.appendChild(sidePage); });
+    dlg.addEventListener("close", function () { side.appendChild(tripPage); });
 
-    var links = all(".tl-nav a");
+    /* ---- section links ---- */
+    function section(h) { return all('[data-sec="' + h.slice(1) + '"]').filter(function (x) { return x.offsetParent; })[0]; }
+    var links = all(".tl-nav a"), here = null;
     var spy = function () {
       var cur = links[0];
-      links.forEach(function (a) { if (one(a.getAttribute("href")).getBoundingClientRect().top < 190) cur = a; });
+      links.forEach(function (a) { var s = section(a.getAttribute("href")); if (s && s.getBoundingClientRect().top < 200) cur = a; });
+      if (cur === here) return;
+      here = cur;
       links.forEach(function (a) { if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      var row = cur.parentNode; row.scrollLeft = cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
     };
     window.addEventListener("scroll", spy, { passive: true });
+    links.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); section(a.getAttribute("href")).scrollIntoView(); }); });
+    pick(fromHash() || key);
     spy();
-    pick(fromHash() || walk, false);
   })();
 })();
