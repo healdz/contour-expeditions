@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
 import payments
-from trip_stats import stats_for
+from trip_stats import stats_for, STAY
 from trip_summaries import SUMMARIES
 import trip_emails
 
@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 81
+VER = 82
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -656,12 +656,14 @@ def stats_box(t, root):
     """At a Glance and the itinerary stats in one list (owner, 2026-12-29). Figures in trip_stats.py; rows without a figure are left out."""
     st = stats_for(t, t if t.get("variants") else None) or {}
     extra = dict(st.get("extra", []))
-    rows = [("Duration", e(t["duration"]))]
+    rooms, rooms_more, meals, meals_more, where = STAY[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
+    small = lambda a, b: f'{e(a)}<span class="stat-note">{e(b)}</span>'
+    rows = [("Duration", e(t["duration"])), ("Accommodation", small(rooms, rooms_more)), ("Meals Included", small(meals, meals_more)),
+            ("Difficulty", difficulty(t["difficulty"]))]
     if st.get("km"):
         rows.append(("Total Distance", _dist(st["km"])))
     if st.get("gain"):
         rows.append(("Elevation Gain", _gain(st["gain"])))
-    rows.append(("Difficulty", difficulty(t["difficulty"])))
     if st.get("daily"):
         rows.append(("Each Day", e(st["daily"])))
     if st.get("longest") and (st["longest"][1] or st["longest"][2]):
@@ -672,7 +674,9 @@ def stats_box(t, root):
     rows.append(("High Point", _elev(t["max_elev"])))
     if st.get("terrain"):
         rows.append(("Terrain", e(st["terrain"])))
-    rows += [("Group Size", e(t["group"])), ("Start / End", e(t["start_end"])), ("Accommodation", e(t["accommodation"])), ("Activities", e(t["activities"]))]
+    rows.append(("Start / End", e(t["start_end"])))
+    if where:
+        rows.append(("Where You Stay", e(where)))
     note = "Figures are approximate and may change as we finalize the route." if st.get("estimate") else "Figures are approximate."
     out = '<dl class="tl-stats">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + f'</dl><p class="tl-fine">{note}</p>'
     if t.get("altitude_note"):
