@@ -195,9 +195,9 @@ TRIPS = [
       "timing": "Your start date is the first day of the trek. The add-on is the three days before it. For example, if your trek starts on June 5, you arrive in Huaraz on June 2.",
     },
     "why": [
-      ("Three Lengths", "You can walk part of the loop in five or eight days, or all of it in fourteen."),
-      ("Passes Above 5,000 m", "All three treks cross Trapecio Pass and Santa Rosa Pass, the two highest on the loop. You camp near lakes, with 6,000-metre peaks above you."),
+      ("You Walk with a Guide", "An experienced local partner guide is with you for the whole trek. A cook comes too, and makes all your meals on the trail."),
       ("You Carry Only a Daypack", "Local arrieros and their burros move the camp each day, along with your overnight gear."),
+      ("Time to Get Used to the Altitude", "The treks start above 4,000 m. You can spend three days in Huaraz first, so the high passes are easier on your body."),
     ],
     "extra_faqs": [
       ("Which version should I choose?", "The 5-day trek suits strong walkers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."),
@@ -412,8 +412,8 @@ TRIPS = [
       },
     ],
     "why": [
-      ("High Camp on Chimborazo", "You sleep at approx. 5,300 m, so you have less climbing left to do on summit night."),
       ("1 Guide for 2 Climbers", "On summit day, each guide climbs with two people. Larger groups split into teams."),
+      ("Transport and Equipment Included", "We drive you from Quito to the mountain and back. Boots, crampons, an ice axe and warm layers are included too."),
       ("Add Acclimatization Days", "You can add four days before any climb, based in Riobamba and at a lodge at approx. 4,000 m, to get used to the altitude."),
     ],
     "extra_faqs": [
@@ -485,8 +485,8 @@ TRIPS = [
     ],
     "why": [
       ("Something New Every Day", "You hike, cycle, climb rock and climb via ferratas, all in one week."),
-      ("One Night Up High", "You sleep at Rifugio Lagazuoi, one of the highest huts in the Dolomites, and see the sunset and sunrise from there."),
       ("Beginners Welcome", "Experienced local guides are with you on the climbing and via ferrata days, so you can try both for the first time."),
+      ("Equipment and Transport Included", "The price covers your bike, via ferrata kit and helmet, the lift tickets, and transport from Venice and back."),
     ],
     "dates": [("2027: Jul 3 – Jul 10", "$3,900 USD", "available"), ("2027: Sep 4 – Sep 11", "$3,900 USD", "available"), ("2028: Early July", "TBD", "waitlist")],
     "route": [[46.619,12.302,"Tre Cime"],[46.540,12.136,"Cortina"],[46.528,12.009,"Lagazuoi"],[46.488,11.812,"Passo Pordoi"],[46.508,11.758,"Passo Sella"],[46.552,11.807,"Passo Gardena"],[46.601,11.725,"Seceda"],[46.575,11.672,"Ortisei"]],
@@ -814,9 +814,9 @@ TRIPS = [
       "Travel insurance covering cycling",
     ],
     "why": [
-      ("Quiet Roads", "Much of the route is on gravel and small mountain roads with little traffic."),
-      ("Two Countries", "In two weeks, you ride through old Ottoman towns, along the Adriatic coast and over high mountains."),
+      ("We Book the Beds", "You stay in family guesthouses, with breakfast. We book every night before you leave home."),
       ("A Route to Follow", "You get GPX tracks and notes for every day, so you can read through the whole route before you leave."),
+      ("Help If You Need It", "You can call our support line 24/7. If your bike breaks, we can put you in touch with a local mechanic."),
     ],
     "dates": [("Flexible start: May 15 – Jun 30, 2027", "$1,750 USD pp", "available"), ("Flexible start: Sep 1 – Oct 10, 2027", "$1,750 USD pp", "available")],
     "route": [[43.856,18.413,"Sarajevo"],[43.651,17.961,"Konjic"],[43.343,17.808,"Mostar"],[43.084,17.958,"Stolac"],[42.712,18.344,"Trebinje"],[42.453,18.531,"Herceg Novi"],[42.424,18.771,"Kotor"],[42.393,18.914,"Cetinje"],[42.773,18.945,"Nikšić"],[43.153,18.840,"Plužine"],[43.155,19.123,"Žabljak"],[43.345,18.860,"Šćepan Polje"],[43.506,18.778,"Foča"],[43.856,18.413,"Sarajevo"]],
@@ -1365,7 +1365,7 @@ TRIPS = [
     ],
     "why": [
       ("Huts Booked for You", "You usually have to book Slovenian huts by email or phone, often in Slovenian, and they fill up in summer. We book every night before you leave home."),
-      ("Lakes and History", "You walk past mountain lakes, over bare limestone plateaus, and past trenches where soldiers fought in the First World War."),
+      ("Go at Your Own Pace", "You walk only with the people you came with. You can start when you like and stop when you like."),
       ("Help If You Need It", "You have GPX tracks and route notes to follow, and you can call our support line 24/7."),
     ],
     "extra_faqs": [
@@ -1417,11 +1417,6 @@ TRIPS = [
     "variants": [
       {
         "key": "classic", "alias": ["4-day", "3-night", "hut-to-hut"], "value": "swiss-via-alpina", "no_loop": True,
-        "why": [
-          ('Four Days, Two High Passes', "You cross the Sefinenfurgge and the Hohtürli, and see the best of the Bernese Oberland in under a week."),
-          ('Huts Booked for You', 'The huts fill up early in the year for the summer. We book your beds before you leave home.'),
-          ('A Hard Trek', 'You climb approx. 3,350 m over 39 km, and some of the descents are steep with big drops. This trek is for strong hikers.'),
-        ],
         "getting_there": {"fly": "We'd recommend flying in and out of Zurich (ZRH) or Geneva (GVA), then taking the train to Lauterbrunnen. Trains home leave from Kandersteg."},
         "faqs": {  # answers that differ by version
           'How fit do I need to be?': 'This is a hard trek. You walk 4–6 hours a day with an 8–10 kg pack, climb up to 1,350 m, and have long, steep descents. Parts of the Hohtürli are steep, with steps, fixed cables and big drops, so you need to be steady on your feet and comfortable with heights. There can still be snow on the passes in early July.',
@@ -1474,11 +1469,6 @@ TRIPS = [
       {
         "key": "bernese", "alias": ["6-day", "5-night", "7-day", "bernese-oberland"], "value": "swiss-via-alpina-bernese", "no_loop": True,
         "start_dates": {"windows": [("2027-06-25", "2027-09-10")]},  # preferred start date, within the season in "dates"
-        "why": [
-          ('Every Night in the Mountains', 'You spend two nights at mountain inns and three in mountain huts. We book all of them for you.'),
-          ('Below the Eiger', 'You walk below the Wetterhorn on Day 1. On Day 2, you sleep at Alpiglen, at the foot of the Eiger North Face.'),
-          ('Two High Passes to Finish', 'In the second half of the trek, you cross the Sefinenfurgge (2,612 m) and the Hohtürli (2,778 m).'),
-        ],
         "getting_there": {"fly": "We recommend flying in and out of Zurich (ZRH), approx. 2 hours by train from Meiringen. At the end, you take the train from Kandersteg."},
         "faqs": {  # answers that differ by version
           'How fit do I need to be?': 'This is a hard trek. You climb approx. 1,400 m on Day 1 and walk for 7 hours on Day 3. The last three days include two high passes. Parts of the Hohtürli are steep, with fixed cables and big drops. You carry an 8–10 kg pack every day.',
@@ -1526,11 +1516,6 @@ TRIPS = [
       {
         "key": "full", "alias": ["23-day", "22-night", "22-day", "full-via-alpina"], "value": "swiss-via-alpina-full", "no_loop": True,
         "start_dates": {"windows": [("2027-06-25", "2027-09-08")]},  # preferred start date, within the season in "dates"
-        "why": [
-          ('Across Switzerland on Foot', 'You start in Vaduz, in Liechtenstein, and finish on the shore of Lake Geneva 23 days later.'),
-          ('14 Alpine Passes', 'On most days, you cross a pass and walk down into the next valley.'),
-          ('22 Nights, All Booked', 'You stay in mountain inns and huts where we can, and in village hotels elsewhere. Dinner is included every night.'),
-        ],
         "getting_there": {"fly": "We recommend flying into Zurich (ZRH), approx. 1.5 hours by train and bus from Vaduz. Fly home from Geneva (GVA), approx. 1 hour by train from Montreux."},
         "faqs": {  # answers that differ by version
           'How fit do I need to be?': 'This trek takes more than three weeks and is for very fit, experienced hikers. On most days, you walk 5–8 hours and climb 1,000–1,900 m, and you cross 14 passes in all. In the Bernese Oberland, parts of the route are steep, with fixed cables and big drops. We strongly recommend adding a rest day or two. Ask us when you book.',
@@ -1594,9 +1579,9 @@ TRIPS = [
       },
     ],
     "why": [
-      ("Four Days, Two High Passes", "You cross the Sefinenfurgge and the Hohtürli, and see the best of the Bernese Oberland in under a week."),
-      ("Huts Booked for You", "The huts fill up early in the year for the summer. We book your beds before you leave home."),
-      ("A Hard Trek", "You climb approx. 3,350 m over 39 km, and some of the descents are steep with big drops. This trek is for strong hikers."),
+      ("We Book the Beds", "The huts fill up early in the year for the summer. We book a bed for you every night before you leave home, with dinner and breakfast."),
+      ("Go at Your Own Pace", "You walk only with the people you came with. You can start when you like and stop when you like."),
+      ("Help If You Need It", "You have GPX tracks and route notes to follow, and you can call our support line 24/7."),
     ],
     "extra_faqs": [
       ("Which trek should I choose?", "If you have less than a week, choose the Best of the Bernese Oberland, our 4-day trek. It's also the only one with a calendar that shows which dates the huts have beds. The Full Bernese Oberland is a 6-day trek. It has two more days, below the Wetterhorn and the Eiger, and you stay at mountain inns on those nights. The Full Via Alpina takes 23 days. It crosses the whole of Switzerland and is for very fit, experienced hikers."),
