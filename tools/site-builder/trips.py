@@ -38,7 +38,7 @@ TRIPS = [
     "image": "peru-huayhuash.jpg", "thumb": "peru-huayhuash-card.jpg",
     "alt": "A turquoise glacial lake below the snow-covered peaks of the Cordillera Huayhuash",
     "card": "A guided camping trek in Peru's Cordillera Huayhuash. You cross passes above 5,000 m and camp below 6,000-metre peaks. Choose 5, 8 or 14 days.",
-    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You walk with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack.",
+    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You walk with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or walk the full circuit in 14 days.",
     "picker": {
       "title": "Choose Your Trek",
       "intro": "All three treks follow the same loop. The 5-day trek takes in Laguna Carhuacocha, the Huayhuash camp and the two highest passes. The 8-day trek starts at the northern end, so it has two more passes, and it includes a rest day at Carhuacocha. Both of these finish at the village of Huayllapa. The 14-day trek goes all the way around. It starts with time in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
@@ -265,7 +265,7 @@ TRIPS = [
     ],
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both with a local mountain guide. Both volcanoes have glaciers and are above 5,800 m.",
-    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides.",
+    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides. Choose from the following guided climbs that take you up one of the volcanoes in 2 days, or climb both in 6 days.",
     "picker": {
       "title": "Choose Your Climb",
       "eyebrow": "Three Climbs",
@@ -525,7 +525,7 @@ TRIPS = [
       ("cirque", "A rifugio dwarfed by a vast rock cirque and scree slopes"),
     ],
     "card": "Three self-guided walks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
-    "overview": "The Dolomites are a good place to walk from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You walk without a guide, and we book every rifugio for you.",
+    "overview": "The Dolomites are a good place to walk from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You walk without a guide, and we book every rifugio for you. Choose from the following unguided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
     "picker": {
       "title": "Choose Your Route",
       "eyebrow": "Three Routes",
@@ -852,7 +852,7 @@ TRIPS = [
       ("Cattle above the lakes", "Robot8A", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lagos_de_Covadonga_Ago_2020_22_16_26_275000.jpeg", "https://creativecommons.org/licenses/by-sa/4.0/"),
     ],
     "card": "Three self-guided walks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
-    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a walking route that links the staffed mountain huts there, called refuges. All three of our walks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast.",
+    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a walking route that links the staffed mountain huts there, called refuges. All three of our walks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following unguided loops that take you around the lakes and the western mountains in 3 or 5 days, or walk the longest ring in 8 days.",
     "picker": {
       "title": "Choose Your Loop",
       "eyebrow": "Three Loops",
@@ -1026,7 +1026,7 @@ TRIPS = [
       ("walker", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
     ],
     "card": "A self-guided walk along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
-    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You walk on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild.",
+    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You walk on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following unguided trips that take you along one part of the coast in 5 or 8 days, or walk the entire trail in 13 days.",
     "picker": {
       "title": "Choose Your Walk",
       "eyebrow": "Three Walks",
@@ -1224,7 +1224,7 @@ TRIPS = [
       ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
     ],
     "card": "A self-guided walk between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
-    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag.",
+    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following unguided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Treks",
@@ -1386,7 +1386,7 @@ TRIPS = [
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
     "card": "A self-guided walk between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or walk the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
-    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day.",
+    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following unguided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Lengths",
