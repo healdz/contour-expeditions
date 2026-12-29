@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 86
+VER = 87
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1052,12 +1052,49 @@ def trip_search(root):
         </form>'''
 
 
+# Rotating photos on the home page header (owner, 2026-12-29): one per featured trip, with the
+# trip's name and a link. (slug, version key or None, trip name, place, photo, alt text,
+# position on wide screens, position at 900px and under)
+HOME_PHOTOS = [
+    ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", "Dolomites, Italy", "dolomites-hut-to-hut-cirque.jpg",
+     "A mountain hut below tall rock walls and scree slopes in the Dolomites",
+     "60% min(0px, max(min(82vh, 760px) - 66.7vw, min(72vh, 669px) - 49.3vw))", None),  # keeps the hut just below the search bar
+    ("swiss-via-alpina", None, "Swiss Via Alpina", "Switzerland", "swiss-via-alpina-ridges.jpg",
+     "Green ridges and a small lake below snowy peaks in Switzerland", "50% 45%", "72% 50%"),
+    ("morocco-surf-safari", None, "Moroccan Surf Safari", "Taghazout, Morocco", "morocco-surf-safari.jpg",
+     "A surfer on the rocks at Anchor Point, Taghazout, watching a wave", "50% 85%", "88% 50%"),
+    ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", "Peru", "guided-trips-hero.jpg",
+     "Two blue-green lakes below snowy peaks in Peru", "50% 70%", "55% 50%"),
+    ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "Peru", "peru-huayhuash-tents-peaks.jpg",
+     "Red and yellow tents below snowy peaks in Peru", "50% 45%", "88% 50%"),
+    ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "Ecuador", "ecuador-mountaineering-summit-light.jpg",
+     "Evening light on the snowy summit of Chimborazo", "50% 45%", "45% 50%"),
+]
+
+
+def home_photos(root):
+    """The header photos. All but the first are hidden, so they don't load until main.js needs them."""
+    slides = ""
+    for n, (slug, key, name, place, photo, alt, pos, small) in enumerate(HOME_PHOTOS):
+        trip = next(t for t in TRIPS if t["slug"] == slug)
+        assert key is None or any(v["key"] == key for v in trip["variants"]), f"HOME_PHOTOS: no version {key} of {slug}"
+        load = 'fetchpriority="high"' if n == 0 else 'loading="lazy"'
+        slides += f'''
+        <div class="hp-slide{" is-on" if n == 0 else ""}"{"" if n == 0 else " hidden"} style="--pos: {pos}; --pos-small: {small or pos}">
+          <img src="{root}assets/img/photos/{photo}" alt="{e(alt)}" {load}>
+          <a class="hp-trip" href="{root}trips/{slug}.html{"#" + key if key else ""}"><span>{e(name)} →</span><small>{e(place)}</small></a>
+        </div>'''
+    return f'''      <div class="home-photos">{slides}
+        <button type="button" class="hp-toggle" aria-label="Pause photos" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="hp-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/><path class="hp-play" d="M4 2l10 6-10 6z"/></svg></button>
+      </div>'''
+
+
 def build_home():
     root = ""
     by_slug = {t["slug"]: t for t in TRIPS}
     featured = "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in FEATURED)
     body = f'''    <section class="hero hero-home">
-      <img src="assets/img/photos/dolomites-hut-to-hut-cirque.jpg" alt="A mountain hut below tall rock walls and scree slopes in the Dolomites" fetchpriority="high">
+{home_photos(root)}
       <div class="container">
         <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
 {trip_search(root)}
