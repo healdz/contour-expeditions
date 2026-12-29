@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 89
+VER = 90
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1381,18 +1381,19 @@ def build_catalog():
     levels = sorted({o["level"] for d in data for o in d["options"]})
     n_opts = sum(len(d["options"]) for d in data)
     sizes = "".join(f'<option value="{n}">{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7">7 or more</option>'
-    filters = (checks("country", "Country", [(c, c) for c in countries])
+    # Order (owner, 2026-12-29): price, length, trip type, country, then the rest
+    filters = (checks("price", "Price Per Person", [(k, a) for k, a, _, _ in catalog.PRICES])
                + checks("length", "Trip Length", [(k, a) for k, a, _, _ in catalog.LENGTHS])
+               + checks("type", "Trip Type", catalog.TYPES)
+               + checks("country", "Country", [(c, c) for c in countries])
                + f'''<details class="cat-group" open><summary>Available Dates</summary><div role="group" aria-label="Available Dates">
                 <label class="cat-line">Leave on or after <input type="date" name="from"></label>
                 <label class="cat-line">Back by <input type="date" name="to"></label>
                 <label class="cat-line">Group size <select name="group"><option value="">Any size</option>{sizes}</select></label>
                 <p class="cat-hint" role="status" hidden></p></div></details>'''
                + checks("level", "Difficulty", [(n, DIFFICULTY[n]) for n in levels])
-               + checks("type", "Trip Type", catalog.TYPES)
                + checks("style", "Guided or Unguided", [("unguided", "Unguided"), ("guided", "Guided")])
-               + checks("sleep", "Where You Sleep", catalog.SLEEP, False)
-               + checks("price", "Price Per Person", [(k, a) for k, a, _, _ in catalog.PRICES], False))
+               + checks("sleep", "Where You Sleep", catalog.SLEEP, False))
     payload = {"trips": data, "lengths": {k: [a, b] for k, _, a, b in catalog.LENGTHS}, "prices": {k: [a, b] for k, _, a, b in catalog.PRICES}}
     final = [f'{t["name"]}, {option_names(t, v)[0]}' for t in UNGUIDED + GUIDED for v in t.get("variants", []) if v.get("price_confirmed")]
     body = f'''    <section class="page-intro cat-intro">
