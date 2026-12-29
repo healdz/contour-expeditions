@@ -230,7 +230,13 @@
 .tl-d [data-sec=overview] p { font-size: 1.02rem; line-height: 1.6; margin: 0 0 .9rem; }
 .tl-d [data-sec=overview] p.tl-fine { font-size: .8rem; margin: .6rem 0 0; }
 .tl-d [data-sec=overview] h2 { margin-bottom: .6rem; }
-.tl-d .tl-stats { margin-top: 1.5rem; }
+.tl-d .tl-stats { margin-top: 1rem; }
+.tl-option { margin-top: 2rem; padding-top: 1.5rem; border-top: 3px solid var(--accent); }
+.tl-option .label { margin-bottom: .35rem; }
+.tl-option h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); margin: 0 0 .5rem; width: fit-content; }
+.tl-option h3 small { font-family: var(--font-display); font-weight: 400; font-size: .7em; color: var(--slate); margin-left: .35rem; }
+/* The photo follows the list down, as the map does */
+@media (min-width: 761px) { .tl-d .media-split-reverse .side-photo { position: sticky; top: calc(var(--header-h) + 65px); } .tl-d .media-split-reverse .side-photo img { max-height: calc(100vh - 160px); } }
 @media (min-width: 761px) { .tl-d [data-sec=overview] .media-split { grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: stretch; } .tl-d [data-sec=overview] .photo-open, .tl-d [data-sec=overview] .side-photo img { height: 100%; aspect-ratio: auto; } .tl-d [data-sec=overview] .side-photo { position: relative; } .tl-d [data-sec=overview] .photo-open { position: absolute; inset: 0; } }
 .tl-d .media-split-wide { grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 1.75rem; }
 .tl-d .side-map { position: sticky; top: calc(var(--header-h) + 65px); }

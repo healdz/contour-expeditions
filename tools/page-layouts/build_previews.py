@@ -177,6 +177,10 @@ def layout_d():
         assert k == n, (pattern, k)
         return out
     n = len(V)
+
+    def option(v, tv):  # the chosen option gets its own heading, text and stats, apart from the general overview (owner, 2026-12-29)
+        return (f'<span class="label">Your Selected Option</span><h3>{e(short(v)[0])} <em>Option</em> <small>{e(short(v)[1])}</small></h3>'
+                f'<p>{e(SUMMARIES[SLUG + "/" + v["key"]])}</p>{stats(v, tv)}')
     # Owner, 2026-12-29: the walks are cards at the top, as in B, so the title text says so and the Choose Your Walk section goes
     hero = swap(r'<p class="subtitle">.*?</p>', '<p class="subtitle">Choose from three options on Portugal\'s coast</p><p class="tl-herosub">See the best-known part, the southern half, or the whole trail from Porto Covo to Lagos.</p>', hero, 1)
     hero = swap(r'<div class="hero-actions">.*?</div>', "", hero, 1)  # small header: the section links right below do this job
@@ -186,7 +190,7 @@ def layout_d():
     rest = swap(r'<hr class="route-divider">', "", rest, 1)
     rest = swap(r'<section class="section" aria-labelledby="glance-h-.*?</section>', "", rest, n)
     rest = swap(r'<span class="label">Overview</span>\s*<p class="overview">.*?</p>(\s*</div><figure.*?</figure>\s*</div>)',
-                lambda m: '<h2>Overview</h2>' + OVERVIEW + SUMMARY + m[1] + '<div class="container">' + per(stats) + "</div>", rest, 1)
+                lambda m: '<h2>Overview</h2>' + OVERVIEW + m[1] + '<div class="container tl-option">' + per(option) + "</div>", rest, 1)
     rest = swap(r'<div class="trip-stats">.*?</dl>.*?</div>', "", rest, n)
     # Map instead of the itinerary photo; the separate route map section goes
     rest = swap(r'(</div>)<figure class="side-photo">(?:(?!</figure>).)*</figure>(\s*</div>\s*</div>\s*</section>\s*<section class="section" aria-labelledby="map-h-)',
