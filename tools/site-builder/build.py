@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 73
+VER = 74
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -879,11 +879,10 @@ def build_trip(t):
           </details>''' for q, a in faqs)
 
     def why_grid(items):
-        return '<div class="grid grid-3 numbered">' + "".join(f'<div class="item"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in items) + "</div>"
-    if variants and any(v.get("why") for v in variants):
-        why = vpanels(t, lambda v: why_grid(v.get("why") or t["why"]))
-    else:
-        why = why_grid(t["why"])
+        return '<ul class="tl-points">' + "".join(f'<li><strong>{e(h)}</strong><p>{e(p)}</p></li>' for h, p in items) + "</ul>"
+    # Points about the whole trip go under the general text; a version's own points go under its summary
+    own_why = bool(variants and any(v.get("why") for v in variants))
+    why = "" if own_why else f'<div class="container">{why_grid(t["why"])}</div>'
     overview = "".join(f'<p>{e(x)}</p>' for x in [t["overview"], *t.get("overview_more", [])])
     kind = "Guided Expedition" if guided else "Self-Guided Adventure"
     ad = t.get("addon")
@@ -891,7 +890,7 @@ def build_trip(t):
     def option(v, tv):  # the chosen option gets its own heading, apart from the general overview (owner, 2026-12-29)
         name, days = option_names(t, v)
         return (f'<span class="label">Your Selected Option</span><h3>{e(name)} <em>Option</em> <small>{e(days)}</small></h3>'
-                f'<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>{stats_box(tv, root)}')
+                f'<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>{why_grid(v.get("why") or t["why"]) if own_why else ""}{stats_box(tv, root)}')
 
     if variants:
         default = t["picker"]["default"]
@@ -938,20 +937,12 @@ def build_trip(t):
     {anchor("overview")}<section class="section" data-sec="overview" aria-labelledby="over-h">
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div><h2 id="over-h">Overview</h2>{overview}</div>{side_photo(t, root, "overview") if "overview" in photos else ""}
-      </div>{about}
+      </div>{why}{about}
     </section>
 
     {anchor("itinerary")}{days_html}
 
     {anchor("included")}{inc_html}
-
-    <section class="section" aria-labelledby="why-h">
-      <div class="container">
-        <span class="label">Good to Know</span>
-        <h2 id="why-h">What This Trip <em>Is Like</em></h2>
-        {why}
-      </div>
-    </section>
 
     {anchor("dates-prices")}{dates_html}
 
