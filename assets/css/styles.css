@@ -149,12 +149,15 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
   display: inline-flex; align-items: center; gap: 0.35em;
 }
 .primary-nav a:hover, .primary-nav .dropdown-toggle:hover,
-.primary-nav a[aria-current="page"], .primary-nav .is-current > .dropdown-toggle { color: var(--accent); }
+.primary-nav a[aria-current="page"], .primary-nav .is-current > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
 .primary-nav .nav-cta { margin-left: 0.5rem; }
 .primary-nav .nav-cta a { border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 0.5rem 0.9rem; }
 .primary-nav .nav-cta a:hover { background: var(--ink); color: #fff; }
 
-.has-dropdown { position: relative; }
+.has-dropdown { position: relative; display: flex; align-items: center; }
+.primary-nav .nav-top { padding-right: 0.1rem; }
+.primary-nav .dropdown-toggle { padding: 0.8rem 0.65rem 0.8rem 0.4rem; }
+.has-dropdown:hover > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
 .dropdown-toggle .chev { transition: transform 0.15s; }
 .dropdown-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .dropdown {
@@ -189,7 +192,11 @@ h2 em, h1 em { font-style: italic; font-weight: 600; }
   .primary-nav > ul { flex-direction: column; align-items: stretch; padding: 1rem 1.25rem 2rem; gap: 0; }
   .primary-nav > ul > li { border-bottom: 1px solid var(--rule); }
   .primary-nav a, .primary-nav .dropdown-toggle { width: 100%; justify-content: space-between; padding: 1rem 0.25rem; font-size: 1rem; }
-  .dropdown { position: static; box-shadow: none; border: 0; padding: 0 0 0.75rem 0.75rem; min-width: 0; }
+  .has-dropdown { flex-wrap: wrap; }
+  .primary-nav .nav-top { width: auto; flex: 1; }
+  .primary-nav .dropdown-toggle { width: 60px; min-height: 52px; justify-content: center; padding: 0; border-left: 1px solid var(--rule); }
+  .dropdown-toggle .chev { width: 14px; height: 14px; }
+  .dropdown { width: 100%; position: static; box-shadow: none; border: 0; padding: 0 0 0.75rem 0.75rem; min-width: 0; }
   .dropdown a { padding: 0.5rem 0.25rem; }
   .primary-nav .nav-cta { margin: 1.25rem 0 0; border-bottom: 0; }
   .primary-nav .nav-cta a { justify-content: center; }

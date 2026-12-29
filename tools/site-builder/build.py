@@ -27,7 +27,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 86
+VER = 87
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -118,16 +118,18 @@ ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.
 ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4l2-4 2 4h4L10 2zm5 12-2 4-2-4H9l4 8 4-8h-2z" fill="currentColor"/></svg>'
 
 def nav(root, active):
-    def dd(key, title, trips, all_href, all_label):
+    # Clicking the name opens the page; hovering, or the small arrow on touch screens and keyboards, opens the list (owner, 2026-12-29).
+    def dd(key, title, href, items):
         cur = ' class="has-dropdown is-current"' if active == key else ' class="has-dropdown"'
-        items = "".join(f'<li><a href="{root}trips/{t["slug"]}.html">{e(t["nav"])}<span>{e(t["navsub"])}</span></a></li>' for t in trips)
+        rows = "".join(f'<li{c}><a href="{root}{h}">{a}</a></li>' for c, h, a in items)
         return f'''<li{cur}>
-          <button class="dropdown-toggle" aria-expanded="false" aria-controls="dd-{key}">{title} {CHEV}</button>
+          <a class="nav-top" href="{root}{href}">{title}</a><button class="dropdown-toggle" aria-expanded="false" aria-controls="dd-{key}" aria-label="{title}: show the list">{CHEV}</button>
           <ul class="dropdown" id="dd-{key}">
-            <li class="dropdown-all"><a href="{root}{all_href}">{all_label} →</a></li>
-            {items}
+            {rows}
           </ul>
         </li>'''
+    def trip_items(trips, href, label):
+        return [(' class="dropdown-all"', href, f"{label} →")] + [("", f'trips/{t["slug"]}.html', f'{e(t["nav"])}<span>{e(t["navsub"])}</span>') for t in trips]
     def link(key, href, label, extra=""):
         cur = ' aria-current="page"' if active == key else ""
         return f'<li{extra}><a href="{root}{href}"{cur}>{label}</a></li>'
@@ -143,8 +145,8 @@ def nav(root, active):
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul>
-          {dd("unguided", "Unguided Adventures", UNGUIDED, "unguided-trips.html", "All Unguided Adventures")}
-          {dd("guided", "Guided Expeditions", GUIDED, "guided-trips.html", "All Guided Expeditions")}
+          {dd("unguided", "Unguided Adventures", "unguided-trips.html", trip_items(UNGUIDED, "unguided-trips.html", "All Unguided Adventures"))}
+          {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "All Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
           {link("about", "about.html", "About")}
           {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
