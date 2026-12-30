@@ -1187,7 +1187,7 @@ def build_home():
 {home_photos(root)}
       <div class="container">
         <h1><span>We Make the Plan,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Guided, Unguided or Customized small group adventures planned to help you access the remote corners of the planet.</p>
+        <p class="home-lead">Guided, Unguided or Customized small group adventures planned to help you access the remote corners of the globe.</p>
 {trip_search(root)}
       </div>
     </section>
