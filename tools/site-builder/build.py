@@ -1880,7 +1880,7 @@ def build_waitlist():
         <p class="wl-trip" aria-live="polite" hidden></p>
         <div class="wl-why">
           <p>We can't foresee natural events this far ahead. For example, <span class="wl-events">heavy snow, storms or rockfall can close trails and mountain huts</span>. Also, <span class="wl-who">mountain huts and our partner organizations</span> often don't open their bookings until closer to the start date. For both reasons, we can't complete a reservation until the year prior to your desired start date.</p>
-          <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect the details of when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to ensure you're able to go on your dream expedition.</p>
+          <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect the details of when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
           <p>We'll be in touch shortly to confirm your place on the waitlist, and the date when you'll be able to book.</p>
           <p class="wl-soon" hidden></p>
         </div>
