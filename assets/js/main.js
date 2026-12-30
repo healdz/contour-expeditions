@@ -1838,6 +1838,8 @@
         part.hidden = field.disabled = !k.checked; // a hidden answer is not sent
         field.required = k.checked;
       });
+      var act = document.getElementById("cz-act"); // activities are only for a new trip (owner)
+      act.hidden = act.disabled = !kinds[1].checked;
     };
     var pick = function (i) { kinds[i].checked = true; };
     var want = new URLSearchParams(window.location.hash.slice(1)).get("destination");
