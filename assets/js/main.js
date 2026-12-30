@@ -1814,6 +1814,14 @@
     kinds.forEach(function (k) { k.addEventListener("change", sync); });
     window.addEventListener("pageshow", sync); // Back brings earlier answers back
     sync();
+    // Everyone who arrives lands on the form, not the top of the page (owner). Back and reload keep their place.
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") return;
+    var form = document.getElementById("custom-form"), moved = false;
+    var land = function () { if (!moved) form.scrollIntoView({ behavior: "instant", block: "start" }); };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+    land();
+    window.addEventListener("load", land); // again once pictures and fonts have settled
   })();
   /* Trip pages: every link to the Customize page (menu, footer, FAQ) takes the picked trip along. */
   if (document.querySelector("[data-customize]")) document.addEventListener("click", function (e) {
