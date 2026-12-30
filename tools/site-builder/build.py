@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 143
+VER = 144
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1310,10 +1310,13 @@ def build_home():
 
     <section class="section section-panel" aria-labelledby="feat-h">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head feat-head">
+          <div>
           <span class="label">Our Trips</span>
           <h2 id="feat-h">Featured Trips</h2>
-          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our <a href="trip-catalog.html">full trip catalog</a>.</p>
+          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our full trip catalog.</p>
+          </div>
+          <a class="btn" href="trip-catalog.html">Full Trip Catalog →</a>
         </div>
         <div class="grid grid-3">
           {featured}
@@ -1341,7 +1344,7 @@ def build_home():
         <div>
           <span class="label">The Contour App</span>
           <h2 id="home-app-h">Your Trip on Your Phone</h2>
-          <p class="lead">Our Unguided Adventures come with an app. It shows where you are on a topographic map, how much you'll climb each day, your route notes and your bookings. It also has the local emergency numbers. The maps work without a phone signal.</p>
+          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
           <p><a class="btn" href="unguided-trips.html#app">See How the App Works →</a></p>
           {store_badges("", "app-stores app-stores-left")}
         </div>
