@@ -128,12 +128,13 @@ ANSWERS = {
 EXTRA = {
     "morocco-surf-safari": [
         ("Can beginners join?", "This trip isn't planned for beginners. The guide chooses beaches for people who already catch unbroken waves on their own. If you're newer to surfing, contact us before you book and we'll find out whether we can arrange lessons."),
+        ("When is the best time to go?", "The trip runs from October to March, when this coast gets its best swell."),
     ],
     "dolomites-multisport": [
         ("Do I need climbing or cycling experience?", "You don't need any climbing or via ferrata experience. Partner guides teach you, and the equipment is included. For the Sella Ronda, you need to be comfortable riding a bike on mountain roads. You can choose a road bike or an e-bike."),
     ],
     "balkans-bikepacking": [
-        ("What kind of bike do I need?", "You need a gravel bike with bags, because the route mixes gravel tracks and quiet roads. You can bring your own, or rent a gravel bike and bags from us as an add-on."),
+        ("What kind of bike do I need?", "You need a gravel bike with bags, because the route mixes gravel tracks and quiet roads. You can bring your own, or rent a gravel bike and bags from us as an add-on. If your bike breaks on the trip, we can put you in touch with a local mechanic."),
     ],
 }
 
