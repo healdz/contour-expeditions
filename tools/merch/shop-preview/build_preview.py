@@ -11,7 +11,7 @@ s = re.sub(r'\s*<link rel="(?:icon|apple-touch-icon|canonical)"[^>]*>|\s*<meta p
 s = re.sub(r'(<a\b[^>]*?)href="(?!#|https?:|mailto:|tel:)(?:\./|/)?([^"]*)"', r'\1href="https://contour-expeditions.com/\2" target="_blank" rel="noopener"', s)
 s = re.sub(r"\?v=\d+", "", s)
 s = s.replace("</title>", '</title>\n<meta name="claude:search" content="Preview of the online shop of a travel company: hoodies, T-shirts, hats, bottles, stickers and gift cards, in a trip map section and a logo section. It has product pages and a cart, but nothing can be ordered.">', 1)
-s = re.sub(r"(<body[^>]*>)", r'\1<p style="margin:0;padding:.6rem 1rem;background:#3e5c4d;color:#fff;text-align:center;font-size:.92rem">Preview, not on the website yet</p>', s, count=1)
+s = re.sub(r"(<body[^>]*>)", r'\1<p style="margin:0;padding:.6rem 1rem;background:#3e5c4d;color:#fff;text-align:center;font-size:.92rem">Preview for comments</p>', s, count=1)
 shutil.copytree(site + "/assets/shop", OUT + "/assets/shop"); open(OUT + "/index.html", "w", encoding="utf-8").write(s)
 j = OUT + "/assets/shop/shop.js"; t = open(j).read(); assert 'href="trips/' in t
 open(j, "w").write(t.replace('href="trips/', 'target="_blank" rel="noopener" href="https://contour-expeditions.com/trips/'))

@@ -1768,7 +1768,7 @@
     { page: "self-guided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
     { page: "customize", title: "Customize Your Adventure", text: "Build a trip from scratch, or customize one of ours", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
     { page: "photo-gallery", title: "Photo Gallery", text: "Photos from all our trips", near: "photos pictures gallery", say: "photo(s|graphs?)?|pictures?|gallery|images?" },
-    { page: "merchandise", title: "Contour Merchandise", text: "Clothing and stickers, coming soon", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
+    { page: "merchandise", title: "Contour Merchandise", text: "Hoodies, T-shirts, hats, bottles and stickers", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
     { page: "about", title: "About Contour Expeditions", text: "Who we are", near: "", say: "about (us|you|contour)|contour expeditions" }
   ];
   function helpFor(text) {

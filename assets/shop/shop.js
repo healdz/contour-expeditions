@@ -1,0 +1,126 @@
+(function () {
+  "use strict";
+  var S = window.SHOP, $ = function (s, r) { return (r || document).querySelector(s); }, root = $("#shop");
+  var IMG = "assets/shop/", st = { trip: "via-alpina", fit: "men", view: null, img: 0, size: "", color: 0, qty: 1, amount: 50 }, basket = [], last = null;
+  try { basket = JSON.parse(sessionStorage.getItem("cart")) || []; } catch (e) { basket = []; }
+  if (S.orders) S.products = S.products.filter(function (p) { return !p.later; });
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var trip = function (id) { return S.trips.filter(function (t) { return t.id === id; })[0]; };
+  var prod = function (id) { return S.products.filter(function (p) { return p.id === id; })[0]; };
+  var pick = function (s, p, o) {
+    return s.replace("{trip}", o.trip).replace("{fit}", o.fit).replace("{color}", ((p.colors || [])[o.color] || "").toLowerCase());
+  };
+  var src = function (p, i, o) { return IMG + pick(p.imgs[i], p, o) + ".jpg"; };
+  var alt = function (p, o) { return p.alt.replace("{trip}", trip(o.trip).name).replace("{color}", (p.colors || [])[o.color] || ""); };
+  var price = function (p) { return (p.from ? "From " : "") + "$" + p.price + (p.unit ? " " + p.unit : ""); };
+  var hex = function (t, cls) { return '<img class="' + (cls || "hx") + '" src="' + IMG + 'pick-' + t.id + '.webp" width="420" height="476" alt="" loading="lazy">'; };
+
+  function card(p) {
+    var tag = p.map || p.only ? trip(st.trip).name : (p.colors ? p.colors.join(" or ") : "");
+    return '<a class="sh-card" href="#' + p.id + '" data-go="' + p.id + '"><span class="sh-pic"><img src="' + src(p, 0, { trip: st.trip, fit: st.fit, color: 0 }) + '" alt="' + esc(alt(p, { trip: st.trip, color: 0 })) + '" width="960" height="1200" loading="lazy"></span>' +
+      '<span class="sh-t"><b>' + p.name + "</b><span>" + price(p) + "</span></span>" + (tag ? '<span class="sh-tag">' + esc(tag) + "</span>" : "") + "</a>";
+  }
+  // The items of one section, under their headings.
+  function groups(section) {
+    var seen = [], list = S.products.filter(function (p) { return p.section === section && (!p.only || p.only === st.trip); });
+    list.forEach(function (p) { if (seen.indexOf(p.group) < 0) seen.push(p.group); });
+    return seen.map(function (g) {
+      var of = list.filter(function (p) { return p.group === g; });
+      return '<div class="sh-row"><h3>' + g + "</h3>" + (of.some(function (p) { return p.fits; }) ? fitBar() : "") + '</div><div class="sh-grid sh-n' + of.length + '">' + of.map(card).join("") + "</div>"; }).join("");
+  }
+  function fitBar() {
+    return '<div class="sh-seg" role="group" aria-label="Show clothing for">' + [["men", "Men's"], ["women", "Women's"]].map(function (f) {
+      return '<button type="button" data-fit="' + f[0] + '" aria-pressed="' + (st.fit === f[0]) + '">' + f[1] + "</button>"; }).join("") + "</div>";
+  }
+  function hexes(big) {
+    return '<div class="sh-hexes' + (big ? " sh-big" : "") + '" role="group" aria-label="Trip map">' + S.trips.map(function (t) {
+      return '<button type="button" data-trip="' + t.id + '" aria-pressed="' + (t.id === st.trip) + '">' + hex(t) + "<span>" + esc(t.name) + "</span></button>"; }).join("") + "</div>";
+  }
+
+  function shop() {
+    var t = trip(st.trip);
+    return '<section class="sh-sec" id="trip-merch"><div class="container"><h2>Trip Merch</h2><p class="sh-lead">Every item here is made with the map of the trip you pick, drawn from real elevation data.</p>' +
+      '<ol class="steps steps-3 sh-steps">' + [["Pick Your Trip", "Choose one you\'ve been on, or one you\'re dreaming of."], ["Pick Your Merchandise", "Choose a hoodie, T-shirt, bottle or stickers."], ["We Send You Merch Customized to Your Trip", "We make it after you order, then ship it to you."]].map(function (x, i) {
+        return '<li><span class="pin" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + x[0] + "</h3><p>" + x[1] + "</p></div></li>"; }).join("") + '</ol><h3 class="sh-now"><span class="pin">1</span>Pick Your Trip</h3>' + hexes(true) +
+      '<div class="sh-banner" id="sh-trip"><img src="' + IMG + t.photo + '.jpg" alt="" width="1300" height="867"><div>' + '<img class="hx-l" src="' + IMG + "map-" + t.id + '.webp" width="900" height="1020" alt="">' +
+      '<div><span class="coords">' + esc(t.place) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.map) + '</p><a class="text-link" href="trips/' + t.page + '">See this trip →</a></div></div></div><h3 class="sh-now"><span class="pin">2</span>Pick Your Merchandise</h3>' + groups("trip") + "</div></section>" +
+      '<section class="sh-sec sh-logo" id="contour-merch"><div class="container"><h2>Contour Merch</h2><p class="sh-lead">For the trips you\'ve done, the ones you\'re planning, and every day in between. These have our logo or our ridgelines on them.</p>' + groups("logo") + "</div></section>";
+  }
+
+  function item() {
+    var p = prod(st.view), t = trip(st.trip), h = '<section class="sh-sec sh-first"><div class="container"><a class="sh-back" href="#trip-merch" data-back>← Back to the shop</a><div class="sh-item"><div class="sh-shots' + (p.map || p.imgs.length > 1 ? "" : " sh-one") + '">';
+    h += '<div class="sh-main"><img src="' + (st.img === 9 ? IMG + "map-" + st.trip + ".webp" : src(p, st.img, st)) + '" class="' + (st.img === 9 ? "is-map" : "") + '" alt="' + esc(st.img === 9 ? "The " + t.name + " map" : st.img ? (p.colors ? "Close-up of the stitched logo" : "Front, with our logo and name on the left chest") : alt(p, st)) + '" width="960" height="1200"></div>';
+    if (p.map || p.imgs.length > 1) {
+      h += '<div class="sh-thumbs">' + p.imgs.map(function (_, i) { return '<button type="button" data-img="' + i + '" aria-pressed="' + (st.img === i) + '" aria-label="' + (p.colors ? (i ? "Close-up" : "Whole hat") : i ? "Front" : p.imgs.length > 1 ? "Back" : "Photo") + '"><img src="' + src(p, i, st) + '" alt=""></button>'; }).join("") + (!p.map ? "" :
+        '<button type="button" data-img="9" aria-pressed="' + (st.img === 9) + '" aria-label="Map close up"><img class="is-map" src="' + IMG + 'map-' + st.trip + '.webp" alt=""></button>') + "</div>";
+    }
+    h += '</div><form class="sh-buy" novalidate><h2 tabindex="-1">' + p.name + '</h2><p class="sh-price">$' + (p.amounts ? st.amount : p.price) + (p.unit ? " " + p.unit : "") + (p.amounts ? "" : S.orders ? "" : ' <span class="sh-sample">Sample price</span>') + "</p><p>" + p.text + "</p>";
+    if (p.map) h += '<div class="sh-f"><div class="sh-lab">Trip map: <b>' + esc(t.name) + "</b></div>" + hexes() + "</div>";
+    if (p.fits) h += '<div class="sh-f"><div class="sh-lab">Fit</div>' + fitBar() + "</div>";
+    if (p.colors) h += '<div class="sh-f"><div class="sh-lab">Color: <b>' + p.colors[st.color] + '</b></div><div class="sh-seg" role="group" aria-label="Color">' + p.colors.map(function (c, i) { return '<button type="button" data-color="' + i + '" aria-pressed="' + (i === st.color) + '">' + c + "</button>"; }).join("") + "</div></div>";
+    if (p.sizes) h += '<div class="sh-f"><div class="sh-lab">Size</div><div class="sh-sizes" role="group" aria-label="Size">' + S.sizes.map(function (z) { return '<button type="button" data-size="' + z + '" aria-pressed="' + (z === st.size) + '">' + z + "</button>"; }).join("") + '</div><p class="sh-err" role="alert" hidden>Pick a size first.</p></div>';
+    if (p.amounts) h += '<div class="sh-f"><div class="sh-lab">Amount</div><div class="sh-sizes" role="group" aria-label="Amount">' + p.amounts.map(function (a) { return '<button type="button" data-amount="' + a + '" aria-pressed="' + (a === st.amount) + '">$' + a + "</button>"; }).join("") + "</div></div>";
+    h += '<div class="sh-add"><div class="sh-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><output aria-label="Quantity">' + st.qty + '</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" type="submit">Add to Cart</button></div>';
+    h += '<ul class="checklist">' + p.facts.concat(p.amounts ? [] : ["Made after you order it, then shipped to you", "The picture shows our design on a sample item, so yours may look a little different"]).map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></form></div></div></section>";
+    return h;
+  }
+
+  function draw(top) {
+    var f = document.activeElement, sel = null;
+    if (f && root.contains(f)) ["trip", "fit", "size", "color", "amount", "img", "q"].forEach(function (k) { if (f.hasAttribute("data-" + k)) sel = "button[data-" + k + '="' + f.getAttribute("data-" + k) + '"]'; });
+    root.innerHTML = st.view ? item() : shop(); document.body.classList.toggle("sh-viewing", !!st.view);
+    if (top) { window.scrollTo(0, 0); var h = $(".sh-buy h2"); if (h) h.focus({ preventScroll: true }); }
+    else if (sel) { var again = root.querySelector(sel); if (again) again.focus({ preventScroll: true }); }
+  }
+  function count() { return basket.reduce(function (n, l) { return n + l.qty; }, 0); }
+  function drawBasket() {
+    $("#sh-count").textContent = count(); $("#sh-open").hidden = !basket.length;
+    $("#sh-lines").innerHTML = basket.length ? basket.map(function (l, i) {
+      return '<li><img src="' + l.img + '" alt=""><div><b>' + l.name + "</b><span>" + esc(l.note) + '</span><span class="sh-qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="One fewer ' + l.name + '">−</button><output>' + l.qty + '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="One more ' + l.name + '">+</button></span></div><strong>$' + l.price * l.qty + "</strong></li>"; }).join("") : '<li class="sh-none">Your cart is empty.</li>';
+    $("#sh-total").textContent = "$" + basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
+    $("#sh-pay").disabled = !basket.length; $("#sh-pay").hidden = !S.orders; $("#sh-note").hidden = !!S.orders;
+    if (!S.orders) $("#sh-note").textContent = "You can't order online yet. We're setting up payments now, and your cart won't be saved when you close this tab.";
+    try { sessionStorage.setItem("cart", JSON.stringify(basket)); } catch (e) { /* the cart just isn't kept after a reload */ }
+  }
+
+  // Sends the cart to our order script, which checks every price itself and answers with a Stripe payment page.
+  function pay() {
+    var note = $("#sh-note"), b = $("#sh-pay"); note.hidden = false;
+    b.disabled = true; note.textContent = "Opening the payment page…";
+    var bad = function (t) { b.disabled = false; note.textContent = t || "We couldn't open the payment page. Please try again, or contact us and we'll help you order."; };
+    fetch(S.orders, { method: "POST", body: JSON.stringify({ items: basket.map(function (l) { return { id: l.id, trip: l.trip, fit: l.fit, size: l.size, color: l.color, qty: l.qty }; }) }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (/^https:\/\/checkout\.stripe\.com\//.test(r.url || "")) location.href = r.url; else bad(r.error); }).catch(function () { bad(); });
+  }
+
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button, a"); if (!b) return; var g = function (k) { return b.getAttribute("data-" + k); };
+    if (b.hasAttribute("data-go")) { ev.preventDefault(); last = window.pageYOffset; var p = prod(g("go")); st.view = p.id; st.img = 0; st.size = ""; st.color = 0; st.qty = 1; st.fromShop = true; history.pushState({ v: p.id }, "", "#" + p.id); return draw(true); }
+    if (b.hasAttribute("data-back")) { ev.preventDefault(); if (st.fromShop) return history.back(); st.view = null; history.replaceState(null, "", location.pathname); return draw(true); }
+    if (g("trip")) { st.trip = g("trip"); if (st.img === 1) st.img = 0; return draw(); }
+    if (g("fit")) { st.fit = g("fit"); if (st.view) st.img = 0; return draw(); }
+    if (g("img")) { st.img = +g("img"); return draw(); }
+    if (g("size")) { st.size = g("size"); return draw(); }
+    if (g("color")) { st.color = +g("color"); return draw(); }
+    if (g("amount")) { st.amount = +g("amount"); return draw(); }
+    if (g("q")) { st.qty = Math.min(20, Math.max(1, st.qty + +g("q"))); return draw(); }
+  });
+  root.addEventListener("submit", function (ev) {
+    ev.preventDefault(); var p = prod(st.view); if (p.sizes && !st.size) { $(".sh-err").hidden = false; return; }
+    var note = [p.map && trip(st.trip).name, p.fits && (st.fit === "men" ? "Men's" : "Women's"), p.sizes && st.size, p.colors && p.colors[st.color]].filter(Boolean).join(", "), pr = p.amounts ? st.amount : p.price;
+    var same = basket.filter(function (l) { return l.name === p.name && l.note === note && l.price === pr; })[0];
+    if (same) same.qty += st.qty; else basket.push({ id: p.id, trip: p.map ? st.trip : "", fit: p.fits ? st.fit : "", size: p.sizes ? st.size : "", color: p.colors ? p.colors[st.color] : "", name: p.name, note: note, price: pr, qty: st.qty, img: src(p, 0, st) });
+    drawBasket(); $("#sh-basket").showModal();
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-line], #sh-open, #sh-close, #sh-pay"); if (!b) { if (ev.target.id === "sh-basket") ev.target.close(); return; }
+    if (b.id === "sh-open") { drawBasket(); $("#sh-basket").showModal(); }
+    else if (b.id === "sh-close") $("#sh-basket").close();
+    else if (b.id === "sh-pay") pay();
+    else { var i = +b.getAttribute("data-line"), d = +b.getAttribute("data-d"); basket[i].qty += d; if (!basket[i].qty) basket.splice(i, 1); drawBasket(); }
+  });
+  window.addEventListener("popstate", function () { var v = history.state && history.state.v; if (!v && !st.view) return; st.view = v || null; draw(true); if (!v && last !== null) window.scrollTo(0, last); });
+  var first = location.hash.slice(1); if (prod(first)) { st.view = first; history.replaceState({ v: first }, "", "#" + first); } else if (trip(first.replace("trip-", ""))) st.trip = first.replace("trip-", "");   // links such as /merchandise#hoodie-hex or #trip-vajolet
+  if (/[?&]order=done/.test(location.search)) { basket = []; $("#sh-thanks").hidden = false; history.replaceState(null, "", location.pathname); }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) drawBasket(); });   // back from the payment page
+  draw(); drawBasket(); if (/^(trip|contour)-merch$/.test(first)) document.getElementById(first).scrollIntoView();
+})();
