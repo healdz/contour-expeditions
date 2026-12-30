@@ -84,17 +84,6 @@ export default function TripPage() {
             </>
           ) : null}
 
-          {t.why.length ? (
-            <View style={{ marginTop: 6 }}>
-              {t.why.map(([h, x]) => (
-                <Card key={h}>
-                  <H3>{h}</H3>
-                  <P style={{ marginBottom: 0 }}>{x}</P>
-                </Card>
-              ))}
-            </View>
-          ) : null}
-
           {itinerary.length ? <Itinerary days={itinerary} /> : null}
 
           {included.length ? (

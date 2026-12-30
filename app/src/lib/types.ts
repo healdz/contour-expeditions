@@ -66,7 +66,6 @@ export type CatalogTrip = {
   difficulty?: number;
   summary: string;
   overview: string;
-  why: Pair[];
   facts: Pair[];
   fitness: string;
   itinerary: ItineraryDay[];
