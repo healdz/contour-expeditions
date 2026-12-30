@@ -39,6 +39,7 @@ body.sh-viewing .sh-hero { display: none; } .sh-first { padding-top: 1rem; }
 #sh-lines { list-style: none; margin: 1rem 0; padding: 0; flex: 1; overflow: auto; } #sh-lines li { display: flex; gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--rule); } #sh-lines img { width: 72px; height: 90px; object-fit: cover; border-radius: 4px; } #sh-lines div { flex: 1; } #sh-lines div > span:not(.sh-qty) { display: block; color: var(--slate); font-size: .9rem; margin-bottom: .4rem; }
 .sh-tot { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.15rem; border-top: 2px solid var(--ink); padding-top: .8rem; } #sh-pay { width: 100%; justify-content: center; margin-top: .8rem; } #sh-pay:disabled { opacity: .45; } #sh-note { margin: .8rem 0 0; }
 #sh-open[hidden] { display: none; } .sh-one { grid-template-columns: 1fr; } .sh-one .sh-main { grid-column: 1; }
+#sh-thanks { margin-top: 2rem; } #sh-thanks:not([hidden]) { border: 2px solid var(--accent); border-radius: 6px; padding: 1.4rem 1.6rem; background: #fff; width: min(100% - 2.5rem, 46rem); } #sh-thanks h2 { margin: 0 0 .5rem; } #sh-thanks p { margin: 0; }
 @media (max-width: 1060px) { .sh-grid, .sh-n5 { grid-template-columns: repeat(3, 1fr); } .sh-item { gap: 1.8rem; } }
 @media (max-width: 760px) {
     .sh-grid, .sh-n5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem .8rem; } .sh-t { flex-direction: column; gap: 0; }

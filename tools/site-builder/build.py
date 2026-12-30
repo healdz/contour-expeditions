@@ -1803,13 +1803,23 @@ def build_gallery():
     page("photo-gallery.html", "Photo Gallery", "Photos from all Contour Expeditions trips: the Alps, the Dolomites, the Andes, the Balkans, and the coasts of Portugal and Morocco.", "about", body)
 
 
+# Web address of the order script (tools/merch-orders), which opens the Stripe payment page. Empty: the payment button only shows a note.
+SHOP_ORDERS = os.environ.get("CONTOUR_SHOP_ORDERS", "")
+
+
 def build_shop():
-    """Merchandise shop (owner, 2026-12-30): a trip-specific section and a regular Contour section. Items, trips and prices are in shop/data.js."""
+    """Merchandise shop (owner, 2026-12-30): a trip-specific section and a regular Contour section. Items, trips and prices are in shop/shop.json."""
     import shutil
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop"); out = os.path.join(SITE, "assets", "shop")
     shutil.copytree(os.path.join(here, "photos"), out, dirs_exist_ok=True)
-    for f in ("shop.css", "shop.js", "data.js"):
+    for f in ("shop.css", "shop.js"):
         shutil.copy(os.path.join(here, f), out)
+    with open(os.path.join(here, "shop.json"), encoding="utf-8") as f:
+        items = json.load(f)
+    items.pop("about")
+    items["orders"] = SHOP_ORDERS
+    with open(os.path.join(out, "data.js"), "w", encoding="utf-8") as f:
+        f.write("window.SHOP = " + json.dumps(items, ensure_ascii=False) + ";\n")
     body = '''    <section class="hero hero-small sh-hero">
       <img style="object-position: 40% 80%" src="assets/img/photos/peru-huayhuash-ridge-hiker.jpg" alt="Two hikers with backpacks on a grassy ridge, with snow-covered peaks behind them" fetchpriority="high">
       <div class="container">
@@ -1818,10 +1828,11 @@ def build_shop():
         <div class="hero-actions"><a class="btn" href="#trip-merch">Trip Merch</a><a class="btn btn-light" href="#contour-merch">Contour Merch</a></div>
       </div>
     </section>
+    <div id="sh-thanks" class="container" role="status" hidden><h2 tabindex="-1">Thank You for Your Order</h2><p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact.html">contact us</a>.</p></div>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
-      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden>This is a preview, so nothing is ordered. In the real shop, this opens the Stripe payment page.</p></div></dialog>'''
+      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>'''
     page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
          head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
          scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=False)
