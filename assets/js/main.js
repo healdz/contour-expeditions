@@ -1445,17 +1445,18 @@
     if (document.readyState === "complete") start(); else window.addEventListener("load", start);
   })();
 
-  /* ---------- Trip search: how words are matched (home page and trip catalog) ---------- */
-  var SKIP = /^(a|an|and|the|in|on|of|to|for|with|trips?|tours?|holidays?|vacations?|trails?|routes?|adventures?|expeditions?)$/;
-  // Lower case, no accents, "self-guided" is "unguided", and "5 days" or "5-day" is one word: "5day".
-  function words(s) {
-    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/self[\s-]*guided/g, "unguided")
-      // Lengths and prices as the catalog's filters write them are one word too: "2to4day", "under1000", "2000up".
-      .replace(/\$?(\d+),(\d{3})\b/g, "$1$2").replace(/(\d+)\s*(?:to|-|–)\s*\$?(\d+)/g, "$1to$2").replace(/\bunder \$?(\d+)/g, "under$1")
-      .replace(/(\d+)(?:[\s-]*days?)? or more\b/g, "$1up").replace(/(\d+)[\s-]*(day|night)s?\b/g, "$1$2").split(/[^a-z0-9]+/).filter(Boolean);
-  }
-  // The words that count in what someone typed.
-  function searchFor(text) { return words(text).filter(function (w) { return !SKIP.test(w); }); }
+  /* ---------- Trip search: how a search is understood (home page and trip catalog; owner, 2026-12-29) ----------
+     Lengths, prices, months, difficulty and group size are read as facts; filler words are dropped; the rest are matched as
+     words. When no trip fits everything, the result says which trips come closest and why, and never passes a guess off as a match. */
+  var SKIP = new RegExp("^(a|an|and|the|in|on|of|or|to|for|with|trips?|tours?|holidays?|vacations?|trails?|routes?|adventures?|expeditions?|"
+    + "i|im|id|ill|ive|we|us|our|my|me|you|your|it|is|are|am|be|do|does|that|this|there|some|any|where|what|which|when|how|who|can|could|should|would|will|"
+    + "want|like|love|need|go|going|get|look|looking|find|show|see|try|interested|planning|book|booking|have|offer|please|"
+    + "best|top|good|great|nice|amazing|beautiful|popular|famous|near|around|at|by|from|about|during|next|early|late|mid|time|season|year|month|"
+    + "travel|travels|travell?ing|world|worldwide|abroad|retreats?|learn|options?|ideas?|2027|under|over|below|above|less|more|than|between|per|person|"
+    + "wife|husband|partner|girlfriend|boyfriend|friends?|couples?|solo|female|male|women|men)$");
+  function plain(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/self[\s-]*guided/g, "unguided"); }
+  // Lower case, no accents, "self-guided" is "unguided".
+  function words(s) { return plain(s).split(/[^a-z0-9]+/).filter(Boolean); }
   // Number of letters to change to turn one word into the other.
   function typos(a, b) {
     var row = [], i, j, prev, tmp;
@@ -1470,13 +1471,207 @@
     }
     return row[b.length];
   }
-  function hit(q, list, loose) {
+  function hit(q, list) {
     return list.some(function (w) {
-      if (/^\d/.test(q)) return w === q || w === q + "day";
-      if (w.indexOf(q) === 0 || (w.length > 3 && q.indexOf(w) === 0 && q.length - w.length < 4)) return true;
-      return loose && q.length > 3 && !/\d/.test(q) && typos(q, w) <= (q.length > 7 ? 2 : 1);
+      if (/^\d/.test(q)) return w === q;
+      return w.indexOf(q) === 0 || (w.length > 3 && q.indexOf(w) === 0 && q.length - w.length < 4);
     });
   }
+  var MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  var SEASONS = { spring: [3, 4, 5], summer: [6, 7, 8], autumn: [9, 10, 11], fall: [9, 10, 11], winter: [12, 1, 2] };
+  var NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
+
+  // What someone typed, as a list of things a trip must fit. Each has a label (their words), a test, and a weight: places count
+  // most and facts least when no trip fits everything. "else" is a place we don't go to, with the owner's closest trips for it.
+  function understand(text, places) {
+    var units = [], elsewhere = null, months = [], monthWords = [];
+    var s = " " + plain(text).replace(/(\d),(\d{3})\b/g, "$1$2") + " ";
+    function take(re, fn) {
+      s = s.replace(re, function (m) { var u = fn.apply(null, arguments); if (!u) return m; if (u.test) units.push({ label: u.label || m.trim(), test: u.test, near: u.near, weight: 1 }); return " "; });
+    }
+    function range(key, a, b, label) { return { label: label, test: function (o) { return o[key] >= a && o[key] <= b; } }; }
+
+    places.forEach(function (p) {
+      var re = new RegExp("[^a-z0-9](" + p.names.join("|") + ")(?=[^a-z0-9])", "g");
+      s = s.replace(re, function () { if (!elsewhere) elsewhere = p; return " "; });
+    });
+
+    // Lengths. Nights are days minus one. A week is 6 to 8 days and two weeks 12 to 15.
+    s = s.replace(new RegExp("\\b(" + NUMBERS.join("|") + ")(?=[\\s-]*(to|or|days?|nights?|weeks?)\\b)", "g"), function (m) { return NUMBERS.indexOf(m); })
+      .replace(/\ba(?= (week|day)\b)/g, "1").replace(/\bcouple (of )?weeks/g, "2 weeks").replace(/\bfortnight\b/g, "2 weeks");
+    function days(n, unit) { return /^n/.test(unit) ? +n + 1 : /^w/.test(unit) ? n * 7 : +n; }
+    var U = "[\\s-]*(days?|nights?|weeks?)\\b";
+    take(new RegExp("\\b(\\d+)\\s*(?:to|or|-|–)\\s*(\\d+)" + U, "g"), function (m, a, b, u) { return range("days", days(a, u) - (/^w/.test(u) ? 1 : 0), days(b, u) + (/^w/.test(u) ? 1 : 0)); });
+    take(new RegExp("\\b(?:under|less than|shorter than|below) (\\d+)" + U, "g"), function (m, a, u) { return range("days", 0, days(a, u) - 1); });
+    take(new RegExp("\\b(?:up to|at most|maximum|max) (\\d+)" + U, "g"), function (m, a, u) { return range("days", 0, days(a, u)); });
+    take(new RegExp("\\b(?:over|more than|longer than) (\\d+)" + U, "g"), function (m, a, u) { return range("days", days(a, u) + 1, 999); });
+    take(new RegExp("\\bat least (\\d+)" + U, "g"), function (m, a, u) { return range("days", days(a, u), 999); });
+    take(new RegExp("\\b(\\d+)" + U + " or (more|longer|less|fewer|shorter)\\b", "g"), function (m, a, u, w) { return /^[ml]o/.test(w) ? range("days", days(a, u), 999) : range("days", 0, days(a, u)); });
+    take(/\blong weekend\b/g, function () { return range("days", 3, 4); });
+    take(/\bweekend\b/g, function () { return range("days", 2, 3); });
+    take(/\bshort(?=\s)/g, function () { return range("days", 1, 4); });
+    take(new RegExp("\\b(\\d+)" + U + "( long)?", "g"), function (m, a, u) {
+      var n = days(a, u);
+      if (/^w/.test(u) && a < 3) return range("days", a < 2 ? 6 : 12, a < 2 ? 8 : 15);
+      return { test: function (o) { return o.days === n; }, near: function (pool) {
+        var best = Math.min.apply(null, pool.map(function (o) { return Math.abs(o.days - n); }));
+        return best > 2 ? null : { options: pool.filter(function (o) { return Math.abs(o.days - n) === best; }), note: "We don't have a trip of exactly " + n + " days that fits your search. These are the closest in length." };
+      } };
+    });
+
+    // Prices, per person
+    function money(a, d) { return d || +a >= 100; }
+    s = s.replace(/\$\s+/g, "$");
+    take(/(\$?)(\d+)\s*(?:to|-|–|and)\s*\$?(\d+)( dollars| usd)?/g, function (m, d, a, b) { return money(a, d) && range("price", +a, +b); });
+    take(/\b(?:under|below|less than|cheaper than) (\$?)(\d+)( dollars| usd)?/g, function (m, d, a) { return money(a, d) && range("price", 0, a - 1); });
+    take(/\b(?:up to|at most|maximum|max) (\$?)(\d+)( dollars| usd)?/g, function (m, d, a) { return money(a, d) && range("price", 0, +a); });
+    take(/\b(?:over|above|more than|at least) (\$?)(\d+)( dollars| usd)?/g, function (m, d, a) { return money(a, d) && range("price", +a, 1e9); });
+    take(/(\$)(\d+)( or more|\+)/g, function (m, d, a) { return range("price", +a, 1e9); });
+    take(/\$(\d+)( or less)?/g, function (m, a) { return range("price", 0, +a); });
+    take(/\b(cheap|cheaper|cheapest|budget|affordable|inexpensive)\b/g, function () { return range("price", 0, 999); });
+
+    // Group size, private rooms and difficulty
+    take(/\b(?:group of |party of )(\d+)\b|\b(\d+) (?:people|persons|adults|travell?ers|guests|of us)\b/g, function (m, a, b) { var n = +(a || b); return { test: function (o) { return o.max >= n; } }; });
+    take(/\bprivate (bed)?rooms?\b/g, function () { return { test: function (o) { return o.priv; } }; });
+    take(/\b(easy|easier|easiest|gentle|beginners?)\b/g, function () {
+      return { test: function (o) { return o.level < 2; }, near: function (pool) {
+        var low = Math.min.apply(null, pool.map(function (o) { return o.level; }));
+        return { options: pool.filter(function (o) { return o.level === low; }), note: "We don't have any trips rated easy. These are the easiest that fit your search." };
+      } };
+    });
+    take(/\b(hard|harder|hardest|difficult|tough)\b/g, function () { return { test: function (o) { return o.level >= 4; } }; });
+    s = s.replace(/\bsurf(ing)? (camp|school)s?\b/g, "surf");
+
+    // Months and seasons: any of the ones named will do.
+    MONTHS.forEach(function (name, i) {
+      var short = name.length > 4 && i !== 2 ? "|" + name.slice(0, 3) + (i === 8 ? "t?" : "") : "";
+      s = s.replace(new RegExp("\\b(" + name + short + ")\\b( \\d{1,2}(st|nd|rd|th)?\\b)?", "g"), function (m, w) { months.push(i + 1); monthWords.push(name[0].toUpperCase() + name.slice(1)); return " "; });
+    });
+    Object.keys(SEASONS).forEach(function (name) { s = s.replace(new RegExp("\\b" + name + "\\b", "g"), function () { months = months.concat(SEASONS[name]); monthWords.push(name); return " "; }); });
+    if (months.length) units.push({ label: monthWords.join(" or "), weight: 1, test: function (o) { return months.some(function (m) { return o.months.indexOf(m) >= 0; }); } });
+
+    // Labels are written the way they were typed, in the order they were typed.
+    var typed = {};
+    text.split(/[^\p{L}\d'’]+/u).forEach(function (t) { typed[plain(t)] = typed[plain(t)] || t; });
+    s.split(/[^a-z0-9]+/).forEach(function (w) {
+      // "best" says nothing, except in the name of the 4-day Via Alpina
+      if (w && (!SKIP.test(w) || (w === "best" && /\bbest of (the )?bernese/.test(s)))) { var u = wordUnit(w); u.label = typed[w] || w; units.push(u); }
+    });
+    var whole = plain(text);
+    units.sort(function (a, b) { return whole.indexOf(plain(a.label)) - whole.indexOf(plain(b.label)); });
+    return { units: units, elsewhere: elsewhere };
+  }
+  function wordUnit(w) { return { label: w, word: w, weight: 2, test: function (o) { return hit(w, o.w); } }; }
+
+  // A search over all options. An option is { w (words), days, price, months, level, max, priv, trip (its slug) }; "vocab" holds the words
+  // as we write them. The answer: options, plus a kind: "all" (nothing typed), "match", "guess" (a misspelling), "near" or "part"
+  // (some of it fits), or "none" (every trip, the closest first; "first" says how many were picked as closest).
+  function searchTrips(text, options, vocab, places) {
+    var u = understand(text, places), units = u.units;
+    if (!units.length && !u.elsewhere) return { kind: "all", options: options, words: [] };
+    var typed = units.filter(function (x) { return x.word; }).map(function (x) { return x.word; });
+    function fit(list, pool) { return (pool || options).filter(function (o) { return list.every(function (x) { return x.test(o); }); }); }
+    function answer(kind, opts, more) { return Object.assign({ kind: kind, options: opts, words: typed }, more); }
+    function quoted(list) { var q = list.map(function (x) { return "“" + x.label + "”"; }); return q.length < 2 ? q.join("") : q.slice(0, -1).join(", ") + " and " + q[q.length - 1]; }
+    units.forEach(function (x) {
+      if (!x.word) return;
+      x.known = options.some(x.test);
+      vocab.forEach(function (v) { if (/^[A-Z]/.test(v.text) && x.known && hit(x.word, [v.word])) x.weight = 4; }); // a place name
+    });
+
+    if (!u.elsewhere) {
+      var found = fit(units);
+      if (found.length) return answer("match", found);
+      // A misspelling is only ever a question: "Did you mean …?"
+      var guess = plain(text), fixed = 0;
+      var better = units.map(function (x) {
+        if (!x.word || x.known || x.word.length < 5 || /\d/.test(x.word)) return x;
+        var best = null, limit = x.word.length > 7 ? 2 : 1;
+        vocab.forEach(function (v) { var d = v.word.length > 3 ? typos(x.word, v.word) : 9; if (d <= limit && (!best || d < best.d)) best = { d: d, v: v }; });
+        if (!best) return x;
+        fixed++; guess = guess.replace(new RegExp("\\b" + x.word + "\\b"), best.v.text);
+        return wordUnit(best.v.word);
+      });
+      if (fixed) {
+        found = fit(better);
+        if (found.length) return answer("guess", found, { guess: guess.trim() });
+      }
+      // A length or "easy" that nothing has: the closest among the trips that fit the rest.
+      for (var i = 0; i < units.length; i++) {
+        var pool = units[i].near && fit(units.filter(function (x) { return x !== units[i]; })), near = pool && pool.length && units[i].near(pool);
+        if (near) return answer("near", near.options, { note: near.note });
+      }
+    }
+    var scores = new Map(), top = 0;
+    options.forEach(function (o) { var n = units.reduce(function (sum, x) { return sum + (x.test(o) ? x.weight : 0); }, 0); scores.set(o, n); if (n > top) top = n; });
+    if (top && !u.elsewhere) {
+      var some = options.filter(function (o) { return scores.get(o) === top; });
+      var dead = units.filter(function (x) { return !options.some(x.test); });
+      return answer("part", some, { note: dead.length ? "Nothing we have matches " + quoted(dead) + ". These fit the rest of your search." : "None of our trips fit " + (units.length === 2 ? "both " : "all of ") + quoted(units) + ". These come closest." });
+    }
+    var first = u.elsewhere ? u.elsewhere.trips : [];
+    var order = options.slice().sort(function (a, b) {
+      function rank(o) { var n = first.indexOf(o.trip); return n < 0 ? 99 : n; }
+      return rank(a) - rank(b) || scores.get(b) - scores.get(a) || options.indexOf(a) - options.indexOf(b);
+    });
+    return answer("none", order, { first: first, note: first.length ? "The trips closest to your search come first." : "" });
+  }
+  // The search details that build.py writes into the page (search_data), and the words of all trips as we spell them.
+  function searchPlaces() { return JSON.parse(document.getElementById("search-places").textContent); }
+  function vocabulary(texts) {
+    var seen = {}, out = [];
+    texts.join(" ").split(/[^\p{L}\d'’]+/u).forEach(function (t) { var w = words(t)[0]; if (!w || SKIP.test(w)) return; if (!seen[w]) out.push(seen[w] = { word: w, text: t }); else if (/^[A-Z]/.test(seen[w].text) && /^[a-z]/.test(t)) seen[w].text = t; });
+    return out;
+  }
+  function customizeLink(href, text) { return href + "#destination=" + encodeURIComponent(text.trim().slice(0, 80)); }
+
+  /* The magnifying glass in the top bar (owner, 2026-12-29): on the home page and in the catalog it goes to the search box that is
+     there; on every other page it opens one under the bar. Without JavaScript it is a link to the catalog. */
+  (function () {
+    var icon = document.querySelector(".nav-search"), here = document.getElementById("trip-q") || document.getElementById("cat-q"), bar;
+    if (!icon) return;
+    icon.setAttribute("role", "button");
+    function show(open) {
+      if (open && !bar) {
+        bar = document.createElement("form");
+        bar.className = "nav-searchbar"; bar.setAttribute("role", "search"); bar.id = "nav-searchbar";
+        var box = document.createElement("div"), input = document.createElement("input"), go = document.createElement("button");
+        box.className = "container";
+        input.type = "search"; input.placeholder = "Trail, Country, or Trip Type"; input.setAttribute("aria-label", "Search our trips"); input.autocomplete = "off"; input.spellcheck = false;
+        input.setAttribute("enterkeyhint", "search");
+        go.type = "submit"; go.className = "btn btn-small"; go.textContent = "Search";
+        box.append(input, go); bar.append(box);
+        bar.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var text = input.value.trim();
+          window.location.href = icon.href + (text ? "#q=" + encodeURIComponent(text) : ""); // after "#", so it never reaches a server
+        });
+        icon.closest(".site-header").append(bar);
+        icon.setAttribute("aria-controls", "nav-searchbar");
+      }
+      if (bar) bar.hidden = !open;
+      if (!here) icon.setAttribute("aria-expanded", String(open));
+      if (open) bar.querySelector("input").focus();
+    }
+    if (!here) icon.setAttribute("aria-expanded", "false");
+    function press(e) {
+      e.preventDefault();
+      if (toggle && toggle.getAttribute("aria-expanded") === "true") toggle.click(); // close the phone menu
+      if (here) { here.scrollIntoView({ block: "center" }); here.focus({ preventScroll: true }); return; }
+      show(!bar || bar.hidden);
+    }
+    icon.addEventListener("click", press);
+    icon.addEventListener("keydown", function (e) { if (e.key === " ") press(e); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar && !bar.hidden) { show(false); icon.focus(); } });
+    document.addEventListener("pointerdown", function (e) { if (bar && !bar.hidden && !bar.contains(e.target) && !icon.contains(e.target)) show(false); });
+    if (toggle) toggle.addEventListener("click", function () { if (bar) show(false); });
+  })();
+
+  /* Customize page: the destination someone searched for is filled in for them. */
+  (function () {
+    var box = document.getElementById("c-dest"), want = new URLSearchParams(window.location.hash.slice(1)).get("destination");
+    if (box && want && !box.value) box.value = want.slice(0, 80);
+  })();
 
   /* ---------- Home trip search ---------- */
   (function () {
@@ -1491,44 +1686,53 @@
     setHint();
     small.addEventListener("change", setHint);
 
-    var trips = [];
+    // One option per version (or per trip without versions), with the facts build.py wrote on its row.
+    var options = [], trips = [], custom, texts = [], places = searchPlaces();
     form.querySelectorAll("li").forEach(function (li) {
-      var item = { li: li, words: words(li.getAttribute("data-words")) };
-      if (li.hasAttribute("data-version")) trips[trips.length - 1].versions.push(item);
-      else { item.versions = []; trips.push(item); }
+      var text = li.getAttribute("data-words"), slug = li.getAttribute("data-trip");
+      if (slug === "custom") { custom = { li: li, w: words(text) }; return; }
+      texts.push(text);
+      if (!li.hasAttribute("data-version")) trips.push({ li: li, w: words(text), options: [] });
+      var t = trips[trips.length - 1];
+      if (!li.hasAttribute("data-facts")) return;
+      var o = Object.assign(JSON.parse(li.getAttribute("data-facts")), { li: li, trip: slug, w: t.li === li ? t.w : t.w.concat(words(text)) });
+      t.options.push(o); options.push(o);
     });
+    var vocab = vocabulary(texts), another = form.querySelector(".ts-custom:not(.ts-all)"), customize = another.getAttribute("href");
 
-    // A trip that fits as a whole is one row. If only some of its versions fit, those are the rows.
-    function find(q, loose) {
+    // If every version of a trip fits, the trip is one row. If only some do, those are the rows.
+    function rows(found) {
       var out = [];
-      trips.forEach(function (t) {
-        if (!q.length && t.li.getAttribute("data-trip") === "custom") return; // the full list already ends with a link to it
-        function fits(list) { return q.every(function (w) { return hit(w, list, loose); }); }
-        if (fits(t.words)) { out.push(t.li); return; }
-        var some = t.versions.filter(function (v) { return fits(t.words.concat(v.words)); });
-        if (some.length && some.length === t.versions.length) out.push(t.li);
-        else some.forEach(function (v) { out.push(v.li); });
+      found.forEach(function (o) {
+        var t = trips.filter(function (x) { return x.options.indexOf(o) >= 0; })[0];
+        var li = t.options.every(function (x) { return found.indexOf(x) >= 0; }) ? t.li : o.li;
+        if (out.indexOf(li) < 0) out.push(li);
       });
       return out;
     }
+    var allRows = [].slice.call(form.querySelectorAll("li")), rowList = allRows[0].parentNode;
     function update() {
-      var q = searchFor(input.value);
-      var found = find(q, false);
-      if (!found.length) found = find(q, true);
-      form.querySelectorAll("li").forEach(function (li) { li.hidden = found.indexOf(li) < 0; });
-      count.textContent = !q.length ? "All our trips" : found.length ? found.length + (found.length === 1 ? " match" : " matches")
-        : "We don't have a trip that matches “" + input.value.trim() + "” yet.";
+      var text = input.value.trim(), r = searchTrips(text, options, vocab, places), found = r.kind === "none" ? r.options.filter(function (o) { return r.first.indexOf(o.trip) >= 0; }) : r.options;
+      var show = rows(found);
+      if (r.words.length && r.kind !== "match" && r.words.every(function (w) { return hit(w, custom.w); })) { r.kind = "match"; show = [custom.li]; }
+      allRows.forEach(function (li) { li.hidden = show.indexOf(li) < 0; rowList.appendChild(li); });
+      if (r.kind === "none") show.forEach(function (li) { rowList.appendChild(li); }); // closest first
+      var n = show.length + (show.length === 1 ? " match" : " matches");
+      count.textContent = r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
+        : r.kind !== "none" ? "We didn't find that exact trip. These are the closest:"
+        : "We don't have a trip that matches “" + text + "” yet." + (show.length ? " These are the closest:" : "");
       box.scrollTop = 0;
       // After "#", so what people type never reaches a server.
-      all.href = catalog + (q.length ? "#q=" + encodeURIComponent(input.value.trim()) : "");
-      all.textContent = q.length && !found.length ? "See all the trips we have →" : "Search and filter in our full trip catalog →";
-      return q.length ? found : [];
+      all.href = catalog + (r.kind !== "all" ? "#q=" + encodeURIComponent(text) : "");
+      all.textContent = r.kind === "none" ? "See all the trips we have →" : "Search and filter in our full trip catalog →";
+      another.href = r.kind === "none" ? customizeLink(customize, text) : customize;
+      return { kind: r.kind, rows: show, words: r.words };
     }
     // Did they type the name of this trip, not just where it is or what you do there?
     function named(li, q) {
-      function typed(w) { return q.some(function (x) { return hit(x, [w], true); }); }
-      return li.getAttribute("data-trip") === "custom" || words(li.getAttribute("data-names")).some(typed)
-        || searchFor(li.querySelector("strong").textContent).every(typed);
+      function typed(w) { return q.some(function (x) { return hit(x, [w]); }); }
+      var title = words(li.querySelector("strong").textContent).filter(function (w) { return !SKIP.test(w); });
+      return li === custom.li || words(li.getAttribute("data-names")).some(typed) || title.every(typed);
     }
     function open() {
       if (box.hidden) {
@@ -1548,9 +1752,9 @@
     input.addEventListener("input", function () { update(); open(); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var found = update(), q = searchFor(input.value);
-      if (found.length === 1 && named(found[0], q)) { close(); found[0].querySelector("a").click(); return; }
-      if (q.length) { all.click(); return; } // a place, activity or length, or nothing fits: the catalog shows the trips and says so (owner, 2026-12-29)
+      var r = update();
+      if (r.kind === "match" && r.rows.length === 1 && named(r.rows[0], r.words)) { close(); r.rows[0].querySelector("a").click(); return; }
+      if (r.kind !== "all") { all.click(); return; } // a place, activity or length, a guess, or nothing fits: the catalog shows the trips and says so (owner, 2026-12-29)
       open();
       if (document.activeElement !== input) input.focus();
     });
@@ -1584,9 +1788,11 @@
 
     data.trips.forEach(function (t, i) {
       t.el = list.children[i]; t.order = i; t.w = words(t.words);
-      t.options.forEach(function (o, k) { o.el = t.el.querySelectorAll(".cat-opts > li")[k]; o.w = t.w.concat(words(o.words)); });
+      t.options.forEach(function (o, k) { o.el = t.el.querySelectorAll(".cat-opts > li")[k]; o.w = t.w.concat(words(o.words)); o.trip = t.slug; o.card = t; });
     });
-    var options = [].concat.apply([], data.trips.map(function (t) { return t.options.map(function (o) { o.trip = t; return o; }); }));
+    var options = [].concat.apply([], data.trips.map(function (t) { return t.options; }));
+    var vocab = vocabulary(data.trips.map(function (t) { return t.words + " " + t.options.map(function (o) { return o.words; }).join(" "); })), places = searchPlaces();
+    var note = main.querySelector(".cat-note");
 
     /* Dates: hut beds and group departures come from the same files as the trip pages' calendars, loaded when first needed. */
     var files = {}, now = new Date();
@@ -1630,22 +1836,15 @@
     function picked(name) { return [].filter.call(form.querySelectorAll('[name="' + name + '"]'), function (b) { return b.checked; }).map(function (b) { return b.value; }); }
     function within(n, r) { return n >= r[0] && n <= r[1]; }
     var has = {
-      country: function (o, v) { return o.trip.countries.indexOf(v) >= 0; },
-      style: function (o, v) { return o.trip.style === v; },
+      country: function (o, v) { return o.card.countries.indexOf(v) >= 0; },
+      style: function (o, v) { return o.card.style === v; },
       length: function (o, v) { return within(o.days, data.lengths[v]); },
       price: function (o, v) { return within(o.price, data.prices[v]); },
       level: function (o, v) { return o.level === +v; },
       type: function (o, v) { return o.types.indexOf(v) >= 0; },
       sleep: function (o, v) { return o.sleep.indexOf(v) >= 0; }
     };
-    function searched() {
-      var q = searchFor(asked);
-      if (!q.length) return options;
-      function fits(loose) { return options.filter(function (o) { return q.every(function (w) { return hit(w, o.w, loose); }); }); }
-      var out = fits(false);
-      return out.length ? out : fits(true);
-    }
-    function tripsIn(opts) { return data.trips.filter(function (t) { return opts.some(function (o) { return o.trip === t; }); }); }
+    function tripsIn(opts) { return data.trips.filter(function (t) { return opts.some(function (o) { return o.card === t; }); }); }
     function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
 
     function chip(label, off) {
@@ -1667,8 +1866,10 @@
       hint.hidden = !dates;
       hint.textContent = wrong ? "The second date is before the first one." : "Most dates are samples or still to be confirmed. Trips without dates yet are left out.";
 
-      var base = searched(), missed = !base.length; // a search that finds nothing shows every trip, with a message on top
-      if (missed) base = options;
+      // A search that finds nothing shows every trip, the closest first, with a message on top.
+      var result = searchTrips(asked, options, vocab, places), base = result.options, missed = result.kind === "none";
+      var place = new Map(); // where the search puts each trip in the list
+      if (missed) base.forEach(function (o, i) { if (!place.has(o.card)) place.set(o.card, i); });
       var fitText = new Map();
       if (dates) base = base.filter(function (o) { var s = dateFit(o); fitText.set(o, s); return s; });
       function pass(skip) {
@@ -1694,7 +1895,7 @@
       });
       data.trips.forEach(function (t) {
         t.el.hidden = trips.indexOf(t) < 0;
-        t.rank = Math.min.apply(null, t.options.filter(function (o) { return !o.el.hidden; }).map(function (o) { return sort.value ? o[sort.value] : 0; }));
+        t.rank = Math.min.apply(null, t.options.filter(function (o) { return !o.el.hidden; }).map(function (o) { return sort.value ? o[sort.value] : place.get(t) || 0; }));
       });
       var order = data.trips.slice().sort(function (a, b) { return a.rank === b.rank ? a.order - b.order : a.rank - b.rank; });
       if (order.some(function (t, i) { return list.children[i] !== t.el; })) order.forEach(function (t) { list.appendChild(t.el); });
@@ -1723,21 +1924,59 @@
 
       // The owner's messages (2026-12-29). A search shows one across the page, above the search box, whether it found trips
       // or not; filters that leave nothing show theirs where the trips would be, next to the boxes being ticked.
-      var matched = !missed && searchFor(asked).length > 0 && trips.length > 0;
-      top.hidden = !missed && !matched;
+      var matched = result.kind === "match" && trips.length > 0, close = /guess|near|part/.test(result.kind) && trips.length > 0;
+      top.hidden = !missed && !matched && !close;
+      note.hidden = !(result.note && trips.length);
+      note.textContent = result.note || "";
+      top.classList.toggle("is-found", matched); // a red line on the left instead of the red outline
       none.hidden = trips.length > 0;
-      if (matched) message(top, "Our Trips That Match Your Search", "Please see the trips below that match your search for “" + asked + "”. Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", " and we can help build your dream expedition.");
-      else message(top, "Sorry, That Trip's Not On Our Map Yet", "Your search for “" + asked + "” didn't match any of our existing trips. If you have something in mind, please ", " and we'd love to help you build your dream trip. Otherwise, please see our catalog of trips below:");
-      message(none, "No Trips Match Your Filters", "Try removing a filter to see more trips. If we don't have the trip you want, please ", " and we'd love to help you plan it.");
+      function reach() { return link("contact", "reach out"); }
+      if (matched) message(top, "Our Trips That Match Your Search", [
+        [(show.length === 1 ? "We have a trip that matches" : "We have a few trips that match") + " your search for “" + asked + "”. Have a look and ", reach(), " if you have any questions."],
+        ["Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", reach(), " and we can help build your dream expedition."]]);
+      else message(top, "Sorry, That Trip's Not On Our Map Yet", [["We didn't find that exact trip, but we have some suggestions listed below."], ["Don't see what you're looking for? Let's customize your dream trip."]], asked);
+      if (result.kind === "guess" && !top.hidden) {
+        var yes = document.createElement("button"), title = top.querySelector("h2");
+        yes.type = "button"; yes.textContent = result.guess;
+        yes.addEventListener("click", function () { search.value = asked = result.guess; changed(); top.focus({ preventScroll: true }); });
+        title.textContent = "Did you mean "; title.append(yes, "?");
+      }
+      var inWay = !trips.length && blocking();
+      if (inWay) {
+        message(none, "Your Filters Are Hiding Trips", [[inWay.all ? "No trip fits " + (asked ? "your search and " : "") + "all the filters you picked." : "The " + inWay.label + " " + (inWay.many ? "filters hide " : "filter hides ") + plural(inWay.count, "trip") + (asked ? " that " + (inWay.count === 1 ? "fits" : "fit") + " your search for “" + asked + "”." : " that " + (inWay.count === 1 ? "fits" : "fit") + " your other filters.")]]);
+        var off = document.createElement("button");
+        off.type = "button"; off.className = "btn"; off.textContent = inWay.many ? "Remove These Filters" : "Remove This Filter";
+        off.addEventListener("click", function () { inWay.names.forEach(function (n) { if (BOXES.indexOf(n) < 0) form.elements[n].value = ""; else form.querySelectorAll('[name="' + n + '"]').forEach(function (b) { b.checked = false; }); }); changed(); count.focus(); });
+        none.querySelector(".btn").replaceWith(off);
+      } else message(none, "No Trips Match Your Filters", [["Try removing a filter to see more trips. If we don't have the trip you want, please ", reach(), " and we'd love to help you plan it."]]);
     }
-    function message(box, title, before, after) {
+    // When filters leave nothing: the one filter to take away to see trips again, or all of them if one isn't enough.
+    function blocking() {
+      var on = BOXES.filter(function (n) { return picked(n).length; }), lines = LINES.filter(function (n) { return form.elements[n].value; });
+      var found = searchTrips(asked, options, vocab, places).options;
+      function left(without) {
+        var useDates = lines.some(function (n) { return without.indexOf(n) < 0; });
+        if (useDates && without.some(function (n) { return LINES.indexOf(n) >= 0; })) return 0; // dates and group size are taken away together
+        return tripsIn(found.filter(function (o) {
+          return (!useDates || dateFit(o)) && on.every(function (n) { return without.indexOf(n) >= 0 || picked(n).some(function (v) { return has[n](o, v); }); });
+        })).length;
+      }
+      function names(n) { return [].filter.call(form.querySelectorAll('[name="' + n + '"]'), function (b) { return b.checked; }).map(function (b) { return "“" + b.parentNode.querySelector("span").textContent + "”"; }); }
+      var tries = on.map(function (n) { var l = names(n); return { names: [n], label: l.join(" and "), many: l.length > 1 }; });
+      if (lines.length) tries.push({ names: lines, label: lines.length > 1 || lines[0] !== "group" ? "date" + (lines.indexOf("group") >= 0 ? " and group size" : "") : "group size", many: lines.length > 1 });
+      if (tries.length > 1) tries.push({ names: on.concat(lines), many: true, all: true });
+      tries.forEach(function (t) { t.count = left(t.names); });
+      return tries.filter(function (t) { return t.count; })[0];
+    }
+    // A title, paragraphs (each a list of text and links) and the Customize button, which carries over what they searched for.
+    function message(box, title, paragraphs, wanted) {
       box.textContent = "";
       if (box.hidden) return;
-      var text = document.createElement("div"), h = document.createElement("h2"), p = document.createElement("p"), btn = link("customize", "Customize Your Adventure →");
+      var text = document.createElement("div"), h = document.createElement("h2"), btn = link(wanted ? customizeLink("customize", wanted) : "customize", "Customize Your Adventure →");
       h.textContent = title;
-      p.append(before, link("contact", "reach out"), after);
+      text.append(h);
+      paragraphs.forEach(function (parts) { var p = document.createElement("p"); p.append.apply(p, parts); text.append(p); });
       btn.className = "btn";
-      text.append(h, p);
       box.append(text, btn);
     }
 
