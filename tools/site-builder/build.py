@@ -1866,6 +1866,8 @@ def checkout_catalog(root=""):
 
 # The natural events named first in the waitlist page's explanation (owner, 2026-12-29). Trips not listed use the mountain one.
 WAITLIST_EVENTS = {
+    "morocco-surf-safari": "storms, large swells or flooding that can close roads, change plans, or make surfing unsafe for visitors",
+    "balkans-bikepacking": "heavy rain, rockfall or landslides that can close roads, change routes, or make trails unsafe for visitors",
     "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe for visitors",  # owner's words; only where there are glaciers
     "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe for visitors",
     "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe for visitors",
@@ -1886,12 +1888,12 @@ def waitlist_catalog():
                 continue
             value = v["value"] if v else t["slug"]
             when = STAY[f'{t["slug"]}/{v["key"]}' if v else t["slug"]][4]
-            year = _re.search(r"20\d\d", row)[0]
+            year = _re.search(r"20\d\d(–\d\d)?", row)[0]  # a winter season reads "2028–29"
             first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
             c = base[value]
             out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
                           "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
-                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.findall(r"20\d\d", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
+                          "year": year, "when": when, "from": f"{year[:4]}-{first:02d}-01", "open": next((_re.findall(r"20\d\d(?:–\d\d)?", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
     return out
 
