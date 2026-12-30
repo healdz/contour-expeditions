@@ -1489,6 +1489,48 @@
     spy();
   })();
 
+  /* ---------- Browse box (owner, 2026-12-29) ----------
+     Guided and Unguided pages: the dates and group size go to the catalog after "#", where its own filters read them.
+     On small screens the bar at the bottom opens the same box. Also marks the section link for the part being read. */
+  (function () {
+    var box = document.querySelector(".ov-box");
+    if (!box) return;
+    var from = box.querySelector("[name=from]"), to = box.querySelector("[name=to]"), group = box.querySelector("[name=group]");
+    var go = box.querySelector(".btn"), wrong = box.querySelector(".ov-wrong"), base = go.getAttribute("href");
+    var d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    from.min = to.min = today;
+    function bad() { return !!(from.value && to.value && to.value < from.value); }
+    function update() {
+      to.min = from.value > today ? from.value : today;
+      wrong.hidden = !bad();
+      go.href = base + [from, to, group].map(function (f) { return f.value ? "&" + f.name + "=" + f.value : ""; }).join("");
+    }
+    box.addEventListener("input", update);
+    box.addEventListener("change", update);
+    window.addEventListener("pageshow", update); // after Back, the browser may have kept the choices
+    go.addEventListener("click", function (e) { if (bad()) { e.preventDefault(); to.focus(); } });
+    update();
+
+    var side = document.querySelector(".tl-side"), dlg = document.querySelector(".ov-dialog");
+    document.querySelector(".ov-open").addEventListener("click", function () { dlg.appendChild(box); dlg.showModal(); });
+    dlg.querySelector(".tl-x").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () { side.appendChild(box); });
+
+    var links = [].slice.call(document.querySelectorAll(".tl-nav a")), here = null;
+    function spy() {
+      var cur = links[0];
+      links.forEach(function (a) { if (document.querySelector(a.hash).getBoundingClientRect().top < 200) cur = a; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = links[links.length - 1];
+      if (cur === here) return;
+      here = cur;
+      links.forEach(function (a) { if (a === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      cur.parentNode.scrollLeft = cur.offsetLeft - (cur.parentNode.clientWidth - cur.offsetWidth) / 2;
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  })();
+
   /* ---------- Home page rotating photos ---------- */
   (function () {
     var box = document.querySelector(".home-photos");

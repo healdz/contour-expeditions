@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 120
+VER = 121
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1443,10 +1443,6 @@ def app_section():
           </figure>
         </div>
         <ul class="app-list">{feats}</ul>
-        <figure class="app-map">
-          <a href="assets/img/photos/app-map-vajolet.jpg" target="_blank" rel="noopener"><img src="assets/img/photos/app-map-vajolet.jpg" alt="Topographic map of the Vajolet Towers loop in the Dolomites, with the red route line, the three rifugios, the passes and the cable car from Vigo di Fassa" width="1800" height="1200" loading="lazy"></a>
-          <figcaption>This is our map of the Vajolet Towers loop. It shows the route, the huts, the passes and places to stop for coffee. You'll find it in the app and on your trip sheet.</figcaption>
-        </figure>
         {store_badges("", "app-stores", "#app")}
         <p class="app-note">The app launches for the 2027 season, and the store links will work from then. If you prefer paper, every trip also comes with a trip sheet you can print.</p>
       </div>
@@ -1491,18 +1487,13 @@ GUIDED_INCLUDED = [
 ]
 
 
-def included_photos():
+def included_block():
     '''Guided page: this section has the place that the app section has on the unguided page.'''
-    shots = [("peru-huayhuash-camp-sm", "A white tent on a grassy plain below snowy peaks", "55% 50%"),
-             ("dolomites-multisport-cable-route-sm", "Climbers in helmets following a steel cable up a steep limestone face", "60% 50%"),
-             ("morocco-surf-safari-card", "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a wave", "92% 50%")]
-    pics = "".join(f'<img src="assets/img/photos/{n}.jpg" alt="{a}" style="object-position: {pos}" loading="lazy">' for n, a, pos in shots)
     feats = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in GUIDED_INCLUDED)
     return f'''    <section class="section app-feature" id="included" aria-labelledby="inc-h">
       <div class="container">
         <div class="section-head"><span class="label">In the Price</span><h2 id="inc-h">What's Included</h2>
           <p class="lead">One price covers your guide and most of what you need on the trip. The details are different for each trip, so every trip page has its own full list.</p></div>
-        <div class="ov-photos">{pics}</div>
         <ul class="app-list">{feats}</ul>
         <p class="app-note">You arrange your own flights, travel insurance and tips. If you'd like help getting to the start, ask us.</p>
       </div>
@@ -1523,6 +1514,25 @@ UNGUIDED_LISTS = (
      "Travel insurance"])
 
 
+def browse_box(kind):
+    '''(box, bar for small screens): follows the scroll and opens the catalog filtered by style, dates and group size (owner, 2026-12-29).
+    The link works without JavaScript; the "Browse box" block in main.js adds the dates and group size to it.'''
+    word = kind.capitalize()
+    sizes = "".join(f'<option value="{n}">{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7">7 or more</option>'
+    box = f'''<section class="ov-box" aria-labelledby="box-h">
+        <h2 id="box-h">Browse All {word} Trips</h2>
+        <p>Add your dates and group size to see the trips that fit, or leave them blank to see every trip.</p>
+        <label>Leave on or after <input type="date" name="from"></label>
+        <label>Back by <input type="date" name="to"></label>
+        <label>Group size <select name="group"><option value="">Any size</option>{sizes}</select></label>
+        <p class="ov-wrong" role="status" hidden>The second date is before the first one.</p>
+        <a class="btn" href="trip-catalog.html#style={kind}">Browse Trips →</a>
+      </section>'''
+    bar = f'''<div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b>All {word} Trips</b><span>Add dates and group size</span></div><button type="button" class="btn ov-open">Browse Trips</button></div></div>
+    <dialog class="tl-dialog ov-dialog" aria-label="Browse all {kind} trips"><button type="button" class="tl-x" aria-label="Close">×</button></dialog>'''
+    return box, bar
+
+
 def build_listing(kind):
     '''An overview of guided or unguided travel, not a list of every trip: what to expect, the app (or what's included),
     then six featured trips and a way to the full catalog (owner, 2026-12-30).'''
@@ -1539,8 +1549,8 @@ def build_listing(kind):
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("unguided-trips.html", "Would you rather go without a guide? See our Unguided Adventures →")
         photo_html = '<img src="assets/img/photos/peru-huayhuash-high-trail-sm.jpg" alt="Two trekkers and a dog descending a high-altitude trail" loading="lazy">'
-        jumps = [("#included", "What's included"), ("#trips", "Featured trips")]
-        lists, middle = "", included_photos()
+        tabs = [("#expect", "What to Expect"), ("#included", "What\'s Included"), ("#trips", "Featured Trips")]
+        lists, middle = "", included_block()
     else:
         title, intro = "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
         points = [("A Route to Follow", "You get GPX tracks for your phone or GPS watch, and notes for each day. You can read through the whole route before you leave."),
@@ -1548,7 +1558,7 @@ def build_listing(kind):
                   ("24/7 Support", "If your plans change or something goes wrong, you can call us at any time and speak to a person.")]
         other = ("guided-trips.html", "Would you rather go with a guide? See our Guided Expeditions →")
         photo_html = '<img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest-sm.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">'
-        jumps = [("#app", "The Contour app"), ("#trips", "Featured trips")]
+        tabs = [("#expect", "What to Expect"), ("#app", "The Contour App"), ("#trips", "Featured Trips")]
         ours, yours = ("".join(f"<li>{x}</li>" for x in l) for l in UNGUIDED_LISTS)
         lists = f'''
         <div class="grid grid-2 ov-lists">
@@ -1561,9 +1571,10 @@ def build_listing(kind):
     else:
         hero_img = '<img style="object-position: 50% 35%" src="assets/img/photos/swiss-via-alpina-ridges.jpg" alt="Green ridges and a small alpine lake below the Eiger, Mönch and Jungfrau on the Via Alpina" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)
-    jump = "".join(f'<a class="text-link" href="{h}">{n} ↓</a>' for h, n in jumps)
+    tab_links = "".join(f'<a href="{h}">{n}</a>' for h, n in tabs)
+    box, bar = browse_box(kind)
     word = "guided" if guided else "unguided"
-    body = f'''    <section class="hero hero-small">
+    body = f'''    <div class="tl-d ov-d"><section class="hero hero-small">
       {hero_img}
       <div class="container">
         <span class="label">{"Expeditions" if guided else "Adventures"}</span>
@@ -1573,12 +1584,13 @@ def build_listing(kind):
       </div>
     </section>
 
-    <section class="section" aria-labelledby="expect-h">
+    <div class="tl-navrow"><nav class="tl-nav tl-in" aria-label="On this page">{tab_links}</nav></div>
+    <div class="tl-wrap"><div class="tl-main">
+    <section class="section" id="expect" aria-labelledby="expect-h">
       <div class="container">
         <div class="split ov-intro">
           <div><span class="label">How It Works</span><h2 id="expect-h">What to Expect</h2>
-            <p class="lead">{intro}</p>
-            <p class="ov-jump">{jump}</p></div>
+            <p class="lead">{intro}</p></div>
           {photo_html}
         </div>
         <div class="grid grid-3 numbered">{pts}</div>{lists}
@@ -1596,9 +1608,12 @@ def build_listing(kind):
           <div><h3>Looking for Something Else?</h3><p>These are six of our {n_opts} {word} trip options. Our full catalog has {"all of them" if guided else "all of them, including longer versions of these trips"}, and you can search by country, price, dates and difficulty.</p></div>
           <a class="btn" href="trip-catalog.html#style={kind}">See All {word.capitalize()} Trips →</a>
         </div>
-        <p class="ov-other"><a class="text-link" href="{other[0]}">{other[1]}</a><a class="text-link" href="contact.html">Not sure which trip is right for you? Ask us →</a></p>
+        <p class="ov-other"><a class="text-link" href="{other[0]}">{other[1]}</a></p>
       </div>
     </section>
+    </div>
+    <aside class="tl-side">{box}</aside></div>
+    {bar}</div>
 '''
     page(f"{kind}-trips.html", title, intro, kind, body)
 
@@ -1768,46 +1783,16 @@ def build_customize():
       </div>
     </section>
 
-    <section class="section section-panel">
-      <div class="container split">
-        <div>
+    <section class="section cz-d" aria-labelledby="form-h">
+      <div class="container cz-grid">
+        <div class="cz-intro">
           <span class="label">What We Do</span>
           <h2>A Trip Planned for You</h2>
           <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups build trips like these from scratch, anywhere in the world.</p>
-          <p>You can also start from one of our existing trips. Tell us which one, and what you'd like to change. You could add days, slow the pace, bring your own group or hire a guide.</p>
-          <p>We work out the route, the timing, the permits and the travel with you. If you want a guide or need to rent gear, we can put you in touch with guiding organizations and outfitters. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
+          <p>You can also start from one of our existing trips and tell us what you'd like to change. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
         </div>
-        <img style="object-position: 70% 50%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" loading="lazy">
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="how-h">
-      <div class="container">
-        <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It Works</h2></div>
-        <ol class="steps">
-          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
-          <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
-          <li><span class="pin">3</span><div><h3>Route &amp; Guide Matching</h3><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
-          <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-panel" aria-labelledby="svc-h">
-      <div class="container">
-        <div class="section-head"><span class="label">Services</span><h2 id="svc-h">How We Can Help</h2></div>
-        <div class="grid grid-4 numbered">
-          <div class="item"><h3>Route Planning</h3><p>We map each day, including time to acclimatize and ways to cut the route short if you need to.</p></div>
-          <div class="item"><h3>Guide Connections</h3><p>We introduce you to guiding organizations and outfitters in the area you're visiting.</p></div>
-          <div class="item"><h3>Permits &amp; Logistics</h3><p>We arrange permits, park fees, transfers, accommodation and gear rental.</p></div>
-          <div class="item"><h3>On-Trip Support</h3><p>We send you updates on the weather and trail conditions, and you can call our support line 24/7.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="custom-form" aria-labelledby="form-h">
-      <div class="container narrow">
-        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your Dream Trip</h2></div>
+        <div class="cz-form" id="custom-form">
+        <span class="label">Get Started</span><h2 id="form-h">Tell Us About Your Dream Trip</h2>
         {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thank you for telling us about your trip. We'll be in touch to set up a planning call.")}
           <div class="form-row">
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
@@ -1845,6 +1830,23 @@ def build_customize():
           <div class="form-status" role="status" tabindex="-1" hidden></div>
           {PRIVACY_NOTE}<div><button class="btn" type="submit">Send Enquiry →</button></div>
         </form>
+        </div>
+        <div class="cz-more">
+          <h3>How It Works</h3>
+          <ol class="steps steps-compact">
+            <li><span class="pin">1</span><div><h4>Tell Us Your Idea</h4><p>Use the form to pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
+            <li><span class="pin">2</span><div><h4>Planning Call</h4><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
+            <li><span class="pin">3</span><div><h4>Route &amp; Guide Matching</h4><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
+            <li><span class="pin">4</span><div><h4>Your Trip</h4><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
+          </ol>
+          <h3>How We Can Help</h3>
+          <ul class="checklist">
+            <li>Route planning, with time to acclimatize and ways to cut the route short if you need to</li>
+            <li>Introductions to guiding organizations and outfitters in the area you're visiting</li>
+            <li>Permits, park fees, transfers, accommodation and gear rental</li>
+            <li>Updates on the weather and trail conditions, and a support line you can call 24/7</li>
+          </ul>
+        </div>
       </div>
     </section>'''
     page("customize.html", "Customize Your Adventure", "Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.", "customize", body)
