@@ -50,3 +50,26 @@ KIND = {
     "dolomites-multisport": (["multi", "ferrata"], ["inn", "hut"]),
     "morocco-surf-safari": (["surf"], ["inn"]),
 }
+
+# Searches for places we don't go to (owner, 2026-12-29). Lower case, no accents; "|" between names, and ? makes a letter optional.
+# CLOSEST: the trips the owner wants shown first. Everything in ELSEWHERE shows all trips. Without these lists the search would
+# take "Colorado" for "Collado". Take a name out when we start going there.
+CLOSEST = [
+    ("everest|everest base camp|ebc|annapurna|nepal|himalayas?|kathmandu|manaslu|langtang", ["peru-huayhuash", "ecuador-mountaineering"]),
+    ("kilimanjaro|kilamanjaro|kili", ["ecuador-mountaineering"]),
+    ("inca trail|inca|mac?hc?u pic?chu|cusco|salkantay|patagonia|torres del paine|w trek|w circuit|fitz ?roy", ["peru-huayhuash"]),
+    ("tour du mont blanc|tour de mont blanc|tmb|mont blanc|haute route|chamonix", ["swiss-via-alpina", "dolomites-hut-to-hut"]),
+    ("camino de santiago|camino|el camino|santiago de compostela", ["portugal-fishermens-trail", "picos-de-europa"]),
+    ("albania|albanian alps|accursed mountains|peaks of the balkans|theth|valbona", ["balkans-bikepacking", "slovenia-julian-alps"]),
+    # Added by Claude: places in the same country as one of our trips
+    ("lake bled|bled|kranjska gora", ["slovenia-julian-alps"]),
+    ("matterhorn|zermatt|st moritz", ["swiss-via-alpina"]),
+    ("marrakech|marrakesh|toubkal|atlas mountains|high atlas|sahara|essaouira", ["morocco-surf-safari"]),
+]
+ELSEWHERE = ("colorado|utah|california|yosemite|yellowstone|grand canyon|zion|alaska|hawaii|montana|wyoming|washington|oregon|usa|united states|north america|canada|banff|rockies|"
+             "mexico|costa rica|guatemala|belize|panama|cuba|colombia|chile|bolivia|argentina|brazil|venezuela|galapagos|amazon|"
+             "iceland|laugavegur|norway|sweden|finland|lapland|denmark|scotland|west highland way|england|wales|ireland|uk|france|corsica|gr20|pyrenees|germany|austria|"
+             "croatia|serbia|greece|crete|turkey|cyprus|romania|bulgaria|poland|tatras|georgia|armenia|"
+             "japan|kumano kodo|china|tibet|india|ladakh|bhutan|pakistan|k2|vietnam|thailand|cambodia|laos|indonesia|bali|philippines|sri lanka|mongolia|kyrgyzstan|asia|"
+             "tanzania|kenya|uganda|rwanda|south africa|namibia|botswana|madagascar|ethiopia|egypt|jordan|petra|oman|israel|"
+             "australia|tasmania|new zealand|milford track|antarctica|greenland")

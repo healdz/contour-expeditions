@@ -136,6 +136,16 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 }
 .nav-toggle svg { display: block; }
 
+/* Search in the top bar (owner, 2026-12-29) */
+.nav-search { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; color: var(--ink); order: 1; margin-left: -0.6rem; }
+.nav-search:hover { color: var(--accent); }
+@media (min-width: 1024px) { .primary-nav { margin-left: auto; } }
+.nav-searchbar { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--rule); box-shadow: var(--shadow); padding: 0.9rem 0; }
+.nav-searchbar[hidden] { display: none; }
+.site-header .nav-searchbar .container { height: auto; gap: 0.6rem; }
+.nav-searchbar input { flex: 1; min-width: 0; padding: 0.65rem 0.9rem; border: 1px solid var(--slate-light); border-radius: var(--radius); font: inherit; font-size: 1rem; color: var(--ink); }
+.nav-searchbar input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+
 .primary-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
 .primary-nav a, .primary-nav .dropdown-toggle {
   font-family: var(--font-display);
@@ -177,7 +187,14 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .dropdown a span { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.78rem; color: var(--slate-light); }
 .dropdown .dropdown-all { border-bottom: 1px solid var(--rule); margin-bottom: 0.35rem; padding-bottom: 0.35rem; }
 
+@media (min-width: 1024px) and (max-width: 1119px) { /* keeps every name on one line beside the search icon */
+  .primary-nav a, .primary-nav .dropdown-toggle { letter-spacing: 0.07em; white-space: nowrap; }
+  .primary-nav > ul > li > a { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .primary-nav .nav-top { padding-right: 0.1rem; }
+}
+
 @media (max-width: 1023px) {
+  .nav-search { order: 0; margin: 0 -0.4rem 0 auto; }
   .nav-toggle { display: block; }
   /* Absolute, not fixed: the header's backdrop-filter makes it the containing
      block for fixed children, which collapsed the menu to zero height. */
@@ -1332,6 +1349,8 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-none p { margin: 0; font-size: 1.05rem; text-wrap: balance; }
 .cat-none p + p { margin-top: 0.6rem; }
 .cat-none p a { color: var(--accent-dark); font-weight: 500; }
+.cat-none h2 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.cat-note { margin: 0 0 1rem; font-size: 1rem; }
 .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .cat-card { display: grid; grid-template-columns: 250px minmax(0, 1fr); background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .cat-card[hidden], .cat-opts li[hidden] { display: none; }
