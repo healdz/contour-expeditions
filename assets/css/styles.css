@@ -1545,13 +1545,17 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
   .ov-d #trips .trip-card h3 { font-size: 1.05rem; }
 }
 
-/* Customize page (owner, 2026-12-29): less blank space between sections */
-.cz-sec { padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; }
-.cz-sec .section-head { margin-bottom: 1.4rem; }
-.cz-sec > .split { gap: clamp(1.5rem, 4vw, 3rem); }
-.cz-sec > .split img { aspect-ratio: 16 / 10; }
-.cz-sec .numbered { gap: 1rem; }
-.cz-sec .numbered .item { padding: 1.15rem 1.35rem; }
-.cz-sec .form { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+/* Customize page (owner, 2026-12-29): form on the left, content on the right */
 @media (max-width: 480px) { .ov-d .tl-navrow .tl-nav a { flex: 1 0 auto; padding-inline: .45rem; font-size: .86rem; letter-spacing: .06em; } }
 @media (max-height: 720px) { .tl-side .ov-box { padding: .8rem 1.1rem; gap: .5rem; } .tl-side .ov-box h2 { font-size: 1.2rem; } .tl-side .ov-box fieldset { gap: .4rem; padding-top: .6rem; } .tl-side .ov-box p { font-size: .82rem; line-height: 1.35; } .tl-side .ov-box input, .tl-side .ov-box select { min-height: 38px; } }
+
+/* ---------- Customize page, form on the left (owner, 2026-12-29): same grid as the waitlist page ---------- */
+.cz-page { scroll-margin-top: -16px; padding: clamp(1.75rem, 3.4vw, 2.75rem) 0 clamp(2.5rem, 5vw, 4rem); }
+.cz-two { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 3.5vw, 2.75rem); }
+.cz-two .wl-top h2 { margin-bottom: 0.6rem; }
+.cz-lead { margin: 0; max-width: 62ch; }
+.cz-help h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+.cz-help img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border-radius: var(--radius); margin-top: 0.75rem; display: block; }
+.cz-help .checklist { font-size: 0.9rem; line-height: 1.5; background: rgba(255, 255, 255, 0.92); }
+.cz-help .checklist li:last-child { border-bottom: 0; }
+@media (max-width: 860px) { .cz-two { grid-template-columns: minmax(0, 1fr); } .cz-help { order: 2; } }
