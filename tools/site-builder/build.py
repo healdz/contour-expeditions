@@ -1826,18 +1826,7 @@ def checkout_catalog(root=""):
     return out
 
 
-# Who opens their bookings late, per trip, at the start of the waitlist page's explanation. A trip with a waitlist needs an entry.
-WAITLIST_WHO = {
-    "swiss-via-alpina": "Mountain huts and our partner organizations",
-    "dolomites-hut-to-hut": "Rifugios (mountain huts) and our partner organizations",
-    "picos-de-europa": "Mountain refuges and our partner organizations",
-    "portugal-fishermens-trail": "Guesthouses and our partner organizations",
-    "slovenia-julian-alps": "Mountain huts and our partner organizations",
-    "peru-huayhuash": "Our partner organizations in Peru",
-    "ecuador-mountaineering": "Mountain refuges and our partner organizations in Ecuador",
-    "dolomites-multisport": "Hotels, mountain huts and our partner organizations",
-}
-# The natural events named first in that explanation (owner, 2026-12-29). Trips not listed use the mountain one.
+# The natural events named first in the waitlist page's explanation (owner, 2026-12-29). Trips not listed use the mountain one.
 WAITLIST_EVENTS = {
     "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe for visitors",  # owner's words; only where there are glaciers
     "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe for visitors",
@@ -1862,7 +1851,7 @@ def waitlist_catalog():
             year = _re.search(r"20\d\d", row)[0]
             first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
             c = base[value]
-            out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"], "who": WAITLIST_WHO[t["slug"]][0].lower() + WAITLIST_WHO[t["slug"]][1:],
+            out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
                           "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
                           "year": year, "when": when, "from": f"{year}-{first:02d}-01", "bookable": any(s != "waitlist" for _, s in rows),
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
@@ -1880,7 +1869,7 @@ def build_waitlist():
         <h1>Join the Waitlist</h1>
         <p class="wl-trip" aria-live="polite" hidden></p>
         <div class="wl-why">
-          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. Also, <span class="wl-who">mountain huts and our partner organizations</span> often don't open their bookings until closer to the start date. For both reasons, we can't complete a reservation until the year prior to your desired start date.</p>
+          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. Due to these variable conditions, we don't accept trip deposits until the year prior to the reservation start date.</p>
           <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect the details of when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
           <p>We'll be in touch shortly to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.</p>
           <p class="wl-soon" hidden></p>
