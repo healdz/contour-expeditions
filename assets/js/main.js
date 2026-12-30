@@ -517,6 +517,53 @@
       .catch(function (err) { console.error("Booking email failed:", err); });
   })();
 
+  /* ---------- Waitlist form (owner, 2026-12-29) ----------
+     The page is about the trip in ?trip=, and follows the trip select. Dates start in the first season that isn't on sale. */
+  var waitForm = document.getElementById("waitlist-form-el");
+  if (waitForm) (function () {
+    var trips = JSON.parse(document.getElementById("waitlist-trips").textContent);
+    var one = function (q) { return document.querySelector(q); };
+    var date1 = one("#f-date1"), date2 = one("#f-date2");
+    var tomorrow = new Date(Date.now() + 864e5), pad = function (n) { return ("0" + n).slice(-2); };
+    tomorrow = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+    var season = function (t) { return t.year + " (" + t.when.charAt(0).toLowerCase() + t.when.slice(1) + ")"; };
+    var fixMonth = function (x) { return x.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }); };
+    var sync = function () {
+      var t = trips[tripField.value], from = t && t.from > tomorrow ? t.from : tomorrow;
+      var full = t ? t.name + (t.label ? ", " + t.label.replace(" · ", ", ") : "") : "";
+      date1.min = date2.min = from;
+      one(".wl-card").hidden = one(".wl-trip").hidden = one("#f-date-hint").hidden = !t;
+      one(".wl-soon").hidden = !(t && t.soon);
+      waitForm.elements.season.value = t ? t.year : "";
+      if (t) one(".wl-events").textContent = t.events;
+      one(".wl-name").textContent = t ? t.name + (t.label ? " (" + t.label.replace(" · ", ", ") + ")" : "") : "our trips";
+      if (t) {
+        one(".wl-trip").textContent = full;
+        one(".wl-soon").textContent = t.soon ? t.soon + "." : "";
+        one(".wl-card .summary-img").src = t.img;
+        one(".wl-card .summary-name").textContent = t.name;
+        one(".wl-card .summary-version").textContent = t.label;
+        var dl = one(".wl-card .summary-rows");
+        dl.textContent = "";
+        [["Season", fixMonth(season(t))], ["Price", "We confirm it before you book"], ["To pay now", "Nothing"]].forEach(function (r) {
+          var a = document.createElement("dt"), b = document.createElement("dd");
+          a.textContent = r[0]; b.textContent = r[1]; dl.appendChild(a); dl.appendChild(b);
+        });
+        one(".wl-sooner").hidden = !t.open;
+        one(".wl-sooner a").textContent = "See available dates for the " + t.open + " season →";
+        one(".wl-sooner a").setAttribute("href", "reserve?trip=" + tripField.value);
+        one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". Please note that the season for this trip is typically " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
+      }
+      // The thank-you message repeats what they asked for
+      var d = date1.value && new Date(date1.value + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      waitForm.setAttribute("data-done-text", (t && d ? "Thank you. You asked for " + full + ", starting " + d + ", for " + groupSel.options[groupSel.selectedIndex].text + ". " : "Thank you. ") +
+        "We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.");
+    };
+    waitForm.addEventListener("change", sync);
+    waitForm.addEventListener("input", sync);
+    sync();
+  })();
+
   /* ---------- Forms ----------
      All three forms (contact, reserve, customize) are emailed to info@ by Web3Forms
      (web3forms.com), sent in the background. */
@@ -1293,7 +1340,7 @@
       var q = "trip=" + o.value + "&group=" + size.value + (go ? "&start=" + start : "");
       var book = one(".tl-book");
       book.textContent = o.cal ? "Reserve Your Trip →" : "Join the Waitlist →";
-      book.href = o.cal ? root + "reserve?" + q + (o.addon && check.checked ? "&addon=1" : "") + "#booking-form" : root + "contact?trip=" + o.value + "#contact-form";
+      book.href = o.cal ? root + "reserve?" + q + (o.addon && check.checked ? "&addon=1" : "") + "#booking-form" : root + "waitlist?trip=" + o.value;
       one(".tl-ask").href = root + "enquire?" + q + "#enquiry-form";
       calendar();
     }

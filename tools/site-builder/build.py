@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 99
+VER = 100
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -512,10 +512,15 @@ def _usd(x):
     return int(x.replace("$", "").replace(",", "").replace("+", ""))
 
 
+def waitlist_href(root, value):
+    """The trip's waitlist form (owner, 2026-12-29). No #form at the end, so guests see why there's a waitlist first."""
+    return f"{root}waitlist.html?trip={value}"
+
+
 def booking_options(t, v, root):
     """Booking options for a trek version, like the Via Alpina table: the season, the add-on, and next season."""
     if v.get("dates") is not None:
-        return [(e(d), e(pp(p)), st, f'{root}contact.html?trip={v["value"]}#contact-form' if st == "waitlist" else f'{root}reserve.html?trip={v["value"]}#booking-form')
+        return [(e(d), e(pp(p)), st, waitlist_href(root, v["value"]) if st == "waitlist" else f'{root}reserve.html?trip={v["value"]}#booking-form')
                 for d, p, st in v["dates"]]
     today = _dt.date.today().isoformat()
     starts = sorted(_dt.date.fromisoformat(d) for d, _ in v["departures"] if d >= today)
@@ -536,7 +541,7 @@ def booking_options(t, v, root):
         nxt = b.year + 1
     else:
         nxt = _dt.date.today().year + 1
-    out.append((f"{nxt} season", "TBD", "waitlist", f'{root}contact.html?trip={v["value"]}#contact-form'))
+    out.append((f"{nxt} season", "TBD", "waitlist", waitlist_href(root, v["value"])))
     return out
 
 
@@ -766,7 +771,7 @@ def dates_section(t, root, sfx="", variant=None):
     if variant:
         options = [(label, e(p), s, href) for label, p, s, href in booking_options(t, variant, root)]
     else:
-        options = [(e(d), e(pp(p)), s, f'{root}contact.html?trip={value}#contact-form' if s == "waitlist" else f'{root}reserve.html?trip={value}#booking-form') for d, p, s in t["dates"]]
+        options = [(e(d), e(pp(p)), s, waitlist_href(root, value) if s == "waitlist" else f'{root}reserve.html?trip={value}#booking-form') for d, p, s in t["dates"]]
     rows = "".join(f'''
               <tr>
                 <td>{label}</td>
@@ -1855,6 +1860,114 @@ def checkout_catalog(root=""):
     return out
 
 
+# The natural events named first in the waitlist page's explanation (owner, 2026-12-29). Trips not listed use the mountain one.
+WAITLIST_EVENTS = {
+    "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe for visitors",  # owner's words; only where there are glaciers
+    "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe for visitors",
+    "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe for visitors",
+    "ecuador-mountaineering": "heavy snow, changes to glaciers, or volcanic activity that can close huts, change routes, or make a climb unsafe for visitors",
+}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def waitlist_catalog():
+    """Every trip and version with a waitlist row in Dates & Prices, and what its waitlist form shows."""
+    base = checkout_catalog()
+    out = {}
+    for t in TRIPS:
+        for v in t.get("variants") or [None]:
+            rows = [(o[0], o[2]) for o in booking_options(t, v, "")] if v else [(d, s) for d, _, s in t["dates"]]
+            row = next((label for label, s in rows if s == "waitlist"), None)
+            if not row:
+                continue
+            value = v["value"] if v else t["slug"]
+            when = STAY[f'{t["slug"]}/{v["key"]}' if v else t["slug"]][4]
+            year = _re.search(r"20\d\d", row)[0]
+            first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
+            c = base[value]
+            out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
+                          "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
+                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.findall(r"20\d\d", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
+                          "soon": ((v or t).get("soon") or "").split(". ")[0]}
+    return out
+
+
+def build_waitlist():
+    """Join the Waitlist (owner, 2026-12-29): opened from a trip's Waitlist buttons with that trip filled in. It explains why
+    we can't book more than a year ahead. Don't promise more than the owner's own wording does, and take no payment."""
+    cat = waitlist_catalog()
+    opts = "".join(f'<option value="{k}">{e(c["name"])}{": " + e(c["label"]) if c["label"] else ""}</option>' for k, c in cat.items())
+    body = f'''    <section class="page-intro">
+      <div class="container">
+        <span class="label">Waitlist</span>
+        <h1>Join the Waitlist</h1>
+      </div>
+      <div class="container wl">
+        <div class="wl-top">
+        <p class="wl-trip" aria-live="polite" hidden></p>
+        <div class="wl-why">
+          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. <strong class="wl-priority">Due to these variable conditions, we don't accept trip deposits until the year prior to the reservation start date.</strong></p>
+          <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
+          <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p>
+          <p class="wl-soon" hidden></p>
+        </div>
+        </div>
+        <div class="wl-side">
+        <div class="wl-follow">
+        <aside class="summary-card wl-card" aria-label="Your trip" hidden>
+          <img class="summary-img" alt="">
+          <div class="summary-body">
+            <span class="label">Your Trip</span>
+            <h3 class="summary-name"></h3>
+            <p class="summary-version"></p>
+            <dl class="summary-rows"></dl>
+            <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
+          </div>
+        </aside>
+        </div>
+        <div class="wl-next">
+          <h2>What Happens Next</h2>
+          <ol class="steps steps-compact">
+            <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
+            <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
+            <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
+          </ol>
+        </div>
+        </div>
+        <div class="wl-form" id="waitlist-form">
+          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.")}
+            <input type="hidden" name="season" value="">
+            <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
+              <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
+            <div class="form-row">
+              <div class="field"><label for="f-date1">Preferred start date <span class="req">*</span></label><input id="f-date1" name="preferred start date" type="date" required aria-describedby="f-date-hint"></div>
+              <div class="field"><label for="f-date2">Second choice</label><input id="f-date2" name="second choice start date" type="date" aria-describedby="f-date-hint"></div>
+            </div>
+            <p class="date-fields-note wl-hint" id="f-date-hint" hidden></p>
+            <div class="form-row">
+              <div class="field"><label for="f-flex">How flexible are you?</label>
+                <select id="f-flex" name="flexibility"><option value="days">A few days earlier or later</option><option value="weeks">A week or two earlier or later</option><option value="season">Any time in the season</option><option value="none">Only the dates above</option></select></div>
+              <div class="field"><label for="f-group">Group size</label>
+                <select id="f-group" name="group size">{group_options()}</select></div>
+            </div>
+            <p class="date-fields-note group-large-note wl-hint" hidden>Larger groups are welcome. Tell us how many of you there are under "Requests".</p>
+            <div class="form-row">
+              <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+            </div>
+            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="f-msg">Requests</label><p class="field-hint" id="f-msg-hint">Tell us about anything you'd like us to know or plan for, or ask us a question.</p><textarea id="f-msg" name="requests" aria-describedby="f-msg-hint"></textarea></div>
+            {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
+            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservation window opens we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
+          </form>
+        </div>
+      </div>
+    </section>'''
+    extra = f'\n  <script type="application/json" id="waitlist-trips">{json.dumps(cat, ensure_ascii=False)}</script>'
+    page("waitlist.html", "Join the Waitlist", "Join the waitlist for a Contour Expeditions trip that isn't open for booking yet.", "waitlist", body, scripts_extra=extra, index=False)
+
+
 def build_checkout():
     """Book Your Adventure: a three-step checkout (owner, 2026-12-20), modelled on hosted travel checkouts:
     1 Package (trip, group, dates, add-on), 2 Traveller details, 3 Billing. A summary card follows along.
@@ -2149,6 +2262,7 @@ if __name__ == "__main__":
     build_contact()
     build_contact("enquire")
     build_checkout()
+    build_waitlist()
     build_404()
     build_booking_confirmed()
     build_legal()
