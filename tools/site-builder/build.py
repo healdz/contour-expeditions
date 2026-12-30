@@ -1409,7 +1409,7 @@ def build_listing(kind):
     body = f'''    <section class="hero hero-small">
       {hero_img}
       <div class="container">
-        <span class="label">{"Expeditions" if guided else "Self-Guided"}</span>
+        <span class="label">{"Expeditions" if guided else "Adventures"}</span>
         <h1>{title}</h1>
         <p class="subtitle">{"Small group trips with experienced local guides." if guided else "Travel at your own pace. We do the planning and booking."}</p>
       </div>
