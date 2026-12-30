@@ -518,20 +518,101 @@
   })();
 
   /* ---------- Waitlist form (owner, 2026-12-29) ----------
-     The page is about the trip in ?trip=, and follows the trip select. Dates start in the first season that isn't on sale. */
+     The page is about the trip in ?trip=, and follows the trip select. The calendar pop-up works like the booking form's: the trip's next season
+     that isn't on sale is green, and picking a start date fills in the end date (owner, 2026-12-29). */
   var waitForm = document.getElementById("waitlist-form-el");
   if (waitForm) (function () {
     var trips = JSON.parse(document.getElementById("waitlist-trips").textContent);
     var one = function (q) { return document.querySelector(q); };
-    var date1 = one("#f-date1"), date2 = one("#f-date2");
-    var tomorrow = new Date(Date.now() + 864e5), pad = function (n) { return ("0" + n).slice(-2); };
-    tomorrow = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+    var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var parse = function (k) { return new Date(k + "T00:00:00"); };
+    var plus = function (k, n) { var d = parse(k); d.setDate(d.getDate() + n); return iso(d); };
+    var fmt = function (k, o) { return parse(k).toLocaleDateString("en-GB", o); };
+    var today = iso(new Date());
+
+    /* ---- the two date choices share one calendar pop-up ---- */
+    var picks = [1, 2].map(function (n) { return { start: one("#f-date" + n), end: one("#f-end" + n), key: null }; });
+    var dialog = one(".wl-dates"), cal = one(".wl-cal"), at = function (q) { return cal.querySelector(q); };
+    var active = picks[0], chosen = null, months = [], month = 0;
+    var inSeason = function (k) {
+      var t = trips[tripField.value];
+      return !!t && k > today && t.windows.some(function (w) { return k >= w[0] && k <= w[1]; });
+    };
+    var setPick = function (p, k) {
+      p.key = k;
+      p.start.value = k ? fmt(k, fmtDay) : "";
+      p.end.value = k ? fmt(plus(k, trips[tripField.value].nights), fmtDay) : "";
+    };
+    var fmtDay = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+    var render = function () {
+      var t = trips[tripField.value], m = months[month], end = chosen && plus(chosen, t.nights), html = "", k, st, cls, title;
+      at(".hut-cal-month").textContent = fmt(m + "-01", { month: "long", year: "numeric" });
+      at(".hut-cal-prev").disabled = month === 0;
+      at(".hut-cal-next").disabled = month === months.length - 1;
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(function (d) { html += '<span class="dow">' + d + "</span>"; });
+      for (var i = (parse(m + "-01").getDay() + 6) % 7; i > 0; i--) html += "<span></span>";
+      for (k = m + "-01"; k.slice(0, 7) === m; k = plus(k, 1)) {
+        st = inSeason(k) ? "available" : "closed";
+        cls = "day " + st + (k === chosen ? " selected" : chosen && k > chosen && k <= end ? " in-trip" : "");
+        title = fmt(k, { weekday: "long", day: "numeric", month: "long" }) + (st === "closed" ? ": Out of season" : "");
+        html += st === "closed" ? '<span class="' + cls + '" title="' + title + '">' + parse(k).getDate() + "</span>"
+          : '<button type="button" class="' + cls + '" data-date="' + k + '" aria-pressed="' + (k === chosen) + '" title="' + title + '" aria-label="' + title + '">' + parse(k).getDate() + "</button>";
+      }
+      at(".hut-cal-grid").innerHTML = html;
+      var short = { weekday: "short", day: "numeric", month: "short" };
+      at(".hut-cal-selection").textContent = chosen
+        ? fmt(chosen, short) + " → " + fmt(end, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + " (" + t.nights + (t.nights === 1 ? " night)" : " nights)")
+        : "Choose your " + (active === picks[0] ? "preferred" : "second choice") + " start date.";
+      at(".date-apply").disabled = !chosen;
+    };
+    var openCal = function (p) {
+      var t = trips[tripField.value];
+      if (!t) { tripField.reportValidity(); return; } // the dates depend on the trip
+      active = p; chosen = p.key; months = [];
+      t.windows.forEach(function (w) {
+        for (var k = w[0].slice(0, 7) + "-01"; k <= w[1]; k = plus(k, 32).slice(0, 7) + "-01") {
+          if (months.indexOf(k.slice(0, 7)) < 0 && k.slice(0, 7) >= today.slice(0, 7)) months.push(k.slice(0, 7));
+        }
+      });
+      month = Math.max(0, months.indexOf((chosen || picks[0].key || months[0]).slice(0, 7)));
+      one("#wl-dates-title").textContent = p === picks[0] ? "Preferred Dates" : "Second Choice Dates";
+      at(".hut-cal-summary").textContent = "Choose a start date and we'll fill in the end date for you.";
+      render();
+      dialog.showModal();
+    };
+    picks.forEach(function (p) {
+      [p.start, p.end].forEach(function (input) {
+        input.addEventListener("click", function () { openCal(p); });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); openCal(p); }
+          if ((e.key === "Backspace" || e.key === "Delete") && p.key) { setPick(p, null); sync(); }
+        });
+      });
+    });
+    at(".hut-cal-grid").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-date]");
+      if (!b) return;
+      chosen = b.getAttribute("data-date");
+      render();
+      at('[data-date="' + chosen + '"]').focus();
+    });
+    at(".hut-cal-prev").addEventListener("click", function () { month--; render(); });
+    at(".hut-cal-next").addEventListener("click", function () { month++; render(); });
+    at(".date-apply").addEventListener("click", function () { setPick(active, chosen); sync(); dialog.close(); active.start.focus(); });
+    [".date-cancel", ".date-dialog-close"].forEach(function (q) { at(q).addEventListener("click", function () { dialog.close(); }); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    // A new trip keeps the dates that fall in its season, with its own end date
+    tripField.addEventListener("change", function () { picks.forEach(function (p) { setPick(p, p.key && inSeason(p.key) ? p.key : null); }); });
+    // Browsers don't check read-only boxes, so a missing start date opens the calendar instead of sending
+    waitForm.addEventListener("submit", function (e) {
+      if (!picks[0].key) { e.preventDefault(); e.stopImmediatePropagation(); openCal(picks[0]); }
+    });
+
     var season = function (t) { return t.year + " (" + t.when.charAt(0).toLowerCase() + t.when.slice(1) + ")"; };
     var fixMonth = function (x) { return x.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }); };
     var sync = function () {
-      var t = trips[tripField.value], from = t && t.from > tomorrow ? t.from : tomorrow;
+      var t = trips[tripField.value];
       var full = t ? t.name + (t.label ? ", " + t.label.replace(" · ", ", ") : "") : "";
-      date1.min = date2.min = from;
       one(".wl-card").hidden = one(".wl-trip").hidden = one("#f-date-hint").hidden = !t;
       one(".wl-soon").hidden = !(t && t.soon);
       waitForm.elements.season.value = t ? t.year : "";
@@ -555,7 +636,7 @@
         one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". Please note that the season for this trip is typically " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
       }
       // The thank-you message repeats what they asked for
-      var d = date1.value && new Date(date1.value + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      var d = picks[0].key && parse(picks[0].key).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       waitForm.setAttribute("data-done-text", (t && d ? "Thank you. You asked for " + full + ", starting " + d + ", for " + groupSel.options[groupSel.selectedIndex].text + ". " : "Thank you. ") +
         "We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.");
     };
@@ -759,7 +840,7 @@
      date fields and writes a suggested message. */
   var fmtLong = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
 
-  document.querySelectorAll(".hut-cal").forEach(function (cal) {
+  document.querySelectorAll(".hut-cal:not(.wl-cal)").forEach(function (cal) {
     var picker = cal.classList.contains("hut-cal-picker");
     var trip = cal.getAttribute("data-trip");
     var nights = parseInt(cal.getAttribute("data-nights"), 10) || 1;
@@ -1616,6 +1697,41 @@
     });
     return answer("none", order, { first: first, note: first.length ? "The trips closest to your search come first." : "" });
   }
+  /* Help searches (owner, 2026-12-29): words that belong to a page, not a trip. Only these words: Search opens the page. With a
+     trip or place as well ("Peru refund"): the trips, with a link to the page above them. "near" also finds half-typed and
+     misspelled words, but those only ever show the page as a suggestion. */
+  var HELP = [
+    { page: "cancellation-policy", title: "Cancellation Policy", text: "What you get back if you cancel, and how to change your dates", near: "refund cancel cancellation reschedule postpone",
+      say: "refund(s|able)?|cancel(l?ing|l?ed|l?ations?)?|chang(e|ing) (of )?((my|our|the) )?(dates?|bookings?)|date changes?|reschedul(e|ing)|postpon(e|ing)" },
+    { page: "terms#travel-insurance", title: "Travel Insurance", text: "The cover you need for your trip, in our Booking Terms", near: "insurance", say: "(travel )?insurance|insured" },
+    { page: "terms#deposits-and-balances", title: "Deposits and Payments", text: "When you pay and how, in our Booking Terms", near: "deposit payment installments", say: "deposits?|payments?( plans?)?|pay(ing)?|credit cards?|instal?lments?|billing" },
+    { page: "terms", title: "Booking Terms", text: "What you agree to when you book, including the liability waiver", near: "waiver liability", say: "waivers?|liability|terms( and conditions)?|booking terms" },
+    { page: "contact", title: "Get in Touch", text: "Email, phone and WhatsApp", near: "contact email whatsapp telephone", say: "contact( us)?|(tele)?phones?( number)?|call( us)?|e-?mails?|whatsapp|customer service" },
+    { page: "unguided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
+    { page: "customize", title: "Customize Your Adventure", text: "We plan a trip with you from scratch", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
+    { page: "photo-gallery", title: "Photo Gallery", text: "Photos from all our trips", near: "photos pictures gallery", say: "photo(s|graphs?)?|pictures?|gallery|images?" },
+    { page: "merchandise", title: "Contour Merchandise", text: "Clothing and stickers, coming soon", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
+    { page: "about", title: "About Contour Expeditions", text: "Who we are", near: "", say: "about (us|you|contour)|contour expeditions" }
+  ];
+  function helpFor(text) {
+    var s = " " + text.trim() + " ", pages = [], whole = /^\s*(about|contour)\s*$/i.test(text);
+    HELP.forEach(function (h) {
+      s = s.replace(new RegExp("(^|[^a-z0-9])(" + h.say + ")(?=[^a-z0-9])", "gi"), function (m, before) { if (pages.indexOf(h) < 0) pages.push(h); return before + " "; });
+    });
+    if (whole) return { pages: [HELP[HELP.length - 1]], rest: "", only: true };
+    if (!pages.length) return { pages: pages, rest: text, only: false };
+    pages.sort(function (a, b) { return at(a) - at(b); }); // in the order they typed them
+    function at(h) { return text.search(new RegExp("\\b(" + h.say + ")\\b", "i")); }
+    var rest = s.split(/\s+/).filter(function (t) { return t && !/^(polic(y|ies)|info(rmation)?|details?|numbers?|address|questions?|company|page|rules)\W*$/i.test(t); }).join(" ");
+    return { pages: pages, rest: rest, only: words(rest).every(function (w) { return SKIP.test(w); }) };
+  }
+  function helpNear(text) {
+    return HELP.filter(function (h) {
+      return words(text).some(function (w) { return !SKIP.test(w) && h.near.split(" ").some(function (n) { return (w.length > 3 && n.indexOf(w) === 0) || (w.length > 5 && typos(w, n) < 2); }); });
+    });
+  }
+  function helpLink(h, base) { return new URL(h.page, new URL(base, window.location.href)).href; }
+
   // The search details that build.py writes into the page (search_data), and the words of all trips as we spell them.
   function searchPlaces() { return JSON.parse(document.getElementById("search-places").textContent); }
   function vocabulary(texts) {
@@ -1643,7 +1759,8 @@
         box.append(input, go); bar.append(box);
         bar.addEventListener("submit", function (e) {
           e.preventDefault();
-          var text = input.value.trim(), hash = text ? "#q=" + encodeURIComponent(text) : ""; // after "#", so it never reaches a server
+          var text = input.value.trim(), help = helpFor(text), hash = text ? "#q=" + encodeURIComponent(text) : ""; // after "#", so it never reaches a server
+          if (help.only) { show(false); window.location.href = helpLink(help.pages[0], icon.href); return; }
           if (!catalog) { window.location.href = icon.href + hash; return; }
           // Already in the catalog: a new search there, without the old filters, as from any other page.
           show(false);
@@ -1689,10 +1806,9 @@
     small.addEventListener("change", setHint);
 
     // One option per version (or per trip without versions), with the facts build.py wrote on its row.
-    var options = [], trips = [], custom, texts = [], places = searchPlaces();
+    var options = [], trips = [], texts = [], places = searchPlaces();
     form.querySelectorAll("li").forEach(function (li) {
       var text = li.getAttribute("data-words"), slug = li.getAttribute("data-trip");
-      if (slug === "custom") { custom = { li: li, w: words(text) }; return; }
       texts.push(text);
       if (!li.hasAttribute("data-version")) trips.push({ li: li, w: words(text), options: [] });
       var t = trips[trips.length - 1];
@@ -1714,13 +1830,20 @@
     }
     var allRows = [].slice.call(form.querySelectorAll("li")), rowList = allRows[0].parentNode;
     function update() {
-      var text = input.value.trim(), r = searchTrips(text, options, vocab, places), found = r.kind === "none" ? r.options.filter(function (o) { return r.first.indexOf(o.trip) >= 0; }) : r.options;
+      var text = input.value.trim(), help = helpFor(text), r = searchTrips(help.rest, options, vocab, places), found = r.kind === "none" ? r.options.filter(function (o) { return r.first.indexOf(o.trip) >= 0; }) : r.options;
       var show = rows(found);
-      if (r.words.length && r.kind !== "match" && r.words.every(function (w) { return hit(w, custom.w); })) { r.kind = "match"; show = [custom.li]; }
+      var pages = help.pages.length || r.kind !== "none" || show.length ? help.pages : helpNear(text);
+      if (help.only) show = [];
+      rowList.querySelectorAll(".ts-help").forEach(function (li) { li.remove(); });
       allRows.forEach(function (li) { li.hidden = show.indexOf(li) < 0; rowList.appendChild(li); });
       if (r.kind === "none") show.forEach(function (li) { rowList.appendChild(li); }); // closest first
+      pages.slice().reverse().forEach(function (h) {
+        var li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("strong"), about = document.createElement("span");
+        li.className = "ts-help"; a.href = helpLink(h, catalog); name.textContent = h.title; about.textContent = h.text;
+        a.append(name, about); li.append(a); rowList.prepend(li);
+      });
       var n = show.length + (show.length === 1 ? " match" : " matches");
-      count.textContent = r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
+      count.textContent = help.only || (pages.length && r.kind === "none" && !show.length) ? (pages.length === 1 ? "This page can help:" : "These pages can help:") : r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
         : r.kind !== "none" ? "We didn't find that exact trip. These are the closest:"
         : "We don't have a trip that matches “" + text + "” yet." + (show.length ? " These are the closest:" : "");
       box.scrollTop = 0;
@@ -1728,13 +1851,13 @@
       all.href = catalog + (r.kind !== "all" ? "#q=" + encodeURIComponent(text) : "");
       all.textContent = r.kind === "none" ? "See all the trips we have →" : "Search and filter in our full trip catalog →";
       another.href = r.kind === "none" ? customizeLink(customize, text) : customize;
-      return { kind: r.kind, rows: show, words: r.words };
+      return { kind: r.kind, rows: show, words: r.words, help: help };
     }
     // Did they type the name of this trip, not just where it is or what you do there?
     function named(li, q) {
       function typed(w) { return q.some(function (x) { return hit(x, [w]); }); }
       var title = words(li.querySelector("strong").textContent).filter(function (w) { return !SKIP.test(w); });
-      return li === custom.li || words(li.getAttribute("data-names")).some(typed) || title.every(typed);
+      return words(li.getAttribute("data-names")).some(typed) || title.every(typed);
     }
     function open() {
       if (box.hidden) {
@@ -1755,7 +1878,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var r = update();
-      if (r.kind === "match" && r.rows.length === 1 && named(r.rows[0], r.words)) { close(); r.rows[0].querySelector("a").click(); return; }
+      if (r.help.only) { close(); window.location.href = helpLink(r.help.pages[0], catalog); return; }
+      if (r.kind === "match" && r.rows.length === 1 && !r.help.pages.length && named(r.rows[0], r.words)) { close(); r.rows[0].querySelector("a").click(); return; }
       if (r.kind !== "all") { all.click(); return; } // a place, activity or length, a guess, or nothing fits: the catalog shows the trips and says so (owner, 2026-12-29)
       open();
       if (document.activeElement !== input) input.focus();
@@ -1794,7 +1918,7 @@
     });
     var options = [].concat.apply([], data.trips.map(function (t) { return t.options; }));
     var vocab = vocabulary(data.trips.map(function (t) { return t.words + " " + t.options.map(function (o) { return o.words; }).join(" "); })), places = searchPlaces();
-    var note = main.querySelector(".cat-note");
+    var note = main.querySelector(".cat-note:not(.cat-help)"), helpNote = main.querySelector(".cat-help");
 
     /* Dates: hut beds and group departures come from the same files as the trip pages' calendars, loaded when first needed. */
     var files = {}, now = new Date();
@@ -1869,7 +1993,7 @@
       hint.textContent = wrong ? "The second date is before the first one." : "Most dates are samples or still to be confirmed. Trips without dates yet are left out.";
 
       // A search that finds nothing shows every trip, the closest first, with a message on top.
-      var result = searchTrips(asked, options, vocab, places), base = result.options, missed = result.kind === "none";
+      var help = helpFor(asked), result = searchTrips(help.rest, options, vocab, places), base = result.options, missed = result.kind === "none";
       var place = new Map(); // where the search puts each trip in the list
       if (missed) base.forEach(function (o, i) { if (!place.has(o.card)) place.set(o.card, i); });
       var fitText = new Map();
@@ -1930,6 +2054,11 @@
       top.hidden = !missed && !matched && !close;
       note.hidden = !(result.note && trips.length);
       note.textContent = result.note || "";
+      var pages = help.pages.length || !missed || result.first.length ? help.pages : helpNear(asked);
+      helpNote.hidden = !pages.length;
+      helpNote.textContent = pages.length > 1 ? "These pages may help: " : "This page may help: ";
+      if (pages.length && !help.pages.length) top.hidden = true; // a half-typed or misspelled help word, not a trip we don't have
+      pages.forEach(function (h, i) { helpNote.append(i ? (i < pages.length - 1 ? ", " : " and ") : "", link(h.page, h.title)); });
       top.classList.toggle("is-found", matched); // a red line on the left instead of the red outline
       none.hidden = trips.length > 0;
       function reach() { return link("contact", "reach out"); }
@@ -1957,7 +2086,7 @@
     // When filters leave nothing: the one filter to take away to see trips again, or all of them if one isn't enough.
     function blocking() {
       var on = BOXES.filter(function (n) { return picked(n).length; }), lines = LINES.filter(function (n) { return form.elements[n].value; });
-      var found = searchTrips(asked, options, vocab, places).options;
+      var found = searchTrips(helpFor(asked).rest, options, vocab, places).options;
       function left(without) {
         var useDates = lines.some(function (n) { return without.indexOf(n) < 0; });
         if (useDates && without.some(function (n) { return LINES.indexOf(n) >= 0; })) return 0; // dates and group size are taken away together
@@ -2023,6 +2152,8 @@
     search.addEventListener("input", function () { if (!search.value.trim() && asked) { asked = ""; changed(); } });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var help = helpFor(search.value);
+      if (help.only) { window.location.href = helpLink(help.pages[0], window.location.href); return; }
       asked = search.value.trim(); changed();
       if (window.innerWidth <= 900) { openPanel(false); search.blur(); }
       if (!top.hidden) { top.scrollIntoView(); top.focus({ preventScroll: true }); }

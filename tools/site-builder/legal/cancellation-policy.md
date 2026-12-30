@@ -1,4 +1,4 @@
-This policy is part of our [Booking Terms](/terms). It applies to every Contour Expeditions trip, guided and self-guided.
+This policy is part of our [Booking Terms](/terms). It applies to every Contour Expeditions trip, guided and unguided.
 
 ## If you cancel
 
@@ -22,7 +22,7 @@ If you ask at least 46 days before the start, you can move to new dates or anoth
 
 ## If we cannot confirm your huts
 
-On self-guided trips we book your huts and refuges after you pay your deposit. If we cannot confirm every night, we offer the closest available dates. If they don't suit you, we refund everything you paid.
+On unguided trips we book your huts and refuges after you pay your deposit. If we cannot confirm every night, we offer the closest available dates. If they don't suit you, we refund everything you paid.
 
 ## If we cancel
 
@@ -35,7 +35,7 @@ We will tell you as early as we can, and at least 60 days before the start if a 
 
 ## Changes during the trip
 
-Mountain weather and conditions can force changes once a trip has started. Your guide, or hut staff on a self-guided trip, may change the route, skip a summit attempt or end a day early for safety. These changes do not lead to a refund, but if we save money on a service you could not use (for example a hut night refunded to us), we pass that saving back to you.
+Mountain weather and conditions can force changes once a trip has started. Your guide, or hut staff on an unguided trip, may change the route, skip a summit attempt or end a day early for safety. These changes do not lead to a refund, but if we save money on a service you could not use (for example a hut night refunded to us), we pass that saving back to you.
 
 If you leave a trip early by choice, or a guide stops you from continuing for safety reasons, no refund is due for the parts you miss.
 
