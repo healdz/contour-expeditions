@@ -338,6 +338,14 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .path-card h3 { font-size: 1.8rem; margin: 0.3rem 0 0.5rem; }
 .path-card p { font-size: 0.95rem; opacity: 0.9; margin-bottom: 0.9rem; }
 .path-card .text-link { color: #fff; }
+@media (min-width: 961px) { /* side by side: labels, titles, texts and links line up across the cards */
+  #ways .grid-3 { grid-template-rows: 1fr repeat(4, auto); row-gap: 0; min-height: 420px; }
+  #ways .path-card { display: grid; grid-row: 1 / span 5; grid-template-rows: subgrid; min-height: 0; }
+  #ways .path-card .num { grid-row: 2; }
+  #ways .path-card h3 { grid-row: 3; }
+  #ways .path-card p { grid-row: 4; }
+  #ways .path-card .text-link { grid-row: 5; justify-self: start; }
+}
 
 /* Numbered feature cards (01 / 02 / 03) */
 .numbered { counter-reset: n; }

@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 138
+VER = 139
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1292,7 +1292,7 @@ def build_home():
             <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
             <span class="num">02 · GUIDED</span>
             <h3>Guided Expeditions</h3>
-            <p>You travel in a small group led by experienced local partner guides. We arrange the permits, transport and places to stay.</p>
+            <p>More demanding small group trips led by experienced guides from our partner organizations across the globe. We arrange the permits, guides, lodging and transport – you challenge your limits.</p>
             <span class="text-link">View Guided Expeditions →</span>
           </a>
           <a class="path-card" href="customize.html">
