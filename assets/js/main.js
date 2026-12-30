@@ -1670,7 +1670,7 @@
       // box; filters that leave nothing show it where the trips would be, next to the boxes being ticked.
       top.hidden = !missed;
       none.hidden = trips.length > 0;
-      sorry(top, "Sorry, That Trip's Not On Our Map Yet", "We'd love to help you plan it. Please ", ", or see our available trips below.");
+      sorry(top, "Sorry, That Trip's Not On Our Map Yet", "Your search for “" + asked + "” didn't match any of our existing trips. If you have something in mind, please ", " and we'd love to help you build your dream trip. Otherwise, please see our catalog of trips below:");
       sorry(none, "No Trips Match Your Filters", "Try removing a filter to see more trips. If we don't have the trip you want, please ", " and we'd love to help you plan it.");
     }
     function sorry(box, title, before, after) {
@@ -1678,7 +1678,7 @@
       if (box.hidden) return;
       var text = document.createElement("div"), h = document.createElement("h2"), p = document.createElement("p"), btn = link("customize", "Customize Your Adventure →");
       h.textContent = title;
-      p.append(before, link("contact", "get in touch"), after);
+      p.append(before, link("contact", "reach out"), after);
       btn.className = "btn";
       text.append(h, p);
       box.append(text, btn);
