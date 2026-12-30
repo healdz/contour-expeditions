@@ -1490,25 +1490,18 @@
   })();
 
   /* ---------- Browse box (owner, 2026-12-29) ----------
-     Guided and Unguided pages: the dates and group size go to the catalog after "#", where its own filters read them.
+     Guided and Unguided pages: the optional filters go to the catalog after "#", where its own filters read them.
      On small screens the bar at the bottom opens the same box. Also marks the section link for the part being read. */
   (function () {
     var box = document.querySelector(".ov-box");
     if (!box) return;
-    var from = box.querySelector("[name=from]"), to = box.querySelector("[name=to]"), group = box.querySelector("[name=group]");
-    var go = box.querySelector(".btn"), wrong = box.querySelector(".ov-wrong"), base = go.getAttribute("href");
-    var d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    from.min = to.min = today;
-    function bad() { return !!(from.value && to.value && to.value < from.value); }
-    function update() {
-      to.min = from.value > today ? from.value : today;
-      wrong.hidden = !bad();
-      go.href = base + [from, to, group].map(function (f) { return f.value ? "&" + f.name + "=" + f.value : ""; }).join("");
-    }
+    var fields = ["group", "from", "price"].map(function (n) { return box.querySelector("[name=" + n + "]"); });
+    var go = box.querySelector(".btn"), base = go.getAttribute("href"), d = new Date();
+    fields[1].min = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    function update() { go.href = base + fields.map(function (f) { return f.value ? "&" + f.name + "=" + f.value : ""; }).join(""); }
     box.addEventListener("input", update);
     box.addEventListener("change", update);
     window.addEventListener("pageshow", update); // after Back, the browser may have kept the choices
-    go.addEventListener("click", function (e) { if (bad()) { e.preventDefault(); to.focus(); } });
     update();
 
     var side = document.querySelector(".tl-side"), dlg = document.querySelector(".ov-dialog");
