@@ -75,6 +75,8 @@ def catalog():
     """Every trip on the website, with enough detail for the in-app trip pages (Explore tab)."""
     trips = load("tools/site-builder", "trips").TRIPS
     faq = load("tools/site-builder", "trip_faqs")
+    # The same support answer as the website, on unguided trips
+    support = lambda t, x: [] if t["type"] == "guided" else [[faq.SUPPORT, strip_html(faq.support(x))]]
     out = []
     for t in trips:
         photo = t.get("thumb") or t.get("image")
@@ -92,7 +94,7 @@ def catalog():
                 "itinerary": _itinerary(v.get("itinerary")), "included": [strip_html(x) for x in v.get("included", [])],
                 "excluded": [strip_html(x) for x in v.get("excluded", [])],
                 "fitness": strip_html(v["fitness"]),
-                "faqs": [[strip_html(q), strip_html(faq.answers(t, v).get(q, a))] for q, a in t.get("extra_faqs", [])],
+                "faqs": [[strip_html(q), strip_html(faq.answers(t, v).get(q, a))] for q, a in t.get("extra_faqs", [])] + support(t, v),
                 "book": f"{SITE}/reserve?trip={v.get('value', t['slug'])}",
             })
         out.append({
@@ -106,14 +108,13 @@ def catalog():
             "difficulty": t.get("difficulty"),
             "summary": strip_html(t.get("card", "")),
             "overview": strip_html(t.get("overview", "")),
-            "why": [[strip_html(a), strip_html(b)] for a, b in t.get("why", [])],
             "facts": facts,
             "fitness": strip_html(t.get("fitness", "")),
             "itinerary": _itinerary(t.get("itinerary")),
             "included": [strip_html(x) for x in t.get("included", [])],
             "excluded": [strip_html(x) for x in t.get("excluded", [])],
             "variants": variants,
-            "faqs": [[strip_html(q), strip_html(a)] for q, a in t.get("extra_faqs", faq.EXTRA.get(t["slug"], []))],
+            "faqs": [[strip_html(q), strip_html(a)] for q, a in t.get("extra_faqs", faq.EXTRA.get(t["slug"], []))] + ([] if t.get("variants") else support(t, t)),
             "image": f"{SITE}/assets/img/photos/{photo}" if photo else None,
             "hero": f"{SITE}/assets/img/photos/{t['image']}" if t.get("image") else None,
             "gallery": [{"url": _photo_url(t, k), "alt": alt} for k, alt in t.get("gallery", [])],

@@ -139,6 +139,16 @@ EXTRA = {
 }
 
 
+SUPPORT = "What support do I get on the trip?"
+
+
+def support(x):
+    """The support answer on every unguided trip, for a trip or one version of it. It mentions the app only if the included list does."""
+    return ("You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
+            + ("The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
+            + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
+
+
 def answers(t, v):
     """Every answer that is this version's own: its fitness, then this file, then the version's own faqs in trips.py."""
     return {"How fit do I need to be?": v["fitness"], **ANSWERS.get(f'{t["slug"]}/{v["key"]}', {}), **v.get("faqs", {})}

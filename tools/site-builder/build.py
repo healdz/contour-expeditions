@@ -962,16 +962,13 @@ def build_trip(t):
         faqs.append(("What's included in the trip?", "The price includes: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + "; and more. It doesn't cover flights or travel insurance. You'll find the full list under What's Included above."))
         faqs[1:1] = trip_faqs.EXTRA.get(t["slug"], [])
     if not guided:
-        support = lambda x: ("You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
-                             + ("The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
-                             + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
-        faqs.append(("What support do I get on the trip?", "" if variants else support(t)))
+        faqs.append((trip_faqs.SUPPORT, "" if variants else trip_faqs.support(t)))
     faqs += [
         ("What happens after I book?", "We send you a welcome pack with your packing list, travel details and suggestions for training. About 8 weeks before you leave, we also have a planning call with you to go through the trip."),
         ("What's your cancellation policy?", "You get your full deposit back if you cancel 90 days or more before departure. After that, what you get back depends on how close to the start you cancel. If something comes up, we'll work with you to move your dates as availability allows. You can read the details in our Cancellation and Refund Policy."),
     ]
     # A version can answer a question its own way (trip_faqs.py): only the picked version's answer shows
-    mine = {v["key"]: {**({} if guided else {"What support do I get on the trip?": support(v)}), **trip_faqs.answers(t, v)} for v in variants or []}
+    mine = {v["key"]: {**({} if guided else {trip_faqs.SUPPORT: trip_faqs.support(v)}), **trip_faqs.answers(t, v)} for v in variants or []}
     unknown = {q for a in mine.values() for q in a} - {q for q, _ in faqs}
     if unknown:
         raise SystemExit(f'trip_faqs.py: {t["slug"]} has no question called {", ".join(sorted(unknown))}')
