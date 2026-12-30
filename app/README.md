@@ -10,6 +10,8 @@ Expo / React Native app, Expo SDK 58, Expo Router. Routes live in `src/app/`; th
 
 Branding matches the website: colours and fonts in `src/lib/theme.ts`, the logo in `src/components/ui.tsx`.
 
+The MI / KM switch in the header (`src/components/UnitSwitch.tsx`) converts everything through `src/lib/units.ts`.
+
 ## Data
 - Trip content is generated from the website and trip sheet: run `python3 -I tools/app-data/export.py` from the repo root after changing `tools/site-builder/trips.py` or `tools/trip-sheets/content.py`. It writes `src/data/catalog.json` and `src/data/trips/<slug>.json`.
 - Bookings (trip codes, dates, group size, hut reservation codes) are in `src/lib/bookings.ts` for now. `VA-DEMO`, `VA-PAST`, `VT-DEMO` and the `PE-` codes are sample bookings for testing.

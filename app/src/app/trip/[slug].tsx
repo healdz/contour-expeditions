@@ -3,8 +3,9 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { UnitSwitch } from "../../components/UnitSwitch";
 import { Button, Card, Chips, H2, H3, P, Rows, Tag } from "../../components/ui";
-import { catalog } from "../../lib/content";
+import { useCatalog } from "../../lib/content";
 import { colors, fonts } from "../../lib/theme";
 import type { ItineraryDay } from "../../lib/types";
 
@@ -12,7 +13,7 @@ import type { ItineraryDay } from "../../lib/types";
 // "Book this trip" opens the website's booking form for that trip (and version).
 export default function TripPage() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const t = catalog.find((c) => c.slug === slug);
+  const t = useCatalog().find((c) => c.slug === slug);
   const [vk, setVk] = useState<string | undefined>(t?.variants[0]?.key);
   if (!t) return null;
   const v = t.variants.find((x) => x.key === vk);
@@ -41,9 +42,12 @@ export default function TripPage() {
           {t.hero ? <Image source={{ uri: t.hero }} style={StyleSheet.absoluteFill} /> : null}
           <View style={st.shade} />
           <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
-            <Pressable onPress={() => router.back()} style={st.back} hitSlop={10}>
-              <Feather name="chevron-left" size={26} color="#fff" />
-            </Pressable>
+            <View style={st.top}>
+              <Pressable onPress={() => router.back()} style={st.back} hitSlop={10}>
+                <Feather name="chevron-left" size={26} color="#fff" />
+              </Pressable>
+              <UnitSwitch />
+            </View>
             <View style={st.heroText}>
               <Text style={st.kicker}>[ {t.type.toUpperCase()} ]</Text>
               <Text style={st.title}>{t.name}</Text>
@@ -182,6 +186,7 @@ function Bullet({ icon, color, text }: { icon: "check" | "x"; color: string; tex
 const st = StyleSheet.create({
   hero: { height: 300, backgroundColor: colors.ink },
   shade: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(20,22,24,0.35)" },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingRight: 16 },
   back: { margin: 8, width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(0,0,0,0.35)", alignItems: "center", justifyContent: "center" },
   heroText: { flex: 1, justifyContent: "flex-end", padding: 16 },
   kicker: { fontFamily: fonts.heading, color: "#fff", fontSize: 12, letterSpacing: 1.5 },

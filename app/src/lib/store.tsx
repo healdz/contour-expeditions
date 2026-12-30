@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { BOOKINGS, findBooking, normalizeCode, tripStatus } from "./bookings";
 import type { Booking } from "./types";
+import { defaultUnits, type Units } from "./units";
 
 // Everything the guest does in the app is saved on the phone, so it all works offline.
 type Saved = {
@@ -9,12 +10,15 @@ type Saved = {
   active?: string; // the trip the Map / Trip Sheet / Packing tabs show
   checked: Record<string, Record<string, boolean>>; // per trip code: packing item -> ticked
   custom: Record<string, string[]>; // per trip code: guest's own packing items
+  units?: Units; // miles or kilometres, once the guest has picked
 };
 
 const KEY = "contour-app-v1";
 const empty: Saved = { codes: [], checked: {}, custom: {} };
 
 type Store = Saved & {
+  units: Units;
+  setUnits: (u: Units) => void;
   ready: boolean;
   bookings: Booking[];
   activeBooking?: Booking;
@@ -64,6 +68,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const store: Store = {
     ...saved,
+    units: saved.units ?? defaultUnits(),
+    setUnits: (units) => update((s) => ({ ...s, units })),
     ready,
     bookings,
     activeBooking,

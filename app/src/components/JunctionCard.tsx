@@ -1,10 +1,13 @@
 import Feather from "@expo/vector-icons/Feather";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Junction } from "../lib/junctions";
+import { useStore } from "../lib/store";
 import { colors, fonts } from "../lib/theme";
+import { convertText, fmtKm, fmtM } from "../lib/units";
 
 // Directions for one trail junction, shown over the map when its numbered marker is tapped.
 export function JunctionCard({ j, color, onClose }: { j: Junction; color: string; onClose: () => void }) {
+  const { units } = useStore();
   return (
     <View style={st.card}>
       <View style={st.head}>
@@ -13,15 +16,15 @@ export function JunctionCard({ j, color, onClose }: { j: Junction; color: string
         </View>
         <View style={{ flex: 1 }}>
           <Text style={st.eyebrow}>
-            DAY {j.day} · JUNCTION {j.n} · {j.km.toFixed(1)} KM · {j.ele.toLocaleString("en-US")} M
+            DAY {j.day} · JUNCTION {j.n} · {fmtKm(j.km, units).toUpperCase()} · {fmtM(j.ele, units).toUpperCase()}
           </Text>
-          <Text style={st.title}>{j.title}</Text>
+          <Text style={st.title}>{convertText(j.title, units)}</Text>
         </View>
         <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close directions">
           <Feather name="x" size={22} color={colors.ink} />
         </Pressable>
       </View>
-      <Text style={st.text}>{j.text}</Text>
+      <Text style={st.text}>{convertText(j.text, units)}</Text>
       {j.draft ? <Text style={st.draft}>Draft directions from map data, to be checked on the trail.</Text> : null}
     </View>
   );

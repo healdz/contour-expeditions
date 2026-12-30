@@ -57,5 +57,3 @@ export function projector(b: Bounds, width: number, height: number) {
     metresPerPx: 110540 / scale,
   };
 }
-
-export const km = (m: number) => (m >= 10000 ? `${Math.round(m / 1000)} km` : `${(m / 1000).toFixed(1)} km`);

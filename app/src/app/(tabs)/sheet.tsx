@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Feather from "@expo/vector-icons/Feather";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Card, Chips, H2, H3, P, Rows, Tag } from "../../components/ui";
-import { tripContent } from "../../lib/content";
+import { useTripContent } from "../../lib/content";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
 import type { TripContent } from "../../lib/types";
@@ -24,8 +24,8 @@ export default function TripSheet() {
   const [section, setSection] = useState("summary");
   const scroll = useRef<ScrollViewInstance>(null);
   const [goTo, setGoTo] = useState<string | null>(null);
+  const trip = useTripContent(activeBooking?.trip);
   if (!activeBooking) return <NoTrip what="trip sheet" />;
-  const trip = tripContent(activeBooking.trip);
   if (!trip) return <NoContent name={activeBooking.tripName} />;
 
   const pick = (k: string) => {
