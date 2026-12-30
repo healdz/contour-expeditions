@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 95
+VER = 96
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1030,6 +1030,26 @@ SEARCH_PLACE = {
     "portugal-fishermens-trail": "Portugal", "slovenia-julian-alps": "Slovenia", "swiss-via-alpina": "Switzerland",
 }
 
+# Words that name one trip, not just a place or an activity. A home page search with one of these, or with a trip's whole
+# title, opens the trip's page. Every other search opens the catalog with the trips that match (owner, 2026-12-29).
+SEARCH_NAMES = {
+    "peru-huayhuash": "huayhuash", "ecuador-mountaineering": "chimborazo cotopaxi", "dolomites-multisport": "",
+    "dolomites-hut-to-hut": "vajolet catinaccio alta", "morocco-surf-safari": "safari", "balkans-bikepacking": "",
+    "picos-de-europa": "picos anillo covadonga vindio", "portugal-fishermens-trail": "fishermens fisherman rota vicentina alentejo algarve",
+    "slovenia-julian-alps": "julian triglav", "swiss-via-alpina": "alpina bernese oberland",
+}
+
+
+def filter_words(x, key):
+    """The names of the catalog filters a trip or version fits, so typing one finds it. Huts and inns to sleep in are left
+    out: they would make "hut to hut" find trips that only stay at a hut."""
+    types, sleep = catalog.KIND[key]
+    days, price = int(_re.match(r"\d+", x["duration"])[0]), _usd(x["price"])
+    names = [label for k, label in catalog.TYPES if k in types] + [DIFFICULTY[x["difficulty"]]]
+    names += [{"hut": "", "inn": "Hotels guesthouses", "tent": "Tents"}[k] for k in sleep]
+    names += [label for rows, n in ((catalog.LENGTHS, days), (catalog.PRICES, price)) for _, label, a, b in rows if a <= n <= b]
+    return " " + " ".join(names)
+
 
 def search_words(t, v=None):
     """What a trip (or one version, on top of its trip) can be found by, on the home page and in the catalog."""
@@ -1040,6 +1060,7 @@ def search_words(t, v=None):
     if v or not t.get("variants"):  # length as single words: "4 Days / 3 Nights" is "4day 3night"
         words += " " + " ".join(n + u.lower() for n, u in _re.findall(r"(\d+) (Day|Night)", x["duration"]))
         words += " " + " ".join(p if isinstance(p, str) else p[2] for p in x["route"]) + " " + x["activities"]
+        words += filter_words(x, f'{t["slug"]}/{v["key"]}' if v else t["slug"])
     return words
 
 
@@ -1054,7 +1075,7 @@ def trip_search(root):
             title = option_names(t, v)[0]
         sub = [t["name"]] if v else []
         sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
-        return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""} data-words="{e(words)}"><a href="{href}">'
+        return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
                 f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
     rows += (f'\n            <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="{root}customize.html">'
