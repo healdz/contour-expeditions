@@ -939,9 +939,6 @@ a.addon-callout-link .text-link { display: inline-block; }
 .why-list p { margin: 0; color: var(--slate); font-size: 0.95rem; }
 @media (max-width: 960px) { .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .why-list { grid-template-columns: 1fr; } }
-.app-map { margin: 3rem auto 0; max-width: 1000px; }
-.app-map img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 14px 30px rgba(31, 35, 38, 0.12); }
-.app-map figcaption { margin-top: 0.75rem; color: var(--slate); font-size: 0.95rem; text-align: center; }
 .photo-credits { margin: 0 0 2.5rem; font-size: 0.8rem; color: var(--slate); }
 .photo-credits a { color: inherit; }
 
@@ -1463,17 +1460,14 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 /* ---------- Guided and Unguided overview pages (owner, 2026-12-30) ---------- */
 .ov-all-link { margin: 0; } /* red button under the subtitle (owner, 2026-12-29) */
 .ov-intro { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
-.ov-jump, .ov-other { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 1.25rem 0 0; }
+.ov-other { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 1.25rem 0 0; }
 .ov-lists { margin-top: clamp(2.5rem, 5vw, 3.75rem); gap: 2rem clamp(2rem, 5vw, 4rem); }
-.ov-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.ov-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .ov-all { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 2.25rem; padding: 1.5rem 1.75rem; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
 .ov-all h3 { margin: 0 0 0.25rem; }
 .ov-all p { margin: 0; color: var(--slate); max-width: 62ch; }
 .ov-all .btn { flex: none; }
 .ov-other { margin-top: 1.5rem; }
 @media (max-width: 760px) { .ov-all { flex-direction: column; align-items: flex-start; } }
-@media (max-width: 560px) { .ov-photos { gap: 0.5rem; } .ov-photos img { aspect-ratio: 3 / 4; } }
 
 /* ---------- Waitlist form (2026-12-29): message and form on the left; on the right the trip card follows the scroll down to the steps (owner) ---------- */
 .wl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
@@ -1501,3 +1495,66 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .wl input[type="date"] { min-height: 3.1rem; -webkit-appearance: none; appearance: none; }
 @media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl-top { margin-top: 0.9rem; } .wl-side, .wl-follow { display: contents; } .wl-next { order: 1; } }
 .wl-priority { color: var(--accent-dark); }
+
+/* Guided and Unguided overview pages (owner, 2026-12-29): section links on top, and a browse box that follows the scroll */
+.ov-d { --gap: clamp(1.6rem, 3vw, 2.4rem); }
+.ov-d .hero, .ov-d.tl-d .hero { min-height: 44vh; padding-bottom: 0; }
+.ov-d.tl-d .hero .container { padding: 1.5rem 0 2.25rem; }
+.ov-d.tl-d .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.ov-d .tl-wrap { grid-template-columns: minmax(0, 1fr) 300px; }
+.ov-d.tl-d .tl-main .section { scroll-margin-top: 16px; }
+.ov-d .section-head, .ov-d .section-head .lead { margin-bottom: 1.25rem; }
+.ov-d .section-head .lead { margin-bottom: 0; }
+.ov-d .ov-intro { margin-bottom: 1.5rem; gap: 2rem; }
+.ov-d .ov-intro .lead { margin-bottom: 0; }
+.ov-d .numbered { gap: 1rem; }
+.ov-d .numbered .item { padding: 1.1rem 1.2rem; }
+.ov-d .ov-lists { margin-top: 1.5rem; gap: 1.25rem 2rem; }
+.ov-d .ov-lists h3 { margin-bottom: .3rem; }
+.ov-d .checklist li { padding-top: .4rem; padding-bottom: .4rem; }
+.ov-d .app-layout { gap: 1.75rem; }
+.ov-d .app-list { margin-top: 1.5rem; gap: 1.1rem 1.5rem; }
+.ov-d .app-stores { margin-top: 1.4rem; }
+.ov-d .app-note { margin-top: 1rem; }
+.ov-d #included .app-note { text-align: left; }
+.ov-d #trips .grid { gap: 1.1rem; }
+.ov-d #trips .trip-card .body { padding: 1rem 1.1rem 1.1rem; }
+.ov-d .ov-all { margin-top: 1.25rem; padding: 1.1rem 1.3rem; }
+.ov-d .ov-other { margin-top: 1rem; }
+.ov-box { background: #fff; border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 1.2rem; display: grid; gap: .75rem; box-shadow: var(--shadow); }
+.ov-box h2 { font-size: 1.4rem; line-height: 1.2; margin: 0; }
+.ov-box p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--slate); }
+.ov-box .ov-wrong { color: var(--accent-dark); }
+.ov-box .ov-wrong[hidden] { display: none; }
+.ov-box label { display: grid; gap: .2rem; font-size: .9rem; font-weight: 500; }
+.ov-box input, .ov-box select { font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink); width: 100%; min-width: 0; min-height: 44px; padding: .45rem .6rem; border: 1px solid #b9c0c6; border-radius: var(--radius); background: #fff; }
+.ov-box .btn { justify-content: center; margin-top: .2rem; }
+.ov-dialog .ov-box h2 { padding-right: 2rem; }
+@media (max-width: 1240px) { .ov-d #trips .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1060px) { .ov-d .tl-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .ov-d .numbered, .ov-d .ov-lists { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { /* phone: trips as a short list, with the photo beside the text */
+  .ov-d #trips .grid-3 { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .ov-d #trips .trip-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  .ov-d #trips .trip-card .media { aspect-ratio: auto; height: 100%; }
+  .ov-d #trips .trip-card .media img { position: absolute; inset: 0; }
+  .ov-d #trips .trip-card .badge, .ov-d #trips .trip-card .coords, .ov-d #trips .trip-card .body > p:not(.price) { display: none; }
+  .ov-d #trips .trip-card .body { padding: .8rem .9rem; }
+  .ov-d #trips .trip-card h3 { font-size: 1.05rem; }
+}
+
+/* Customize page (owner, 2026-12-29): the form beside a short introduction and the steps */
+.cz-d { padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; }
+.cz-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "intro form" "more form"; grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.cz-intro { grid-area: intro; }
+.cz-more { grid-area: more; }
+.cz-form { grid-area: form; scroll-margin-top: 14px; }
+.cz-form h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.cz-form .form { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.cz-more h3 { margin: 1.1rem 0 .8rem; }
+.cz-more .steps { gap: .9rem; }
+.cz-more .steps h4 { margin: 0 0 .15rem; font-size: 1.05rem; }
+.cz-more .steps p { margin: 0; }
+.cz-more .checklist li { padding-top: .4rem; padding-bottom: .4rem; }
+@media (max-width: 900px) { .cz-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "more"; grid-template-rows: none; gap: 1rem; } }
+@media (max-width: 480px) { .ov-d .tl-navrow .tl-nav a { flex: 1 0 auto; padding-inline: .45rem; font-size: .86rem; letter-spacing: .06em; } }
