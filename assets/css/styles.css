@@ -1357,8 +1357,8 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-hero { min-height: 44vh; } /* photo at the top (owner, 2026-12-29) */
 .cat-hero .container { padding: 3rem 0 2rem; }
 .cat-hero .lead { max-width: 760px; margin: 0; color: #fff; }
-.cat-section { scroll-margin-top: -16px; }
-.cat-section { padding-top: 1.5rem; }
+.cat-section { scroll-margin-top: -36px; }
+.cat-section { padding-top: 2.75rem; }
 .cat { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 2rem; align-items: start; }
 .cat-side { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.25rem; font-size: 0.95rem; }
 .cat-h, .cat-group summary { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.92rem; }
