@@ -16,6 +16,9 @@ import trip_emails
 import catalog
 
 SITE = sys.argv[1]
+# The shop is built but stays off the website until the owner has approved it and orders work. To see it, build a copy of
+# the site with CONTOUR_SHOP=1 (tools/merch/shop-preview/build_preview.py does that). To open it, change False to True.
+SHOP_OPEN = False or os.environ.get("CONTOUR_SHOP") == "1"
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
 # Self-guided order (owner, 2026-12-17): Via Alpina first, then Dolomites, then the rest. Used by the listing, nav and footer columns.
 _UNGUIDED_FIRST = ["swiss-via-alpina", "dolomites-hut-to-hut"]
@@ -122,7 +125,7 @@ ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4
 
 # The About menu (owner, 2026-12-29): (row attributes, page, label)
 ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
-               ("", "merchandise.html", "Contour Merchandise<span>Coming soon</span>"),
+               ("", "merchandise.html", "Contour Merchandise" if SHOP_OPEN else "Contour Merchandise<span>Coming soon</span>"),
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
 
@@ -1314,7 +1317,7 @@ def build_home():
         <div class="section-head center trips-head">
           <span class="label">Our Trips</span>
           <h2 id="trips-h">The Trips We Offer</h2>
-          <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb to a 23-day trek across Switzerland. See a few featured ones below.</p>
+          <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb up the tallest peak in Ecuador to a 23-day trek across Switzerland. See a few featured ones below.</p>
         </div>
         <div class="stats trips-stats">
           <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
@@ -1349,24 +1352,6 @@ def build_home():
       </div>
     </section>
 
-    <section class="section section-panel home-app" aria-labelledby="home-app-h">
-      <div class="container">
-        <div class="section-head center">
-          <span class="label">Your Trip on Your Phone</span>
-          <h2 id="home-app-h">The Contour Expeditions App</h2>
-          <p class="lead">All of the details of your trip in your pocket, with you the whole way.</p>
-        </div>
-        <div class="home-app-grid">
-        <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
-        <div>
-          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX-backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
-          <p><a class="btn" href="self-guided-trips.html#app">See How the App Works →</a></p>
-          {store_badges("", "app-stores app-stores-left")}
-        </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="why-h">
       <div class="container">
         <!-- Guest quotes go near here once real guests give them (with permission). Never a placeholder. -->
@@ -1381,6 +1366,24 @@ def build_home():
             <li><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></li>
             <li><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-panel home-app" aria-labelledby="home-app-h">
+      <div class="container">
+        <div class="section-head center">
+          <span class="label">Your Trip on Your Phone</span>
+          <h2 id="home-app-h">The Contour Expeditions App</h2>
+          <p class="lead">All of the details of your trip in your pocket, with you the whole way.</p>
+        </div>
+        <div class="home-app-grid">
+        <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
+        <div>
+          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX-backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
+          <p><a class="btn" href="self-guided-trips.html#app">See How the App Works →</a></p>
+          {store_badges("", "app-stores app-stores-left")}
+        </div>
         </div>
       </div>
     </section>
@@ -1800,8 +1803,34 @@ def build_gallery():
     page("photo-gallery.html", "Photo Gallery", "Photos from all Contour Expeditions trips: the Alps, the Dolomites, the Andes, the Balkans, and the coasts of Portugal and Morocco.", "about", body)
 
 
+def build_shop():
+    """Merchandise shop (owner, 2026-12-30): a trip-specific section and a regular Contour section. Items, trips and prices are in shop/data.js."""
+    import shutil
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop"); out = os.path.join(SITE, "assets", "shop")
+    shutil.copytree(os.path.join(here, "photos"), out, dirs_exist_ok=True)
+    for f in ("shop.css", "shop.js", "data.js"):
+        shutil.copy(os.path.join(here, f), out)
+    body = '''    <section class="hero hero-small sh-hero">
+      <img style="object-position: 40% 80%" src="assets/img/photos/peru-huayhuash-ridge-hiker.jpg" alt="Two hikers with backpacks on a grassy ridge, with snow-covered peaks behind them" fetchpriority="high">
+      <div class="container">
+        <h1>Contour Merchandise</h1>
+        <p class="subtitle">Clothing, hats, bottles and stickers, with the map of your trip or with our logo.</p>
+        <div class="hero-actions"><a class="btn" href="#trip-merch">Trip Merch</a><a class="btn btn-light" href="#contour-merch">Contour Merch</a></div>
+      </div>
+    </section>
+    <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
+    <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
+    <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
+      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden>This is a preview, so nothing is ordered. In the real shop, this opens the Stripe payment page.</p></div></dialog>'''
+    page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
+         head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
+         scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=False)
+
+
 def build_merchandise():
     """Placeholder until the shop is built (owner, 2026-12-29). Not in the sitemap, and nothing is for sale."""
+    if SHOP_OPEN:
+        return build_shop()
     body = '''    <section class="page-intro" style="min-height:55vh">
       <div class="container narrow">
         <span class="label">Coming Soon</span>

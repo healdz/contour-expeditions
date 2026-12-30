@@ -1,24 +1,43 @@
 """Writes every print as a transparent PNG (build/art/*.png), ready for photos.py. Run topo.py first."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art
-from art import INK, RED, WHITE, BONE, topo, logo_print, logo_stitch, ridges, profile, T
+from art import INK, RED, WHITE, BONE, topo, logo_print, ridges, profile, T
 OUT = os.path.join(art.HERE, "build", "art"); os.makedirs(OUT, exist_ok=True)
 A = {}
+# the words printed under the map on every back: trip name and the middle of the map
+CAP = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "triglav": ("Triglav", "46.33° N   13.83° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
+       "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "cotopaxi": ("Cotopaxi", "0.68° S   78.44° W"), "picos": ("Anillo de Picos", "43.21° N   4.95° W"), "fishermens": ("Fishermen's Trail", "37.58° N   8.79° W"),
+       "balkans": ("Balkans Bikepacking", "43.14° N   19.04° E"), "multisport": ("Dolomites Multisport", "46.54° N   11.82° E"), "morocco": ("Moroccan Surf Safari", "30.56° N   9.70° W")}
+NAME = re.search(r"<svg[^>]*>(.*)</svg>", open(os.path.join(art.HERE, "..", "..", "assets", "img", "logo-name.svg")).read(), re.S)[1]
+def words(w, col, x=0, y=0):
+    """The words Contour Expeditions in the logo's own lettering, w wide, centred on x, top at y."""
+    k = w / 366; return f'<g transform="translate({x - w / 2} {y}) scale({k:.4f}) translate(-255 -52)">{re.sub("#[0-9a-fA-F]{6}", col, NAME)}</g>'
+def under(s, k, col=WHITE):
+    n, c = CAP[k]; return f'<g transform="translate(0 -110)">{s}</g>' + art.text(n.upper(), 0, 497, 66, col, 7, 500).replace("<text", '<text xml:space="preserve"') + art.text(c, 0, 560, 38, col, 5, 400).replace("<text", '<text xml:space="preserve"')
 for k in list(T["areas"]):
-    A["hex-" + k] = (900, 1020, topo(k, 1000, thin=2.4, bold=5.5))
-    A["line-" + k] = (900, 1040, topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=2.6, bold=6))
+    A["hex-" + k] = (900, 1240, under(topo(k, 1000, thin=2.4, bold=5.5), k)); A["pick-" + k] = (900, 1020, topo(k, 990, thin=3, bold=7.5, route_w=17, border=INK)); A["map-" + k] = (900, 1020, topo(k, 990, thin=2.4, bold=5.5, border=INK))
+    A["line-" + k] = (900, 1240, under(topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=2.6, bold=6), k))
     A["bottle-" + k] = (900, 1040, topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=3, bold=6.5, accent=WHITE if False else "#e4694e", route_w=14))
-    name = {"via-alpina": "Via Alpina", "vajolet": "Vajolet Towers", "triglav": "Triglav", "huayhuash": "Huayhuash", "chimborazo": "Chimborazo", "cotopaxi": "Cotopaxi", "picos": "Picos de Europa", "fishermens": "Fishermen's Trail", "balkans": "Durmitor", "multisport": "Sella Group", "morocco": "Taghazout"}[k]
     A["sticker-" + k] = (960, 1090, f'<g stroke-linejoin="round"><polygon points="{art.HEX}" fill="#fff" stroke="#fff" stroke-width="76"/></g>' + topo(k, 1000, thin=2.6, bold=6)
         + f'<polygon points="{art.HEX}" fill="none" stroke="{INK}" stroke-width="16" stroke-linejoin="round"/>')
-    a = T["areas"][k]; keep = {**a, "lines": [x for x in a["lines"] if round(x[0] / a["step"]) % 5 == 0] if k not in ("fishermens", "morocco", "balkans", "multisport") else a["lines"][::2]}
-    T["areas"]["_"] = keep; A["swatch-" + k] = (900, 1020, topo("_", 1000, bold=13, thin=13, route_w=34, border=INK)); del T["areas"]["_"]
+    dark = f'<g stroke-linejoin="round"><polygon points="{art.HEX}" fill="#17181a" stroke="#17181a" stroke-width="76"/></g>' + topo(k, 1000, fill="none", line=WHITE, thin=2.6, bold=6, accent="#e4694e") + f'<polygon points="{art.HEX}" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'
+    A["stickerdark-" + k] = (960, 1090, dark)
+    n, c = CAP[k]; lines = topo(k, 1500, line="#5b6166", thin=2.2, bold=4.2, route_w=9)
+    A["stickername-" + k] = (1240, 620, f'<rect x="-610" y="-300" width="1220" height="600" rx="70" fill="#fff"/><clipPath id="r{k}"><rect x="-585" y="-275" width="1170" height="550" rx="48"/></clipPath><g clip-path="url(#r{k})"><rect x="-600" y="-300" width="1200" height="600" fill="#f4f1ea"/>{lines}<rect x="-600" y="85" width="1200" height="220" fill="{INK}"/></g>'
+        + art.text(n.upper(), 0, 178, 78, WHITE, 8) + art.text(c, 0, 236, 40, WHITE, 6, 400).replace("<text", '<text xml:space="preserve"'))
 A["logo"] = (300, 340, logo_print(330))
-A["stitch-white"] = (300, 340, logo_stitch(320, WHITE))
-A["stitch-ink"] = (300, 340, logo_stitch(320, INK))
-A["stitch-ink-bone"] = (300, 340, logo_stitch(320, INK, fill="#f3eee2"))
-A["patch"] = (340, 380, f'<rect x="-165" y="-165" width="330" height="330" rx="10" fill="#17181a"/><rect x="-153" y="-153" width="306" height="306" rx="6" fill="none" stroke="#4a4d50" stroke-width="2.5" stroke-dasharray="9 6"/>' + logo_stitch(240, WHITE))
+A["lockup"] = (400, 560, f'<g transform="translate(0 -95)">{logo_print(330)}</g>' + words(330, WHITE, 0, 100))
+A["bottle-logo"] = A["lockup"]
+# stickers that aren't about one trip
+def cut(shape, pad=38, bg="#fff"): return f'<g fill="{bg}" stroke="{bg}" stroke-width="{pad * 2}" stroke-linejoin="round">{shape}</g>'
+H5 = f'<g transform="scale(.93)"><polygon points="{art.HEX}"/></g>'
+A["st-logo"] = (960, 1090, cut(H5) + logo_print(900))
+A["st-words"] = (1240, 520, f'<rect x="-610" y="-250" width="1220" height="500" rx="80" fill="#fff"/><rect x="-582" y="-222" width="1164" height="444" rx="58" fill="{INK}"/><g transform="translate(-375 0)">{logo_print(330)}</g>' + words(640, WHITE, 165, -110))
+A["st-ridges"] = (1240, 520, f'<rect x="-610" y="-250" width="1220" height="500" rx="250" fill="#fff"/><clipPath id="sr"><rect x="-584" y="-224" width="1168" height="448" rx="224"/></clipPath><g clip-path="url(#sr)"><rect x="-600" y="-250" width="1200" height="500" fill="#33483d"/>{ridges(-620, 620, -150, 210, 9, 38, BONE, "#e8745a", w=4, bold=10, every=3, red=3)}</g>')
+sun = f'<circle r="500" fill="#fff"/><clipPath id="sc"><circle r="352"/></clipPath><circle r="472" fill="{INK}"/><g clip-path="url(#sc)"><rect x="-400" y="-400" width="800" height="800" fill="#f0e7d6"/><circle cx="70" cy="-95" r="120" fill="{RED}"/><path transform="translate(-420 -60) scale({840/34:.4f} {250/13:.4f})" d="M0 9{art.RIDGE}V60H0Z" fill="#f0e7d6"/>{ridges(-420, 420, -60, 250, 10, 46, INK, None, w=5, bold=12, every=3)}</g><circle r="352" fill="none" stroke="{BONE}" stroke-width="10"/>'
+A["st-round"] = (1040, 1040, sun + f'<path id="ca" d="M-392 0A392 392 0 0 1 392 0" fill="none"/><path id="cb" d="M-440 0A440 440 0 0 0 440 0" fill="none"/><g font-family="Oswald" font-weight="500" fill="{WHITE}" text-anchor="middle"><text font-size="68" letter-spacing="13"><textPath href="#ca" startOffset="50%">CONTOUR EXPEDITIONS</textPath></text><text font-size="40" letter-spacing="5"><textPath href="#cb" startOffset="50%">WE PLAN THE ROUTE, YOU MAKE THE MEMORIES</textPath></text></g>')
+A["st-topo"] = (960, 1090, cut(H5) + f'<g transform="scale(.93)">{topo("chimborazo", 1000, fill="#33483d", line=BONE, thin=3.4, bold=8)}</g>' + f'<g transform="translate(0 0)">{logo_print(300)}</g>')
 A["ridges"] = (1200, 667, ridges(-590, 590, -190, 300, 7, 40, BONE, RED, w=3, bold=8, every=3, red=3))
 p, _ = profile(1000, 330, INK, RED)
 A["profile"] = (1060, 480, f'<g transform="translate(0 -210)">{p}</g>' + art.text("SWISS VIA ALPINA", 0, 185, 44, INK, 11) + art.text("LAUTERBRUNNEN TO KANDERSTEG", 0, 225, 21, "#4a535b", 5, 400))

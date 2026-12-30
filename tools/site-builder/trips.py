@@ -1399,7 +1399,7 @@ TRIPS = [
     "price_confirmed": True,  # the 4-day price (JSON-LD offer); longer versions are placeholders (per-version price_confirmed)
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
-    "card": "A self-guided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
+    "card": "A self-guided trek between mountain huts in Switzerland, traversing beneath the Eiger and the Jungfrau in the heart of the Swiss Alps. End every day with traditional home-cooked Swiss food and glasses of wine to pair.",
     "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following self-guided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
     "picker": {
       "title": "Choose Your Trek",

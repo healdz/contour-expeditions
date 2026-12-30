@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ART = os.path.join(HERE, "bui
 W, H = 960, 1200
 PX = lambda i: f"https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&w=2400"
 US = lambda i: f"https://images.unsplash.com/photo-{i}?w=2400&fm=jpg&q=88"
-INK, TAN, FOREST, BLACK, OAT, SLATE = (31, 35, 38), (196, 164, 120), (58, 84, 70), (30, 31, 33), (232, 223, 203), (92, 104, 114)
+INK, TAN, FOREST, BLACK, OAT, SLATE = (31, 35, 38), (212, 181, 137), (58, 84, 70), (30, 31, 33), (232, 223, 203), (92, 104, 114)
 
 # url; crop: left, top, width in the 2400px photo (height is width x 1.25)
 BASES = {
@@ -24,8 +24,10 @@ BASES = {
     "tee-oat":      dict(url=US("1622445275463-afa2ab738c34"), crop=(420, 1075, 1760), recolor=OAT, seed="light"),
     "crew":         dict(url=US("1620799140408-edc6dcb6d633"), crop=(440, 0, 1442), recolor=FOREST, seed="light"),
     "quarterzip":   dict(url=US("1793055840883-65ac35599c2e"), crop=(470, 1290, 1620), grey_bg=True),
-    "fivepanel-tan": dict(url=US("1622445275576-721325763afe"), crop=(420, 860, 1430), recolor=TAN, seed="light"),
-    "fivepanel-black": dict(url=US("1622445275576-721325763afe"), crop=(420, 860, 1430), recolor=BLACK, seed="light"),
+    "fivepanel-tan": dict(url=US("1737438696465-516c17c5e0f8"), crop=(575, 0, 1280), recolor=TAN, seed="light"),
+    "fivepanel-black": dict(url=US("1737438696465-516c17c5e0f8"), crop=(575, 0, 1280), recolor=BLACK, seed="light"),
+    "closeup-tan": dict(url=US("1737438696465-516c17c5e0f8"), crop=(790, 330, 760), recolor=TAN, seed="light"),
+    "closeup-black": dict(url=US("1737438696465-516c17c5e0f8"), crop=(790, 330, 760), recolor=BLACK, seed="light"),
     "trucker":      dict(url=US("1678721938524-1a3ee398de2a"), crop=(610, 0, 1280)),
     "beanie-rust":  dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280)),
     "beanie-black": dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280), orange_to_black=True),
@@ -39,18 +41,30 @@ POLY = json.load(open(os.path.join(HERE, "masks.json"))) if os.path.exists(os.pa
 HAND = [(850, 0), (1500, 0), (1495, 150), (1440, 160), (1420, 205), (1390, 215), (1290, 180), (1240, 215), (1150, 250), (1040, 400), (1000, 420)]
 def lum(a): return a @ np.array([.114, .587, .299])
 
+def clean(im, key):
+    """Take the stock item's own label off, so only our logo is on it: copy plain cloth from beside it."""
+    def copy(dst, off, feather=9):
+        x0, y0, x1, y1 = dst; m = np.zeros(im.shape[:2], np.float32); m[y0:y1, x0:x1] = 1; m = cv2.GaussianBlur(m, (0, 0), feather)[..., None]
+        src = np.roll(im, (off[1], off[0]), (0, 1)).astype(np.float32); f = lambda a: cv2.GaussianBlur(a, (0, 0), 40)
+        w = np.zeros(im.shape[:2], np.float32); w[y0 - 60:y1 + 60, x0 - 60:x1 + 60] = 1; w[y0 - 8:y1 + 8, x0 - 8:x1 + 8] = 0
+        d = ((im - src) * w[..., None]).sum((0, 1)) / w.sum(); return np.clip(im * (1 - m) + (src + d) * m, 0, 255).astype(np.uint8)
+    if "1737438696465" in key: im = copy((972, 812, 1316, 926), (15, 122))
+    if "1663354027456" in key: im = copy((1095, 755, 1310, 975), (260, -70), 12)
+    if "1612887726773" in key: im = copy((1218, 966, 1424, 1170), (-215, -4))
+    return im
+
 def crop(name):
     b = BASES[name]; key = b["url"].split("/")[-1].split("?")[0]; p = os.path.join(SRC, key.replace(".jpeg", "") + ".jpg")
     if not os.path.exists(p):
         os.makedirs(SRC, exist_ok=True); subprocess.run(["curl", "-sf", "-o", p, b["url"]], check=True)
-    im = cv2.imread(p); x, y, w = b["crop"]; h = int(w * 1.25); k = W / w
+    im = clean(cv2.imread(p), key); x, y, w = b["crop"]; h = int(w * 1.25); k = W / w
     im = im[y:y + h, x:x + w]
     if im.shape[0] < h - 3 or im.shape[1] < w - 3: print("crop outside photo", name, im.shape, w, h)
     return cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, (x, y, k)
 
 def mask_for(name, im, M):
     """Garment mask: a rough outline (masks.json) sharpened with GrabCut."""
-    x, y, k = M; key = name.split("-")[0] if name.startswith("fivepanel") else name
+    x, y, k = M; key = "fivepanel" if name.startswith(("fivepanel", "closeup")) else name
     m = np.full((H, W), cv2.GC_BGD, np.uint8)
     outer = np.zeros((H, W), np.uint8); 
     for poly in POLY[key]["in"]: cv2.fillPoly(outer, [np.int32([((a - x) * k, (b - y) * k) for a, b in poly])], 1)
@@ -75,7 +89,9 @@ def recolor(im, m, rgb):
         q = cl[m[..., 0] > .9]; t = np.clip((cl - np.percentile(q, 2)) / (np.percentile(q, 98) - np.percentile(q, 2)), 0, 1.1)
         t = cv2.GaussianBlur(t, (0, 0), .7)[..., None]; out = c * (.30 + .95 * t ** 1.5) + .008
     else:
-        t = np.clip(s, 0, 1.12)[..., None]; out = c * t ** 1.45
+        if hi < .5:   # dark cloth to light: soften the shadows, or the folds turn muddy
+            hi = np.percentile(inside, 98); g = np.clip(L / hi, 0, 1.15)[..., None]; out = np.clip((c * 1.06) ** (1 + .35 * (1 - g)) * g ** .62, 0, .96)
+        else: t = np.clip(s, 0, 1.12)[..., None]; out = c * t ** 1.45
     return im * (1 - m) + out * m
 
 def load(name):
@@ -143,15 +159,35 @@ def put(im, M, art, q, fold=1.0, warp=5, alpha=.97, thread=False, gloss=0, shado
         yy, xx = np.mgrid[0:H, 0:W]; hl = np.clip(1 - np.abs((xx * .8 + yy) / 1500 - .55) * 5, 0, 1)[..., None]; out = out + al * hl * gloss
     return np.clip(out, 0, 1).astype(np.float32)
 
-HX, LN = 900 / 1020, 900 / 1040
-def hoodie_men(a, r): return lambda im, M: put(im, M, a, quad(1345, 1990, 830, r, rot=0.6, yaw=.06), warp=4)
-def hoodie_women(a, r): return lambda im, M: put(im, M, a, quad(915, 1960, 800, r, rot=-.6, yaw=-.05), warp=4)
-def tee_men(a, r): return lambda im, M: put(im, M, a, quad(1090, 1690, 800, r, rot=.4), warp=5, fold=1.1)
-def tee_women(a, r): return lambda im, M: put(im, M, a, quad(1115, 1790, 800, r, rot=.8), warp=5, fold=1.1)
+_st = {}
+def sew(im, M, line, accent, cx, cy, h, rot=0, R=99., phi=0., sag=0., soft=.55, lit=1.0):
+    """Embroidery on a curved surface. R: radius of the curve (in half logo widths), phi: how far the middle is turned
+    away (degrees, + = to the right), sag: how much lower the middle sits than the sides."""
+    from stitch import stitch
+    x, y, k = M; S = 3; key = (line, accent); st = _st.setdefault(key, stitch(line, accent)); hh, ww = st.shape[:2]; hp = h * k; wp = hp * ww / hh / 2
+    cx, cy = (cx - x) * k, (cy - y) * k; r = math.radians(rot); f0 = math.radians(phi)
+    q = max(1, hh / (hp * S)); a = cv2.GaussianBlur(np.dstack([st[..., :3] * st[..., 3:], st[..., 3]]), (0, 0), q * .45) if q > 1 else np.dstack([st[..., :3] * st[..., 3:], st[..., 3]])
+    yy, xx = np.mgrid[0:H * S, 0:W * S].astype(np.float32) / S; dx, dy = xx - cx, yy - cy; u = (dx * math.cos(r) + dy * math.sin(r)) / wp; v = (-dx * math.sin(r) + dy * math.cos(r)) / wp
+    t = np.arcsin(np.clip(u / R + math.sin(f0), -.999, .999)) - f0; vv = v + sag * (t * R) ** 2; uu = t * R * math.cos(f0) ** 0
+    A = cv2.remap(a.astype(np.float32), (uu * ww / 2 + ww / 2).astype(np.float32), (vv * ww / 2 + hh / 2).astype(np.float32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    A = cv2.GaussianBlur(cv2.resize(A, (W, H), interpolation=cv2.INTER_AREA), (0, 0), soft); al = A[..., 3:]
+    L = cv2.GaussianBlur(lum(im), (0, 0), 14); ref = L[A[..., 3] > .5].mean(); sh = (np.clip(L / ref, .6, 1.35) ** .7)[..., None] * lit
+    drop = lambda dx_, dy_, b: cv2.GaussianBlur(cv2.warpAffine(A[..., 3], np.float32([[1, 0, dx_], [0, 1, dy_]]), (W, H)), (0, 0), b)[..., None]
+    out = im * (1 - .20 * drop(0, 0, hp * .022)) * (1 - .48 * drop(1.6, 2.2, 1.6))      # cloth pulled in round the stitches, and their small shadow
+    g = np.random.default_rng(5).normal(0, .008, (H, W, 1)).astype(np.float32)
+    return np.clip(out * (1 - al) + A[..., :3] * sh + g * al, 0, 1).astype(np.float32)
+INKT, WHT, REDT = (40, 44, 48), (243, 241, 234), (203, 80, 54)
+
+HX, LN = 900 / 1240, 900 / 1240   # backs: map, trip name and coordinates
+LB = 900 / 1040
+def hoodie_men(a, r): return lambda im, M: put(im, M, a, quad(1345, 2035, 985, r, rot=0.6, yaw=.06), warp=4)
+def hoodie_women(a, r): return lambda im, M: put(im, M, a, quad(915, 2005, 950, r, rot=-.6, yaw=-.05), warp=4)
+def tee_men(a, r): return lambda im, M: put(im, M, a, quad(1090, 1735, 950, r, rot=.4), warp=5, fold=1.1)
+def tee_women(a, r): return lambda im, M: put(im, M, a, quad(1115, 1835, 950, r, rot=.8), warp=5, fold=1.1)
 def bottle(a, r): return lambda im, M: put(im, M, a, quad(1200, 2180, 780, r), warp=0, fold=.15, cyl=.86, alpha=.95)
-def laptop(a, r):
+def laptop(a, r, h=640):
     def f(im, M):
-        im = put(im, M, a, quad(1245, 905, 640, r, rot=-15.5), warp=0, fold=.1, shadow=4, gloss=.05)
+        im = put(im, M, a, quad(1245, 905, h, r, rot=-15.5), warp=0, fold=.1, shadow=4, gloss=.05)
         return im
     return f
 
@@ -161,17 +197,32 @@ def jobs():
         J[f"hoodie-hex-men-{t}"] = ("hoodie-men", hoodie_men("hex-" + t, HX)); J[f"hoodie-hex-women-{t}"] = ("hoodie-women", hoodie_women("hex-" + t, HX))
         J[f"hoodie-line-men-{t}"] = ("hoodie-men", hoodie_men("line-" + t, LN)); J[f"hoodie-line-women-{t}"] = ("hoodie-women", hoodie_women("line-" + t, LN))
         J[f"tee-hex-men-{t}"] = ("tee-men", tee_men("hex-" + t, HX)); J[f"tee-hex-women-{t}"] = ("tee-women", tee_women("hex-" + t, HX))
-        J[f"bottle-{t}"] = ("bottle", bottle("bottle-" + t, LN)); J[f"sticker-{t}"] = ("laptop", laptop("sticker-" + t, 960 / 1090))
+        J[f"bottle-{t}"] = ("bottle", bottle("bottle-" + t, LB)); J[f"stickerdark-{t}"] = ("laptop", laptop("stickerdark-" + t, 960 / 1090)); J[f"stickername-{t}"] = ("laptop", laptop("stickername-" + t, 2, 430)); J[f"sticker-{t}"] = ("laptop", laptop("sticker-" + t, 960 / 1090))
+    def trio(t):
+        def f(im, M):
+            for n, a, h, x, y, r in (("sticker-", 960 / 1090, 440, 1010, 720, -19), ("stickerdark-", 960 / 1090, 440, 1560, 600, -11), ("stickername-", 2, 330, 1390, 1110, -15.5)): im = put(im, M, n + t, quad(x, y, h, a, rot=r), warp=0, fold=.1, shadow=3, gloss=.05)
+            return im
+        return f
+    for t in trips: J["stickerset-" + t] = ("laptop", trio(t))
     lg = 300 / 340; st = dict(thread=True, warp=1, fold=.5, alpha=1, shadow=1)
-    J["hoodie-front"] = ("hoodie-front", lambda im, M: put(im, M, "logo", quad(1372, 2030, 185, lg), warp=2, fold=.6, alpha=1))
-    J["tee-front"] = ("tee-front", lambda im, M: put(im, M, "logo", quad(1530, 640, 205, lg, rot=1), warp=2, fold=.6, alpha=1))
+    J["hoodie-front"] = ("hoodie-front", lambda im, M: put(im, M, "lockup", quad(1372, 2070, 300, 400 / 560), warp=2, fold=.6, alpha=1))
+    J["tee-front"] = ("tee-front", lambda im, M: put(im, M, "lockup", quad(1530, 680, 325, 400 / 560, rot=1), warp=2, fold=.6, alpha=1))
     J["tee-profile"] = ("tee-oat", lambda im, M: put(im, M, "profile", quad(1530, 1960, 400, 1060 / 480, rot=.5), warp=6, alpha=.93))
     J["crew-ridge"] = ("crew", lambda im, M: put(im, M, "ridges", quad(1225, 750, 470, 1.8, rot=-1), warp=4, alpha=.95))
-    J["quarterzip"] = ("quarterzip", lambda im, M: put(im, M, "stitch-ink", quad(1500, 1800, 165, lg, rot=2), **st))
-    J["fivepanel-tan"] = ("fivepanel-tan", lambda im, M: put(im, M, "stitch-ink-bone", quad(1330, 1960, 400, lg, rot=1.5), **st))
-    J["fivepanel-black"] = ("fivepanel-black", lambda im, M: put(im, M, "stitch-white", quad(1330, 1960, 400, lg, rot=1.5), **st))
-    J["trucker"] = ("trucker", lambda im, M: put(im, M, "stitch-ink", quad(1190, 690, 370, lg, rot=2), **st))
-    for c in ("rust", "black"): J["beanie-" + c] = ("beanie-" + c, lambda im, M: put(im, M, "patch", quad(1320, 1062, 262, 340 / 380, rot=1), warp=0, fold=.3, shadow=2, alpha=1))
+    J["quarterzip"] = ("quarterzip", lambda im, M: sew(im, M, INKT, REDT, 1500, 1800, 190, rot=2, R=4, phi=12))
+    J["fivepanel-tan"] = ("fivepanel-tan", lambda im, M: sew(im, M, INKT, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10))
+    J["fivepanel-black"] = ("fivepanel-black", lambda im, M: sew(im, M, WHT, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10, lit=.93))
+    for c, l, g in (("tan", INKT, 1), ("black", WHT, .93)): J["fivepanel-close-" + c] = ("closeup-" + c, lambda im, M, l=l, g=g: sew(im, M, l, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10, lit=g))
+    J["trucker"] = ("trucker", lambda im, M: sew(im, M, INKT, REDT, 1245, 660, 400, rot=9, R=2.4, phi=-4, sag=.12))
+    J["beanie-rust"] = ("beanie-rust", lambda im, M: sew(im, M, WHT, INKT, 1325, 1058, 300, rot=1, R=5, sag=.02, lit=.97))
+    J["beanie-black"] = ("beanie-black", lambda im, M: sew(im, M, WHT, REDT, 1325, 1058, 300, rot=1, R=5, sag=.02, lit=.95))
+    J["bottle-logo"] = ("bottle", bottle("bottle-logo", 400 / 560))
+    for n, a, h in (("logo", 960 / 1090, 640), ("words", 1240 / 520, 370), ("ridges", 1240 / 520, 370), ("round", 1, 620), ("topo", 960 / 1090, 640)): J["st-" + n] = ("laptop", laptop("st-" + n, a, h))
+    def pack(im, M):
+        for n, a, h, x, y, t in (("st-words", 1240 / 520, 235, 1020, 560, -20), ("st-logo", 960 / 1090, 360, 1610, 510, -8), ("st-round", 1, 390, 950, 1010, -24), ("st-ridges", 1240 / 520, 225, 1500, 930, -12), ("st-topo", 960 / 1090, 330, 1400, 1235, -18)):
+            im = put(im, M, n, quad(x, y, h, a, rot=t), warp=0, fold=.1, shadow=3, gloss=.05)
+        return im
+    J["st-pack"] = ("laptop", pack)
     J["giftcard"] = ("card", lambda im, M: put(im, M, "giftcard", [(805, 765), (1702, 484), (1882, 1110), (1010, 1385)], warp=0, fold=.05, alpha=1))
     return J
 
@@ -183,3 +234,8 @@ if __name__ == "__main__":
     os.makedirs(sys.argv[1], exist_ok=True); J = [n for n in jobs() if len(sys.argv) < 3 or any(n.startswith(a) for a in sys.argv[2:])]
     for b in {jobs()[n][0] for n in J}: crop(b)
     with ProcessPoolExecutor(4) as e: print(len(list(e.map(run, J))), "photos")
+    if len(sys.argv) < 3:   # the maps themselves, for the trip buttons and the close-up on each product page
+        from PIL import Image
+        for a in ("pick-", "map-"):
+            for f in sorted(os.listdir(ART)):
+                if f.startswith(a): im = Image.open(os.path.join(ART, f)); im.resize((900, 1020) if a == "map-" else (420, 476), Image.LANCZOS).save(os.path.join(sys.argv[1], f[:-4] + ".webp"), quality=86)
