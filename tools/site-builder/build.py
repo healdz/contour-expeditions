@@ -1880,7 +1880,7 @@ def build_waitlist():
     <section class="section section-panel checkout-section">
       <div class="container wl">
         <div class="wl-form" id="waitlist-form">
-          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.")}
+          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.")}
             <input type="hidden" name="season" value="">
             <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
