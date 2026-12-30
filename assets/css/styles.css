@@ -363,6 +363,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .testimonial blockquote { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.35; font-weight: 400; }
 .testimonial cite { font-style: normal; color: var(--slate-light); font-size: 0.95rem; }
 .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 3.5rem; margin-top: 2.75rem; }
+.testimonial .stats-title { text-align: center; margin: 0 auto; }
+.stats-title + .stats { margin-top: 1.75rem; }
 .stats div { text-align: center; }
 .stats strong { display: block; font-family: var(--font-display); font-size: 2.6rem; font-weight: 500; line-height: 1; }
 .stats span { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: var(--slate-light); }

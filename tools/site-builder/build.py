@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 141
+VER = 142
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -355,7 +355,7 @@ _CATALOG = ("trip-catalog.html", "See the Full Trip Catalog")
 _BUILD = "Build your trip from scratch, or customize one of our existing trips to get more out of your travels."
 _DREAM = "Have something else in mind? We can customize one of our trips for you, or build a new one from scratch."  # owner, 2026-12-29
 CLOSING_BARS = {
-    "index": ("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", _CATALOG, _DREAM, _CUSTOM),
+    "index": ("Have a Question?", "Ask us about a trip, your dates or anything else.", _ASK),
     "unguided-trips": ("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", _ASK),
     "guided-trips": ("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", _ASK),
     "trip-catalog": ("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", _CUSTOM),
@@ -1352,8 +1352,9 @@ def build_home():
       <div class="container">
         <div class="testimonial">
           <!-- Guest quotes go here once real guests give them (with permission). Never a placeholder. -->
+          <h2 class="stats-title">Our Trips in Numbers</h2>
           <div class="stats">
-            <div><strong>{len(TRIPS)}</strong><span>Trips</span></div>
+            <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
             <div><strong>10</strong><span>Countries</span></div>
             <div><strong>6,263 m</strong><span>Highest Summit</span></div>
           </div>
