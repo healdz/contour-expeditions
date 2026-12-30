@@ -194,7 +194,7 @@ def footer(root):
       <div class="footer-grid">
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
-          <p class="footer-tagline">We Make the Plan, You Make the Memories.</p>
+          <p class="footer-tagline">We Plan the Route,<br>You Make the Memories.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
           <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
@@ -1215,8 +1215,8 @@ def build_home():
     body = f'''    <section class="hero hero-home">
 {home_photos(root)}
       <div class="container">
-        <h1><span>We Make the Plan,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Guided, Unguided or Customized small group adventures planned to help you access the remote corners of the globe.</p>
+        <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
+        <p class="home-lead">Guided, Unguided and Customized small group adventures planned to help you access the remote corners of the globe.</p>
 {trip_search(root)}
       </div>
     </section>
@@ -1327,7 +1327,7 @@ def build_home():
         {"@type": "WebSite", "@id": SITE_URL + "#website", "name": "Contour Expeditions", "alternateName": "contour-expeditions.com",
          "url": SITE_URL, "publisher": {"@id": SITE_URL + "#organization"}},
         home_ld]}
-    page("index.html", "", "Guided, unguided and custom trips in Peru, Ecuador, the Alps, the Dolomites, Morocco and the Balkans. We plan the route and book the places you'll stay.", "home", body, ld=home_ld)
+    page("index.html", "", "Guided, Unguided and Customized small group adventures planned to help you access the remote corners of the globe.", "home", body, ld=home_ld)
 
 
 APP_FEATURES = [
