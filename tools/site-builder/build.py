@@ -1903,7 +1903,7 @@ def build_waitlist():
             <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
             <div class="field"><label for="f-msg">Requests</label><p class="field-hint" id="f-msg-hint">Tell us about anything you'd like us to know or plan for, or ask us a question.</p><textarea id="f-msg" name="requests" aria-describedby="f-msg-hint"></textarea></div>
             {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now, and you don't have to book later.</p></div>
+            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservations open we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
           </form>
         </div>
         <aside class="summary-card wl-card" aria-label="Your trip" hidden>
