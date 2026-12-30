@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 111
+VER = 112
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -122,7 +122,6 @@ ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4
 
 # The About menu (owner, 2026-12-29): (row attributes, page, label)
 ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
-               ("", "trip-catalog.html", "Our Full Trip Catalog<span>Search and filter every trip</span>"),
                ("", "merchandise.html", "Contour Merchandise<span>Coming soon</span>"),
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
@@ -160,9 +159,10 @@ def nav(root, active):
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul>
-          {dd("unguided", "Unguided Adventures", "unguided-trips.html", trip_items(UNGUIDED, "unguided-trips.html", "All Unguided Adventures"))}
-          {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "All Guided Expeditions"))}
+          {dd("unguided", "Unguided Adventures", "unguided-trips.html", trip_items(UNGUIDED, "unguided-trips.html", "About Unguided Adventures"))}
+          {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "About Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
+          {link("catalog", "trip-catalog.html", "Full Trip Catalog")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
           <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
           {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta"')}
@@ -295,18 +295,6 @@ def difficulty(n):
 
 def badge(t):
     return f'<span class="badge badge-{t["type"]}">{"Guided" if t["type"] == "guided" else "Unguided"}</span>'
-
-def custom_card(root):
-    """Last box on the guided and unguided listings (owner, 2026-12-17)."""
-    return f'''<a class="trip-card custom-card" href="{root}customize.html">
-            <div class="media"><img src="{root}assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy"><span class="badge badge-custom">Custom</span></div>
-            <div class="body">
-              <span class="coords">Custom trips</span>
-              <h3>Don't See Your Dream Trip?</h3>
-              <p>Work with us to create your own customized adventure. You choose the place, the dates and the pace.</p>
-              <div class="price"><strong>Any destination</strong><span>Plan a custom trip →</span></div>
-            </div>
-          </a>'''
 
 def trip_card(t, root):
     return f'''<a class="trip-card" href="{root}trips/{t["slug"]}.html">
@@ -1210,8 +1198,7 @@ def home_photos(root):
 
 def build_home():
     root = ""
-    by_slug = {t["slug"]: t for t in TRIPS}
-    featured = "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in FEATURED)
+    featured = featured_cards(FEATURED, root)
     body = f'''    <section class="hero hero-home">
 {home_photos(root)}
       <div class="container">
@@ -1308,7 +1295,7 @@ def build_home():
       </div>
     </section>
 
-{cta("Ready to Choose a Trip?", "Look through our guided trips, or tell us where you've always wanted to go.", "guided-trips.html", "See Guided Trips")}'''
+{cta("Ready to Choose a Trip?", "Look through all our trips, or tell us where you've always wanted to go.", "trip-catalog.html", "See the Full Trip Catalog")}'''
     home_ld = {
         "@type": "TravelAgency",
         "@id": SITE_URL + "#organization",
@@ -1361,7 +1348,7 @@ def app_section():
     return f'''    <section class="section app-feature" id="app">
       <div class="container">
         <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip on Your Phone</h2>
-          <p class="lead">Our unguided trips come with the Contour Expeditions app, for iPhone and Android. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p></div>
+          <p class="lead">Most of our unguided trips come with the Contour Expeditions app, for iPhone and Android. Each trip page says whether the app is included. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p></div>
         <div class="app-layout">
           <div class="phones">{phones}</div>
           <figure class="app-video">
@@ -1384,59 +1371,151 @@ def app_section():
 '''
 
 
+# The six featured trips on the Unguided and Guided overview pages (owner, 2026-12-30): (slug, version key or None, card heading, card photo)
+FEATURED_BY_KIND = {
+    "unguided": [
+        ("swiss-via-alpina", "classic", "Via Alpina: Best of the Bernese Oberland", None),
+        ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
+        ("portugal-fishermens-trail", "alentejo", "Fishermen's Trail: Alentejo Coast", None),
+        ("picos-de-europa", "lakes", "Picos de Europa: Lakes Loop", None),
+        ("slovenia-julian-alps", "summit", "Julian Alps: Triglav Summit", "slovenia-julian-alps-triglav-ridge-sm.jpg"),
+        ("balkans-bikepacking", None, None, None),
+    ],
+    "guided": [
+        ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
+        ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
+        ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "ecuador-mountaineering-chimborazo-sm.jpg"),
+        ("ecuador-mountaineering", "cotopaxi", "Cotopaxi Climb", "ecuador-mountaineering-cotopaxi-sunrise-sm.jpg"),
+        ("dolomites-multisport", None, None, None),
+        ("morocco-surf-safari", None, None, None),
+    ],
+}
+
+
+def featured_cards(rows, root=""):
+    by_slug = {t["slug"]: t for t in TRIPS}
+    return "".join(variant_card(by_slug[sl], k, root, h, im) if k else trip_card(by_slug[sl], root) for sl, k, h, im in rows)
+
+
+# Guided page: what the price covers. Every line must match the "included" lists of the guided trips in trips.py.
+GUIDED_INCLUDED = [
+    ("Your Guide", "An experienced guide from a local partner organization leads your trip. On the volcanoes in Ecuador, each guide climbs with two people on summit day."),
+    ("Places to Stay", "We book them for every night of the trip. Depending on the trip, you sleep in a tent, a mountain hut, a guesthouse or a hotel."),
+    ("Meals", "In Peru, a cook makes all your meals on the trail. On the other trips, some meals are included, and the trip page lists which ones."),
+    ("Transport", "We drive you between the places on the itinerary. The trip page says where we pick you up, such as Huaraz, Quito or Venice."),
+    ("Specialist Equipment", "Climbing equipment in Ecuador, a bike and via ferrata kit in the Dolomites, and a surfboard and wetsuit in Morocco are all included."),
+    ("Permits and Park Fees", "In Peru and Ecuador, the price covers your national park entry, and the camping fees or climbing permits you need."),
+]
+
+
+def included_photos():
+    '''Guided page: this section has the place that the app section has on the unguided page.'''
+    shots = [("peru-huayhuash-camp-sm", "A white tent on a grassy plain below snowy peaks", "55% 50%"),
+             ("dolomites-multisport-cable-route-sm", "Climbers in helmets following a steel cable up a steep limestone face", "60% 50%"),
+             ("morocco-surf-safari-card", "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a wave", "92% 50%")]
+    pics = "".join(f'<img src="assets/img/photos/{n}.jpg" alt="{a}" style="object-position: {pos}" loading="lazy">' for n, a, pos in shots)
+    feats = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in GUIDED_INCLUDED)
+    return f'''    <section class="section app-feature" id="included" aria-labelledby="inc-h">
+      <div class="container">
+        <div class="section-head"><span class="label">In the Price</span><h2 id="inc-h">What's Included</h2>
+          <p class="lead">One price covers your guide and most of what you need on the trip. The details are different for each trip, so every trip page has its own full list.</p></div>
+        <div class="ov-photos">{pics}</div>
+        <ul class="app-list">{feats}</ul>
+        <p class="app-note">You arrange your own flights, travel insurance and tips. If you'd like help getting to the start, ask us.</p>
+      </div>
+    </section>
+'''
+
+
+UNGUIDED_LISTS = (
+    ["Your route, with GPX tracks and notes for each day",
+     "A place to sleep every night, booked before you leave home",
+     "Breakfast every day, and dinner too on nights in a mountain hut",
+     "A trip sheet with your day-by-day plan, which you can print",
+     "A support line you can call 24/7"],
+    ["Finding your way each day, using the route we send you",
+     "Carrying your own bags (on the Fishermen's Trail, a van moves them for you)",
+     "Your flights, and your travel to the start unless the trip page says it's included",
+     "Lunches, snacks and drinks",
+     "Travel insurance"])
+
+
 def build_listing(kind):
-    trips = GUIDED if kind == "guided" else UNGUIDED
-    if kind == "guided":
-        title, h1, intro = "Guided Expeditions", "Guided Expeditions", "On a guided expedition, you travel in a small group led by an experienced local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
+    '''An overview of guided or unguided travel, not a list of every trip: what to expect, the app (or what's included),
+    then six featured trips and a way to the full catalog (owner, 2026-12-30).'''
+    guided = kind == "guided"
+    trips = GUIDED if guided else UNGUIDED
+    n_opts = sum(len(t.get("variants") or [t]) for t in trips)
+    n_opts = {7: "seven", 8: "eight", 9: "nine"}.get(n_opts, n_opts)
+    rows = FEATURED_BY_KIND[kind]
+    assert len(rows) == 6 and all(any(t["slug"] == sl for t in trips) for sl, *_ in rows), f"FEATURED_BY_KIND: check the {kind} trips"
+    if guided:
+        title, intro = "Guided Expeditions", "On a guided expedition, you travel in a small group led by an experienced local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
         points = [("Local Partner Guides", "Every expedition is led by an experienced guide from one of the local partner organizations we work with."),
                   ("Small Groups", "We take no more than 10 guests on a trip. On summit days, each guide has fewer people to look after."),
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("unguided-trips.html", "Would you rather go without a guide? See our Unguided Adventures →")
+        photo_html = '<img src="assets/img/photos/peru-huayhuash-high-trail-sm.jpg" alt="Two trekkers and a dog descending a high-altitude trail" loading="lazy">'
+        jumps = [("#included", "What's included"), ("#trips", "Featured trips")]
+        lists, middle = "", included_photos()
     else:
-        title, h1, intro = "Unguided Adventures", "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
+        title, intro = "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
         points = [("A Route to Follow", "You get GPX tracks for your phone or GPS watch, and notes for each day. You can read through the whole route before you leave."),
                   ("Bookings Made for You", "We book your huts or guesthouses before you leave home, along with any rentals and transfers your trip includes."),
                   ("24/7 Support", "If your plans change or something goes wrong, you can call us at any time and speak to a person.")]
         other = ("guided-trips.html", "Would you rather go with a guide? See our Guided Expeditions →")
-    cards = "".join(trip_card(t, "") for t in trips) + custom_card("")
-    if kind == "guided":
+        photo_html = '<img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest-sm.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">'
+        jumps = [("#app", "The Contour app"), ("#trips", "Featured trips")]
+        ours, yours = ("".join(f"<li>{x}</li>" for x in l) for l in UNGUIDED_LISTS)
+        lists = f'''
+        <div class="grid grid-2 ov-lists">
+          <div><h3>What We Take Care Of</h3><ul class="checklist">{ours}</ul></div>
+          <div><h3>What You Take Care Of</h3><ul class="checklist excluded">{yours}</ul></div>
+        </div>'''
+        middle = app_section()
+    if guided:
         hero_img = '<img style="object-position: 50% 55%" src="assets/img/photos/guided-expeditions-hero.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" fetchpriority="high">'
     else:
         hero_img = '<img style="object-position: 50% 35%" src="assets/img/photos/swiss-via-alpina-ridges.jpg" alt="Green ridges and a small alpine lake below the Eiger, Mönch and Jungfrau on the Via Alpina" fetchpriority="high">'
     pts = "".join(f'<div class="item"><h3>{h}</h3><p>{p}</p></div>' for h, p in points)
-    app_jump = '<p class="app-jump"><a class="text-link" href="#app">Curious about the Contour app? Skip ahead to see how it works ↓</a></p>'
+    jump = "".join(f'<a class="text-link" href="{h}">{n} ↓</a>' for h, n in jumps)
+    word = "guided" if guided else "unguided"
     body = f'''    <section class="hero hero-small">
       {hero_img}
       <div class="container">
-        <span class="label">{"Expeditions" if kind == "guided" else "Adventures"}</span>
-        <h1>{h1}</h1>
-        <p class="subtitle">{"Small group trips with experienced local guides." if kind == "guided" else "Travel at your own pace. We do the planning and booking."}</p>
+        <span class="label">{"Expeditions" if guided else "Adventures"}</span>
+        <h1>{title}</h1>
+        <p class="subtitle">{"Small group trips with experienced local guides." if guided else "Travel at your own pace. We do the planning and booking."}</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="expect-h">
       <div class="container">
-        <div class="section-head"><span class="label">How It Works</span><h2 id="expect-h">What to Expect</h2>
-          <p class="lead">{intro}</p>{app_jump if kind == "unguided" else ""}</div>
-        <div class="grid grid-3 numbered">{pts}</div>
+        <div class="split ov-intro">
+          <div><span class="label">How It Works</span><h2 id="expect-h">What to Expect</h2>
+            <p class="lead">{intro}</p>
+            <p class="ov-jump">{jump}</p></div>
+          {photo_html}
+        </div>
+        <div class="grid grid-3 numbered">{pts}</div>{lists}
       </div>
     </section>
 
+{middle}
     <section class="section section-panel" id="trips" aria-labelledby="trips-h">
       <div class="container">
-        <div class="section-head"><span class="label">{"Choose Your Expedition" if kind == "guided" else "Choose Your Adventure"}</span><h2 id="trips-h">{"Guided Expeditions" if kind == "guided" else "Unguided Adventures"}</h2></div>
+        <div class="section-head"><span class="label">{"Choose Your Expedition" if guided else "Choose Your Adventure"}</span><h2 id="trips-h">Featured {title}</h2></div>
         <div class="grid grid-3">
-          {cards}
+          {featured_cards(rows)}
         </div>
-        <p style="margin-top:2rem"><a class="text-link" href="{other[0]}">{other[1]}</a></p>
-        <a class="question-box" href="contact.html">
-          <div><h3>Have a Question?</h3><p>If you're not sure which trip is right for you, ask us.</p></div>
-          <span class="text-link">Get in touch →</span>
-        </a>
+        <div class="ov-all">
+          <div><h3>Looking for Something Else?</h3><p>These are six of our {n_opts} {word} trip options. Our full catalog has {"all of them" if guided else "all of them, including longer versions of these trips"}, and you can search by country, price, dates and difficulty.</p></div>
+          <a class="btn" href="trip-catalog.html#style={kind}">See All {word.capitalize()} Trips →</a>
+        </div>
+        <p class="ov-other"><a class="text-link" href="{other[0]}">{other[1]}</a><a class="text-link" href="contact.html">Not sure which trip is right for you? Ask us →</a></p>
       </div>
     </section>
 
-{app_section() if kind == "unguided" else ""}
 {cta("Don't See Your Dream Trip?", "Work with us to create your own customized adventure.", "customize.html", "Customize Your Adventure")}'''
     page(f"{kind}-trips.html", title, intro, kind, body)
 
@@ -1535,7 +1614,7 @@ def build_catalog():
     </section>'''
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Contour Expeditions trips",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": abs_url(f'trips/{t["slug"]}.html')} for i, t in enumerate(UNGUIDED + GUIDED)]}
-    page("trip-catalog.html", "Full Trip Catalog", "Every Contour Expeditions trip on one page. Search and filter by country, length, dates, difficulty and trip type.", "about", body, ld=ld)
+    page("trip-catalog.html", "Full Trip Catalog", "Every Contour Expeditions trip on one page. Search and filter by country, length, dates, difficulty and trip type.", "catalog", body, ld=ld)
 
 
 def build_gallery():
