@@ -27,6 +27,11 @@ AREAS = {
     "huayhuash":   dict(c=(-10.268, -76.905), half=9.0, step=100, sigma=2.6),
     "chimborazo":  dict(c=(-1.469, -78.817), half=7.5, step=100, sigma=2.6),
     "cotopaxi":    dict(c=(-0.6806, -78.4378), half=6.0, step=80, sigma=2.4),
+    "picos":       dict(route="picos/route-vindio.json", step=100, sigma=2.6),
+    "fishermens":  dict(route="fishermens/route-alentejo.json", step=20, sigma=2.2, coast=True),
+    "balkans":     dict(c=(43.14, 19.04), half=8.0, step=100, sigma=2.6),
+    "multisport":  dict(c=(46.535, 11.815), half=8.0, step=100, sigma=2.6),
+    "morocco":     dict(c=(30.56, -9.70), half=9.0, step=40, sigma=2.4, coast=True),
 }
 
 def px(lat, lon, z):
@@ -66,22 +71,24 @@ def build(name, a):
     tx0, ty0, tx1, ty1 = int(x0 // 256), int(y0 // 256), int(x1 // 256), int(y1 // 256)
     dem = np.vstack([np.hstack([tile(z, x, y) for x in range(tx0, tx1 + 1)]) for y in range(ty0, ty1 + 1)])
     dem = dem[int(y0 - ty0 * 256):int(y1 - ty0 * 256), int(x0 - tx0 * 256):int(x1 - tx0 * 256)]
+    if a.get("coast"): dem = np.where(dem < 5, 0, dem)
     n = 700
     g = nzoom(dem, (n / dem.shape[0], n / dem.shape[1]), order=1)
     g = gaussian_filter(g, a["sigma"] * 1.6)
     lo = math.floor(g.min() / a["step"]) * a["step"]
     levels = np.arange(lo, g.max() + a["step"], a["step"])
     ax = np.linspace(-500 * pad, 500 * pad, n)
+    if a.get("coast"): levels = np.concatenate([[6], levels[levels > 6]])  # 6 m: the coastline without the flat-water noise
     cs = plt.contour(ax, ax, g, levels)
     lines = []
     for lev, segs in zip(cs.levels, cs.allsegs):
         ds = []
         for s in segs:
             L = np.hypot(*np.diff(s, axis=0).T).sum()
-            if L < 34: continue
+            if L < (140 if a.get("coast") and lev == 6 else 34): continue
             s = s[::2] if len(s) > 12 else s
             ds.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in s))
-        if ds: lines.append([int(lev), "".join(ds)])
+        if ds: lines.append([0 if a.get("coast") and lev == 6 else int(lev), "".join(ds)])
     plt.close()
     k = 500 / half
     rt = ["M" + "L".join(f"{(px(la, lo, z)[0]-cx)*k:.1f} {(px(la, lo, z)[1]-cy)*k:.1f}" for la, lo in d[::3] + d[-1:]) for d in r]
