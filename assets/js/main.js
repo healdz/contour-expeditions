@@ -551,7 +551,7 @@
         });
         one(".wl-sooner").hidden = !t.bookable;
         one(".wl-sooner a").setAttribute("href", "reserve?trip=" + tripField.value);
-        one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". When to go: " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
+        one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". Please note that the season for this trip is typically " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
       }
       // The thank-you message repeats what they asked for
       var d = date1.value && new Date(date1.value + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
