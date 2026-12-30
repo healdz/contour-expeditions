@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 106
+VER = 107
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -194,7 +194,7 @@ def footer(root):
       <div class="footer-grid">
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
-          <p class="footer-tagline">Guided, unguided and custom trips in the mountains and along the coast.</p>
+          <p class="footer-tagline">We Make the Plan, You Make the Memories.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
           <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
@@ -1194,7 +1194,8 @@ def build_home():
     body = f'''    <section class="hero hero-home">
 {home_photos(root)}
       <div class="container">
-        <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
+        <h1><span>We Make the Plan,</span> <span>You Make the Memories.</span></h1>
+        <p class="home-lead">Guided, Unguided or Customized small group adventures planned to help you access the remote corners of the globe.</p>
 {trip_search(root)}
       </div>
     </section>
@@ -1660,9 +1661,8 @@ def build_about():
     body = f'''    <section class="hero hero-small">
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
-        <span class="label">About</span>
-        <h1>Let Curiosity Chart the Course</h1>
-        <p class="subtitle">Every trail you explore opens a door to the next.</p>
+        <h1>About Contour Expeditions</h1>
+        <p style="margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.6">It started with planning trips for friends.<br>Then their friends started asking.</p>
       </div>
     </section>
 
