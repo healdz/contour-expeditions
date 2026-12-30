@@ -80,7 +80,7 @@ def doc(t, x, when):
     url = f'contour-expeditions.com/trips/{t["slug"]}'
     o = f"<h1>{e(x['title'])}</h1><p>Internal working document, collected on {e(when)} from the website, trip sheets and to-do list. It is a copy, so later website changes do not appear here.</p>"
     o += f"<p>Website page: <a href='https://{url}'>{url}</a></p><h2>Overview</h2><p>{e(t['overview'])}</p>"
-    o += table([("Type", t["type"].capitalize()), ("Group size", t["group"]), ("Location", t["coords"])])
+    o += table([("Type", ("Self-guided" if t["type"] == "unguided" else "Guided")), ("Group size", t["group"]), ("Location", t["coords"])])
     o += "<h3>How the trip works</h3>" + ul(f"<b>{e(a)}:</b> {e(b)}" for a, b in t["why"])
     o += "<h2>Things to know (internal)</h2>" + ul(map(e, x["notes"]))
     if t.get("variants"):
