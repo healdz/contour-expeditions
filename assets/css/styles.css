@@ -462,20 +462,9 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   opacity: 0.12; filter: invert(1);
 }
 .cta-band .container { position: relative; }
-.cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto 1.75rem; text-wrap: balance; }
+.cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 640px; margin: 0 auto 1.75rem; text-wrap: balance; }
 .cta-band h2 { text-wrap: balance; }
-/* Trip pages: two questions side by side, one above the other on small screens */
-.cta-two .container { display: grid; grid-template-columns: 1fr 1fr; }
-.cta-two .container > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(1.5rem, 4vw, 3.5rem); }
-.cta-two .container > div + div { border-left: 1px solid rgba(255, 255, 255, 0.25); }
-.cta-two h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); text-wrap: balance; }
-.cta-two h2:not(:has(+ p)) { margin-bottom: 1.5rem; }
-.cta-two p { max-width: 460px; text-wrap: balance; }
-@media (max-width: 800px) {
-  .cta-two .container { grid-template-columns: 1fr; }
-  .cta-two .container > div { padding: 0; }
-  .cta-two .container > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.25); margin-top: 2.25rem; padding-top: 2.25rem; }
-}
+.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
 
 /* ---------- Forms ---------- */
 .form { display: grid; gap: 1.25rem; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); }
@@ -494,6 +483,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .cz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
 .cz-options .pay-choice-option { display: flex; margin: 0; font-family: var(--font-body); font-size: 1rem; text-transform: none; letter-spacing: 0; }
 .cz-options .pay-choice-option input { width: auto; padding: 0; }
+/* the choice comes first in the form, in red borders (owner, 2026-12-29) */
+.cz-options .pay-choice-option { border: 2px solid var(--accent); }
+.cz-options .pay-choice-option input { accent-color: var(--accent); }
+.cz-options b { display: block; font-weight: 600; }
+.cz-options small { display: block; margin-top: 0.2rem; font-size: 0.88rem; line-height: 1.4; color: var(--slate); }
+.cz-options .pay-choice-option:has(input:checked) { border-color: var(--accent); background: #fbf0ed; box-shadow: 0 0 0 1px var(--accent); }
+.cz-options .pay-choice-option:focus-within { outline-color: var(--accent); }
 @media (max-width: 640px) { .cz-options { grid-template-columns: 1fr; } }
 .checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .checks label { display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.95rem; margin: 0; }
