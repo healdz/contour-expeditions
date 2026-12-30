@@ -38,7 +38,7 @@ STATS = {
         level="Long days on well-marked trails",
         km=120, longest=None, daily="5–7 hours", sleep="Rifugios, half board", terrain="Well-marked mountain trails", estimate=True),
     "dolomites-hut-to-hut/alta-via-2": dict(
-        level="Via ferrata sections. For experienced mountain walkers",
+        level="Via ferrata sections. For experienced mountain hikers",
         km=160, longest=None, daily="6–8 hours", sleep="Rifugios, half board", terrain="Rough, exposed trails with via ferrata sections", estimate=True),
 
     # Figures from the Picos trip sheets (content_picos_*.py)
@@ -65,7 +65,7 @@ STATS = {
         km=115, gain=2100, longest=(7, 22.5, None, "Salema to Lagos"),
         daily="4–7 hours", sleep="Guesthouses and small hotels, breakfast", terrain="Cliff paths, sandy tracks and coves"),
     "portugal-fishermens-trail/full": dict(
-        level="Eleven walking days in a row, with soft sand",
+        level="Eleven hiking days in a row, with soft sand",
         km=212, gain=3100, longest=(6, 22.5, None, "Odeceixe to Aljezur"),
         daily="4–7 hours", sleep="Guesthouses and small hotels, breakfast", terrain="Sandy cliff-top paths, beaches and coves"),
 
@@ -95,7 +95,7 @@ STATS = {
         daily="6–8 hours on most days", sleep="Full-service camping, 1 village night", terrain="High passes above 4,600 m", estimate=True),
     "peru-huayhuash/14-day": dict(
         level="High altitude. No climbing skills needed",
-        km=130, gain=6500, longest=(13, 16, None, "Walk out to Llamac"),
+        km=130, gain=6500, longest=(13, 16, None, "Hike out to Llamac"),
         daily="6–8 hours on most days", sleep="Hotel in Huaraz, full-service camping", terrain="Seven high passes, up to 5,050 m", estimate=True),
 
     "ecuador-mountaineering/chimborazo": dict(

@@ -8,7 +8,7 @@
   "price_confirmed": true,
   "duration": "4 to 23 Days",
   "difficulty": 4,
-  "summary": "An unguided walk between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or walk the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
+  "summary": "An unguided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
   "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following unguided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
   "facts": [
    [
@@ -89,7 +89,7 @@
      "Drinks (available to buy at each hut)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This is a hard trek. You walk 4–6 hours a day with an 8–10 kg pack, climb up to 1,350 m, and have long, steep descents. Parts of the Hohtürli are steep, with steps, fixed cables and big drops, so you need to be steady on your feet and comfortable with heights. There can still be snow on the passes in early July.",
+    "fitness": "This is a hard trek. You hike 4–6 hours a day with an 8–10 kg pack, climb up to 1,350 m, and have long, steep descents. Parts of the Hohtürli are steep, with steps, fixed cables and big drops, so you need to be steady on your feet and comfortable with heights. There can still be snow on the passes in early July.",
     "faqs": [
      [
       "Which trek should I choose?",
@@ -137,27 +137,27 @@
      {
       "title": "Grosse Scheidegg to Alpiglen",
       "meta": "Approx. 12 km · approx. +600 m / −950 m · 4–5 hours",
-      "text": "You walk down through pastures toward Grindelwald, then climb to Alpiglen, a mountain inn at the foot of the Eiger North Face. If you have the energy, you can also walk the Eiger Trail along the bottom of the face."
+      "text": "You hike down through pastures toward Grindelwald, then climb to Alpiglen, a mountain inn at the foot of the Eiger North Face. If you have the energy, you can also hike the Eiger Trail along the bottom of the face."
      },
      {
       "title": "Alpiglen to Rotstockhütte",
       "meta": "Pass 2,061 m · approx. 18 km plus a cable car · 7 hours",
-      "text": "You climb to the Kleine Scheidegg, below the Eiger, Mönch and Jungfrau, then walk down past Wengen into the Lauterbrunnen valley. A cable car takes you up to Grütschalp. From there, a high path leads to Mürren and on to the Rotstockhütte (2,039 m)."
+      "text": "You climb to the Kleine Scheidegg, below the Eiger, Mönch and Jungfrau, then hike down past Wengen into the Lauterbrunnen valley. A cable car takes you up to Grütschalp. From there, a high path leads to Mürren and on to the Rotstockhütte (2,039 m)."
      },
      {
       "title": "Rotstockhütte to Gspaltenhornhütte",
       "meta": "~6.5 km · +850 m / −450 m",
-      "text": "You climb over the Sefinenfurgge (2,612 m), walk down into the Kiental valley, then climb again to the Gspaltenhornhütte (2,455 m)."
+      "text": "You climb over the Sefinenfurgge (2,612 m), hike down into the Kiental valley, then climb again to the Gspaltenhornhütte (2,455 m)."
      },
      {
       "title": "Gspaltenhornhütte to Blüemlisalphütte",
       "meta": "~7.5 km · +1,000 m / −600 m",
-      "text": "You walk down to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m)."
+      "text": "You hike down to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m)."
      },
      {
       "title": "Blüemlisalphütte to Kandersteg via Oeschinensee",
       "meta": "~12 km · +150 m / −1,800 m",
-      "text": "You walk down to the Oeschinensee, a mountain lake where you can swim or have lunch. Then you walk on to Kandersteg and take the train home."
+      "text": "You hike down to the Oeschinensee, a mountain lake where you can swim or have lunch. Then you hike on to Kandersteg and take the train home."
      }
     ],
     "included": [
@@ -175,7 +175,7 @@
      "Luggage transfer (the huts have no road access, so you carry your pack)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This is a hard trek. You climb approx. 1,400 m on Day 1 and walk for 7 hours on Day 3. The last three days include two high passes. Parts of the Hohtürli are steep, with fixed cables and big drops. You carry an 8–10 kg pack every day.",
+    "fitness": "This is a hard trek. You climb approx. 1,400 m on Day 1 and hike for 7 hours on Day 3. The last three days include two high passes. Parts of the Hohtürli are steep, with fixed cables and big drops. You carry an 8–10 kg pack every day.",
     "faqs": [
      [
       "Which trek should I choose?",
@@ -223,12 +223,12 @@
      {
       "title": "Vaduz to Sargans",
       "meta": "High path above the Rhine valley",
-      "text": "You take the bus up to Gaflei and walk the Fürstensteig, a high path above the Rhine valley. Then you walk down into Switzerland, to Sargans."
+      "text": "You take the bus up to Gaflei and hike the Fürstensteig, a high path above the Rhine valley. Then you hike down into Switzerland, to Sargans."
      },
      {
       "title": "Sargans to Weisstannen",
       "meta": "Into the Weisstannen valley",
-      "text": "This is an easy day. You walk through orchards and forest and up a quiet valley to the small village of Weisstannen."
+      "text": "This is an easy day. You hike through orchards and forest and up a quiet valley to the small village of Weisstannen."
      },
      {
       "title": "Weisstannen to Elm over the Foopass",
@@ -238,7 +238,7 @@
      {
       "title": "Elm to Linthal over the Richetlipass",
       "meta": "Pass 2,261 m",
-      "text": "You climb over the Richetlipass, below the Hausstock, then walk down a long valley to Linthal."
+      "text": "You climb over the Richetlipass, below the Hausstock, then hike down a long valley to Linthal."
      },
      {
       "title": "Linthal to Urnerboden",
@@ -248,22 +248,22 @@
      {
       "title": "Urnerboden to Brüsti over the Klausenpass",
       "meta": "Pass 1,948 m · cable car at the end",
-      "text": "You cross the Klausenpass and walk down the Schächental valley toward Altdorf, the town in the William Tell legend. From Attinghausen, a small cable car takes you up to Brüsti, where you stay at a mountain inn."
+      "text": "You cross the Klausenpass and hike down the Schächental valley toward Altdorf, the town in the William Tell legend. From Attinghausen, a small cable car takes you up to Brüsti, where you stay at a mountain inn."
      },
      {
       "title": "Brüsti to Engelberg over the Surenenpass",
       "meta": "Pass 2,291 m",
-      "text": "You cross the Surenenpass, with a view of the glaciers on the Titlis, then walk down to Engelberg, a town with a large monastery."
+      "text": "You cross the Surenenpass, with a view of the glaciers on the Titlis, then hike down to Engelberg, a town with a large monastery."
      },
      {
       "title": "Engelberg to Engstlenalp over the Jochpass",
       "meta": "Pass 2,207 m",
-      "text": "You walk past the Trübsee lake to the Jochpass, then down to an inn near the lake at Engstlenalp."
+      "text": "You hike past the Trübsee lake to the Jochpass, then down to an inn near the lake at Engstlenalp."
      },
      {
       "title": "Engstlenalp to Meiringen",
       "meta": "High point approx. 2,250 m",
-      "text": "You follow a ridge with wide views over the Balmeregghorn and Planplatten, then walk down to Meiringen."
+      "text": "You follow a ridge with wide views over the Balmeregghorn and Planplatten, then hike down to Meiringen."
      },
      {
       "title": "Meiringen to the Grosse Scheidegg",
@@ -273,32 +273,32 @@
      {
       "title": "Grosse Scheidegg to Alpiglen",
       "meta": "Approx. 12 km · approx. +600 m / −950 m · 4–5 hours",
-      "text": "You walk down through pastures toward Grindelwald, then climb to Alpiglen, a mountain inn at the foot of the Eiger North Face. If you have the energy, you can also walk the Eiger Trail along the bottom of the face."
+      "text": "You hike down through pastures toward Grindelwald, then climb to Alpiglen, a mountain inn at the foot of the Eiger North Face. If you have the energy, you can also hike the Eiger Trail along the bottom of the face."
      },
      {
       "title": "Alpiglen to Rotstockhütte",
       "meta": "Pass 2,061 m · approx. 18 km plus a cable car · 7 hours",
-      "text": "You climb to the Kleine Scheidegg, below the Eiger, Mönch and Jungfrau, then walk down past Wengen into the Lauterbrunnen valley. A cable car takes you up to Grütschalp. From there, a high path leads to Mürren and on to the Rotstockhütte (2,039 m)."
+      "text": "You climb to the Kleine Scheidegg, below the Eiger, Mönch and Jungfrau, then hike down past Wengen into the Lauterbrunnen valley. A cable car takes you up to Grütschalp. From there, a high path leads to Mürren and on to the Rotstockhütte (2,039 m)."
      },
      {
       "title": "Rotstockhütte to Gspaltenhornhütte",
       "meta": "~6.5 km · +850 m / −450 m",
-      "text": "You climb over the Sefinenfurgge (2,612 m), walk down into the Kiental valley, then climb again to the Gspaltenhornhütte (2,455 m)."
+      "text": "You climb over the Sefinenfurgge (2,612 m), hike down into the Kiental valley, then climb again to the Gspaltenhornhütte (2,455 m)."
      },
      {
       "title": "Gspaltenhornhütte to Blüemlisalphütte",
       "meta": "~7.5 km · +1,000 m / −600 m",
-      "text": "You walk down to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m)."
+      "text": "You hike down to the Gamchi valley, then make the long climb over the Hohtürli (2,778 m) to the Blüemlisalphütte (2,840 m)."
      },
      {
       "title": "Blüemlisalphütte to Kandersteg via Oeschinensee",
       "meta": "~12 km · +150 m / −1,800 m",
-      "text": "You walk down to the Oeschinensee, a mountain lake where you can swim or have lunch, then on to Kandersteg."
+      "text": "You hike down to the Oeschinensee, a mountain lake where you can swim or have lunch, then on to Kandersteg."
      },
      {
       "title": "Kandersteg to Adelboden over the Bunderchrinde",
       "meta": "Pass 2,385 m",
-      "text": "You climb steeply to the Bunderchrinde, a narrow gap in the ridge, then walk a long way down to the village of Adelboden."
+      "text": "You climb steeply to the Bunderchrinde, a narrow gap in the ridge, then hike a long way down to the village of Adelboden."
      },
      {
       "title": "Adelboden to Lenk over the Hahnenmoospass",
@@ -308,12 +308,12 @@
      {
       "title": "Lenk to Gstaad over the Trüttlisberg Pass",
       "meta": "Pass 2,038 m",
-      "text": "You cross the Trüttlisberg Pass to the village of Lauenen, then walk on to Gstaad."
+      "text": "You cross the Trüttlisberg Pass to the village of Lauenen, then hike on to Gstaad."
      },
      {
       "title": "Gstaad to L'Etivaz over the Col de Jable",
       "meta": "Pass 1,884 m",
-      "text": "You cross the Col de Jable into the French-speaking part of Switzerland, and walk down to L'Etivaz, a village known for its cheese."
+      "text": "You cross the Col de Jable into the French-speaking part of Switzerland, and hike down to L'Etivaz, a village known for its cheese."
      },
      {
       "title": "L'Etivaz to Rossinière",
@@ -328,7 +328,7 @@
      {
       "title": "Rochers de Naye to Montreux",
       "meta": "Approx. 1,600 m descent",
-      "text": "You can watch the sun rise over Lake Geneva before you leave. Then you walk down through villages and vineyards to the lake at Montreux, where the trek ends."
+      "text": "You can watch the sun rise over Lake Geneva before you leave. Then you hike down through villages and vineyards to the lake at Montreux, where the trek ends."
      }
     ],
     "included": [
@@ -347,7 +347,7 @@
      "Rest days (we can add them anywhere)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This trek takes more than three weeks and is for very fit, experienced hikers. On most days, you walk 5–8 hours and climb 1,000–1,900 m, and you cross 14 passes in all. In the Bernese Oberland, parts of the route are steep, with fixed cables and big drops. We strongly recommend adding a rest day or two. Ask us when you book.",
+    "fitness": "This trek takes more than three weeks and is for very fit, experienced hikers. On most days, you hike 5–8 hours and climb 1,000–1,900 m, and you cross 14 passes in all. In the Bernese Oberland, parts of the route are steep, with fixed cables and big drops. We strongly recommend adding a rest day or two. Ask us when you book.",
     "faqs": [
      [
       "Which trek should I choose?",
@@ -443,8 +443,8 @@
   "price_confirmed": false,
   "duration": "4 to 13 Days",
   "difficulty": 2,
-  "summary": "Three unguided walks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
-  "overview": "The Dolomites are a good place to walk from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You walk without a guide, and we book every rifugio for you. Choose from the following unguided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
+  "summary": "Three unguided treks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
+  "overview": "The Dolomites are a good place to hike from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You hike without a guide, and we book every rifugio for you. Choose from the following unguided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
   "facts": [
    [
     "Duration",
@@ -480,7 +480,7 @@
     "key": "vajolet",
     "label": "Vajolet Towers · 4 Days",
     "name": "Catinaccio Loop",
-    "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, walk below the Vajolet Towers and spend three nights in rifugios.",
+    "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in rifugios.",
     "duration": "4 Days / 3 Nights",
     "price": "$789",
     "difficulty": 2,
@@ -524,11 +524,11 @@
      "Drinks (available to buy at each hut)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This is a moderate trek for people who hike regularly. You walk 2–5 hours a day on rocky mountain trails with a light pack. The most you climb in a day is approx. 900 m, on Day 2, and there's a long descent on the last day. The climb to Passo delle Coronelle is steep and rocky, with cables in places, so you need to be comfortable with heights.",
+    "fitness": "This is a moderate trek for people who hike regularly. You hike 2–5 hours a day on rocky mountain trails with a light pack. The most you climb in a day is approx. 900 m, on Day 2, and there's a long descent on the last day. The climb to Passo delle Coronelle is steep and rocky, with cables in places, so you need to be comfortable with heights.",
     "faqs": [
      [
       "Which route should I choose?",
-      "If you haven't walked hut to hut before, choose the Vajolet Towers. It takes four days and the walking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain walkers."
+      "If you haven't hiked hut to hut before, choose the Vajolet Towers. It takes four days and the hiking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain hikers."
      ],
      [
       "What does half board mean?",
@@ -553,7 +553,7 @@
     "key": "alta-via-1",
     "label": "Alta Via 1 · 9 Days",
     "name": "Braies to Belluno",
-    "blurb": "The best-known long walk in the Dolomites. It runs south from Lago di Braies to Belluno.",
+    "blurb": "The best-known long trek in the Dolomites. It runs south from Lago di Braies to Belluno.",
     "duration": "9 Days / 8 Nights",
     "price": "$1,650",
     "difficulty": 3,
@@ -563,12 +563,12 @@
      {
       "title": "Arrive at Lago di Braies",
       "meta": "1,496 m",
-      "text": "You travel to your hotel by the lake and rest before the first day of walking."
+      "text": "You travel to your hotel by the lake and rest before the first day of hiking."
      },
      {
       "title": "Braies to Rifugio Sennes",
       "meta": "2,116 m",
-      "text": "You walk past Lago di Braies and climb to the Sennes plateau. Dinner and breakfast at the rifugio are included."
+      "text": "You hike past Lago di Braies and climb to the Sennes plateau. Dinner and breakfast at the rifugio are included."
      },
      {
       "title": "Sennes to Rifugio Lagazuoi",
@@ -583,12 +583,12 @@
      {
       "title": "Nuvolau to Rifugio Coldai",
       "meta": "2,135 m",
-      "text": "You walk down to Passo Giau and continue below Monte Pelmo."
+      "text": "You hike down to Passo Giau and continue below Monte Pelmo."
      },
      {
       "title": "Coldai to Rifugio Vazzoler",
       "meta": "1,714 m",
-      "text": "You walk below the north-west wall of the Civetta, a cliff 1,200 m high."
+      "text": "You hike below the north-west wall of the Civetta, a cliff 1,200 m high."
      },
      {
       "title": "Vazzoler to Passo Duran",
@@ -598,12 +598,12 @@
      {
       "title": "Passo Duran to Rifugio Pramperet",
       "meta": "1,857 m",
-      "text": "You enter the Dolomiti Bellunesi National Park, which sees fewer walkers."
+      "text": "You enter the Dolomiti Bellunesi National Park, which sees fewer hikers."
      },
      {
       "title": "Descend to Belluno",
       "meta": "",
-      "text": "You walk down to La Pissa and take the bus to Belluno. From there, you can take a train to Venice."
+      "text": "You hike down to La Pissa and take the bus to Belluno. From there, you can take a train to Venice."
      }
     ],
     "included": [
@@ -620,11 +620,11 @@
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "You walk 5–7 hours a day and climb 700–1,100 m, carrying a 7–9 kg pack. The trails are well marked. A few short sections have cables to hold on to.",
+    "fitness": "You hike 5–7 hours a day and climb 700–1,100 m, carrying a 7–9 kg pack. The trails are well marked. A few short sections have cables to hold on to.",
     "faqs": [
      [
       "Which route should I choose?",
-      "If you haven't walked hut to hut before, choose the Vajolet Towers. It takes four days and the walking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain walkers."
+      "If you haven't hiked hut to hut before, choose the Vajolet Towers. It takes four days and the hiking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain hikers."
      ],
      [
       "What does half board mean?",
@@ -659,12 +659,12 @@
      {
       "title": "Arrive in Bressanone",
       "meta": "560 m",
-      "text": "You travel to the old town of Bressanone (Brixen) and rest before the first day of walking."
+      "text": "You travel to the old town of Bressanone (Brixen) and rest before the first day of hiking."
      },
      {
       "title": "Plose to Rifugio Genova",
       "meta": "2,297 m",
-      "text": "You take the lift up the Plose and walk across high pastures below the Odle peaks. Dinner and breakfast at the rifugio are included."
+      "text": "You take the lift up the Plose and hike across high pastures below the Odle peaks. Dinner and breakfast at the rifugio are included."
      },
      {
       "title": "Genova to Rifugio Puez",
@@ -674,7 +674,7 @@
      {
       "title": "Puez to Rifugio Pisciadù",
       "meta": "2,585 m",
-      "text": "You walk down to Passo Gardena, then climb into the Sella mountains to a hut beside a small lake."
+      "text": "You hike down to Passo Gardena, then climb into the Sella mountains to a hut beside a small lake."
      },
      {
       "title": "Over Piz Boè to Passo Fedaia",
@@ -684,7 +684,7 @@
      {
       "title": "Fedaia to Passo San Pellegrino",
       "meta": "1,918 m",
-      "text": "You walk below the Marmolada and over the Forca Rossa pass to the meadows of San Pellegrino."
+      "text": "You hike below the Marmolada and over the Forca Rossa pass to the meadows of San Pellegrino."
      },
      {
       "title": "San Pellegrino to Rifugio Mulaz",
@@ -699,27 +699,27 @@
      {
       "title": "Rosetta to Rifugio Pradidali",
       "meta": "2,278 m",
-      "text": "You cross the bare rock of the Pale plateau, then walk down to a hut below high cliffs."
+      "text": "You cross the bare rock of the Pale plateau, then hike down to a hut below high cliffs."
      },
      {
       "title": "Pradidali to Passo Cereda",
       "meta": "1,369 m",
-      "text": "You leave the high peaks and walk down through greener country to Passo Cereda."
+      "text": "You leave the high peaks and hike down through greener country to Passo Cereda."
      },
      {
       "title": "Cereda to Rifugio Boz",
       "meta": "1,718 m",
-      "text": "You walk into the Vette Feltrine mountains, which are much quieter than the trails further north."
+      "text": "You hike into the Vette Feltrine mountains, which are much quieter than the trails further north."
      },
      {
       "title": "Boz to Rifugio Dal Piaz",
       "meta": "1,993 m",
-      "text": "You spend a last day walking high up, with views south toward the plains."
+      "text": "You spend a last day hiking high up, with views south toward the plains."
      },
      {
       "title": "Descend to Feltre",
       "meta": "",
-      "text": "You walk down to Passo Croce d'Aune and travel on to Feltre. From there, you can take a train to Venice."
+      "text": "You hike down to Passo Croce d'Aune and travel on to Feltre. From there, you can take a train to Venice."
      }
     ],
     "included": [
@@ -737,11 +737,11 @@
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This is the hardest of the three routes. You walk 6–8 hours a day and climb up to 1,200 m. There are several via ferrata sections, and places with big drops beside the path. You need mountain experience and must be comfortable with heights.",
+    "fitness": "This is the hardest of the three routes. You hike 6–8 hours a day and climb up to 1,200 m. There are several via ferrata sections, and places with big drops beside the path. You need mountain experience and must be comfortable with heights.",
     "faqs": [
      [
       "Which route should I choose?",
-      "If you haven't walked hut to hut before, choose the Vajolet Towers. It takes four days and the walking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain walkers."
+      "If you haven't hiked hut to hut before, choose the Vajolet Towers. It takes four days and the hiking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain hikers."
      ],
      [
       "What does half board mean?",
@@ -766,7 +766,7 @@
   "faqs": [
    [
     "Which route should I choose?",
-    "If you haven't walked hut to hut before, choose the Vajolet Towers. It takes four days and the walking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain walkers."
+    "If you haven't hiked hut to hut before, choose the Vajolet Towers. It takes four days and the hiking is moderate. The Alta Via 1 takes nine days and suits fit hikers. The Alta Via 2 is longer, higher and harder. It has via ferrata sections, so it's for experienced mountain hikers."
    ],
    [
     "What does half board mean?",
@@ -1014,13 +1014,13 @@
   "slug": "picos-de-europa",
   "type": "unguided",
   "name": "Anillo de Picos",
-  "subtitle": "Walking between mountain refuges in the Picos de Europa",
+  "subtitle": "Hiking between mountain refuges in the Picos de Europa",
   "price": "$695",
   "price_confirmed": false,
   "duration": "3 to 8 Days",
   "difficulty": 3,
-  "summary": "Three unguided walks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
-  "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a walking route that links the staffed mountain huts there, called refuges. All three of our walks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following unguided loops that take you around the lakes and the western mountains in 3 or 5 days, or walk the longest ring in 8 days.",
+  "summary": "Three unguided treks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
+  "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a hiking route that links the staffed mountain huts there, called refuges. All three of our treks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following unguided loops that take you around the lakes and the western mountains in 3 or 5 days, or hike the longest ring in 8 days.",
   "facts": [
    [
     "Duration",
@@ -1066,7 +1066,7 @@
      {
       "title": "Covadonga lakes to Refugio de Vegarredonda",
       "meta": "Refuge approx. 1,460 m · approx. 14.5 km · approx. +800 m / −350 m · 5–6 hours",
-      "text": "You start at Lago Enol and climb through beech woods and pastures to Refugio de Vegarredonda. Leave your bags there and walk on to the Mirador de Ordiales, a viewpoint at the edge of a drop of nearly 1,000 m. Then you walk back to the refuge for dinner."
+      "text": "You start at Lago Enol and climb through beech woods and pastures to Refugio de Vegarredonda. Leave your bags there and hike on to the Mirador de Ordiales, a viewpoint at the edge of a drop of nearly 1,000 m. Then you hike back to the refuge for dinner."
      },
      {
       "title": "Across the massif to Refugio de Vega de Ario",
@@ -1076,7 +1076,7 @@
      {
       "title": "Ario to the Covadonga lakes",
       "meta": "Approx. 7.5 km · approx. +100 m / −700 m · 2.5–3 hours",
-      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m), which has the best view down into the Cares Gorge. It adds approx. 2 hours. Then you walk down past the Lago de la Ercina and finish at the lakes."
+      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m), which has the best view down into the Cares Gorge. It adds approx. 2 hours. Then you hike down past the Lago de la Ercina and finish at the lakes."
      }
     ],
     "included": [
@@ -1093,7 +1093,7 @@
      "Lunches, snacks and drinks",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This walk is for fit hikers who are comfortable on rocky mountain paths. You walk 3–6 hours a day and climb up to approx. 800 m, carrying a light pack. Some stretches have few trail markers, so you'll need to follow our GPX track. Mist can also come in quickly.",
+    "fitness": "This trek is for fit hikers who are comfortable on rocky mountain paths. You hike 3–6 hours a day and climb up to approx. 800 m, carrying a light pack. Some stretches have few trail markers, so you'll need to follow our GPX track. Mist can also come in quickly.",
     "faqs": [
      [
       "Which loop should I choose?",
@@ -1136,27 +1136,27 @@
      {
       "title": "Covadonga lakes to Refugio de Vegarredonda",
       "meta": "Refuge approx. 1,460 m · approx. 14.5 km · approx. +800 m / −350 m · 5–6 hours",
-      "text": "You climb from Lago Enol through beech woods and pastures to Refugio de Vegarredonda. Before dinner, you walk on to the viewpoint at the Mirador de Ordiales."
+      "text": "You climb from Lago Enol through beech woods and pastures to Refugio de Vegarredonda. Before dinner, you hike on to the viewpoint at the Mirador de Ordiales."
      },
      {
       "title": "High passes to Refugio de Vegabaño",
       "meta": "High point approx. 2,130 m · approx. 15.5 km · approx. +1,000 m / −1,150 m · 8–9 hours",
-      "text": "This is the hardest day, so start early. You cross the bare limestone in the middle of the massif, past Vega Huerta and over the Altos de la Canal. Then you walk down through pastures to Refugio de Vegabaño, which stands in a meadow."
+      "text": "This is the hardest day, so start early. You cross the bare limestone in the middle of the massif, past Vega Huerta and over the Altos de la Canal. Then you hike down through pastures to Refugio de Vegabaño, which stands in a meadow."
      },
      {
       "title": "Down to Caín",
       "meta": "Approx. 18.5 km · approx. +450 m / −1,300 m · 6–7 hours",
-      "text": "You walk down through the villages of the Valdeón valley to Caín, at the start of the Cares Gorge. Tonight you stay in a guesthouse, so you have a proper bed and a shower."
+      "text": "You hike down through the villages of the Valdeón valley to Caín, at the start of the Cares Gorge. Tonight you stay in a guesthouse, so you have a proper bed and a shower."
      },
      {
       "title": "Up the Canal de Trea to Refugio de Vega de Ario",
       "meta": "Approx. 6.5 km · approx. +1,200 m · 5–6 hours",
-      "text": "You walk the first part of the Cares Gorge path, then turn off up the Canal de Trea. It's a steep, rough climb up the side of the gorge to Refugio de Vega de Ario."
+      "text": "You hike the first part of the Cares Gorge path, then turn off up the Canal de Trea. It's a steep, rough climb up the side of the gorge to Refugio de Vega de Ario."
      },
      {
       "title": "Ario to the Covadonga lakes",
       "meta": "Approx. 7.5 km · approx. +100 m / −700 m · 2.5–3 hours",
-      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m) and look down into the Cares Gorge. It adds approx. 2 hours. Then you walk down past the Lago de la Ercina and finish at the lakes."
+      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m) and look down into the Cares Gorge. It adds approx. 2 hours. Then you hike down past the Lago de la Ercina and finish at the lakes."
      }
     ],
     "included": [
@@ -1173,7 +1173,7 @@
      "Lunches, snacks and drinks, and dinner in Caín",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This walk is for fit, experienced hikers. You walk 3–9 hours a day. Day 2 takes 8–9 hours over rough limestone. Parts of it have no path, and in some places you need to use your hands. On Day 4, the Canal de Trea climbs approx. 1,150 m without a break. You need to be confident finding your way with a GPX track and carrying a pack for several days.",
+    "fitness": "This trek is for fit, experienced hikers. You hike 3–9 hours a day. Day 2 takes 8–9 hours over rough limestone. Parts of it have no path, and in some places you need to use your hands. On Day 4, the Canal de Trea climbs approx. 1,150 m without a break. You need to be confident finding your way with a GPX track and carrying a pack for several days.",
     "faqs": [
      [
       "Which loop should I choose?",
@@ -1216,22 +1216,22 @@
      {
       "title": "Covadonga lakes to Refugio de Vegarredonda",
       "meta": "Refuge approx. 1,460 m · approx. 14.5 km · approx. +800 m / −350 m · 5–6 hours",
-      "text": "You climb from Lago Enol to Refugio de Vegarredonda. Before dinner, you walk on to the viewpoint at the Mirador de Ordiales."
+      "text": "You climb from Lago Enol to Refugio de Vegarredonda. Before dinner, you hike on to the viewpoint at the Mirador de Ordiales."
      },
      {
       "title": "High passes to Refugio de Vegabaño",
       "meta": "High point approx. 2,130 m · approx. 15.5 km · approx. +1,000 m / −1,150 m · 8–9 hours",
-      "text": "You cross the bare limestone in the middle of the Western Massif, past Vega Huerta, then walk down to Refugio de Vegabaño. This is the hardest day of the trip, so start early."
+      "text": "You cross the bare limestone in the middle of the Western Massif, past Vega Huerta, then hike down to Refugio de Vegabaño. This is the hardest day of the trip, so start early."
      },
      {
       "title": "Down to Caín",
       "meta": "Approx. 18.5 km · approx. +450 m / −1,300 m · 6–7 hours",
-      "text": "You walk through the Valdeón valley to the small village of Caín, where you stay in a guesthouse."
+      "text": "You hike through the Valdeón valley to the small village of Caín, where you stay in a guesthouse."
      },
      {
       "title": "The Cares Gorge to Bulnes",
       "meta": "Approx. 14 km · approx. +500 m / −300 m · 5–6 hours",
-      "text": "You walk the whole Cares Gorge path to Poncebos. The path is cut into the cliffs high above the river. From Poncebos, you climb an old mule track or take the underground funicular to Bulnes, a village with no road. You spend the night there."
+      "text": "You hike the whole Cares Gorge path to Poncebos. The path is cut into the cliffs high above the river. From Poncebos, you climb an old mule track or take the underground funicular to Bulnes, a village with no road. You spend the night there."
      },
      {
       "title": "Bulnes to Refugio de Vega de Urriellu",
@@ -1246,12 +1246,12 @@
      {
       "title": "Up the Canal de Trea to Refugio de Vega de Ario",
       "meta": "Approx. 13 km · approx. +1,450 m · 7–8 hours",
-      "text": "You walk back into the Cares Gorge and climb the steep Canal de Trea to Refugio de Vega de Ario."
+      "text": "You hike back into the Cares Gorge and climb the steep Canal de Trea to Refugio de Vega de Ario."
      },
      {
       "title": "Ario to the Covadonga lakes",
       "meta": "Approx. 7.5 km · approx. +100 m / −700 m · 2.5–3 hours",
-      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m) and look down into the gorge one last time. It adds approx. 2 hours. Then you walk down past the Lago de la Ercina to the lakes."
+      "text": "If you start early, you can climb the Jultayu (approx. 1,940 m) and look down into the gorge one last time. It adds approx. 2 hours. Then you hike down past the Lago de la Ercina to the lakes."
      }
     ],
     "included": [
@@ -1268,7 +1268,7 @@
      "Lunches, snacks and drinks, and dinners at guesthouses",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This walk is for fit, experienced hikers. You walk 3–9 hours a day. Day 2 takes 8–9 hours over rough limestone. Parts of it have no path, and in some places you need to use your hands. The biggest climb is approx. 1,450 m, on Day 7, and the longest descent is approx. 1,800 m, on Day 6. You need to be confident finding your way with a GPX track and carrying a pack for several days.",
+    "fitness": "This trek is for fit, experienced hikers. You hike 3–9 hours a day. Day 2 takes 8–9 hours over rough limestone. Parts of it have no path, and in some places you need to use your hands. The biggest climb is approx. 1,450 m, on Day 7, and the longest descent is approx. 1,800 m, on Day 6. You need to be confident finding your way with a GPX track and carrying a pack for several days.",
     "faqs": [
      [
       "Which loop should I choose?",
@@ -1359,13 +1359,13 @@
   "slug": "portugal-fishermens-trail",
   "type": "unguided",
   "name": "Fishermen's Trail",
-  "subtitle": "Walking inn to inn on Portugal's Atlantic coast",
+  "subtitle": "Hiking inn to inn on Portugal's Atlantic coast",
   "price": "$875",
   "price_confirmed": false,
   "duration": "5 to 13 Days",
   "difficulty": 2,
-  "summary": "An unguided walk along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
-  "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You walk on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following unguided trips that take you along one part of the coast in 5 or 8 days, or walk the entire trail in 13 days.",
+  "summary": "An unguided trek along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
+  "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You hike on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following unguided trips that take you along one part of the coast in 5 or 8 days, or hike the entire trail in 13 days.",
   "facts": [
    [
     "Duration",
@@ -1385,7 +1385,7 @@
    ],
    [
     "Activities",
-    "Coastal walking • Sea cliffs • Beaches • Fishing villages"
+    "Coastal hiking • Sea cliffs • Beaches • Fishing villages"
    ],
    [
     "Highest point",
@@ -1401,7 +1401,7 @@
     "key": "alentejo",
     "label": "Alentejo Coast · 5 Days",
     "name": "Vila Nova de Milfontes to Odeceixe",
-    "blurb": "Three days of walking on the best-known part of the trail. You pass the storks' nests at Cabo Sardão and finish in Odeceixe.",
+    "blurb": "Three days of hiking on the best-known part of the trail. You pass the storks' nests at Cabo Sardão and finish in Odeceixe.",
     "duration": "5 Days / 4 Nights",
     "price": "$875",
     "difficulty": 2,
@@ -1416,7 +1416,7 @@
      {
       "title": "Vila Nova de Milfontes to Almograve",
       "meta": "Approx. 15 km · approx. 4–5 hours",
-      "text": "You cross the Mira on the road bridge, or on a small boat that runs in season. Then you walk past dunes and dark cliffs to the quiet village of Almograve. This is an easy first day, so there's time to swim."
+      "text": "You cross the Mira on the road bridge, or on a small boat that runs in season. Then you hike past dunes and dark cliffs to the quiet village of Almograve. This is an easy first day, so there's time to swim."
      },
      {
       "title": "Almograve to Zambujeira do Mar",
@@ -1426,7 +1426,7 @@
      {
       "title": "Zambujeira do Mar to Odeceixe",
       "meta": "Approx. 18 km · approx. 5–6 hours",
-      "text": "You walk past the small fishing port of Entrada da Barca and the cove at Azenha do Mar. Then you turn inland along the Seixe river to Odeceixe, the first village in the Algarve."
+      "text": "You hike past the small fishing port of Entrada da Barca and the cove at Azenha do Mar. Then you turn inland along the Seixe river to Odeceixe, the first village in the Algarve."
      },
      {
       "title": "Odeceixe and transfer home",
@@ -1437,7 +1437,7 @@
     "included": [
      "4 nights in guesthouses and small hotels, in a private room with its own bathroom",
      "Breakfast every morning",
-     "Luggage transfer every walking day",
+     "Luggage transfer every hiking day",
      "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
      "Detailed route notes and GPX files for every day",
      "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
@@ -1451,11 +1451,11 @@
      "Local tourist taxes, paid at some guesthouses",
      "Travel insurance"
     ],
-    "fitness": "This trip is for people who walk regularly. You walk 4–7 hours a day and cover 15–22 km. There's little climbing, but there are long stretches of soft sand, which is tiring to walk on. You carry only a daypack.",
+    "fitness": "This trip is for people who hike regularly. You hike 4–7 hours a day and cover 15–22 km. There's little climbing, but there are long stretches of soft sand, which is tiring underfoot. You carry only a daypack.",
     "faqs": [
      [
       "Which trip should I choose?",
-      "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."
+      "If you have less than a week, choose the Alentejo Coast. It has three days of hiking on the best-known part of the trail. The Algarve Coast has six days of hiking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of hiking, from Porto Covo to Lagos."
      ],
      [
       "Which meals are included?",
@@ -1470,8 +1470,8 @@
       "No. You stay in guesthouses and small hotels, in a private room with your own bathroom. We move your luggage each day, so you carry only a daypack."
      ],
      [
-      "How hard is the walking?",
-      "There's little climbing, but much of the trail is soft sand, which is slow and tiring to walk on. The longest day is approx. 21.5 km, from Almograve to Zambujeira do Mar, and takes 6–7 hours. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
+      "How hard is the hiking?",
+      "There's little climbing, but much of the trail is soft sand, which is slow and tiring underfoot. The longest day is approx. 21.5 km, from Almograve to Zambujeira do Mar, and takes 6–7 hours. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
      ],
      [
       "What support do I get on the trip?",
@@ -1484,7 +1484,7 @@
     "key": "algarve",
     "label": "Algarve Coast · 8 Days",
     "name": "Aljezur to Lagos",
-    "blurb": "Six days of walking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
+    "blurb": "Six days of hiking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
     "duration": "8 Days / 7 Nights",
     "price": "$1,295",
     "difficulty": 3,
@@ -1499,22 +1499,22 @@
      {
       "title": "Aljezur to Praia da Arrifana",
       "meta": "Approx. 17 km · approx. 5–6 hours",
-      "text": "You walk out to the sea at Monte Clérigo, then along high cliffs to Arrifana, which has a surf beach and an old fortress."
+      "text": "You hike out to the sea at Monte Clérigo, then along high cliffs to Arrifana, which has a surf beach and an old fortress."
      },
      {
       "title": "Praia da Arrifana to Carrapateira",
       "meta": "Approx. 19.5 km · approx. 5–6 hours",
-      "text": "You walk a remote stretch of coast, along cliffs, through pine woods and on sandy tracks, to the village of Carrapateira above Bordeira beach."
+      "text": "You hike a remote stretch of coast, along cliffs, through pine woods and on sandy tracks, to the village of Carrapateira above Bordeira beach."
      },
      {
       "title": "Carrapateira to Vila do Bispo",
       "meta": "Approx. 15.5 km · approx. 4–5 hours",
-      "text": "You walk around the Pontal headland and down to the surf beach at Praia do Amado. Then you climb to higher ground and on to Vila do Bispo."
+      "text": "You hike around the Pontal headland and down to the surf beach at Praia do Amado. Then you climb to higher ground and on to Vila do Bispo."
      },
      {
       "title": "Vila do Bispo to Sagres via Cape St. Vincent",
       "meta": "Approx. 21 km · approx. 5–6 hours",
-      "text": "You walk along the cliffs to Cabo de São Vicente, the southwest tip of mainland Europe, then on to Sagres and its fortress."
+      "text": "You hike along the cliffs to Cabo de São Vicente, the southwest tip of mainland Europe, then on to Sagres and its fortress."
      },
      {
       "title": "Sagres to Salema",
@@ -1535,7 +1535,7 @@
     "included": [
      "7 nights in guesthouses and small hotels, in a private room with its own bathroom",
      "Breakfast every morning",
-     "Luggage transfer every walking day",
+     "Luggage transfer every hiking day",
      "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
      "Detailed route notes and GPX files for every day",
      "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
@@ -1549,11 +1549,11 @@
      "Local tourist taxes, paid at some guesthouses",
      "Travel insurance"
     ],
-    "fitness": "This trip is for fit people who walk regularly. You walk for six days, 4–7 hours a day, and cover 15–23 km each day. There's more climbing than on the Alentejo Coast, because the trail goes in and out of valleys and coves. Some stretches are soft sand. You carry only a daypack.",
+    "fitness": "This trip is for fit people who hike regularly. You hike for six days, 4–7 hours a day, and cover 15–23 km each day. There's more climbing than on the Alentejo Coast, because the trail goes in and out of valleys and coves. Some stretches are soft sand. You carry only a daypack.",
     "faqs": [
      [
       "Which trip should I choose?",
-      "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."
+      "If you have less than a week, choose the Alentejo Coast. It has three days of hiking on the best-known part of the trail. The Algarve Coast has six days of hiking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of hiking, from Porto Covo to Lagos."
      ],
      [
       "Which meals are included?",
@@ -1568,8 +1568,8 @@
       "No. You stay in guesthouses and small hotels, in a private room with your own bathroom. We move your luggage each day, so you carry only a daypack."
      ],
      [
-      "How hard is the walking?",
-      "Some of the trail is soft sand, which is slow and tiring to walk on, and the path climbs in and out of valleys and coves. The hardest day is the last one, from Salema to Lagos. It's approx. 22.5 km with approx. 570 m of climbing, and takes 6–7 hours. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
+      "How hard is the hiking?",
+      "Some of the trail is soft sand, which is slow and tiring underfoot, and the path climbs in and out of valleys and coves. The hardest day is the last one, from Salema to Lagos. It's approx. 22.5 km with approx. 570 m of climbing, and takes 6–7 hours. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
      ],
      [
       "What support do I get on the trip?",
@@ -1582,7 +1582,7 @@
     "key": "full",
     "label": "Full Trail · 13 Days",
     "name": "Porto Covo to Lagos",
-    "blurb": "Eleven days of walking, from Porto Covo to Lagos. This is the Alentejo and Algarve walks together, with extra days at the start and in between.",
+    "blurb": "Eleven days of hiking, from Porto Covo to Lagos. This is the Alentejo and Algarve treks together, with extra days at the start and in between.",
     "duration": "13 Days / 12 Nights",
     "price": "$1,850",
     "difficulty": 3,
@@ -1597,12 +1597,12 @@
      {
       "title": "Porto Covo to Vila Nova de Milfontes",
       "meta": "Approx. 19.5 km · approx. 5–6 hours",
-      "text": "You walk along the cliffs, past coves and over long stretches of sand, to Milfontes on the Mira river."
+      "text": "You hike along the cliffs, past coves and over long stretches of sand, to Milfontes on the Mira river."
      },
      {
       "title": "Vila Nova de Milfontes to Almograve",
       "meta": "Approx. 15 km · approx. 4–5 hours",
-      "text": "You walk past dunes and dark cliffs to the village of Almograve."
+      "text": "You hike past dunes and dark cliffs to the village of Almograve."
      },
      {
       "title": "Almograve to Zambujeira do Mar",
@@ -1612,32 +1612,32 @@
      {
       "title": "Zambujeira do Mar to Odeceixe",
       "meta": "Approx. 18 km · approx. 5–6 hours",
-      "text": "You walk past small fishing coves, then along the Seixe river into the Algarve."
+      "text": "You hike past small fishing coves, then along the Seixe river into the Algarve."
      },
      {
       "title": "Odeceixe to Aljezur",
       "meta": "Approx. 22.5 km · approx. 6–7 hours",
-      "text": "You walk over the hills and along the coast, past Rogil, to Aljezur, a small town below a ruined castle."
+      "text": "You hike over the hills and along the coast, past Rogil, to Aljezur, a small town below a ruined castle."
      },
      {
       "title": "Aljezur to Praia da Arrifana",
       "meta": "Approx. 17 km · approx. 5–6 hours",
-      "text": "You walk back to the sea at Monte Clérigo, then along high cliffs to Arrifana, which has a surf beach and an old fortress."
+      "text": "You hike back to the sea at Monte Clérigo, then along high cliffs to Arrifana, which has a surf beach and an old fortress."
      },
      {
       "title": "Praia da Arrifana to Carrapateira",
       "meta": "Approx. 19.5 km · approx. 5–6 hours",
-      "text": "You walk a remote stretch of coast, along cliffs, through pine woods and on sandy tracks, to the village of Carrapateira above Bordeira beach."
+      "text": "You hike a remote stretch of coast, along cliffs, through pine woods and on sandy tracks, to the village of Carrapateira above Bordeira beach."
      },
      {
       "title": "Carrapateira to Vila do Bispo",
       "meta": "Approx. 15.5 km · approx. 4–5 hours",
-      "text": "You walk around the Pontal headland and down to the surf beach at Praia do Amado. Then you climb to higher ground and on to Vila do Bispo."
+      "text": "You hike around the Pontal headland and down to the surf beach at Praia do Amado. Then you climb to higher ground and on to Vila do Bispo."
      },
      {
       "title": "Vila do Bispo to Sagres via Cape St. Vincent",
       "meta": "Approx. 21 km · approx. 5–6 hours",
-      "text": "You walk along the cliffs to Cabo de São Vicente, the southwest tip of mainland Europe, then on to Sagres and its fortress."
+      "text": "You hike along the cliffs to Cabo de São Vicente, the southwest tip of mainland Europe, then on to Sagres and its fortress."
      },
      {
       "title": "Sagres to Salema",
@@ -1658,7 +1658,7 @@
     "included": [
      "12 nights in guesthouses and small hotels, in a private room with its own bathroom",
      "Breakfast every morning",
-     "Luggage transfer every walking day",
+     "Luggage transfer every hiking day",
      "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
      "Detailed route notes and GPX files for every day",
      "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
@@ -1672,11 +1672,11 @@
      "Local tourist taxes, paid at some guesthouses",
      "Travel insurance"
     ],
-    "fitness": "This trip is for fit people who walk regularly. You walk for eleven days in a row, 4–7 hours a day, and cover 15–23 km each day. The second half has more climbing, because the trail goes in and out of valleys and coves. There's soft sand all along the trail. You might want to add a rest day. Ask us when you book.",
+    "fitness": "This trip is for fit people who hike regularly. You hike for eleven days in a row, 4–7 hours a day, and cover 15–23 km each day. The second half has more climbing, because the trail goes in and out of valleys and coves. There's soft sand all along the trail. You might want to add a rest day. Ask us when you book.",
     "faqs": [
      [
       "Which trip should I choose?",
-      "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."
+      "If you have less than a week, choose the Alentejo Coast. It has three days of hiking on the best-known part of the trail. The Algarve Coast has six days of hiking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of hiking, from Porto Covo to Lagos."
      ],
      [
       "Which meals are included?",
@@ -1691,8 +1691,8 @@
       "No. You stay in guesthouses and small hotels, in a private room with your own bathroom. We move your luggage each day, so you carry only a daypack."
      ],
      [
-      "How hard is the walking?",
-      "Much of the trail is soft sand, which is slow and tiring to walk on. The first half has little climbing. The second half goes in and out of valleys and coves. The two longest days are approx. 22.5 km each, and take 6–7 hours: Odeceixe to Aljezur, and Salema to Lagos. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
+      "How hard is the hiking?",
+      "Much of the trail is soft sand, which is slow and tiring underfoot. The first half has little climbing. The second half goes in and out of valleys and coves. The two longest days are approx. 22.5 km each, and take 6–7 hours: Odeceixe to Aljezur, and Salema to Lagos. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
      ],
      [
       "What support do I get on the trip?",
@@ -1705,7 +1705,7 @@
   "faqs": [
    [
     "Which trip should I choose?",
-    "If you have less than a week, choose the Alentejo Coast. It has three days of walking on the best-known part of the trail. The Algarve Coast has six days of walking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of walking, from Porto Covo to Lagos."
+    "If you have less than a week, choose the Alentejo Coast. It has three days of hiking on the best-known part of the trail. The Algarve Coast has six days of hiking and more variety, with surf beaches on the west coast and calmer coves in the south. The Full Trail has eleven days of hiking, from Porto Covo to Lagos."
    ],
    [
     "Which meals are included?",
@@ -1720,8 +1720,8 @@
     "No. You stay in guesthouses and small hotels, in a private room with your own bathroom. We move your luggage each day, so you carry only a daypack."
    ],
    [
-    "How hard is the walking?",
-    "There's little climbing, but much of the trail is soft sand, which is slow and tiring to walk on. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
+    "How hard is the hiking?",
+    "There's little climbing, but much of the trail is soft sand, which is slow and tiring underfoot. Allow an hour for every 3 to 3.5 km. Wear trail shoes or light boots. Gaiters help keep the sand out."
    ]
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/portugal-fishermens-trail-long-beach-card.jpg",
@@ -1745,7 +1745,7 @@
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/portugal-fishermens-trail-walker-sm.jpg",
-    "alt": "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"
+    "alt": "A hiker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"
    }
   ],
   "url": "https://contour-expeditions.com/trips/portugal-fishermens-trail",
@@ -1760,7 +1760,7 @@
   "price_confirmed": false,
   "duration": "3 to 6 Days",
   "difficulty": 3,
-  "summary": "An unguided walk between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
+  "summary": "An unguided trek between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
   "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following unguided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
   "facts": [
    [
@@ -1797,7 +1797,7 @@
     "key": "lakes",
     "label": "Seven Lakes · 3 Days",
     "name": "Seven Lakes Loop",
-    "blurb": "Three days with two nights in huts. You walk up to the Valley of the Seven Triglav Lakes and come back down past the Black Lake.",
+    "blurb": "Three days with two nights in huts. You hike up to the Valley of the Seven Triglav Lakes and come back down past the Black Lake.",
     "duration": "3 Days / 2 Nights",
     "price": "$595",
     "difficulty": 3,
@@ -1812,12 +1812,12 @@
      {
       "title": "Komna to the Triglav Lakes",
       "meta": "Hut approx. 1,685 m · approx. 7.5 km · approx. +400 m / −250 m · 3–4 hours",
-      "text": "You cross the Komna plateau, where you can still see trenches and shelters from the First World War. Then you climb gently to the hut Koča pri Triglavskih jezerih, near the lowest of the Seven Lakes. In the afternoon, you can walk further up the valley past the other lakes."
+      "text": "You cross the Komna plateau, where you can still see trenches and shelters from the First World War. Then you climb gently to the hut Koča pri Triglavskih jezerih, near the lowest of the Seven Lakes. In the afternoon, you can hike further up the valley past the other lakes."
      },
      {
       "title": "Down by the Black Lake to Bohinj",
       "meta": "Approx. 7 km · approx. −1,050 m · 3 hours",
-      "text": "You walk down through larch woods past Črno jezero, the Black Lake. The path back to the Savica waterfall is steep and rocky, with steps and cables in places. Afterwards, you can swim in Lake Bohinj."
+      "text": "You hike down through larch woods past Črno jezero, the Black Lake. The path back to the Savica waterfall is steep and rocky, with steps and cables in places. Afterwards, you can swim in Lake Bohinj."
      }
     ],
     "included": [
@@ -1835,11 +1835,11 @@
      "Luggage transfer (no road reaches the huts, so you carry your own pack)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This trek is for fit hikers who are comfortable on steep, rocky paths. You walk 3–4 hours a day and carry your own pack. You climb approx. 870 m on Day 1, and go down more than 1,000 m on the last day, partly on a steep path with cables.",
+    "fitness": "This trek is for fit hikers who are comfortable on steep, rocky paths. You hike 3–4 hours a day and carry your own pack. You climb approx. 870 m on Day 1, and go down more than 1,000 m on the last day, partly on a steep path with cables.",
     "faqs": [
      [
       "Which trek should I choose?",
-      "If you haven't walked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
+      "If you haven't hiked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
      ],
      [
       "What does half board mean?",
@@ -1855,7 +1855,7 @@
      ],
      [
       "Can my luggage be moved between huts?",
-      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you walk."
+      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you hike."
      ],
      [
       "When is the best time to go?",
@@ -1886,7 +1886,7 @@
      {
       "title": "Lake Bohinj to Vodnikov dom",
       "meta": "Hut approx. 1,817 m · approx. 12 km · approx. +1,350 m · 5–6 hours",
-      "text": "You start in the old village of Stara Fužina and walk up the Voje gorge and through forest. At the top are the pastures of Velo polje, with shepherds' huts and a cheese dairy. Your hut, Vodnikov dom, is just above, below the south face of Triglav."
+      "text": "You start in the old village of Stara Fužina and hike up the Voje gorge and through forest. At the top are the pastures of Velo polje, with shepherds' huts and a cheese dairy. Your hut, Vodnikov dom, is just above, below the south face of Triglav."
      },
      {
       "title": "Below Triglav to Dolič",
@@ -1896,7 +1896,7 @@
      {
       "title": "Across Hribarice to the Triglav Lakes",
       "meta": "Hut approx. 1,685 m · approx. 7.5 km · approx. +200 m / −700 m · 3.5–4.5 hours",
-      "text": "You cross the Hribarice plateau, a wide area of bare white limestone. Then you walk down into the Valley of the Seven Triglav Lakes, to the hut near the lowest lake."
+      "text": "You cross the Hribarice plateau, a wide area of bare white limestone. Then you hike down into the Valley of the Seven Triglav Lakes, to the hut near the lowest lake."
      },
      {
       "title": "Triglav Lakes to Dom na Komni",
@@ -1906,7 +1906,7 @@
      {
       "title": "Komna to Lake Bohinj",
       "meta": "Approx. 14 km · approx. +50 m / −1,050 m · 3–4 hours",
-      "text": "You walk down the old mule track to the Savica waterfall, then along the lake to Ribčev Laz, where you can swim."
+      "text": "You hike down the old mule track to the Savica waterfall, then along the lake to Ribčev Laz, where you can swim."
      }
     ],
     "included": [
@@ -1924,11 +1924,11 @@
      "Luggage transfer (no road reaches the huts, so you carry your own pack)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This trek is for fit, experienced hikers. You walk 3–6 hours a day with an 8–10 kg pack. You climb approx. 1,350 m on Day 1. On Day 2, parts of the path have big drops beside them, with metal pegs and cables to hold on to, so you need to be comfortable with heights. There can still be snow on the high paths in July.",
+    "fitness": "This trek is for fit, experienced hikers. You hike 3–6 hours a day with an 8–10 kg pack. You climb approx. 1,350 m on Day 1. On Day 2, parts of the path have big drops beside them, with metal pegs and cables to hold on to, so you need to be comfortable with heights. There can still be snow on the high paths in July.",
     "faqs": [
      [
       "Which trek should I choose?",
-      "If you haven't walked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
+      "If you haven't hiked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
      ],
      [
       "What does half board mean?",
@@ -1944,7 +1944,7 @@
      ],
      [
       "Can my luggage be moved between huts?",
-      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you walk."
+      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you hike."
      ],
      [
       "When is the best time to go?",
@@ -1975,7 +1975,7 @@
      {
       "title": "Lake Bohinj to Vodnikov dom",
       "meta": "Hut approx. 1,817 m · approx. 12 km · approx. +1,350 m · 5–6 hours",
-      "text": "You walk from Stara Fužina up the Voje gorge and through forest to the pastures of Velo polje. You sleep at the hut Vodnikov dom, below the south face of Triglav."
+      "text": "You hike from Stara Fužina up the Voje gorge and through forest to the pastures of Velo polje. You sleep at the hut Vodnikov dom, below the south face of Triglav."
      },
      {
       "title": "Up to Dom Planika",
@@ -1990,7 +1990,7 @@
      {
       "title": "Across Hribarice to the Triglav Lakes",
       "meta": "Hut approx. 1,685 m · approx. 7.5 km · approx. +200 m / −700 m · 3.5–4.5 hours",
-      "text": "You cross the white limestone plateau of Hribarice, then walk down into the Valley of the Seven Triglav Lakes."
+      "text": "You cross the white limestone plateau of Hribarice, then hike down into the Valley of the Seven Triglav Lakes."
      },
      {
       "title": "Triglav Lakes to Dom na Komni",
@@ -2000,7 +2000,7 @@
      {
       "title": "Komna to Lake Bohinj",
       "meta": "Approx. 14 km · approx. +50 m / −1,050 m · 3–4 hours",
-      "text": "You walk down the old mule track to the Savica waterfall, then along the lake to Ribčev Laz."
+      "text": "You hike down the old mule track to the Savica waterfall, then along the lake to Ribčev Laz."
      }
     ],
     "included": [
@@ -2019,11 +2019,11 @@
      "Luggage transfer (no road reaches the huts, so you carry your own pack)",
      "Travel insurance with mountain rescue cover"
     ],
-    "fitness": "This trek is for strong, experienced mountain hikers. You need via ferrata experience, or a partner guide for the summit. The last ridge to the top of Triglav has steel cables and pegs, with big drops on both sides. You must be steady on your feet and comfortable with heights. You walk 2–7 hours a day. Summit day is the longest, at 6–7 hours, with approx. 700 m of descent. You climb approx. 1,350 m on Day 1.",
+    "fitness": "This trek is for strong, experienced mountain hikers. You need via ferrata experience, or a partner guide for the summit. The last ridge to the top of Triglav has steel cables and pegs, with big drops on both sides. You must be steady on your feet and comfortable with heights. You hike 2–7 hours a day. Summit day is the longest, at 6–7 hours, with approx. 700 m of descent. You climb approx. 1,350 m on Day 1.",
     "faqs": [
      [
       "Which trek should I choose?",
-      "If you haven't walked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
+      "If you haven't hiked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
      ],
      [
       "What does half board mean?",
@@ -2039,7 +2039,7 @@
      ],
      [
       "Can my luggage be moved between huts?",
-      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you walk."
+      "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you hike."
      ],
      [
       "When is the best time to go?",
@@ -2060,7 +2060,7 @@
   "faqs": [
    [
     "Which trek should I choose?",
-    "If you haven't walked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
+    "If you haven't hiked hut to hut before, choose the Seven Lakes Loop. It takes three days and is the easiest. The Triglav Traverse takes five days and is for experienced hikers, because some sections have cables and big drops. The Triglav Summit trek takes six days and includes the climb to the top on a via ferrata."
    ],
    [
     "What does half board mean?",
@@ -2076,7 +2076,7 @@
    ],
    [
     "Can my luggage be moved between huts?",
-    "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you walk."
+    "No. There are no roads to the huts, so you carry your own pack, which usually weighs 8–10 kg. We can arrange for your hotel in Bohinj to keep a bag for you while you hike."
    ],
    [
     "When is the best time to go?",
@@ -2120,7 +2120,7 @@
   "duration": "5, 8 or 14 Days",
   "difficulty": 4,
   "summary": "A guided camping trek in Peru's Cordillera Huayhuash. You cross passes above 5,000 m and camp below 6,000-metre peaks. Choose 5, 8 or 14 days.",
-  "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You walk with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or walk the full circuit in 14 days.",
+  "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You hike with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or hike the full circuit in 14 days.",
   "facts": [
    [
     "Duration",
@@ -2147,7 +2147,7 @@
     "5,050 m"
    ]
   ],
-  "fitness": "Fitness requirements vary by version. All three cross passes above 5,000 m on long walking days. No technical skills are needed, but altitude is the real challenge. See each version's details above.",
+  "fitness": "Fitness requirements vary by version. All three cross passes above 5,000 m on long hiking days. No technical skills are needed, but altitude is the real challenge. See each version's details above.",
   "itinerary": [],
   "included": [],
   "excluded": [],
@@ -2164,9 +2164,9 @@
     "accommodation": "Full-service camping • Village night in Huayllapa",
     "itinerary": [
      {
-      "title": "Drive to the trailhead and walk to Carhuacocha",
-      "meta": "Early start · approx. 8 km walk",
-      "text": "You leave Huaraz early for a long drive over a high pass to the trailhead. From there, you walk to Laguna Carhuacocha (approx. 4,140 m) and camp by the lake. Two of the highest peaks in the range, Yerupajá and Siula Grande, stand at the far end of the water."
+      "title": "Drive to the trailhead and hike to Carhuacocha",
+      "meta": "Early start · approx. 8 km hike",
+      "text": "You leave Huaraz early for a long drive over a high pass to the trailhead. From there, you hike to Laguna Carhuacocha (approx. 4,140 m) and camp by the lake. Two of the highest peaks in the range, Yerupajá and Siula Grande, stand at the far end of the water."
      },
      {
       "title": "Siula Pass to Huayhuash camp",
@@ -2176,12 +2176,12 @@
      {
       "title": "Trapecio Pass to Cuyoc",
       "meta": "Pass approx. 5,020 m",
-      "text": "This is a hard day. You climb to Trapecio Pass, which looks down on a line of glacial lakes, then walk on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m), which has the widest views of the trek."
+      "text": "This is a hard day. You climb to Trapecio Pass, which looks down on a line of glacial lakes, then hike on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m), which has the widest views of the trek."
      },
      {
       "title": "Santa Rosa Pass to Huayllapa",
       "meta": "Pass approx. 5,050 m · approx. 1,500 m descent",
-      "text": "You cross Santa Rosa Pass, the highest point of the trek, then walk steeply down to the farming village of Huayllapa (approx. 3,500 m). You'll notice how much easier it is to breathe down here."
+      "text": "You cross Santa Rosa Pass, the highest point of the trek, then hike steeply down to the farming village of Huayllapa (approx. 3,500 m). You'll notice how much easier it is to breathe down here."
      },
      {
       "title": "Drive back to Huaraz",
@@ -2205,11 +2205,11 @@
      "Sleeping bag and personal gear (rentals available)",
      "Tips for guides and arrieros"
     ],
-    "fitness": "You walk 6–8 hours a day on Days 2 to 4, and climb up to approx. 700 m to each pass. Two of the passes are above 5,000 m, and Day 4 has approx. 1,500 m of descent. You need to be used to the altitude before you start. This trek is shorter than the others, but it isn't easier. You don't need any climbing skills.",
+    "fitness": "You hike 6–8 hours a day on Days 2 to 4, and climb up to approx. 700 m to each pass. Two of the passes are above 5,000 m, and Day 4 has approx. 1,500 m of descent. You need to be used to the altitude before you start. This trek is shorter than the others, but it isn't easier. You don't need any climbing skills.",
     "faqs": [
      [
       "Which version should I choose?",
-      "The 5-day trek suits strong walkers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
+      "The 5-day trek suits strong hikers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
      ],
      [
       "Does the trek include time to get used to the altitude?",
@@ -2237,17 +2237,17 @@
      {
       "title": "Cacanán Pass to Mitucocha",
       "meta": "Pass approx. 4,700 m",
-      "text": "You climb steadily to the first pass on the circuit, then walk down to the lake at Mitucocha and camp beside it."
+      "text": "You climb steadily to the first pass on the circuit, then hike down to the lake at Mitucocha and camp beside it."
      },
      {
       "title": "Carhuac Pass to Carhuacocha",
       "meta": "Pass approx. 4,650 m",
-      "text": "You cross a second pass and walk down to Laguna Carhuacocha (approx. 4,140 m). The peaks of Yerupajá, Siula Grande and Rasac stand directly above the lake."
+      "text": "You cross a second pass and hike down to Laguna Carhuacocha (approx. 4,140 m). The peaks of Yerupajá, Siula Grande and Rasac stand directly above the lake."
      },
      {
       "title": "Rest day at Carhuacocha",
-      "meta": "Optional short walk",
-      "text": "You spend the day by the lake, with time to rest and wash clothes. If you like, you can take a short walk to a viewpoint above the water. It helps your body adjust before the higher passes."
+      "meta": "Optional short hike",
+      "text": "You spend the day by the lake, with time to rest and wash clothes. If you like, you can take a short hike to a viewpoint above the water. It helps your body adjust before the higher passes."
      },
      {
       "title": "Siula Pass to Huayhuash camp",
@@ -2257,12 +2257,12 @@
      {
       "title": "Trapecio Pass to Cuyoc",
       "meta": "Pass approx. 5,020 m",
-      "text": "You climb to Trapecio Pass, which looks down on a line of glacial lakes, then walk on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m)."
+      "text": "You climb to Trapecio Pass, which looks down on a line of glacial lakes, then hike on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m)."
      },
      {
       "title": "Santa Rosa Pass to Huayllapa",
       "meta": "Pass approx. 5,050 m · approx. 1,500 m descent",
-      "text": "You cross Santa Rosa Pass, the highest point of the trek, then walk down to the farming village of Huayllapa (approx. 3,500 m) and spend the night there."
+      "text": "You cross Santa Rosa Pass, the highest point of the trek, then hike down to the farming village of Huayllapa (approx. 3,500 m) and spend the night there."
      },
      {
       "title": "Drive back to Huaraz",
@@ -2286,11 +2286,11 @@
      "Sleeping bag and personal gear (rentals available)",
      "Tips for guides and arrieros"
     ],
-    "fitness": "You walk 6–8 hours a day on most days, and climb up to approx. 700 m to each pass. Two of the passes are above 5,000 m, and Day 7 has approx. 1,500 m of descent. There's a rest day on Day 4. The altitude is the hardest part, so the group walks slowly. You don't need any climbing skills.",
+    "fitness": "You hike 6–8 hours a day on most days, and climb up to approx. 700 m to each pass. Two of the passes are above 5,000 m, and Day 7 has approx. 1,500 m of descent. There's a rest day on Day 4. The altitude is the hardest part, so the group hikes slowly. You don't need any climbing skills.",
     "faqs": [
      [
       "Which version should I choose?",
-      "The 5-day trek suits strong walkers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
+      "The 5-day trek suits strong hikers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
      ],
      [
       "Does the trek include time to get used to the altitude?",
@@ -2303,7 +2303,7 @@
     "key": "14-day",
     "label": "14 Days",
     "name": "Full Circuit",
-    "blurb": "You walk the whole loop. The trek starts with three days in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
+    "blurb": "You hike the whole loop. The trek starts with three days in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
     "duration": "14 Days / 13 Nights",
     "price": "$3,450",
     "difficulty": 4,
@@ -2333,12 +2333,12 @@
      {
       "title": "Cacanán Pass to Mitucocha",
       "meta": "Pass approx. 4,700 m",
-      "text": "You climb steadily to the first pass on the circuit, then walk down to the lake at Mitucocha and camp beside it."
+      "text": "You climb steadily to the first pass on the circuit, then hike down to the lake at Mitucocha and camp beside it."
      },
      {
       "title": "Carhuac Pass to Carhuacocha",
       "meta": "Pass approx. 4,650 m",
-      "text": "You cross a second pass and walk down to Laguna Carhuacocha (approx. 4,140 m). You camp by the lake, directly below the peaks of Yerupajá, Siula Grande and Rasac."
+      "text": "You cross a second pass and hike down to Laguna Carhuacocha (approx. 4,140 m). You camp by the lake, directly below the peaks of Yerupajá, Siula Grande and Rasac."
      },
      {
       "title": "Siula Pass to Huayhuash camp",
@@ -2348,32 +2348,32 @@
      {
       "title": "Trapecio Pass to Cuyoc",
       "meta": "Pass approx. 5,020 m",
-      "text": "You climb to Trapecio Pass, which looks down on a line of glacial lakes, then walk on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m)."
+      "text": "You climb to Trapecio Pass, which looks down on a line of glacial lakes, then hike on to the camp on the Cuyoc plain (approx. 4,450 m). If you're feeling strong, you can also climb to San Antonio Pass (approx. 5,100 m)."
      },
      {
       "title": "Santa Rosa Pass to Huayllapa",
       "meta": "Pass approx. 5,050 m · approx. 1,500 m descent",
-      "text": "You cross Santa Rosa Pass, the highest point of the trek, then walk down to the farming village of Huayllapa (approx. 3,500 m)."
+      "text": "You cross Santa Rosa Pass, the highest point of the trek, then hike down to the farming village of Huayllapa (approx. 3,500 m)."
      },
      {
       "title": "Tapush Pass to high camp",
       "meta": "Pass approx. 4,770 m",
-      "text": "You climb out of the Huayllapa valley to Tapush Pass, then walk down to a remote camp below the glaciers (approx. 4,400 m)."
+      "text": "You climb out of the Huayllapa valley to Tapush Pass, then hike down to a remote camp below the glaciers (approx. 4,400 m)."
      },
      {
       "title": "Yaucha Pass to Jahuacocha",
       "meta": "Pass approx. 4,800 m",
-      "text": "From Yaucha Pass, you see most of the range one last time. You then walk down to the camp by the lake at Jahuacocha (approx. 4,070 m)."
+      "text": "From Yaucha Pass, you see most of the range one last time. You then hike down to the camp by the lake at Jahuacocha (approx. 4,070 m)."
      },
      {
       "title": "Rest day at Jahuacocha",
-      "meta": "Short walk · optional viewpoint",
-      "text": "In the morning, you can take a short walk to a viewpoint above the lakes. The afternoon is free. This is your last night in camp."
+      "meta": "Short hike · optional viewpoint",
+      "text": "In the morning, you can take a short hike to a viewpoint above the lakes. The afternoon is free. This is your last night in camp."
      },
      {
-      "title": "Walk out to Llamac and return to Huaraz",
+      "title": "Hike out to Llamac and return to Huaraz",
       "meta": "Approx. 16 km · mostly downhill",
-      "text": "You walk to Llamac, mostly downhill, then drive approx. four hours back to Huaraz. After a hot shower, there's a dinner to celebrate the end of the trek."
+      "text": "You hike to Llamac, mostly downhill, then drive approx. four hours back to Huaraz. After a hot shower, there's a dinner to celebrate the end of the trek."
      },
      {
       "title": "Depart",
@@ -2398,11 +2398,11 @@
      "Lunches and dinners in Huaraz",
      "Tips for guides and arrieros"
     ],
-    "fitness": "You walk 6–8 hours a day on most days of the trek, with seven walking days in a row before the rest day on Day 12. Most climbs are up to approx. 700 m. The biggest is approx. 1,300 m, on Day 10. Two of the passes are above 5,000 m. The altitude is the hardest part, so the trip includes two acclimatization hikes and the group walks slowly. You don't need any climbing skills.",
+    "fitness": "You hike 6–8 hours a day on most days of the trek, with seven hiking days in a row before the rest day on Day 12. Most climbs are up to approx. 700 m. The biggest is approx. 1,300 m, on Day 10. Two of the passes are above 5,000 m. The altitude is the hardest part, so the trip includes two acclimatization hikes and the group keeps a slow pace. You don't need any climbing skills.",
     "faqs": [
      [
       "Which version should I choose?",
-      "The 5-day trek suits strong walkers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
+      "The 5-day trek suits strong hikers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
      ],
      [
       "Does the trek include time to get used to the altitude?",
@@ -2415,7 +2415,7 @@
   "faqs": [
    [
     "Which version should I choose?",
-    "The 5-day trek suits strong walkers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
+    "The 5-day trek suits strong hikers who are already used to the altitude. The 8-day trek starts more gradually. It has three more camps and a rest day at Carhuacocha. If you have the time, we recommend the 14-day trek. It goes all the way around, and it includes days to acclimatize."
    ],
    [
     "Does the trek include time to get used to the altitude?",
@@ -2562,7 +2562,7 @@
      {
       "title": "Summit night and return to Quito",
       "meta": "Start approx. 11 pm · summit window approx. 6–7:30 am · 6,263 m",
-      "text": "You start late in the evening and climb by headlamp for six to seven hours, crossing glaciers, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, collect your gear, walk to the vehicles and drive back to Quito. You arrive in the evening."
+      "text": "You start late in the evening and climb by headlamp for six to seven hours, crossing glaciers, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, collect your gear, hike to the vehicles and drive back to Quito. You arrive in the evening."
      }
     ],
     "included": [
@@ -2584,7 +2584,7 @@
     "faqs": [
      [
       "Which climb should I choose?",
-      "Cotopaxi is the easier of the two, and the walk to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
+      "Cotopaxi is the easier of the two, and the hike to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
      ],
      [
       "Do I need mountaineering experience?",
@@ -2615,12 +2615,12 @@
      {
       "title": "Drive to Cotopaxi and hike to the refuge",
       "meta": "Hike approx. 1 hour · refuge approx. 4,860 m",
-      "text": "Your guides pick you up in Quito and drive you to the parking area in Cotopaxi National Park, at approx. 4,600 m. You walk up to the José Rivas refuge, check your gear and practise using crampons and an ice axe. Then you eat an early dinner and rest."
+      "text": "Your guides pick you up in Quito and drive you to the parking area in Cotopaxi National Park, at approx. 4,600 m. You hike up to the José Rivas refuge, check your gear and practise using crampons and an ice axe. Then you eat an early dinner and rest."
      },
      {
       "title": "Summit night and return to Quito",
       "meta": "Start around midnight · summit approx. 5,897 m",
-      "text": "You start around midnight and climb the glacier by headlamp for six to seven hours, to reach the rim of the crater around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to the refuge for a hot drink, walk to the vehicles and drive back to Quito. Whether you can reach the summit depends on the state of the volcano and the glacier at the time."
+      "text": "You start around midnight and climb the glacier by headlamp for six to seven hours, to reach the rim of the crater around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to the refuge for a hot drink, hike to the vehicles and drive back to Quito. Whether you can reach the summit depends on the state of the volcano and the glacier at the time."
      }
     ],
     "included": [
@@ -2638,11 +2638,11 @@
      "Your own daypack (20–30 L), sunglasses, goggles and liner gloves",
      "Tips for guides and staff"
     ],
-    "fitness": "You walk for approx. 1 hour to the refuge on the first day. Summit night takes 8–10 hours in all: 6–7 hours up, then the climb back down. It's cold and dark for most of the way up, and you're above 4,800 m the whole time. You don't need climbing skills, because your guides teach you to use crampons and an ice axe.",
+    "fitness": "You hike for approx. 1 hour to the refuge on the first day. Summit night takes 8–10 hours in all: 6–7 hours up, then the climb back down. It's cold and dark for most of the way up, and you're above 4,800 m the whole time. You don't need climbing skills, because your guides teach you to use crampons and an ice axe.",
     "faqs": [
      [
       "Which climb should I choose?",
-      "Cotopaxi is the easier of the two, and the walk to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
+      "Cotopaxi is the easier of the two, and the hike to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
      ],
      [
       "Do I need mountaineering experience?",
@@ -2678,17 +2678,17 @@
      {
       "title": "Drive to Cotopaxi and hike to the refuge",
       "meta": "Hike approx. 1 hour · refuge approx. 4,860 m",
-      "text": "You drive to Cotopaxi National Park and walk up from the parking area (approx. 4,600 m) to the José Rivas refuge. You practise using crampons and an ice axe, eat an early dinner and rest."
+      "text": "You drive to Cotopaxi National Park and hike up from the parking area (approx. 4,600 m) to the José Rivas refuge. You practise using crampons and an ice axe, eat an early dinner and rest."
      },
      {
       "title": "Cotopaxi summit, then drive south",
       "meta": "Summit 5,897 m · long day",
-      "text": "You climb the glacier with your guides during the night and reach the rim of the crater around sunrise. Afterwards, you walk down to the vehicles and drive south to a mountain lodge near Chimborazo, at approx. 4,000 m. Whether you can reach the summit of Cotopaxi depends on the state of the volcano and the glacier at the time."
+      "text": "You climb the glacier with your guides during the night and reach the rim of the crater around sunrise. Afterwards, you hike down to the vehicles and drive south to a mountain lodge near Chimborazo, at approx. 4,000 m. Whether you can reach the summit of Cotopaxi depends on the state of the volcano and the glacier at the time."
      },
      {
       "title": "Rest and acclimatize at the lodge",
       "meta": "Lodge approx. 4,000 m",
-      "text": "You rest at the lodge. If you like, you can walk up the trails above it toward 5,000 m, which helps your body adjust before Chimborazo."
+      "text": "You rest at the lodge. If you like, you can hike up the trails above it toward 5,000 m, which helps your body adjust before Chimborazo."
      },
      {
       "title": "Drive to Chimborazo and hike to high camp",
@@ -2698,7 +2698,7 @@
      {
       "title": "Chimborazo summit and return to Quito",
       "meta": "Start approx. 11 pm · summit 6,263 m",
-      "text": "You start late in the evening and climb the glacier by headlamp for six to seven hours, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, walk to the vehicles and drive back to Quito. You arrive in the evening."
+      "text": "You start late in the evening and climb the glacier by headlamp for six to seven hours, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, hike to the vehicles and drive back to Quito. You arrive in the evening."
      }
     ],
     "included": [
@@ -2721,7 +2721,7 @@
     "faqs": [
      [
       "Which climb should I choose?",
-      "Cotopaxi is the easier of the two, and the walk to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
+      "Cotopaxi is the easier of the two, and the hike to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
      ],
      [
       "Do I need mountaineering experience?",
@@ -2742,7 +2742,7 @@
   "faqs": [
    [
     "Which climb should I choose?",
-    "Cotopaxi is the easier of the two, and the walk to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
+    "Cotopaxi is the easier of the two, and the hike to where you sleep is shorter. Chimborazo is higher, colder and harder, and you climb it from a tent at high camp. If you have the time, we recommend the six-day trip. You climb both, with a rest day in between."
    ],
    [
     "Do I need mountaineering experience?",
@@ -2770,7 +2770,7 @@
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-condor-cocha-sm.jpg",
-    "alt": "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"
+    "alt": "Hikers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"
    },
    {
     "url": "https://contour-expeditions.com/assets/img/photos/ecuador-mountaineering-cotopaxi-sunrise-sm.jpg",
@@ -2853,7 +2853,7 @@
    {
     "title": "Rock climbing at Passo Sella",
     "meta": "2,240 m",
-    "text": "You walk down from the rifugio, and we drive you to Val Gardena. In the afternoon, you go rock climbing with a guide. Beginners are welcome."
+    "text": "You hike down from the rifugio, and we drive you to Val Gardena. In the afternoon, you go rock climbing with a guide. Beginners are welcome."
    },
    {
     "title": "Sella Ronda by bike",

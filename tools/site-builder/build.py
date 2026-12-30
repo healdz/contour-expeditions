@@ -1313,6 +1313,7 @@ def build_home():
         <div class="section-head">
           <span class="label">Our Trips</span>
           <h2 id="feat-h">Featured Trips</h2>
+          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our <a href="trip-catalog.html">full trip catalog</a>.</p>
         </div>
         <div class="grid grid-3">
           {featured}
@@ -1328,7 +1329,7 @@ def build_home():
         </div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>A Plan for Each Day</h3><p>Before you go, we send you a day-by-day plan. You'll know where you're heading and where you'll sleep each night.</p></div>
-          <div class="item"><h3>Someone to Call</h3><p>Every trip has a 24/7 support line. Guided Expeditions are led by experienced local guides, and on the high-altitude ones you can add days to acclimatize.</p></div>
+          <div class="item"><h3>Personalized Support</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></div>
           <div class="item"><h3>Small Groups, Local People</h3><p>We keep groups small, use locally owned lodging, and pay fair wages to the guides, mule drivers and hosts we work with.</p></div>
         </div>
       </div>
@@ -1383,7 +1384,7 @@ def build_home():
 
 APP_FEATURES = [
     ("Maps That Work Offline", "We draw a map for your route. It shows where you are on the trail, even in airplane mode."),
-    ("Details for Each Day", "Tap a day to see how far you'll walk, how much you'll climb, and where the steep parts are."),
+    ("Details for Each Day", "Tap a day to see how far you'll hike, how much you'll climb, and where the steep parts are."),
     ("Route Notes", "The notes tell you which way to go at the main junctions. They also point out viewpoints, lakes and places to stop for lunch."),
     ("Your Bookings", "You'll find your dates, the reservation code for each hut, and the times for check-in and dinner."),
     ("Trip Sheet and Packing List", "You can read the full trip sheet in the app, and tick things off the packing list as you pack."),
@@ -1405,7 +1406,7 @@ def store_badges(root, cls, href="unguided-trips.html#app"):
 
 def app_section():
     shots = [("app-my-trips", "The My Trips screen of the Contour app, showing a Via Alpina booking with dates, huts booked and the route"),
-             ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the walker's position and the day's elevation profile below"),
+             ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the hiker's position and the day's elevation profile below"),
              ("app-packing", "The Packing screen of the Contour app, with a lunch and snacks checklist for each day")]
     phones = "".join(f'<figure class="phone"><img src="assets/img/photos/{n}.jpg" alt="{a}" width="390" height="844" loading="lazy"></figure>' for n, a in shots)
     feats = "".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in APP_FEATURES)
