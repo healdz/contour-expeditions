@@ -1543,18 +1543,12 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
   .ov-d #trips .trip-card h3 { font-size: 1.05rem; }
 }
 
-/* Customize page (owner, 2026-12-29): the form beside a short introduction and the steps */
-.cz-d { padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; }
-.cz-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "intro form" "more form"; grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4vw, 3.5rem); align-items: start; }
-.cz-intro { grid-area: intro; }
-.cz-more { grid-area: more; }
-.cz-form { grid-area: form; scroll-margin-top: 14px; }
-.cz-form h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-.cz-form .form { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-.cz-more h3 { margin: 1.1rem 0 .8rem; }
-.cz-more .steps { gap: .9rem; }
-.cz-more .steps h4 { margin: 0 0 .15rem; font-size: 1.05rem; }
-.cz-more .steps p { margin: 0; }
-.cz-more .checklist li { padding-top: .4rem; padding-bottom: .4rem; }
-@media (max-width: 900px) { .cz-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "more"; grid-template-rows: none; gap: 1rem; } }
+/* Customize page (owner, 2026-12-29): less blank space between sections */
+.cz-sec { padding: clamp(1.75rem, 3.4vw, 2.75rem) 0; }
+.cz-sec .section-head { margin-bottom: 1.4rem; }
+.cz-sec > .split { gap: clamp(1.5rem, 4vw, 3rem); }
+.cz-sec > .split img { aspect-ratio: 16 / 10; }
+.cz-sec .numbered { gap: 1rem; }
+.cz-sec .numbered .item { padding: 1.15rem 1.35rem; }
+.cz-sec .form { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 @media (max-width: 480px) { .ov-d .tl-navrow .tl-nav a { flex: 1 0 auto; padding-inline: .45rem; font-size: .86rem; letter-spacing: .06em; } }
