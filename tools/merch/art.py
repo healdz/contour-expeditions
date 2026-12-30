@@ -23,6 +23,7 @@ def logo_stitch(h, line, accent=RED, fill="none"):
             f'<g clip-path="url(#{c})" stroke-width="1.15"><path d="M3 23.5{RIDGE}"/><path d="M3 30.1{RIDGE}" stroke="{accent}" stroke-width="1.35"/><path d="M3 36.7{RIDGE}"/></g>'
             f'<path d="M20 3.2 34.6 11.6v16.8L20 36.8 5.4 28.4V11.6z" stroke-width="1.9"/></g>')
 
+SEA, SEA_LINE = "#bfd0d8", "#8aa5b1"
 def topo(area, h, fill="#fff", line=INK, accent=RED, border=None, thin=1.9, bold=5, route=True, route_w=11, every=5):
     a = T["areas"][area]; c = uid(); k = h / 1000
     p = "".join(f'<path d="{d}" stroke-width="{bold if round(l / a["step"]) % every == 0 else thin}"/>' for l, d in a["lines"])
@@ -31,9 +32,15 @@ def topo(area, h, fill="#fff", line=INK, accent=RED, border=None, thin=1.9, bold
         halo = f'<g stroke="{fill if fill != "none" else "#17181a"}" stroke-width="{route_w * 2.3}">' + "".join(f'<path d="{d}"/>' for d in a["route"]) + "</g>"
         r = halo + f'<g stroke="{accent}" stroke-width="{route_w}">' + "".join(f'<path d="{d}"/>' for d in a["route"]) + "</g>"
         r += "".join(f'<circle cx="{x}" cy="{y}" r="{route_w*1.25}" fill="{fill if fill != "none" else "#17181a"}" stroke="{accent}" stroke-width="{route_w*.75}"/>' for x, y in a["ends"])
+    w = ""
+    if a.get("sea"):   # the ocean: blue-grey with fine lines, or only the lines on one-colour prints
+        rows = "".join(f"M-500 {y}H500" for y in range(-494, 500, 13))
+        tint = f'<path d="{a["sea"]}" fill="{SEA}" fill-rule="evenodd" stroke="none"/>' if fill != "none" else ""
+        w = (f'<clipPath id="{c}s"><path d="{a["sea"]}" clip-rule="evenodd"/></clipPath>{tint}'
+             f'<path clip-path="url(#{c}s)" d="{rows}" stroke="{SEA_LINE if fill != "none" else line}" stroke-width="{2 if fill != "none" else 2.4}"/>')
     b = f'<polygon points="{HEX}" fill="none" stroke="{border}" stroke-width="26" stroke-linejoin="miter"/>' if border else ""
     return (f'<g transform="scale({k:.5f})" stroke-linejoin="round" stroke-linecap="round" fill="none"><clipPath id="{c}"><polygon points="{HEX}"/></clipPath>'
-            f'<polygon points="{HEX}" fill="{fill}" stroke="none"/><g clip-path="url(#{c})" stroke="{line}">{p}{r}</g>{b}</g>')
+            f'<polygon points="{HEX}" fill="{fill}" stroke="none"/><g clip-path="url(#{c})" stroke="{line}">{w}{p}{r}</g>{b}</g>')
 
 def text(s, x, y, size, fill, ls=2, w=500, anchor="middle", font="Oswald"):
     return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{w}" letter-spacing="{ls}" fill="{fill}" text-anchor="{anchor}">{s}</text>'
