@@ -139,8 +139,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 /* Search in the top bar (owner, 2026-12-29) */
 /* A box like Contact's, to its left. On small screens it is beside the menu button; phones show only the magnifying glass. */
 .container > .nav-search { display: none; }
-.nav-search svg { width: 16px; height: 16px; flex: none; }
-.primary-nav .nav-find a { gap: 0.5em; }
+.nav-search svg, .nav-cta svg { width: 16px; height: 16px; flex: none; }
+.primary-nav .nav-cta a { gap: 0.5em; }
 .nav-searchbar { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--rule); box-shadow: var(--shadow); padding: 0.9rem 0; }
 .nav-searchbar[hidden] { display: none; }
 .site-header .nav-searchbar .container { height: auto; gap: 0.6rem; }
@@ -194,7 +194,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   .primary-nav > ul > li > a { padding-left: 0.55rem; padding-right: 0.55rem; }
   .primary-nav .nav-top { padding-right: 0.1rem; }
 }
-@media (min-width: 1024px) and (max-width: 1089px) {
+@media (min-width: 1024px) and (max-width: 1109px) {
   .primary-nav a, .primary-nav .dropdown-toggle { letter-spacing: 0.03em; }
   .primary-nav > ul > li > a { padding-left: 0.4rem; padding-right: 0.4rem; }
   .primary-nav .nav-top { padding-right: 0; }

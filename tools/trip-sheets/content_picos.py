@@ -221,7 +221,7 @@ def build(loop):
                   "Emergency: call 112 first. Route is a planning guide: always follow the marked trail and local conditions."),
         GPX_START=("Start and finish: Lagos de Covadonga", "Buferrera, where the bus from Cangas de Onís stops. The loop starts and ends here."),
         GLANCE=[
-            ("Trip style", "Self-guided refuge-to-refuge trek"), ("Duration", f"{nd} days / {nd - 1} nights"),
+            ("Trip style", "Unguided refuge-to-refuge trek"), ("Duration", f"{nd} days / {nd - 1} nights"),
             ("Start / finish", "Lagos de Covadonga (Buferrera bus stop), reached by bus from Cangas de Onís"),
             ("Distance", f"Approx. {round(km)} km ({round(km / 1.609)} miles)"), ("Total ascent / descent", f"Approx. {total_up:,} m up / {total_down:,} m down"),
             ("Highest point", L["high"]), ("Difficulty", L["difficulty"]), ("Season", L["season"]), ("Accommodation", stay),

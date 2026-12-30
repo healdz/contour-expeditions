@@ -36,7 +36,7 @@ def num(key): return next(i for i, (k, _) in enumerate(SECTIONS, 1) if k == key)
 def heading(key): return f"{num(key)}. " + dict(SECTIONS)[key]
 
 GLANCE = [
-    ("Trip style", "Self-guided hut-to-hut trek"),
+    ("Trip style", "Unguided hut-to-hut trek"),
     ("Duration", "4 days / 3 nights"),
     ("Start / finish", "Lauterbrunnen → Kandersteg (both by train from Interlaken)"),
     ("Distance", "Approx. 39 km (24 miles)"),

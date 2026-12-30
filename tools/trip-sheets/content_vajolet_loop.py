@@ -38,7 +38,7 @@ GPX_EXTRA = {"Ciampedie": (46.43416, 11.66416), "Kölner Hütte": (46.4428, 11.6
 GPX_PASSES = {3: "Passo d'Antermoia"}
 
 GLANCE = [
-    ("Trip style", "Self-guided hut-to-hut trek"),
+    ("Trip style", "Unguided hut-to-hut trek"),
     ("Duration", "4 days / 3 nights"),
     ("Start / finish", "Vigo di Fassa (cable car to Ciampedie) → Mazzin (valley bus back to Vigo, approx. 10 minutes)"),
     ("Distance", "Approx. 25 km (15.5 miles)"),
