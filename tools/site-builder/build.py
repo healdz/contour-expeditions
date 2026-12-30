@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 129
+VER = 130
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -397,7 +397,7 @@ def trip_cta(t, root):
         def one(v=None):
             if kind == "ask":
                 return f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
-            return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}#custom-form">Customize Your Adventure →</a>'
+            return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}">Customize Your Adventure →</a>'
         return vpanels(t, one) if t.get("variants") else one()
     return f'''    <section class="section cta-band" aria-label="Questions and custom trips">
       <div class="container">
