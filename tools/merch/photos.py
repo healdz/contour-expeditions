@@ -2,7 +2,7 @@
 
     python3 topo.py && python3 art_png.py && python3 photos.py OUT_DIR [name ...]
 
-Photos are free stock (Pexels and Unsplash licences: commercial use, changes allowed). Faces are cropped out.
+Photos are free stock (Pexels and Unsplash licences: commercial use, changes allowed). Faces are cropped out (the trucker hat shows only closed eyes).
 They are NOT photos of the products we will sell: replace them with photos of real samples before the shop opens."""
 import json, math, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ART = os.path.join(HERE, "bui
 W, H = 960, 1200
 PX = lambda i: f"https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&w=2400"
 US = lambda i: f"https://images.unsplash.com/photo-{i}?w=2400&fm=jpg&q=88"
-INK, TAN, FOREST, BLACK, OAT, SLATE = (31, 35, 38), (212, 181, 137), (58, 84, 70), (30, 31, 33), (232, 223, 203), (92, 104, 114)
+INK, TAN, FOREST, BLACK, OAT, SLATE, RUST = (31, 35, 38), (212, 181, 137), (58, 84, 70), (30, 31, 33), (232, 223, 203), (92, 104, 114), (184, 84, 52)
 
 # url; crop: left, top, width in the 2400px photo (height is width x 1.25)
 BASES = {
@@ -28,9 +28,9 @@ BASES = {
     "fivepanel-black": dict(url=US("1737438696465-516c17c5e0f8"), crop=(575, 0, 1280), recolor=BLACK, seed="light"),
     "closeup-tan": dict(url=US("1737438696465-516c17c5e0f8"), crop=(790, 330, 760), recolor=TAN, seed="light"),
     "closeup-black": dict(url=US("1737438696465-516c17c5e0f8"), crop=(790, 330, 760), recolor=BLACK, seed="light"),
-    "trucker":      dict(url=US("1678721938524-1a3ee398de2a"), crop=(610, 0, 1280)),
-    "beanie-rust":  dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280)),
-    "beanie-black": dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280), orange_to_black=True),
+    "trucker":      dict(url=PX(9558708).replace("w=2400", "w=4800"), crop=(1830, 170, 1480)),
+    "beanie-rust":  dict(url=US("1618354691792-d1d42acfd860"), crop=(205, 430, 2000), recolor=RUST),
+    "beanie-black": dict(url=US("1618354691792-d1d42acfd860"), crop=(205, 430, 2000)),
     "bottle":       dict(url=US("1602143407151-7111542de6e8"), crop=(120, 880, 2160)),
     "laptop":       dict(url=US("1663354027456-ce6a7e07d212"), crop=(520, 0, 1440)),
     "card":         dict(url=US("1627618998627-70a92a874cc2"), crop=(690, 0, 1280)),
@@ -38,7 +38,6 @@ BASES = {
 # foreground box (or polygon) in 2400px photo coordinates, for the garments we recolour
 POLY = json.load(open(os.path.join(HERE, "masks.json"))) if os.path.exists(os.path.join(HERE, "masks.json")) else {}
 
-HAND = [(850, 0), (1500, 0), (1495, 150), (1440, 160), (1420, 205), (1390, 215), (1290, 180), (1240, 215), (1150, 250), (1040, 400), (1000, 420)]
 def lum(a): return a @ np.array([.114, .587, .299])
 
 def clean(im, key):
@@ -50,7 +49,7 @@ def clean(im, key):
         d = ((im - src) * w[..., None]).sum((0, 1)) / w.sum(); return np.clip(im * (1 - m) + (src + d) * m, 0, 255).astype(np.uint8)
     if "1737438696465" in key: im = copy((972, 812, 1316, 926), (15, 122))
     if "1663354027456" in key: im = copy((1095, 755, 1310, 975), (260, -70), 12)
-    if "1612887726773" in key: im = copy((1218, 966, 1424, 1170), (-215, -4))
+    if "1618354691792" in key: im = copy((1012, 2080, 1354, 2440), (-400, 4), 12)
     return im
 
 def crop(name):
@@ -64,7 +63,7 @@ def crop(name):
 
 def mask_for(name, im, M):
     """Garment mask: a rough outline (masks.json) sharpened with GrabCut."""
-    x, y, k = M; key = "fivepanel" if name.startswith(("fivepanel", "closeup")) else name
+    x, y, k = M; key = "fivepanel" if name.startswith(("fivepanel", "closeup")) else name.split("-")[0] if name.startswith("beanie") else name
     m = np.full((H, W), cv2.GC_BGD, np.uint8)
     outer = np.zeros((H, W), np.uint8); 
     for poly in POLY[key]["in"]: cv2.fillPoly(outer, [np.int32([((a - x) * k, (b - y) * k) for a, b in poly])], 1)
@@ -107,12 +106,6 @@ def load(name):
         hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); w = np.clip((hsv[..., 1] - .28) / .12, 0, 1) * ((hsv[..., 0] > 48) & (hsv[..., 0] < 72))
         w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.2)[..., None]; L = lum(im)[..., None]
         im = im * (1 - w) + (L ** .8 * np.array([.80, .84, .78])) * w
-    if b.get("orange_to_black"):
-        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); x, y, k = M
-        hand = np.zeros((H, W), np.uint8); cv2.fillPoly(hand, [np.int32([((a - x) * k, (c - y) * k) for a, c in HAND])], 1)
-        w = np.clip((hsv[..., 1] - .20) / .10, 0, 1) * ((hsv[..., 0] < 60) | (hsv[..., 0] > 345)) * (hand == 0)
-        w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.5)[..., None]; L = lum(im)[..., None]
-        im = im * (1 - w) + (np.clip(L * .42, 0, 1) * np.array([1.05, 1, .97])) * w
     if "recolor" in b: im = recolor(im, mask_for(name, im, M), b["recolor"])
     return np.clip(im, 0, 1).astype(np.float32), M
 
@@ -213,9 +206,9 @@ def jobs():
     J["fivepanel-tan"] = ("fivepanel-tan", lambda im, M: sew(im, M, INKT, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10))
     J["fivepanel-black"] = ("fivepanel-black", lambda im, M: sew(im, M, WHT, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10, lit=.93))
     for c, l, g in (("tan", INKT, 1), ("black", WHT, .93)): J["fivepanel-close-" + c] = ("closeup-" + c, lambda im, M, l=l, g=g: sew(im, M, l, REDT, 1150, 822, 285, rot=7, R=2.6, phi=-9, sag=.10, lit=g))
-    J["trucker"] = ("trucker", lambda im, M: sew(im, M, INKT, REDT, 1245, 660, 400, rot=9, R=2.4, phi=-4, sag=.12))
-    J["beanie-rust"] = ("beanie-rust", lambda im, M: sew(im, M, WHT, INKT, 1325, 1058, 300, rot=1, R=5, sag=.02, lit=.97))
-    J["beanie-black"] = ("beanie-black", lambda im, M: sew(im, M, WHT, REDT, 1325, 1058, 300, rot=1, R=5, sag=.02, lit=.95))
+    J["trucker"] = ("trucker", lambda im, M: sew(im, M, INKT, REDT, 2560, 1180, 430, rot=-3, R=2.4, phi=0, sag=.06))
+    J["beanie-rust"] = ("beanie-rust", lambda im, M: sew(im, M, WHT, INKT, 1190, 2262, 400, R=6, lit=.97))
+    J["beanie-black"] = ("beanie-black", lambda im, M: sew(im, M, WHT, REDT, 1190, 2262, 400, R=6, lit=.95))
     J["bottle-logo"] = ("bottle", bottle("bottle-logo", 400 / 560))
     for n, a, h in (("logo", 960 / 1090, 640), ("words", 1240 / 520, 370), ("ridges", 1240 / 520, 370), ("round", 1, 620), ("topo", 960 / 1090, 640)): J["st-" + n] = ("laptop", laptop("st-" + n, a, h))
     def pack(im, M):

@@ -44,7 +44,7 @@
         return '<li><span class="pin" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + x[0] + "</h3><p>" + x[1] + "</p></div></li>"; }).join("") + '</ol><h3 class="sh-now"><span class="pin">1</span>Pick Your Trip</h3>' + hexes(true) +
       '<div class="sh-banner" id="sh-trip"><img src="' + IMG + t.photo + '.jpg" alt="" width="1300" height="867"><div>' + '<img class="hx-l" src="' + IMG + "map-" + t.id + '.webp" width="900" height="1020" alt="">' +
       '<div><span class="coords">' + esc(t.place) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.map) + '</p><a class="text-link" href="trips/' + t.page + '">See this trip →</a></div></div></div><h3 class="sh-now"><span class="pin">2</span>Pick Your Merchandise</h3>' + groups("trip") + "</div></section>" +
-      '<section class="sh-sec sh-logo" id="contour-merch"><div class="container"><h2>Contour Merch</h2><p class="sh-lead">These items have our logo or our ridgelines on them, and aren\'t about one trip.</p>' + groups("logo") + "</div></section>";
+      '<section class="sh-sec sh-logo" id="contour-merch"><div class="container"><h2>Contour Merch</h2><p class="sh-lead">For the trips you\'ve done, the ones you\'re planning, and every day in between. These have our logo or our ridgelines on them.</p>' + groups("logo") + "</div></section>";
   }
 
   function item() {
@@ -54,14 +54,14 @@
       h += '<div class="sh-thumbs">' + p.imgs.map(function (_, i) { return '<button type="button" data-img="' + i + '" aria-pressed="' + (st.img === i) + '" aria-label="' + (p.colors ? (i ? "Close-up" : "Whole hat") : i ? "Front" : p.imgs.length > 1 ? "Back" : "Photo") + '"><img src="' + src(p, i, st) + '" alt=""></button>'; }).join("") + (!p.map ? "" :
         '<button type="button" data-img="9" aria-pressed="' + (st.img === 9) + '" aria-label="Map close up"><img class="is-map" src="' + IMG + 'map-' + st.trip + '.webp" alt=""></button>') + "</div>";
     }
-    h += '</div><form class="sh-buy" novalidate><h2 tabindex="-1">' + p.name + '</h2><p class="sh-price">$' + (p.amounts ? st.amount : p.price) + (p.unit ? " " + p.unit : "") + (p.amounts ? "" : ' <span class="sh-sample">Sample price</span>') + "</p><p>" + p.text + "</p>";
+    h += '</div><form class="sh-buy" novalidate><h2 tabindex="-1">' + p.name + '</h2><p class="sh-price">$' + (p.amounts ? st.amount : p.price) + (p.unit ? " " + p.unit : "") + (p.amounts ? "" : S.orders ? "" : ' <span class="sh-sample">Sample price</span>') + "</p><p>" + p.text + "</p>";
     if (p.map) h += '<div class="sh-f"><div class="sh-lab">Trip map: <b>' + esc(t.name) + "</b></div>" + hexes() + "</div>";
     if (p.fits) h += '<div class="sh-f"><div class="sh-lab">Fit</div>' + fitBar() + "</div>";
     if (p.colors) h += '<div class="sh-f"><div class="sh-lab">Color: <b>' + p.colors[st.color] + '</b></div><div class="sh-seg" role="group" aria-label="Color">' + p.colors.map(function (c, i) { return '<button type="button" data-color="' + i + '" aria-pressed="' + (i === st.color) + '">' + c + "</button>"; }).join("") + "</div></div>";
     if (p.sizes) h += '<div class="sh-f"><div class="sh-lab">Size</div><div class="sh-sizes" role="group" aria-label="Size">' + S.sizes.map(function (z) { return '<button type="button" data-size="' + z + '" aria-pressed="' + (z === st.size) + '">' + z + "</button>"; }).join("") + '</div><p class="sh-err" role="alert" hidden>Pick a size first.</p></div>';
     if (p.amounts) h += '<div class="sh-f"><div class="sh-lab">Amount</div><div class="sh-sizes" role="group" aria-label="Amount">' + p.amounts.map(function (a) { return '<button type="button" data-amount="' + a + '" aria-pressed="' + (a === st.amount) + '">$' + a + "</button>"; }).join("") + "</div></div>";
     h += '<div class="sh-add"><div class="sh-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><output aria-label="Quantity">' + st.qty + '</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" type="submit">Add to Cart</button></div>';
-    h += '<ul class="checklist">' + p.facts.concat(p.amounts ? [] : ["Made after you order it, then shipped to you"]).map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></form></div></div></section>";
+    h += '<ul class="checklist">' + p.facts.concat(p.amounts ? [] : ["Made after you order it, then shipped to you", "The picture shows our design on a sample item, so yours may look a little different"]).map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></form></div></div></section>";
     return h;
   }
 
@@ -78,14 +78,14 @@
     $("#sh-lines").innerHTML = basket.length ? basket.map(function (l, i) {
       return '<li><img src="' + l.img + '" alt=""><div><b>' + l.name + "</b><span>" + esc(l.note) + '</span><span class="sh-qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="One fewer ' + l.name + '">−</button><output>' + l.qty + '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="One more ' + l.name + '">+</button></span></div><strong>$' + l.price * l.qty + "</strong></li>"; }).join("") : '<li class="sh-none">Your cart is empty.</li>';
     $("#sh-total").textContent = "$" + basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
-    $("#sh-pay").disabled = !basket.length; $("#sh-note").hidden = true;
+    $("#sh-pay").disabled = !basket.length; $("#sh-pay").hidden = !S.orders; $("#sh-note").hidden = !!S.orders;
+    if (!S.orders) $("#sh-note").textContent = "You can't order online yet. We're setting up payments now, and your cart won't be saved when you close this tab.";
     try { sessionStorage.setItem("cart", JSON.stringify(basket)); } catch (e) { /* the cart just isn't kept after a reload */ }
   }
 
   // Sends the cart to our order script, which checks every price itself and answers with a Stripe payment page.
   function pay() {
     var note = $("#sh-note"), b = $("#sh-pay"); note.hidden = false;
-    if (!S.orders) { note.textContent = "This is a preview, so nothing is ordered. In the real shop, this opens the Stripe payment page."; return; }
     b.disabled = true; note.textContent = "Opening the payment page…";
     var bad = function (t) { b.disabled = false; note.textContent = t || "We couldn't open the payment page. Please try again, or contact us and we'll help you order."; };
     fetch(S.orders, { method: "POST", body: JSON.stringify({ items: basket.map(function (l) { return { id: l.id, trip: l.trip, fit: l.fit, size: l.size, color: l.color, qty: l.qty }; }) }) })
