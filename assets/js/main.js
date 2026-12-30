@@ -1851,6 +1851,7 @@
       count.textContent = help.only || (pages.length && r.kind === "none" && !show.length) ? (pages.length === 1 ? "This page can help:" : "These pages can help:") : r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
         : r.kind !== "none" ? "We didn't find that exact trip. These are the closest:"
         : "We don't have a trip that matches “" + text + "” yet." + (show.length ? " These are the closest:" : "");
+      form.querySelector(".ts-fine").hidden = !show.length;
       box.scrollTop = 0;
       // After "#", so what people type never reaches a server.
       all.href = catalog + (r.kind !== "all" ? "#q=" + encodeURIComponent(text) : "");

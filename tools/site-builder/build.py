@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 110
+VER = 111
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1118,6 +1118,20 @@ def search_places():
     return f'<script type="application/json" id="search-places">{json.dumps(rows)}</script>'
 
 
+def season_text(months):
+    """[6, 7, 8, 9] is "June to September"; a season over New Year is one season; all twelve are "All year"."""
+    if len(months) == 12:
+        return "All year"
+    starts = [m for m in sorted(months) if (m - 2) % 12 + 1 not in months]
+    out = []
+    for m in starts:
+        end = m
+        while end % 12 + 1 in months:
+            end = end % 12 + 1
+        out.append(_MONTHS[m - 1] + (f" to {_MONTHS[end - 1]}" if end != m else ""))
+    return ", ".join(out)
+
+
 def trip_search(root):
     """The search bar on the home page. Every trip and version is a link in the list; main.js shows the ones that match."""
     def row(t, v=None):
@@ -1128,10 +1142,14 @@ def trip_search(root):
         if v:
             title = option_names(t, v)[0]
         sub = [t["name"]] if v else []
-        sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
+        # Length, season and price (owner, 2026-12-29). A trip with versions shows the whole range and its lowest price.
+        every = [search_facts(t, v)] if v or not t.get("variants") else [search_facts(t, w) for w in t["variants"]]
+        days, prices = [f["days"] for f in every], [f["price"] for f in every]
+        sub += [SEARCH_PLACE[t["slug"]], (f"{min(days)} to {max(days)}" if min(days) != max(days) else str(days[0])) + " days", kind]
+        sub2 = season_text({m for f in every for m in f["months"]}) + " · " + ("From " if min(prices) != max(prices) else "") + f"${min(prices):,}"
         facts = f' data-facts="{e(json.dumps(search_facts(t, v)))}"' if v or not t.get("variants") else ""
         return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""}{facts} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
-                f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
+                f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span><span>{e(sub2)}</span></a></li>')
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
     return f'''        <form class="trip-search" role="search" action="{root}trip-catalog.html">
           <div class="ts-bar">
@@ -1145,6 +1163,7 @@ def trip_search(root):
             <ul>
             {rows}
             </ul>
+            <p class="ts-fine">Prices are per person. Some are samples and may change.</p>
             <a class="ts-custom ts-all" href="{root}trip-catalog.html">Search and filter in our full trip catalog →</a>
             <a class="ts-custom" href="{root}customize.html">Have something else in mind? Plan a custom trip →</a>
           </div>
