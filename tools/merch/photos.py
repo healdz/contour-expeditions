@@ -32,6 +32,7 @@ BASES = {
     "beanie-rust":  dict(url=US("1618354691792-d1d42acfd860"), crop=(205, 430, 2000), recolor=RUST),
     "beanie-black": dict(url=US("1618354691792-d1d42acfd860"), crop=(205, 430, 2000)),
     "bottle":       dict(url=US("1602143407151-7111542de6e8"), crop=(120, 880, 2160)),
+    "bottle-wide":  dict(url=US("1787920814270-15fb7cadf3c3").replace("w=2400", "w=4800"), crop=(1420, 270, 2000)),
     "laptop":       dict(url=US("1663354027456-ce6a7e07d212"), crop=(520, 0, 1440)),
     "card":         dict(url=US("1627618998627-70a92a874cc2"), crop=(690, 0, 1280)),
 }
@@ -39,6 +40,21 @@ BASES = {
 POLY = json.load(open(os.path.join(HERE, "masks.json"))) if os.path.exists(os.path.join(HERE, "masks.json")) else {}
 
 def lum(a): return a @ np.array([.114, .587, .299])
+
+def wide_bottle(im):
+    """Sample bottle: take the old print and the clutter inside it away, and make the blue cap charcoal."""
+    im=im.astype(np.float32); x0,x1,y0,y1=1964,2876,905,2470; H=y1-y0
+    prof=im[2462:2492,x0:x1].mean(0); prof=cv2.GaussianBlur(prof[None],(0,0),9)[0]
+    u=np.linspace(-1,1,x1-x0)[:,None]; t=np.linspace(0,1,H)[:,None,None]
+    glow=1+.16*np.exp(-((u-.05)/.45)**2)-.10*np.exp(-((u+.62)/.10)**2)+.55*np.exp(-((u+.74)/.035)**2)+.22*np.exp(-((u-.80)/.03)**2)-.28*np.abs(u)**7
+    fill=prof[None]*glow[None]*(.80+.20*t)
+    rng=np.random.default_rng(2); n=cv2.GaussianBlur(rng.normal(0,1,(H,x1-x0)).astype(np.float32),(0,0),1.1)*4+cv2.GaussianBlur(rng.normal(0,1,(H,x1-x0)).astype(np.float32),(0,0),60)*120
+    fill=np.clip(fill+n[...,None],0,255)
+    m=np.zeros(im.shape[:2],np.float32); cv2.rectangle(m,(x0+16,y0+75),(x1-5,y1-30),1,-1); m=cv2.GaussianBlur(m,(0,0),sigmaX=7,sigmaY=26)[...,None]
+    full=im.copy(); full[y0:y1,x0:x1]=fill; full[:y0]=im[:y0]; im=im*(1-m)+full*m
+    hsv=cv2.cvtColor((im/255).astype(np.float32),cv2.COLOR_BGR2HSV); r=np.zeros(im.shape[:2],np.float32); r[400:905,1880:2830]=1
+    w=np.clip((hsv[...,1]-.32)/.12,0,1)*((hsv[...,0]>190)&(hsv[...,0]<320))*r; w=cv2.GaussianBlur(w.astype(np.float32),(0,0),2)[...,None]
+    g=im.max(2,keepdims=True); return (im*(1-w)+np.clip((g/255)**1.7*78,0,255)*np.array([1.02,1,.97])*w).clip(0,255).astype(np.uint8)
 
 def clean(im, key):
     """Take the stock item's own label off, so only our logo is on it: copy plain cloth from beside it."""
@@ -50,6 +66,7 @@ def clean(im, key):
     if "1737438696465" in key: im = copy((972, 812, 1316, 926), (15, 122))
     if "1663354027456" in key: im = copy((1095, 755, 1310, 975), (260, -70), 12)
     if "1618354691792" in key: im = copy((1012, 2080, 1354, 2440), (-400, 4), 12)
+    if "1787920814270" in key: im = wide_bottle(im)
     return im
 
 def crop(name):
@@ -209,6 +226,7 @@ def jobs():
     J["trucker"] = ("trucker", lambda im, M: sew(im, M, INKT, REDT, 2560, 1180, 430, rot=-3, R=2.4, phi=0, sag=.06))
     J["beanie-rust"] = ("beanie-rust", lambda im, M: sew(im, M, WHT, INKT, 1190, 2262, 400, R=6, lit=.97))
     J["beanie-black"] = ("beanie-black", lambda im, M: sew(im, M, WHT, REDT, 1190, 2262, 400, R=6, lit=.95))
+    J["bottlewide-logo"] = ("bottle-wide", lambda im, M: put(im, M, "bottle-logo", quad(2420, 1680, 760, 400 / 560), warp=0, fold=.1, cyl=.7, alpha=.96))
     J["bottle-logo"] = ("bottle", bottle("bottle-logo", 400 / 560))
     for n, a, h in (("logo", 960 / 1090, 640), ("words", 1240 / 520, 370), ("ridges", 1240 / 520, 370), ("round", 1, 620), ("topo", 960 / 1090, 640)): J["st-" + n] = ("laptop", laptop("st-" + n, a, h))
     def pack(im, M):
