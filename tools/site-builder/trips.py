@@ -211,8 +211,7 @@ TRIPS = [
     ],
     "photos": {
       "overview": ("camp", "A tent pitched on a high meadow with snow-capped peaks beyond"),
-      "itinerary": ("trail", "Trekkers and a pack animal on a mountain trail below a glaciated ridge"),
-      "included": ("arrieros", "Arrieros leading pack animals across a grassy Andean hillside"),
+      "included": ("trail", "A loaded burro and trekkers on a mountain trail, with snow-capped peaks behind", "82% 50%"),  # owner, 2026-12-29: must show mountains
     },
     "gallery": [
       ("ridge-hiker", "A trekker on a ridge trail beneath a glaciated peak"),

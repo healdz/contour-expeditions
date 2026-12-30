@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 109
+VER = 110
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -639,10 +639,11 @@ def addon_section(t, default):
               <p class="addon-price">Included <small>in the {v["label"].replace(" Days", "-day")} {ad.get("noun", "trek")}. No need to add it.</small></p>
               <a class="btn" href="../reserve.html?trip={v["value"]}#booking-form">Reserve the {v["label"].replace(" Days", "-Day")} {ad.get("noun", "trek").title()} →</a>
             </div>'''
-    return f'''    <section class="section section-panel" id="acclimatization" aria-labelledby="accl-h">
+    # Its own section with its own link at the top of the page (owner, 2026-12-29)
+    return f'''<section class="section" data-sec="acclimatization" aria-labelledby="accl-h">
       <div class="container">
-        <span class="label">Optional Add-On</span>
-        <h2 id="accl-h">{e(ad["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h2>
+        <h2 id="accl-h">Acclimatization</h2>{vpanels(t, lambda v: option_line(t, v))}
+        <h3>{e(ad["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
         {vblocks(t, {True: f'<p class="lead">{e(ad["text"])}</p>', False: f'<p class="lead">{e(ad["text_included"])}</p>'})}
         <div class="grid grid-2 addon-grid">
           <div>
@@ -945,7 +946,7 @@ def build_trip(t):
         over_text = per(lambda v, tv: f'{option_line(t, v)}<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>')
         days_html = per(lambda v, tv: itinerary_section(tv, root, "-" + v["key"]))
         inc_html = per(lambda v, tv: included_section(tv, root, photos if "photos" not in v else v["photos"], "-" + v["key"]))
-        dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v)) + ("\n\n" + addon_section(t, default) if ad else "")
+        dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v))
     else:
         about = stats_box(t, root)
         over_text = f'<p>{e(SUMMARIES[t["slug"]])}</p>'
@@ -958,7 +959,8 @@ def build_trip(t):
             shown.append(x["itinerary"][0]); spare.append(tuple(x["itinerary"][:2]))
     tg = {**t, "gallery": list(t.get("gallery", [])) + spare}
     anchor = lambda i: f'<div id="{i}" class="tl-anchor"></div>'
-    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos")) if k != "gallery" or tg["gallery"])
+    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("acclimatization", "Acclimatization"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos"))
+                  if (k != "gallery" or tg["gallery"]) and (k != "acclimatization" or t.get("addon")))
     panel, bar = booking_panel(t)
     # The picture describes the whole area, the Overview only the picked option (owner, 2026-12-29)
     sub = f'<p class="tl-area">{e(t["overview"])}</p>'
@@ -986,7 +988,7 @@ def build_trip(t):
 
     {anchor("included")}{inc_html}
 
-    {anchor("dates-prices")}{dates_html}
+    {anchor("acclimatization") + addon_section(t, default) + chr(10) + chr(10) + "    " if t.get("addon") else ""}{anchor("dates-prices")}{dates_html}
 
     {anchor("faq")}<section class="section" data-sec="faq" aria-labelledby="faq-h">
       <div class="container">
