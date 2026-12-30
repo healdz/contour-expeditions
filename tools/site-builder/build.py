@@ -37,8 +37,8 @@ DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
-    "terms": "December 29, 2026",
-    "cancellation-policy": "December 29, 2026",
+    "terms": "December 30, 2026",
+    "cancellation-policy": "December 30, 2026",
     "privacy": "December 29, 2026",
 }
 
