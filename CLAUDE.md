@@ -132,6 +132,8 @@ Optional trip fields:
   - History: FormSubmit (alias `f3d10a96e8d7729009c83224eed1bda3`) was activated but took ~77 s to answer and delivered nothing, so it was dropped. Formspree and Forminit were tried before that.
 - **The reserve page** is the step-by-step checkout (see "Booking checkout"). **The enquire page** has the trip select, group size and date pop-up, and auto-writes "Hi, I'm interested in the Via Alpina for N people starting on DATE." Both accept `?trip=&start=&group=` (reserve also `&addon=1`).
 
+- **Waitlist form (owner, 2026-12-29):** every Waitlist button on a trip page opens `/waitlist?trip=<value>` (`build_waitlist()`, `.wl-` styles, "Waitlist form" block in `main.js`), not the contact form. It has the trip filled in and explains that huts and partners often open late, so we can't complete reservations more than a year ahead. Trips and seasons come from the "waitlist" rows in Dates & Prices; a trip with one needs an entry in `WAITLIST_WHO`. Emails arrive at info@ as "Waitlist request". Never promise a place or a date on it, and take no payment. The page is kept out of search and the sitemap.
+
 ### SEO already done
 - `sitemap.xml` and `robots.txt`
 - Canonical URLs, Open Graph and Twitter tags, `og:image`, and `max-image-preview:large`
