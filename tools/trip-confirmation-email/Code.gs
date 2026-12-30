@@ -56,7 +56,7 @@ function setUpConfirmations() {
   if (!props.getProperty('SHEET_ID')) props.setProperty('SHEET_ID', BOOKINGS_SHEET || makeSheet().getId());
   addMissingColumns(bookingsSheet(props));
   if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
-  if (!props.getProperty('FORM_TRAVELER')) makeForm(props, 'TRAVELER', travelerForm());
+  if (!props.getProperty('FORM_TRAVELER')) { makeForm(props, 'TRAVELER', travelerForm()); props.setProperty('WAIVER_VERSION', waiverVersion()); }
   if (!props.getProperty('FORM_INSURANCE')) makeForm(props, 'INSURANCE', insuranceForm());
   if (!props.getProperty('FORM_PLANS')) makeForm(props, 'PLANS', plansForm());
   confirmationsOff();
@@ -101,6 +101,7 @@ function checkConfirmations() {
       else if (row.Email === DRAFT) checkDraft(sheet, row, props);
     });
     countForms(sheet, rows, props);
+    updateWaiver(props);
     addWebsiteBookings(sheet, props); // last, so that a problem with Stripe never holds up an email
   } finally {
     lock.releaseLock();
@@ -252,6 +253,31 @@ function countForms(sheet, rows, props) {
       }
     });
   });
+}
+
+/**
+ * Puts new waiver wording (WAIVER) into the traveler form that is already in use, so its link and answers stay the same.
+ * Only the text under each heading can change this way. For a new, removed or renamed heading, run remakeForms.
+ */
+function updateWaiver(props) {
+  var version = waiverVersion(), id = props.getProperty('FORM_TRAVELER');
+  if (!id || props.getProperty('WAIVER_VERSION') === version) return;
+  var parts = {};
+  FormApp.openById(id).getItems(FormApp.ItemType.SECTION_HEADER).forEach(function (x) { parts[x.getTitle()] = x; });
+  var missing = WAIVER.filter(function (w) { return !parts[w[0]]; });
+  if (!missing.length) {
+    WAIVER.forEach(function (w) { if (parts[w[0]].getHelpText() !== w[1]) parts[w[0]].asSectionHeaderItem().setHelpText(w[1]); });
+  }
+  send(OWNER, missing.length ? 'The waiver form needs an update by hand' : 'The waiver form has the latest wording', {
+    text: missing.length ? 'The traveler form has no part called "' + missing[0][0] + '", so nothing in it was changed. Run remakeForms in the Trip Confirmation Email project.' :
+      'The waiver in the traveler form now matches the latest wording. Its link and answers have not changed.\n\nRead it here: ' + props.getProperty('FORM_TRAVELER_URL')
+  }, false);
+  props.setProperty('WAIVER_VERSION', version); // last, so a failure halfway is tried again
+}
+
+/** A short code that changes whenever the waiver does. */
+function waiverVersion() {
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify(WAIVER), Utilities.Charset.UTF_8));
 }
 
 /* ---------- The trip list from the website ---------- */
@@ -759,7 +785,7 @@ function goToNext(n) {
   return out;
 }
 
-// DRAFT, not reviewed by a lawyer yet. Copied from tab 3 of the policies doc: change it there first, then here, then run remakeForms.
+// DRAFT, not reviewed by a lawyer yet. Copied from tab 3 of the policies doc: change it there first, then here. updateWaiver puts new text in the form; a changed heading needs remakeForms.
 var WAIVER = [
   ['1. The activities and their risks', 'I understand that my trip may include hiking, trekking, scrambling, mountaineering on glaciers and high peaks, travel at high altitude, cycling, surfing, camping, staying in mountain huts and travel by road, rail, cable car and other transport in remote areas, far from medical help ("the Activities").\n\n' +
     'I understand that the Activities carry inherent risks that cannot be removed without changing their nature, and that these can cause injury, illness, permanent disability, death and loss of or damage to property. The risks include, among others:\n' +
