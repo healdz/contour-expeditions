@@ -1091,7 +1091,7 @@ TRIPS = [
         "key": "algarve", "alias": ["8-day", "7-night", "southern-half", "algarve-coast"], "value": "portugal-fishermens-trail-algarve",
         "start_dates": {"windows": [("2027-01-01", "2027-12-31")], "open": "2027-04-01"},  # any date until the real start dates arrive
         "label": "Algarve Coast · 8 Days", "name": "Aljezur to Lagos",
-        "blurb": "Six days of hiking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
+        "blurb": "Spend 6 days hiking Portugal's famous Fishermen's Trail, staying in coastal villages with world-class seafood. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
         "tags": ["7 nights", "Moderate–Challenging"],
         "duration": "8 Days / 7 Nights", "difficulty": 3, "max_elev": "approx. 160 m",
         "start_end": "Lisbon or Faro airport (private transfers included)",
