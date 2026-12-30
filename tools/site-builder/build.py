@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 124
+VER = 125
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1684,7 +1684,8 @@ def build_catalog():
                + checks("sleep", "Where You Sleep", catalog.SLEEP, False))
     payload = {"trips": data, "lengths": {k: [a, b] for k, _, a, b in catalog.LENGTHS}, "prices": {k: [a, b] for k, _, a, b in catalog.PRICES}}
     final = [f'{t["name"]}, {option_names(t, v)[0]}' for t in UNGUIDED + GUIDED for v in t.get("variants", []) if v.get("price_confirmed")]
-    body = f'''    <section class="page-intro cat-intro">
+    body = f'''    <section class="hero hero-small cat-hero">
+      <img style="object-position: 60% 50%" src="assets/img/photos/peru-huayhuash-tents-peaks.jpg" alt="Red and yellow tents at camp with a jagged skyline of snowy peaks behind" fetchpriority="high">
       <div class="container">
         <span class="label">Unguided and Guided</span>
         <h1>Our Full Trip Catalog</h1>

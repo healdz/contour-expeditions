@@ -2234,5 +2234,13 @@
     });
     window.addEventListener("hashchange", function () { if (window.location.hash.indexOf("=") > 0 || !window.location.hash) restore(); });
     restore();
+    // Arriving with a search or filters: start at the trips, not at the photo above them. Back and reload keep their place.
+    var came = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (window.location.hash.indexOf("=") > 0 && (!came || came.type === "navigate")) {
+      var stay = false, start = function () { if (!stay) document.querySelector(".cat-section").scrollIntoView({ behavior: "instant", block: "start" }); };
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (ev) { window.addEventListener(ev, function () { stay = true; }, { passive: true, once: true }); });
+      start();
+      window.addEventListener("load", start);
+    }
   })();
 })();
