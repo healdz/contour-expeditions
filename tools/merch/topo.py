@@ -6,7 +6,7 @@ Writes build/topo.json: per design, contour paths in a 1000-unit box, with the h
 import io, json, math, os, urllib.request
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, zoom as nzoom
+from scipy.ndimage import gaussian_filter, label, zoom as nzoom
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,6 +48,21 @@ def tile(z, x, y):
 # hexagon: same proportions as the logo (20,3.2 34.6,11.6 ... ), scaled so its height is 1000
 HK = 1000 / 33.6
 HEX = [((x - 20) * HK, (y - 20) * HK) for x, y in [(20, 3.2), (34.6, 11.6), (34.6, 28.4), (20, 36.8), (5.4, 28.4), (5.4, 11.6)]]
+
+def sea(g, ax):
+    """Outline of the open water on a coastal map: everything under 6 m that reaches the map's edge."""
+    lab, n = label(g < 6)
+    sizes = np.bincount(lab.ravel()); edge = set(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
+    m = np.isin(lab, [i for i in edge if sizes[i] > .02 * g.size])
+    small = label(~m); hole = np.bincount(small[0].ravel()) < 900; hole[0] = False
+    m |= hole[small[0]]                                   # specks of land where the elevation data is noisy
+    cs = plt.contourf(ax, ax, np.where(m, np.minimum(g, 5.9), np.maximum(g, 6.1)), [-1e5, 6])
+    out = ""
+    for segs, kinds in zip(cs.allsegs, cs.allkinds):
+        for s, k in zip(segs, kinds):
+            out += "".join(("M" if c == 1 else "L") + f"{x:.1f} {y:.1f}" for (x, y), c in zip(s, k) if c in (1, 2))
+    plt.close()
+    return out
 
 def build(name, a):
     z = 13
@@ -97,8 +112,11 @@ def build(name, a):
     la = r[0][0][0] if r else a["c"][0]
     km = 2 * half * 156543.034 * math.cos(math.radians(la)) / 2 ** z / 1000
     print(name, "height km %.1f" % km, "levels", len(lines), int(g.min()), int(g.max()))
-    return dict(lines=lines, route=rt, ends=ends, step=a["step"], km=round(km, 1), lo=int(g.min()), hi=int(g.max()))
+    return dict(lines=lines, route=rt, ends=ends, sea=sea(g, ax) if a.get("coast") else "", step=a["step"], km=round(km, 1), lo=int(g.min()), hi=int(g.max()))
 
 if __name__ == "__main__":
-    out = {k: build(k, a) for k, a in AREAS.items()}
-    json.dump(dict(hex=HEX, areas=out), open(os.path.join(HERE, "build", "topo.json"), "w"))
+    import sys
+    f = os.path.join(HERE, "build", "topo.json"); only = sys.argv[1:]   # name areas to redo just those
+    out = json.load(open(f))["areas"] if only else {}
+    out.update({k: build(k, a) for k, a in AREAS.items() if not only or k in only})
+    json.dump(dict(hex=HEX, areas=out), open(f, "w"))

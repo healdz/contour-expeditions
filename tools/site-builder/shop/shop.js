@@ -39,9 +39,11 @@
 
   function shop() {
     var t = trip(st.trip);
-    return '<section class="sh-sec" id="trip-merch"><div class="container"><h2>Trip Merch</h2><p class="sh-lead">Pick a trip you\'ve been on, or one you\'re dreaming of. Everything in this section then shows that trip\'s map, drawn from real elevation data.</p>' + hexes(true) +
+    return '<section class="sh-sec" id="trip-merch"><div class="container"><h2>Trip Merch</h2><p class="sh-lead">Every item here is made with the map of the trip you pick, drawn from real elevation data.</p>' +
+      '<ol class="steps steps-3 sh-steps">' + [["Pick Your Trip", "Choose one you\'ve been on, or one you\'re dreaming of."], ["Pick Your Merchandise", "Choose a hoodie, T-shirt, bottle or stickers."], ["We Send You Merch Customized to Your Trip", "We make it after you order, then ship it to you."]].map(function (x, i) {
+        return '<li><span class="pin" aria-hidden="true">' + (i + 1) + "</span><div><h3>" + x[0] + "</h3><p>" + x[1] + "</p></div></li>"; }).join("") + '</ol><h3 class="sh-now"><span class="pin">1</span>Pick Your Trip</h3>' + hexes(true) +
       '<div class="sh-banner" id="sh-trip"><img src="' + IMG + t.photo + '.jpg" alt="" width="1300" height="867"><div>' + '<img class="hx-l" src="' + IMG + "map-" + t.id + '.webp" width="900" height="1020" alt="">' +
-      '<div><span class="coords">' + esc(t.place) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.map) + '</p><a class="text-link" href="trips/' + t.page + '">See this trip →</a></div></div></div>' + groups("trip") + "</div></section>" +
+      '<div><span class="coords">' + esc(t.place) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.map) + '</p><a class="text-link" href="trips/' + t.page + '">See this trip →</a></div></div></div><h3 class="sh-now"><span class="pin">2</span>Pick Your Merchandise</h3>' + groups("trip") + "</div></section>" +
       '<section class="sh-sec sh-logo" id="contour-merch"><div class="container"><h2>Contour Merch</h2><p class="sh-lead">These items have our logo or our ridgelines on them, and aren\'t about one trip.</p>' + groups("logo") + "</div></section>";
   }
 

@@ -2,7 +2,7 @@
 #shop :is(h1, h2, h3, p, .sh-lab) { background: #fff; box-shadow: 0 0 14px 12px #fff; }
 #shop :is(.sh-banner, .sh-chosen) :is(h2, h3, p) { background: none; box-shadow: none; }
 .sh-sec { padding: 2.8rem 0 2.5rem; scroll-margin-top: var(--header-h); } .sh-sec h2 { margin: 0; width: fit-content; } .sh-lead { margin: .5rem 0 0; font-size: 1.1rem; max-width: 46rem; width: fit-content; } .sh-logo .container { border-top: 1px solid var(--rule); padding-top: 2.8rem; } .sh-logo { padding-top: 0; }
-body.sh-viewing .sh-hero { display: none; } .sh-first { padding-top: 1rem; }
+body.sh-viewing :is(.sh-hero, .sh-choice) { display: none; } .sh-first { padding-top: 1rem; }
 .sh-hexes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; }
 .sh-big { grid-template-columns: repeat(6, 1fr); gap: .8rem; margin-top: 1.4rem; }
 .sh-hexes button { background: #fff; border: 2px solid transparent; border-radius: 8px; padding: .5rem .25rem .45rem; cursor: pointer; font: 500 .8rem/1.25 var(--font-body); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
@@ -40,8 +40,14 @@ body.sh-viewing .sh-hero { display: none; } .sh-first { padding-top: 1rem; }
 .sh-tot { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.15rem; border-top: 2px solid var(--ink); padding-top: .8rem; } #sh-pay { width: 100%; justify-content: center; margin-top: .8rem; } #sh-pay:disabled { opacity: .45; } #sh-note { margin: .8rem 0 0; }
 #sh-open[hidden] { display: none; } .sh-one { grid-template-columns: 1fr; } .sh-one .sh-main { grid-column: 1; }
 #sh-thanks { margin-top: 2rem; } #sh-thanks:not([hidden]) { border: 2px solid var(--accent); border-radius: 6px; padding: 1.4rem 1.6rem; background: #fff; width: min(100% - 2.5rem, 46rem); } #sh-thanks h2 { margin: 0 0 .5rem; } #sh-thanks p { margin: 0; }
+.sh-choice { padding: 2.4rem 0 0; } .sh-choice h2 { text-align: center; margin: 0 auto 1.3rem; width: fit-content; background: #fff; box-shadow: 0 0 14px 12px #fff; }
+.sh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; } .sh-two > a { display: grid; grid-template-columns: 40% 1fr; background: #fff; border: 2px solid var(--rule); border-radius: 6px; overflow: hidden; text-decoration: none; color: var(--ink); }
+.sh-two > a:hover, .sh-two > a:focus-visible { border-color: var(--accent); } .sh-two img { width: 100%; height: 100%; max-height: 300px; object-fit: cover; } .sh-two > a > span { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .6rem; padding: 1.4rem; } .sh-two b { font: 500 1.7rem/1.15 var(--font-display); text-transform: uppercase; } .sh-two .btn { margin-top: .4rem; }
+#shop .sh-steps { margin: 2.2rem 0 0; } .sh-steps h3 { width: fit-content; margin-inline: auto; } .sh-steps p { margin: 0; }
+.sh-now { display: flex; align-items: center; gap: .7rem; margin: 2.4rem 0 0; font-size: 1.5rem; width: fit-content; } .sh-now .pin { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 1.1rem; letter-spacing: 0; }
 @media (max-width: 1060px) { .sh-grid, .sh-n5 { grid-template-columns: repeat(3, 1fr); } .sh-item { gap: 1.8rem; } }
 @media (max-width: 760px) {
+  .sh-two { grid-template-columns: 1fr; gap: .9rem; } .sh-two > a > span { padding: 1rem; } .sh-two b { font-size: 1.35rem; } .sh-steps h3 { margin-inline: 0; }
     .sh-grid, .sh-n5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem .8rem; } .sh-t { flex-direction: column; gap: 0; }
   .sh-big { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; } .sh-big button { font-size: .78rem; padding: .4rem .1rem; } .sh-sec { padding-top: 2rem; } .sh-logo .container { padding-top: 2rem; }
   .sh-banner > div { padding: 1.2rem; gap: 1rem; } .hx-l { width: 84px; } .sh-banner::after { background: rgba(20,24,27,.68); }

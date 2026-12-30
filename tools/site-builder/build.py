@@ -1825,10 +1825,16 @@ def build_shop():
       <div class="container">
         <h1>Contour Merchandise</h1>
         <p class="subtitle">Clothing, hats, bottles and stickers, with the map of your trip or with our logo.</p>
-        <div class="hero-actions"><a class="btn" href="#trip-merch">Trip Merch</a><a class="btn btn-light" href="#contour-merch">Contour Merch</a></div>
       </div>
     </section>
     <div id="sh-thanks" class="container" role="status" hidden><h2 tabindex="-1">Thank You for Your Order</h2><p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact.html">contact us</a>.</p></div>
+    <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
+      <h2 id="sh-ch">Which Kind Would You Like?</h2>
+      <div class="sh-two">
+        <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="960" height="1200"><span><b>Trip Merch</b><span>The map of one of our trips is on it. You pick the trip, then the item.</span><span class="btn">Pick a Trip</span></span></a>
+        <a href="#contour-merch"><img src="assets/shop/fivepanel-tan.jpg" alt="Tan five-panel hat with our stitched logo" width="960" height="1200"><span><b>Contour Merch</b><span>Our logo or ridgelines are on it, with no trip map. You only pick the item.</span><span class="btn">See Contour Merch</span></span></a>
+      </div>
+    </div></section>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
