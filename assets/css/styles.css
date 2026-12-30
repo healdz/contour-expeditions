@@ -136,6 +136,17 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 }
 .nav-toggle svg { display: block; }
 
+/* Search in the top bar (owner, 2026-12-29) */
+/* A box like Contact's, to its left. On small screens it is beside the menu button; phones show only the magnifying glass. */
+.container > .nav-search { display: none; }
+.nav-search svg { width: 16px; height: 16px; flex: none; }
+.primary-nav .nav-find a { gap: 0.5em; }
+.nav-searchbar { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--rule); box-shadow: var(--shadow); padding: 0.9rem 0; }
+.nav-searchbar[hidden] { display: none; }
+.site-header .nav-searchbar .container { height: auto; gap: 0.6rem; }
+.nav-searchbar input { flex: 1; min-width: 0; padding: 0.65rem 0.9rem; border: 1px solid var(--slate-light); border-radius: var(--radius); font: inherit; font-size: 1rem; color: var(--ink); }
+.nav-searchbar input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+
 .primary-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
 .primary-nav a, .primary-nav .dropdown-toggle {
   font-family: var(--font-display);
@@ -151,6 +162,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .primary-nav a:hover, .primary-nav .dropdown-toggle:hover,
 .primary-nav a[aria-current="page"], .primary-nav .is-current > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
 .primary-nav .nav-cta { margin-left: 0.5rem; }
+.primary-nav .nav-find + .nav-cta { margin-left: 0.25rem; }
 .primary-nav .nav-cta a { border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 0.5rem 0.9rem; }
 .primary-nav .nav-cta a:hover { background: var(--ink); color: #fff; }
 
@@ -162,14 +174,18 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   .has-dropdown > :is(.nav-top, .dropdown-toggle) { height: 100%; }
 }
 @media (min-width: 1024px) { .primary-nav > ul > li { white-space: nowrap; } }
-@media (min-width: 1024px) and (max-width: 1239px) { /* six names fit on one line (Full Trip Catalog added 2026-12-30) */
+@media (min-width: 1024px) { /* all the names and the Search box fit on one line (Full Trip Catalog added 2026-12-30) */
   .primary-nav > ul { gap: 0; }
-  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { letter-spacing: 0.07em; font-size: 0.85rem; padding-left: 0.6rem; padding-right: 0.6rem; }
+  .primary-nav a, .primary-nav .dropdown-toggle { letter-spacing: var(--nav-ls); }
+  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: var(--nav-fs); padding-left: var(--nav-px); padding-right: var(--nav-px); }
   .primary-nav > ul > li > .nav-top { padding-right: 0; }
   .primary-nav .dropdown-toggle { padding-left: 0.3rem; }
   .primary-nav .nav-cta { margin-left: 0.35rem; }
   .primary-nav .nav-cta a { padding: 0.5rem 0.7rem; }
+  .primary-nav { --nav-ls: 0.09em; --nav-fs: 0.86rem; --nav-px: 0.6rem; }
 }
+@media (min-width: 1024px) and (max-width: 1219px) { .primary-nav { --nav-ls: 0.06em; --nav-fs: 0.84rem; --nav-px: 0.52rem; } }
+@media (min-width: 1024px) and (max-width: 1119px) { .primary-nav { --nav-ls: 0.03em; --nav-fs: 0.81rem; --nav-px: 0.38rem; } .primary-nav .nav-cta a { padding: 0.5rem 0.55rem; } }
 .has-dropdown:hover > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
 .dropdown-toggle .chev { transition: transform 0.15s; }
 .dropdown-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
@@ -187,6 +203,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .dropdown .dropdown-all { border-bottom: 1px solid var(--rule); margin-bottom: 0.35rem; padding-bottom: 0.35rem; }
 
 @media (max-width: 1023px) {
+  .primary-nav .nav-find { display: none; }
+  .container > .nav-search {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; flex: none; height: 40px; margin-left: auto; padding: 0 0.9rem;
+    border: 1px solid var(--rule); border-radius: var(--radius); color: var(--ink); text-decoration: none;
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.88rem;
+  }
   .nav-toggle { display: block; }
   /* Absolute, not fixed: the header's backdrop-filter makes it the containing
      block for fixed children, which collapsed the menu to zero height. */
@@ -212,6 +234,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   .primary-nav .nav-cta { margin: 1.25rem 0 0; border-bottom: 0; }
   .primary-nav .nav-cta a { justify-content: center; }
   body.nav-open { overflow: hidden; }
+}
+
+@media (max-width: 479px) {
+  .container > .nav-search { width: 44px; height: 44px; padding: 0; border: 0; margin-right: -0.4rem; }
+  .container > .nav-search span { display: none; }
+  .container > .nav-search svg { width: 20px; height: 20px; }
 }
 
 /* ---------- Sections ---------- */
@@ -1337,9 +1365,11 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-none .btn { flex: none; }
 .cat-main .cat-none { flex-wrap: wrap; }
 .cat-none h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
-.cat-none p { margin: 0; font-size: 1.05rem; text-wrap: balance; }
+.cat-none p { margin: 0; font-size: 1.05rem; max-width: none; text-wrap: pretty; }
 .cat-none p + p { margin-top: 0.6rem; }
-.cat-none p a { color: var(--accent-dark); font-weight: 500; }
+.cat-none p a { color: var(--accent-dark); font-weight: 500; white-space: nowrap; }
+.cat-none h2 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.cat-note { margin: 0 0 1rem; font-size: 1rem; }
 .cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
 .cat-card { display: grid; grid-template-columns: 250px minmax(0, 1fr); background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .cat-card[hidden], .cat-opts li[hidden] { display: none; }
@@ -1406,3 +1436,23 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .ov-other { margin-top: 1.5rem; }
 @media (max-width: 760px) { .ov-all { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 560px) { .ov-photos { gap: 0.5rem; } .ov-photos img { aspect-ratio: 3 / 4; } }
+
+/* ---------- Waitlist form (2026-12-29): message and form on the left; on the right the trip card follows the scroll down to the steps (owner) ---------- */
+.wl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.wl-top, .wl-form { grid-column: 1; }
+.wl-side { grid-column: 2; grid-row: 1 / 3; align-self: stretch; display: flex; flex-direction: column; gap: 2rem; }
+.wl-follow { flex: 1; }
+.wl-card { position: sticky; top: calc(var(--header-h) + 1.25rem); }
+.wl-next .steps { margin-bottom: 0; }
+.wl-card[hidden], .wl-hint[hidden] { display: none; }
+.wl-trip { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.25rem; color: var(--accent-dark); line-height: 1.3; margin: -0.3rem 0 1rem; } /* the lettering starts level with the top of the trip card (owner) */
+.wl-why { max-width: 46rem; border-left: 3px solid var(--accent); padding-left: 1.25rem; font-size: 1.08rem; }
+.wl-why p { margin: 0 0 0.75rem; }
+.wl-why p:last-child { margin-bottom: 0; }
+.wl .form { gap: 1.25rem; }
+.wl-hint { margin: -0.65rem 0 0; }
+.wl-free { margin: 0.75rem 0 0; }
+.wl #f-msg { min-height: 110px; }
+.wl input[type="date"] { min-height: 3.1rem; -webkit-appearance: none; appearance: none; }
+@media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl-top { margin-top: 0.9rem; } .wl-side { display: contents; } .wl-card { position: static; } .wl-next { order: 1; } }
+.wl-priority { color: var(--accent-dark); }

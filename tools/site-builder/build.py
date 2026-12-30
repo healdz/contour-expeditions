@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 99
+VER = 104
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -37,7 +37,7 @@ PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to r
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
     "terms": "December 23, 2026",
     "cancellation-policy": "December 20, 2026",
-    "privacy": "December 21, 2026",
+    "privacy": "December 29, 2026",
 }
 
 
@@ -124,7 +124,10 @@ ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
 
+MAGNIFIER = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
+
 def nav(root, active):
+    # Search is written twice: in the menu before Contact on wide screens, and beside the menu button on small ones (styles.css shows one).
     # Clicking the name opens the page; hovering, or the small arrow on touch screens and keyboards, opens the list (owner, 2026-12-29).
     def dd(key, title, href, items):
         cur = ' class="has-dropdown is-current"' if active == key else ' class="has-dropdown"'
@@ -147,6 +150,7 @@ def nav(root, active):
         {LOGO_H}
         <img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="">
       </a>
+      <a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.8"/></svg>
       </button>
@@ -157,6 +161,7 @@ def nav(root, active):
           {link("customize", "customize.html", "Customize Your Adventure")}
           {link("catalog", "trip-catalog.html", "Full Trip Catalog")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
+          <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
           {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
         </ul>
       </nav>
@@ -186,7 +191,7 @@ def footer(root):
       <div class="footer-grid">
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
-          <p class="footer-tagline">Guided, self-guided and custom trips in the mountains and along the coast.</p>
+          <p class="footer-tagline">Guided, unguided and custom trips in the mountains and along the coast.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
           <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
@@ -228,7 +233,7 @@ def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=
         raise SystemExit(f"{path}: a title has italics (<em> or <i>). Take them out.")
     depth = path.count("/")
     root = root if root is not None else "../" * depth
-    full_title = f"{title} | Contour Expeditions" if title else "Contour Expeditions | Guided & Self-Guided Adventure Travel"
+    full_title = f"{title} | Contour Expeditions" if title else "Contour Expeditions | Guided & Unguided Adventure Travel"
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -286,7 +291,7 @@ def difficulty(n):
     return f'<span class="difficulty"><svg viewBox="0 0 64 18" role="img" aria-label="Difficulty {n} of 5">{rings}</svg>{DIFFICULTY[n]}</span>'
 
 def badge(t):
-    return f'<span class="badge badge-{t["type"]}">{"Guided" if t["type"] == "guided" else "Self-guided"}</span>'
+    return f'<span class="badge badge-{t["type"]}">{"Guided" if t["type"] == "guided" else "Unguided"}</span>'
 
 def trip_card(t, root):
     return f'''<a class="trip-card" href="{root}trips/{t["slug"]}.html">
@@ -499,10 +504,15 @@ def _usd(x):
     return int(x.replace("$", "").replace(",", "").replace("+", ""))
 
 
+def waitlist_href(root, value):
+    """The trip's waitlist form (owner, 2026-12-29). No #form at the end, so guests see why there's a waitlist first."""
+    return f"{root}waitlist.html?trip={value}"
+
+
 def booking_options(t, v, root):
     """Booking options for a trek version, like the Via Alpina table: the season, the add-on, and next season."""
     if v.get("dates") is not None:
-        return [(e(d), e(pp(p)), st, f'{root}contact.html?trip={v["value"]}#contact-form' if st == "waitlist" else f'{root}reserve.html?trip={v["value"]}#booking-form')
+        return [(e(d), e(pp(p)), st, waitlist_href(root, v["value"]) if st == "waitlist" else f'{root}reserve.html?trip={v["value"]}#booking-form')
                 for d, p, st in v["dates"]]
     today = _dt.date.today().isoformat()
     starts = sorted(_dt.date.fromisoformat(d) for d, _ in v["departures"] if d >= today)
@@ -523,7 +533,7 @@ def booking_options(t, v, root):
         nxt = b.year + 1
     else:
         nxt = _dt.date.today().year + 1
-    out.append((f"{nxt} season", "TBD", "waitlist", f'{root}contact.html?trip={v["value"]}#contact-form'))
+    out.append((f"{nxt} season", "TBD", "waitlist", waitlist_href(root, v["value"])))
     return out
 
 
@@ -753,7 +763,7 @@ def dates_section(t, root, sfx="", variant=None):
     if variant:
         options = [(label, e(p), s, href) for label, p, s, href in booking_options(t, variant, root)]
     else:
-        options = [(e(d), e(pp(p)), s, f'{root}contact.html?trip={value}#contact-form' if s == "waitlist" else f'{root}reserve.html?trip={value}#booking-form') for d, p, s in t["dates"]]
+        options = [(e(d), e(pp(p)), s, waitlist_href(root, value) if s == "waitlist" else f'{root}reserve.html?trip={value}#booking-form') for d, p, s in t["dates"]]
     rows = "".join(f'''
               <tr>
                 <td>{label}</td>
@@ -893,7 +903,7 @@ def build_trip(t):
 
     def why_grid(items):
         return '<ul class="tl-points">' + "".join(f'<li><strong>{e(h)}</strong><p>{e(p)}</p></li>' for h, p in items) + "</ul>"
-    kind = "Guided Expedition" if guided else "Self-Guided Adventure"
+    kind = "Guided Expedition" if guided else "Unguided Adventure"
     ad = t.get("addon")
 
     if variants:
@@ -999,18 +1009,20 @@ def build_trip(t):
 
 
 # Words people may type in the home page search (owner, 2026-12-29), on top of each trip's name. A new trip needs an entry.
+# The last ones are nearby places people know (owner, 2026-12-29); only use places the trip page mentions.
+# Place names have a capital: the search counts them as places, and shows them that way in "Did you mean".
 # Words that fit only one version (Chimborazo, Alta Via 1, 5 days) come from that version's label, route and length.
 SEARCH_WORDS = {
-    "peru-huayhuash": "peru peruvian south america andes huayhuash circuit trek trekking hike hiking walking camping mountains lakes guide",
-    "ecuador-mountaineering": "ecuador south america andes volcano volcanoes mountaineering climb climbing summit glacier mountains guide",
-    "dolomites-multisport": "dolomites italy italian alps europe multisport hike hiking via ferrata bike biking cycling ebike rock climb climbing mountains guide",
-    "dolomites-hut-to-hut": "dolomites italy italian alps europe hut huts rifugio trek trekking hike hiking walking mountains",
-    "morocco-surf-safari": "morocco moroccan africa taghazout agadir atlantic coast surf surfing beach beaches ocean yoga hammam guide",
-    "balkans-bikepacking": "balkans bosnia herzegovina montenegro sarajevo kotor durmitor europe bike biking bikepacking cycling gravel mountains",
-    "picos-de-europa": "picos europa spain spanish asturias europe hut huts refuge refugio trek trekking hike hiking walking mountains",
-    "portugal-fishermens-trail": "portugal portuguese fishermens fisherman rota vicentina atlantic coast coastal europe inn inns trek trekking hike hiking walking beach beaches ocean",
-    "slovenia-julian-alps": "slovenia slovenian julian alps triglav bohinj europe hut huts trek trekking hike hiking walking mountains lakes",
-    "swiss-via-alpina": "switzerland swiss alps via alpina europe hut huts trek trekking hike hiking walking backpacking mountains",
+    "peru-huayhuash": "Peru Peruvian South America Andes Huayhuash circuit trek trekking hike hiking walking camping mountains lakes guide Huaraz Lima Cordillera Blanca Huascarán",
+    "ecuador-mountaineering": "Ecuador South America Andes volcano volcanoes mountaineering climb climbing summit glacier mountains guide Quito Riobamba",
+    "dolomites-multisport": "Dolomites Italy Italian Alps Europe multisport trek trekking hike hiking walking via ferrata bike biking cycling ebike rock climb climbing mountains guide Venice",
+    "dolomites-hut-to-hut": "Dolomites Italy Italian Alps Europe hut huts rifugio trek trekking hike hiking walking mountains Fassa Rosengarten",
+    "morocco-surf-safari": "Morocco Moroccan Africa Taghazout Agadir Atlantic coast surf surfing beach beaches ocean yoga hammam guide",
+    "balkans-bikepacking": "Balkans Bosnia Herzegovina Montenegro Sarajevo Kotor Durmitor Europe bike biking bikepacking cycling gravel mountains",
+    "picos-de-europa": "Picos Europa Spain Spanish Asturias Europe hut huts refuge refugio trek trekking hike hiking walking mountains Cangas Onís",
+    "portugal-fishermens-trail": "Portugal Portuguese Fishermens fisherman Rota Vicentina Atlantic coast coastal Europe inn inns trek trekking hike hiking walking beach beaches ocean Lisbon Faro",
+    "slovenia-julian-alps": "Slovenia Slovenian Julian Alps Triglav Bohinj Europe hut huts trek trekking hike hiking walking mountains lakes Ljubljana",
+    "swiss-via-alpina": "Switzerland Swiss Alps via Alpina Europe hut huts trek trekking hike hiking walking backpacking mountains Interlaken Jungfrau Eiger Mönch Wengen Zurich Geneva",
 }
 SEARCH_PLACE = {
     "peru-huayhuash": "Peru", "ecuador-mountaineering": "Ecuador", "dolomites-multisport": "Italy", "dolomites-hut-to-hut": "Italy",
@@ -1030,12 +1042,10 @@ SEARCH_NAMES = {
 
 def filter_words(x, key):
     """The names of the catalog filters a trip or version fits, so typing one finds it. Huts and inns to sleep in are left
-    out: they would make "hut to hut" find trips that only stay at a hut."""
+    out: they would make "hut to hut" find trips that only stay at a hut. Lengths and prices are read as numbers (search_facts)."""
     types, sleep = catalog.KIND[key]
-    days, price = int(_re.match(r"\d+", x["duration"])[0]), _usd(x["price"])
     names = [label for k, label in catalog.TYPES if k in types] + [DIFFICULTY[x["difficulty"]]]
     names += [{"hut": "", "inn": "Hotels guesthouses", "tent": "Tents"}[k] for k in sleep]
-    names += [label for rows, n in ((catalog.LENGTHS, days), (catalog.PRICES, price)) for _, label, a, b in rows if a <= n <= b]
     return " " + " ".join(names)
 
 
@@ -1045,11 +1055,42 @@ def search_words(t, v=None):
     words = f'{t["name"]} {SEARCH_WORDS[t["slug"]]} {"Guided" if t["type"] == "guided" else "Unguided"}'
     if v:
         words = f'{option_names(t, v)[0]} {v["name"]}'
-    if v or not t.get("variants"):  # length as single words: "4 Days / 3 Nights" is "4day 3night"
-        words += " " + " ".join(n + u.lower() for n, u in _re.findall(r"(\d+) (Day|Night)", x["duration"]))
+    if v or not t.get("variants"):
         words += " " + " ".join(p if isinstance(p, str) else p[2] for p in x["route"]) + " " + x["activities"]
         words += filter_words(x, f'{t["slug"]}/{v["key"]}' if v else t["slug"])
     return words
+
+
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def months_of(text):
+    """The months in a "When to Go" line from trip_stats.py: "Late June to mid-September" is [6, 7, 8, 9]."""
+    if text.startswith("All year"):
+        return list(range(1, 13))
+    out = []
+    for part in _re.split(r", | and ", text):
+        found = [_MONTHS.index(m) for m in _re.findall("|".join(_MONTHS), part)]
+        if len(found) not in (1, 2):
+            raise SystemExit(f'Search: can\'t read the months in "{text}" (trip_stats.py)')
+        out += [(found[0] + i) % 12 + 1 for i in range((found[-1] - found[0]) % 12 + 1)]
+    return sorted(set(out))
+
+
+def search_facts(t, v=None):
+    """What the search reads as facts, not words: days, price, months, difficulty, group size, private rooms."""
+    x, key = v or t, f'{t["slug"]}/{v["key"]}' if v else t["slug"]
+    return {"days": int(_re.match(r"\d+", x["duration"])[0]), "price": _usd(x["price"]), "months": months_of(STAY[key][4]), "level": x["difficulty"],
+            "max": t.get("max_group", 10), "priv": STAY[key][0].startswith("Private")}
+
+
+def search_places():
+    """Places we don't go to, with the closest trips for them (catalog.py), for the search in main.js."""
+    slugs = {t["slug"] for t in TRIPS}
+    rows = [{"names": names.split("|"), "trips": trips} for names, trips in catalog.CLOSEST] + [{"names": catalog.ELSEWHERE.split("|"), "trips": []}]
+    if any(s not in slugs for r in rows for s in r["trips"]):
+        raise SystemExit("Search: CLOSEST in catalog.py names a trip that doesn't exist")
+    return f'<script type="application/json" id="search-places">{json.dumps(rows)}</script>'
 
 
 def trip_search(root):
@@ -1063,7 +1104,8 @@ def trip_search(root):
             title = option_names(t, v)[0]
         sub = [t["name"]] if v else []
         sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
-        return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
+        facts = f' data-facts="{e(json.dumps(search_facts(t, v)))}"' if v or not t.get("variants") else ""
+        return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""}{facts} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
                 f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
     rows += (f'\n            <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="{root}customize.html">'
@@ -1083,6 +1125,7 @@ def trip_search(root):
             <a class="ts-custom ts-all" href="{root}trip-catalog.html">Search and filter in our full trip catalog →</a>
             <a class="ts-custom" href="{root}customize.html">Have something else in mind? Plan a custom trip →</a>
           </div>
+          {search_places()}
         </form>'''
 
 
@@ -1232,7 +1275,7 @@ def build_home():
         "email": EMAIL,
         "telephone": PHONE_TEL,
         "address": {"@type": "PostalAddress", "addressLocality": "Golden", "addressRegion": "CO", "addressCountry": "US"},
-        "description": "Guided expeditions, self-guided adventures, and custom trips in Peru, Ecuador, the Alps, Morocco, and the Balkans.",
+        "description": "Guided expeditions, unguided adventures, and custom trips in Peru, Ecuador, the Alps, Morocco, and the Balkans.",
         "areaServed": ["Peru", "Ecuador", "Italy", "Switzerland", "Morocco", "Bosnia and Herzegovina", "Montenegro"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": t["name"], "url": abs_url(f"trips/{t['slug']}.html")}} for t in TRIPS],
     }
@@ -1240,7 +1283,7 @@ def build_home():
         {"@type": "WebSite", "@id": SITE_URL + "#website", "name": "Contour Expeditions", "alternateName": "contour-expeditions.com",
          "url": SITE_URL, "publisher": {"@id": SITE_URL + "#organization"}},
         home_ld]}
-    page("index.html", "", "Guided, self-guided and custom trips in Peru, Ecuador, the Alps, the Dolomites, Morocco and the Balkans. We plan the route and book the places you'll stay.", "home", body, ld=home_ld)
+    page("index.html", "", "Guided, unguided and custom trips in Peru, Ecuador, the Alps, the Dolomites, Morocco and the Balkans. We plan the route and book the places you'll stay.", "home", body, ld=home_ld)
 
 
 APP_FEATURES = [
@@ -1456,17 +1499,15 @@ def build_catalog():
         for v in t.get("variants") or [None]:
             x, key = v or t, f'{t["slug"]}/{v["key"]}' if v else t["slug"]
             types, sleep = catalog.KIND[key]
-            days = int(_re.match(r"\d+", x["duration"])[0])
             cal = panel_calendar(t, v) or {}
             kind = "departures" if v and v.get("departures") and not v.get("availability") else "huts" if cal.get("src") else "windows" if cal.get("windows") else "starts" if cal.get("starts") else ""
-            opts.append({"words": search_words(t, v) if v else "", "days": days, "level": x["difficulty"], "price": _usd(x["price"]), "types": types, "sleep": sleep,
-                         "max": t.get("max_group", 10), "kind": kind, **({"src": cal["src"].replace("../", "", 1)} if cal.get("src") else {}),
+            opts.append({"words": search_words(t, v) if v else "", **search_facts(t, v), "types": types, "sleep": sleep, "kind": kind, **({"src": cal["src"].replace("../", "", 1)} if cal.get("src") else {}),
                          **{k: cal[k] for k in ("windows", "starts") if cal.get(k)}})
             name, length = option_names(t, v) if v else (t["subtitle"], t["duration"])
             line = length + " · " + DIFFICULTY[x["difficulty"]] + " · " + STAY[key][4]
             rows += (f'<li><a href="trips/{t["slug"]}.html{"#" + v["key"] if v else ""}"><span class="cat-on"><strong>{e(name)}</strong><small>{e(line)}</small><small class="cat-fit" hidden></small></span>'
                      f'<span class="cat-op">{x["price"]}</span></a></li>')
-        data.append({"words": search_words(t), "style": t["type"], "countries": places, "options": opts})
+        data.append({"slug": t["slug"], "words": search_words(t), "style": t["type"], "countries": places, "options": opts})
         cards += f'''<li class="cat-card">
               <a class="cat-img" href="trips/{t["slug"]}.html" tabindex="-1" aria-hidden="true"><img src="{img(t, "", "thumb")}" alt="" loading="lazy">{badge(t)}</a>
               <div class="cat-body">
@@ -1523,6 +1564,7 @@ def build_catalog():
           <div class="cat-none" hidden></div>
           <div class="cat-head"><p class="cat-count" role="status">{len(TRIPS)} trips, {n_opts} options</p>
             <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="level">Easiest first</option></select></label></div>
+          <p class="cat-note" role="status" hidden></p>
           <div class="cat-chips" hidden></div>
           <ul class="cat-list">
             {cards}
@@ -1535,6 +1577,7 @@ def build_catalog():
         </div>
       </div>
       <script type="application/json" id="catalog-data">{json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")}</script>
+      {search_places()}
       <noscript><style>.cat {{ display: block }} .cat-side, .cat-head label {{ display: none }}</style></noscript>
     </section>'''
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Contour Expeditions trips",
@@ -1743,7 +1786,7 @@ def build_about():
     </section>
 
 {cta("Talk to Us", "Tell us which trip you're interested in, or what you'd like to plan.", "contact.html", "Get in Touch")}'''
-    page("about.html", "About", "Contour Expeditions is a small company in Golden, Colorado. We plan guided, self-guided and custom trips.", "about", body)
+    page("about.html", "About", "Contour Expeditions is a small company in Golden, Colorado. We plan guided, unguided and custom trips.", "about", body)
 
 
 def trip_options():
@@ -1900,6 +1943,114 @@ def checkout_catalog(root=""):
     return out
 
 
+# The natural events named first in the waitlist page's explanation (owner, 2026-12-29). Trips not listed use the mountain one.
+WAITLIST_EVENTS = {
+    "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe for visitors",  # owner's words; only where there are glaciers
+    "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe for visitors",
+    "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe for visitors",
+    "ecuador-mountaineering": "heavy snow, changes to glaciers, or volcanic activity that can close huts, change routes, or make a climb unsafe for visitors",
+}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def waitlist_catalog():
+    """Every trip and version with a waitlist row in Dates & Prices, and what its waitlist form shows."""
+    base = checkout_catalog()
+    out = {}
+    for t in TRIPS:
+        for v in t.get("variants") or [None]:
+            rows = [(o[0], o[2]) for o in booking_options(t, v, "")] if v else [(d, s) for d, _, s in t["dates"]]
+            row = next((label for label, s in rows if s == "waitlist"), None)
+            if not row:
+                continue
+            value = v["value"] if v else t["slug"]
+            when = STAY[f'{t["slug"]}/{v["key"]}' if v else t["slug"]][4]
+            year = _re.search(r"20\d\d", row)[0]
+            first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
+            c = base[value]
+            out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
+                          "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
+                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.findall(r"20\d\d", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
+                          "soon": ((v or t).get("soon") or "").split(". ")[0]}
+    return out
+
+
+def build_waitlist():
+    """Join the Waitlist (owner, 2026-12-29): opened from a trip's Waitlist buttons with that trip filled in. It explains why
+    we can't book more than a year ahead. Don't promise more than the owner's own wording does, and take no payment."""
+    cat = waitlist_catalog()
+    opts = "".join(f'<option value="{k}">{e(c["name"])}{": " + e(c["label"]) if c["label"] else ""}</option>' for k, c in cat.items())
+    body = f'''    <section class="page-intro">
+      <div class="container">
+        <span class="label">Waitlist</span>
+        <h1>Join the Waitlist</h1>
+      </div>
+      <div class="container wl">
+        <div class="wl-top">
+        <p class="wl-trip" aria-live="polite" hidden></p>
+        <div class="wl-why">
+          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. <strong class="wl-priority">Due to these variable conditions, we don't accept trip deposits until the year prior to the reservation start date.</strong></p>
+          <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
+          <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p>
+          <p class="wl-soon" hidden></p>
+        </div>
+        </div>
+        <div class="wl-side">
+        <div class="wl-follow">
+        <aside class="summary-card wl-card" aria-label="Your trip" hidden>
+          <img class="summary-img" alt="">
+          <div class="summary-body">
+            <span class="label">Your Trip</span>
+            <h3 class="summary-name"></h3>
+            <p class="summary-version"></p>
+            <dl class="summary-rows"></dl>
+            <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
+          </div>
+        </aside>
+        </div>
+        <div class="wl-next">
+          <h2>What Happens Next</h2>
+          <ol class="steps steps-compact">
+            <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
+            <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
+            <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
+          </ol>
+        </div>
+        </div>
+        <div class="wl-form" id="waitlist-form">
+          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.")}
+            <input type="hidden" name="season" value="">
+            <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
+              <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
+            <div class="form-row">
+              <div class="field"><label for="f-date1">Preferred start date <span class="req">*</span></label><input id="f-date1" name="preferred start date" type="date" required aria-describedby="f-date-hint"></div>
+              <div class="field"><label for="f-date2">Second choice</label><input id="f-date2" name="second choice start date" type="date" aria-describedby="f-date-hint"></div>
+            </div>
+            <p class="date-fields-note wl-hint" id="f-date-hint" hidden></p>
+            <div class="form-row">
+              <div class="field"><label for="f-flex">How flexible are you?</label>
+                <select id="f-flex" name="flexibility"><option value="days">A few days earlier or later</option><option value="weeks">A week or two earlier or later</option><option value="season">Any time in the season</option><option value="none">Only the dates above</option></select></div>
+              <div class="field"><label for="f-group">Group size</label>
+                <select id="f-group" name="group size">{group_options()}</select></div>
+            </div>
+            <p class="date-fields-note group-large-note wl-hint" hidden>Larger groups are welcome. Tell us how many of you there are under "Requests".</p>
+            <div class="form-row">
+              <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+            </div>
+            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="f-msg">Requests</label><p class="field-hint" id="f-msg-hint">Tell us about anything you'd like us to know or plan for, or ask us a question.</p><textarea id="f-msg" name="requests" aria-describedby="f-msg-hint"></textarea></div>
+            {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
+            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservation window opens we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
+          </form>
+        </div>
+      </div>
+    </section>'''
+    extra = f'\n  <script type="application/json" id="waitlist-trips">{json.dumps(cat, ensure_ascii=False)}</script>'
+    page("waitlist.html", "Join the Waitlist", "Join the waitlist for a Contour Expeditions trip that isn't open for booking yet.", "waitlist", body, scripts_extra=extra, index=False)
+
+
 def build_checkout():
     """Book Your Adventure: a three-step checkout (owner, 2026-12-20), modelled on hosted travel checkouts:
     1 Package (trip, group, dates, add-on), 2 Traveller details, 3 Billing. A summary card follows along.
@@ -2031,7 +2182,7 @@ def build_checkout():
     extra = f'\n  <script type="application/json" id="checkout-trips">{json.dumps(checkout_catalog())}</script>'
     if pay:
         extra += f'\n  <script type="application/json" id="pay-config">{json.dumps(pay)}</script>'
-    page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions. Confirm your trip, add traveller details, and pay online.", "reserve", body, scripts_extra=extra)
+    page("reserve.html", "Book Your Adventure", "Book a guided or unguided trip with Contour Expeditions. Confirm your trip, add traveller details, and pay online.", "reserve", body, scripts_extra=extra)
 
 
 def build_booking_confirmed():
@@ -2101,7 +2252,7 @@ def md_to_html(md):
 
 
 LEGAL_PAGES = [
-    ("terms", "Booking Terms", "Booking Terms", "Booking terms and conditions for Contour Expeditions guided and self-guided trips: deposits, balances, changes and your responsibilities."),
+    ("terms", "Booking Terms", "Booking Terms", "Booking terms and conditions for Contour Expeditions guided and unguided trips: deposits, balances, changes and your responsibilities."),
     ("cancellation-policy", "Cancellation and Refund Policy", "Cancellation Policy", "Contour Expeditions cancellation and refund policy: deposits are fully refundable up to 90 days before departure."),
     ("privacy", "Privacy Policy", "Privacy Policy", "How Contour Expeditions collects, uses and protects your personal information."),
 ]
@@ -2194,6 +2345,7 @@ if __name__ == "__main__":
     build_contact()
     build_contact("enquire")
     build_checkout()
+    build_waitlist()
     build_404()
     build_booking_confirmed()
     build_legal()
