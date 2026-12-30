@@ -37,7 +37,7 @@ PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to r
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
     "terms": "December 23, 2026",
     "cancellation-policy": "December 20, 2026",
-    "privacy": "December 21, 2026",
+    "privacy": "December 29, 2026",
 }
 
 
