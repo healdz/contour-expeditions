@@ -1713,7 +1713,7 @@
     { page: "terms", title: "Booking Terms", text: "What you agree to when you book, including the liability waiver", near: "waiver liability", say: "waivers?|liability|terms( and conditions)?|booking terms" },
     { page: "contact", title: "Get in Touch", text: "Email, phone and WhatsApp", near: "contact email whatsapp telephone", say: "contact( us)?|(tele)?phones?( number)?|call( us)?|e-?mails?|whatsapp|customer service" },
     { page: "unguided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
-    { page: "customize", title: "Customize Your Adventure", text: "We plan a trip with you from scratch", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
+    { page: "customize", title: "Customize Your Adventure", text: "Build a trip from scratch, or customize one of ours", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
     { page: "photo-gallery", title: "Photo Gallery", text: "Photos from all our trips", near: "photos pictures gallery", say: "photo(s|graphs?)?|pictures?|gallery|images?" },
     { page: "merchandise", title: "Contour Merchandise", text: "Clothing and stickers, coming soon", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
     { page: "about", title: "About Contour Expeditions", text: "Who we are", near: "", say: "about (us|you|contour)|contour expeditions" }
@@ -1791,11 +1791,35 @@
     if (toggle) toggle.addEventListener("click", function () { if (bar) show(false); });
   })();
 
-  /* Customize page: the destination someone searched for is filled in for them. */
+  /* Customize form: change one of our trips, or build a new one. Shows the trip list or the destination box to match.
+     From a trip page (?trip=) that trip is picked; from a search (#destination=) the place is filled in. */
   (function () {
-    var box = document.getElementById("c-dest"), want = new URLSearchParams(window.location.hash.slice(1)).get("destination");
-    if (box && want && !box.value) box.value = want.slice(0, 80);
+    var box = document.getElementById("c-dest"), trip = document.getElementById("c-trip");
+    if (!box || !trip) return;
+    var kinds = Array.prototype.slice.call(document.querySelectorAll(".cz-kind input"));
+    var sync = function () {
+      kinds.forEach(function (k) {
+        var part = document.getElementById(k.getAttribute("data-show")), field = part.querySelector("select, input");
+        part.hidden = field.disabled = !k.checked; // a hidden answer is not sent
+        field.required = k.checked;
+      });
+    };
+    var pick = function (i) { kinds[i].checked = true; };
+    var want = new URLSearchParams(window.location.hash.slice(1)).get("destination");
+    var from = new URLSearchParams(window.location.search).get("trip");
+    if (from) {
+      var match = Array.prototype.filter.call(trip.options, function (o) { return o.value === from || o.value.indexOf(from + "-") === 0; })[0];
+      if (match) { trip.value = match.value; pick(0); }
+    } else if (want) { if (!box.value) box.value = want.slice(0, 80); pick(1); }
+    kinds.forEach(function (k) { k.addEventListener("change", sync); });
+    window.addEventListener("pageshow", sync); // Back brings earlier answers back
+    sync();
   })();
+  /* Trip pages: every link to the Customize page (menu, footer, FAQ) takes the picked trip along. */
+  if (document.querySelector("[data-customize]")) document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), now = document.querySelector(".cta-two .variant:not([hidden]) [data-customize]") || document.querySelector("[data-customize]");
+    if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = now.search;
+  }, true);
 
   /* ---------- Home trip search ---------- */
   (function () {

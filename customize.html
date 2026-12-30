@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Customize Your Adventure | Contour Expeditions</title>
-  <meta name="description" content="Tell us where you want to go and we&#x27;ll help you plan it: the route, the permits, the travel, and a guide if you want one.">
+  <meta name="description" content="Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.">
   <meta property="og:title" content="Customize Your Adventure | Contour Expeditions">
-  <meta property="og:description" content="Tell us where you want to go and we&#x27;ll help you plan it: the route, the permits, the travel, and a guide if you want one.">
+  <meta property="og:description" content="Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Contour Expeditions">
   <meta property="og:url" content="https://contour-expeditions.com/customize">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=115">
+  <link rel="stylesheet" href="assets/css/styles.css?v=116">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +72,7 @@
       <div class="container">
         <span class="label">Custom Expeditions</span>
         <h1>Customize Your Adventure</h1>
-        <p class="subtitle">Tell us where you want to go, and we'll help you plan it.</p>
+        <p class="subtitle">Build your trip from scratch, or customize one of our existing trips to get more out of your travels.</p>
         <div class="hero-actions"><a class="btn" href="#custom-form">Tell Us Your Idea →</a></div>
       </div>
     </section>
@@ -82,7 +82,8 @@
         <div>
           <span class="label">What We Do</span>
           <h2>A Trip Planned for You</h2>
-          <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups plan trips like these anywhere in the world.</p>
+          <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups build trips like these from scratch, anywhere in the world.</p>
+          <p>You can also start from one of our existing trips. Tell us which one, and what you'd like to change. You could add days, slow the pace, bring your own group or hire a guide.</p>
           <p>We work out the route, the timing, the permits and the travel with you. If you want a guide or need to rent gear, we can put you in touch with guiding organizations and outfitters. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
         </div>
         <img style="object-position: 70% 50%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" loading="lazy">
@@ -93,7 +94,7 @@
       <div class="container">
         <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It Works</h2></div>
         <ol class="steps">
-          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to tell us where you want to go, when, and what you want to do.</p></div></li>
+          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
           <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
           <li><span class="pin">3</span><div><h3>Route &amp; Guide Matching</h3><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
           <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
@@ -125,7 +126,16 @@
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
             <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
           </div>
-          <div class="field"><label for="c-dest">Destination or region <span class="req">*</span></label><input id="c-dest" name="destination" required placeholder="e.g. Cordillera Real, Bolivia"></div>
+          <fieldset class="field cz-kind">
+            <legend>What are you looking for? <span class="req">*</span></legend>
+            <div class="cz-options">
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span>Customize one of your existing trips</span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span>Build a new trip from scratch</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="cz-trip"><label for="c-trip">Which trip would you like to customize? <span class="req">*</span></label>
+            <select id="c-trip" name="trip"><option value="">Select a trip…</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut-vajolet">Dolomites Hut to Hut: Vajolet Towers · 4 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-1">Dolomites Hut to Hut: Alta Via 1 · 9 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-2">Dolomites Hut to Hut: Alta Via 2 · 13 Days (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Guided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="picos-de-europa-lakes">Anillo de Picos: Lakes Loop · 3 Days (Unguided)</option><option value="picos-de-europa-vindio">Anillo de Picos: Vindio Ring · 5 Days (Unguided)</option><option value="picos-de-europa-grand">Anillo de Picos: Grand Ring · 8 Days (Unguided)</option><option value="portugal-fishermens-trail-alentejo">Fishermen&#x27;s Trail: Alentejo Coast · 5 Days (Unguided)</option><option value="portugal-fishermens-trail-algarve">Fishermen&#x27;s Trail: Algarve Coast · 8 Days (Unguided)</option><option value="portugal-fishermens-trail-full">Fishermen&#x27;s Trail: Full Trail · 13 Days (Unguided)</option><option value="slovenia-julian-alps-lakes">Julian Alps Hut to Hut: Seven Lakes · 3 Days (Unguided)</option><option value="slovenia-julian-alps-traverse">Julian Alps Hut to Hut: Triglav Traverse · 5 Days (Unguided)</option><option value="slovenia-julian-alps-summit">Julian Alps Hut to Hut: Triglav Summit · 6 Days (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina: Best of the Bernese Oberland · 4 Days (Unguided)</option><option value="swiss-via-alpina-bernese">Swiss Alps: Via Alpina: Full Bernese Oberland · 6 Days (Unguided)</option><option value="swiss-via-alpina-full">Swiss Alps: Via Alpina: Full Via Alpina · 23 Days (Unguided)</option></select></div>
+          <div class="field" id="cz-dest"><label for="c-dest">Where would you like to go? <span class="req">*</span></label><input id="c-dest" name="destination" placeholder="e.g. Cordillera Real, Bolivia"></div>
           <fieldset class="field">
             <legend>Activities</legend>
             <div class="checks">
@@ -144,7 +154,7 @@
           </div>
           <div class="field"><label for="c-budget">Budget per person (USD)</label>
             <select id="c-budget" name="budget"><option value="">Select…</option><option>Under $2,000</option><option>$2,000 – $4,000</option><option>$4,000 – $7,000</option><option>$7,000+</option></select></div>
-          <div class="field"><label for="c-details">Tell us more <span class="req">*</span></label><textarea id="c-details" name="details" required placeholder="What would you like to do? Is there anything we need to plan around?"></textarea></div>
+          <div class="field"><label for="c-details">Tell us more <span class="req">*</span></label><textarea id="c-details" name="details" required placeholder="What would you like to do or change? Is there anything we need to plan around?"></textarea></div>
           <div class="form-status" role="status" tabindex="-1" hidden></div>
           <p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy">Privacy Policy</a>.</p>
             <div><button class="btn" type="submit">Send Enquiry →</button></div>
@@ -199,6 +209,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=115"></script>
+  <script src="assets/js/main.js?v=116"></script>
 </body>
 </html>
