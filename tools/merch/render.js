@@ -1,0 +1,3 @@
+// node render.js DIR SCALE [name...]: DIR/<name>.html -> DIR/<name>.jpg
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [,,d,s,...only]=process.argv;const z=JSON.parse(fs.readFileSync(d+'/sizes.json'));const b=await chromium.launch();
+await Promise.all(Object.entries(z).filter(([k])=>!only.length||only.some(o=>k.startsWith(o))).map(async([k,[w,h]])=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:+s});await p.goto('file://'+d+'/'+k+'.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:d+'/'+k+'.jpg',type:'jpeg',quality:86});await p.close()}));await b.close()})()

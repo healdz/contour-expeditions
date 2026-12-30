@@ -97,15 +97,15 @@ ANSWERS = {
         WHEN: "Go between late June and mid-September. There can still be snow on the high passes in June. Later in the autumn, the days are short and the weather is less reliable.",
     },
     "portugal-fishermens-trail/alentejo": {
-        "How hard is the walking?": "There's little climbing, but much of the trail is soft sand, which is slow and tiring to walk on. The longest day is approx. 21.5 km, from Almograve to Zambujeira do Mar, and takes 6–7 hours. " + _SAND,
+        "How hard is the hiking?": "There's little climbing, but much of the trail is soft sand, which is slow and tiring underfoot. The longest day is approx. 21.5 km, from Almograve to Zambujeira do Mar, and takes 6–7 hours. " + _SAND,
         INC: "The price covers four nights in a private room with breakfast, luggage transfers, private airport transfers, route notes, GPX files, the Contour app and a 24/7 support line. It doesn't cover flights, lunches, dinners or travel insurance." + _LIST,
     },
     "portugal-fishermens-trail/algarve": {
-        "How hard is the walking?": "Some of the trail is soft sand, which is slow and tiring to walk on, and the path climbs in and out of valleys and coves. The hardest day is the last one, from Salema to Lagos. It's approx. 22.5 km with approx. 570 m of climbing, and takes 6–7 hours. " + _SAND,
+        "How hard is the hiking?": "Some of the trail is soft sand, which is slow and tiring underfoot, and the path climbs in and out of valleys and coves. The hardest day is the last one, from Salema to Lagos. It's approx. 22.5 km with approx. 570 m of climbing, and takes 6–7 hours. " + _SAND,
         INC: "The price covers seven nights in a private room with breakfast, luggage transfers, private airport transfers, route notes, GPX files, the Contour app and a 24/7 support line. It doesn't cover flights, lunches, dinners or travel insurance." + _LIST,
     },
     "portugal-fishermens-trail/full": {
-        "How hard is the walking?": "Much of the trail is soft sand, which is slow and tiring to walk on. The first half has little climbing. The second half goes in and out of valleys and coves. The two longest days are approx. 22.5 km each, and take 6–7 hours: Odeceixe to Aljezur, and Salema to Lagos. " + _SAND,
+        "How hard is the hiking?": "Much of the trail is soft sand, which is slow and tiring underfoot. The first half has little climbing. The second half goes in and out of valleys and coves. The two longest days are approx. 22.5 km each, and take 6–7 hours: Odeceixe to Aljezur, and Salema to Lagos. " + _SAND,
         INC: "The price covers twelve nights in a private room with breakfast, luggage transfers, private airport transfers, route notes, GPX files, the Contour app and a 24/7 support line. It doesn't cover flights, lunches, dinners or travel insurance." + _LIST,
     },
     "slovenia-julian-alps/lakes": {

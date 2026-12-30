@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 137
+VER = 144
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -353,9 +353,9 @@ _CUSTOM = ("customize.html", "Customize Your Adventure")
 _ASK = ("contact.html#contact-form", "Get in Touch")
 _CATALOG = ("trip-catalog.html", "See the Full Trip Catalog")
 _BUILD = "Build your trip from scratch, or customize one of our existing trips to get more out of your travels."
-_DREAM = "Not exactly what you're dreaming of? Reach out and we can customize one of our trips to fit what you're looking for or build an entirely new one from scratch."
+_DREAM = "Have something else in mind? We can customize one of our trips for you, or build a new one from scratch."  # owner, 2026-12-29
 CLOSING_BARS = {
-    "index": ("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", _CATALOG, _DREAM, _CUSTOM),
+    "index": ("Have a Question?", "Ask us about a trip, your dates or anything else.", _ASK),
     "unguided-trips": ("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", _ASK),
     "guided-trips": ("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", _ASK),
     "trip-catalog": ("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", _CUSTOM),
@@ -1268,7 +1268,7 @@ def build_home():
 {home_photos(root)}
       <div class="container">
         <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Guided, Unguided and Customized small group adventures planned to help you access the remote corners of the globe.</p>
+        <p class="home-lead">Contour lines are the fingerprints of the mountains and we believe your experience in them should be just as unique. Work with us to plan an Unguided, Guided or Customized Expedition grounded in local experience, small groups, and personally planned to meet your needs.</p>
 {trip_search(root)}
       </div>
     </section>
@@ -1278,28 +1278,28 @@ def build_home():
         <div class="section-head center">
           <span class="label">How It Works</span>
           <h2 id="ways-h">Three Ways to Travel</h2>
-          <p class="lead">You can go on your own with our planning and support, join a small group with an experienced local guide, or ask us to customize one of our trips or build a new one from scratch.</p>
+          <p class="lead">Explore at your own pace with one of our unguided adventures, travel with an experienced local guide, or work with us to build a personalized expedition from scratch anywhere in the world. Whatever the dream, we're here to enable your adventures.</p>
         </div>
         <div class="grid grid-3">
           <a class="path-card" href="unguided-trips.html">
             <img src="assets/img/photos/home-unguided.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">
             <span class="num">01 · UNGUIDED</span>
             <h3>Unguided Adventures</h3>
-            <p>We plan the route, make the bookings and give you GPX tracks to follow. You travel at your own pace, and you can call us 24/7.</p>
+            <p>We plan the trip for you, handle all the bookings, and provide you with a live GPX-backed map to follow the entire way. Travel at your own pace and skip the logistics.</p>
             <span class="text-link">View Unguided Adventures →</span>
           </a>
           <a class="path-card" href="guided-trips.html">
             <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
             <span class="num">02 · GUIDED</span>
             <h3>Guided Expeditions</h3>
-            <p>You travel in a small group led by experienced local partner guides. We arrange the permits, transport and places to stay.</p>
+            <p>More demanding small group trips led by experienced guides from our partner organizations across the globe. We arrange the permits, guides, lodging and transport – you challenge your limits.</p>
             <span class="text-link">View Guided Expeditions →</span>
           </a>
           <a class="path-card" href="customize.html">
             <img style="object-position: 45% 40%" src="assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy">
             <span class="num">03 · CUSTOM</span>
             <h3>Customize Your Own Adventure</h3>
-            <p>Build your trip from scratch, or customize one of our existing trips. We can also put you in touch with guides in the area.</p>
+            <p>Want to build your own expedition or customize one of our existing trips? With an extensive set of partner organizations around the globe and years of experience planning global expeditions, we'll work with you to plan your next expedition.</p>
             <span class="text-link">Plan a Custom Trip →</span>
           </a>
         </div>
@@ -1313,6 +1313,7 @@ def build_home():
         <div class="section-head">
           <span class="label">Our Trips</span>
           <h2 id="feat-h">Featured Trips</h2>
+          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our <a href="trip-catalog.html">full trip catalog</a>.</p>
         </div>
         <div class="grid grid-3">
           {featured}
@@ -1328,7 +1329,7 @@ def build_home():
         </div>
         <div class="grid grid-3 numbered">
           <div class="item"><h3>A Plan for Each Day</h3><p>Before you go, we send you a day-by-day plan. You'll know where you're heading and where you'll sleep each night.</p></div>
-          <div class="item"><h3>Someone to Call</h3><p>Every trip has a 24/7 support line. Guided Expeditions are led by experienced local guides, and on the high-altitude ones you can add days to acclimatize.</p></div>
+          <div class="item"><h3>Personalized Support</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></div>
           <div class="item"><h3>Small Groups, Local People</h3><p>We keep groups small, use locally owned lodging, and pay fair wages to the guides, mule drivers and hosts we work with.</p></div>
         </div>
       </div>
@@ -1351,8 +1352,9 @@ def build_home():
       <div class="container">
         <div class="testimonial">
           <!-- Guest quotes go here once real guests give them (with permission). Never a placeholder. -->
+          <h2 class="stats-title">Our Trips in Numbers</h2>
           <div class="stats">
-            <div><strong>{len(TRIPS)}</strong><span>Trips</span></div>
+            <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
             <div><strong>10</strong><span>Countries</span></div>
             <div><strong>6,263 m</strong><span>Highest Summit</span></div>
           </div>
@@ -1383,7 +1385,7 @@ def build_home():
 
 APP_FEATURES = [
     ("Maps That Work Offline", "We draw a map for your route. It shows where you are on the trail, even in airplane mode."),
-    ("Details for Each Day", "Tap a day to see how far you'll walk, how much you'll climb, and where the steep parts are."),
+    ("Details for Each Day", "Tap a day to see how far you'll hike, how much you'll climb, and where the steep parts are."),
     ("Route Notes", "The notes tell you which way to go at the main junctions. They also point out viewpoints, lakes and places to stop for lunch."),
     ("Your Bookings", "You'll find your dates, the reservation code for each hut, and the times for check-in and dinner."),
     ("Trip Sheet and Packing List", "You can read the full trip sheet in the app, and tick things off the packing list as you pack."),
@@ -1405,7 +1407,7 @@ def store_badges(root, cls, href="unguided-trips.html#app"):
 
 def app_section():
     shots = [("app-my-trips", "The My Trips screen of the Contour app, showing a Via Alpina booking with dates, huts booked and the route"),
-             ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the walker's position and the day's elevation profile below"),
+             ("app-map", "The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the hiker's position and the day's elevation profile below"),
              ("app-packing", "The Packing screen of the Contour app, with a lunch and snacks checklist for each day")]
     phones = "".join(f'<figure class="phone"><img src="assets/img/photos/{n}.jpg" alt="{a}" width="390" height="844" loading="lazy"></figure>' for n, a in shots)
     feats = "".join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h, p in APP_FEATURES)
@@ -1516,13 +1518,13 @@ def browse_box(kind):
     return box, bar
 
 
-# DRAFT, waiting for the owner: guests on guided trips get the app too, in a slightly different version (owner, 2026-12-29).
-# Only features that don't depend on that difference are listed. No route map, GPS or route notes: a guide leads the way.
+# DRAFT, waiting for the owner's OK. Follows the owner's home page text (2026-12-30): every trip comes with the app, with a live
+# offline map, packing list, emergency numbers, booking details, and a PDF. The guided version is slightly different (2026-12-29).
 GUIDED_APP = [
-    ("Details for Each Day", "You can read what's planned for each day of your trip, before you leave and while you're away."),
+    ("A Map That Works Offline", "The topographic map shows your route for each day, optional stops, and where you are. It works without a phone signal."),
+    ("Your Bookings", "You'll find all the booking details you need along the way, so you don't have to search your email for them."),
     ("Packing List", "The packing list is written for your trip. You can tick things off as you pack."),
-    ("Trip Information", "Your trip dates and trip sheet are in the app, so you don't have to search your email for them."),
-    ("Emergency Numbers", "One screen has the local emergency numbers and our phone number. Tap a number to call it."),
+    ("Emergency Numbers", "One screen has the local emergency numbers and our support line. Tap a number to call it."),
 ]
 
 
@@ -1531,12 +1533,12 @@ def guided_app_section():
     return f'''    <section class="section app-feature" id="app" aria-labelledby="app-h">
       <div class="container ov-gapp">
         <div><span class="label">The Contour App</span><h2 id="app-h">Your Trip on Your Phone</h2>
-          <p class="lead">Your guide leads the way, and the Contour Expeditions app keeps your trip details together on your phone. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p>
+          <p class="lead">All of our guided trips come with the Contour Expeditions app. Your guide leads the way, and the app lets you follow the route and keeps your trip details in one place. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p>
           <ul class="app-list">{feats}</ul>
           {store_badges("", "app-stores app-stores-left", "#app")}
-          <p class="app-note">The app is for iPhone and Android. It launches for the 2027 season, and the store links will work from then.</p></div>
-        <figure class="ov-gphone"><div class="phone"><img src="assets/img/photos/app-packing.jpg" alt="The Packing screen of the Contour app, with a checklist for each day" width="390" height="844" loading="lazy"></div>
-          <figcaption>This packing list is from one of our unguided trips. The app for guided trips is slightly different.</figcaption></figure>
+          <p class="app-note">The app is for iPhone and Android. It launches for the 2027 season, and the store links will work from then. If you prefer paper, we also give you this information as a PDF.</p></div>
+        <figure class="ov-gphone"><div class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app, with a day's route on the topographic map and the elevation profile below" width="390" height="844" loading="lazy"></div>
+          <figcaption>This map is from one of our unguided trips. The app for guided trips is slightly different.</figcaption></figure>
       </div>
     </section>
 '''
