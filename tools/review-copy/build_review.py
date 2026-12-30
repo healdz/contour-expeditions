@@ -19,7 +19,8 @@ TRIPS = [("swiss-via-alpina", "Via Alpina"), ("dolomites-hut-to-hut", "Dolomites
          ("morocco-surf-safari", "Morocco")]
 PAGES = MAIN + [("trips/" + s, n) for s, n in TRIPS]
 NAMES = {p for p, _ in PAGES}
-found = {f[len(REPO) + 1:-5] for f in glob.glob(REPO + "/*.html") + glob.glob(REPO + "/trips/*.html")}
+found = {f[len(REPO) + 1:-5] for f in glob.glob(REPO + "/*.html") + glob.glob(REPO + "/trips/*.html")
+         if "<script>location.replace(" not in open(f, encoding="utf-8").read()}  # not the pages that only send people on, like /enquire
 if found != NAMES:
     sys.exit(f"The page list here is out of date: {sorted(found ^ NAMES)}")
 BAR_CSS = """<style>.review-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 16px;background:#3e5c4d;color:#fff;font:14px/1.4 Inter,system-ui,sans-serif}
