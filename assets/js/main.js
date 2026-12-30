@@ -530,6 +530,10 @@
     var fmt = function (k, o) { return parse(k).toLocaleDateString("en-GB", o); };
     var today = iso(new Date());
 
+    // The trip card and the steps stay in view together; the styles need their height
+    var follow = one(".wl-follow");
+    if (window.ResizeObserver) new ResizeObserver(function () { follow.style.setProperty("--wl-h", follow.offsetHeight + "px"); }).observe(follow);
+
     /* ---- the two date choices share one calendar pop-up ---- */
     var picks = [1, 2].map(function (n) { return { start: one("#f-date" + n), end: one("#f-end" + n), key: null }; });
     var dialog = one(".wl-dates"), cal = one(".wl-cal"), at = function (q) { return cal.querySelector(q); };
