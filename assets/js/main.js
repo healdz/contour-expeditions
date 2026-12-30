@@ -536,6 +536,7 @@
       one(".wl-soon").hidden = !(t && t.soon);
       waitForm.elements.season.value = t ? t.year : "";
       one(".wl-who").textContent = t ? t.who : "Mountain huts and our partner organizations";
+      one(".wl-name").textContent = t ? t.name + (t.label ? " (" + t.label.replace(" · ", ", ") + ")" : "") : "our trips";
       if (t) {
         one(".wl-trip").textContent = full;
         one(".wl-soon").textContent = t.soon ? t.soon + "." : "";

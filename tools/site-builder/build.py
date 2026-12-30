@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 97
+VER = 98
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1863,7 +1863,7 @@ def waitlist_catalog():
 
 def build_waitlist():
     """Join the Waitlist (owner, 2026-12-29): opened from a trip's Waitlist buttons with that trip filled in. It explains why
-    we can't book more than a year ahead. Never promise a place or a date here, and take no payment."""
+    we can't book more than a year ahead. Don't promise more than the owner's own wording does, and take no payment."""
     cat = waitlist_catalog()
     opts = "".join(f'<option value="{k}">{e(c["name"])}{": " + e(c["label"]) if c["label"] else ""}</option>' for k, c in cat.items())
     body = f'''    <section class="page-intro page-intro-tight">
@@ -1873,7 +1873,8 @@ def build_waitlist():
         <p class="wl-trip" aria-live="polite" hidden></p>
         <div class="wl-why">
           <p><span class="wl-who">Mountain huts and our partner organizations</span> often don't open their bookings until closer to the date. Because of that, we can't complete a reservation until the year prior to your desired start date.</p>
-          <p>Instead, tell us which trip you'd like and when you want to go. We'll be in touch shortly to confirm your place on the waitlist, and the date when you'll be able to book.</p>
+          <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect the details of when you'd like to go and any special requests. Once we receive your request you'll have priority on those dates as soon as they become available and we'll work with you to ensure you're able to go on your dream expedition.</p>
+          <p>We'll be in touch shortly to confirm your place on the waitlist, and the date when you'll be able to book.</p>
           <p class="wl-soon" hidden></p>
         </div>
       </div>
