@@ -1831,7 +1831,7 @@ def build_shop():
     <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
       <h2 id="sh-ch">Which Kind Would You Like?</h2>
       <div class="sh-two">
-        <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="960" height="1200"><span><b>Trip Merch</b><span>The map of one of our trips is on it. You pick the trip, then the item.</span><span class="btn">Pick a Trip</span></span></a>
+        <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="960" height="1200"><span><b>Trip Merch</b><span>Merch customized with the topography of your trip. Pick from any of the trips we offer and the type of merch you're looking for.</span><span class="btn">Pick a Trip</span></span></a>
         <a href="#contour-merch"><img src="assets/shop/fivepanel-tan.jpg" alt="Tan five-panel hat with our stitched logo" width="960" height="1200"><span><b>Contour Merch</b><span>Our logo or ridgelines are on it, with no trip map. You only pick the item.</span><span class="btn">See Contour Merch</span></span></a>
       </div>
     </div></section>
