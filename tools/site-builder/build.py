@@ -1920,7 +1920,7 @@ def build_waitlist():
           <h2>What Happens Next</h2>
           <ol class="steps steps-compact">
             <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Get in Touch</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
             <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
           </ol>
         </div>
