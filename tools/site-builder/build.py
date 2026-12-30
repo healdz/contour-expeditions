@@ -1839,10 +1839,10 @@ WAITLIST_WHO = {
 }
 # The natural events named first in that explanation (owner, 2026-12-29). Trips not listed use the mountain one.
 WAITLIST_EVENTS = {
-    "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe",  # owner's words; only where there are glaciers
-    "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe",
-    "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe",
-    "ecuador-mountaineering": "heavy snow, changes to glaciers, or volcanic activity that can close huts, change routes, or make a climb unsafe",
+    "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe for visitors",  # owner's words; only where there are glaciers
+    "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe for visitors",
+    "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe for visitors",
+    "ecuador-mountaineering": "heavy snow, changes to glaciers, or volcanic activity that can close huts, change routes, or make a climb unsafe for visitors",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -1863,7 +1863,7 @@ def waitlist_catalog():
             first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
             c = base[value]
             out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"], "who": WAITLIST_WHO[t["slug"]][0].lower() + WAITLIST_WHO[t["slug"]][1:],
-                          "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe"),
+                          "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
                           "year": year, "when": when, "from": f"{year}-{first:02d}-01", "bookable": any(s != "waitlist" for _, s in rows),
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
     return out
@@ -1880,7 +1880,7 @@ def build_waitlist():
         <h1>Join the Waitlist</h1>
         <p class="wl-trip" aria-live="polite" hidden></p>
         <div class="wl-why">
-          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe</span>. Also, <span class="wl-who">mountain huts and our partner organizations</span> often don't open their bookings until closer to the start date. For both reasons, we can't complete a reservation until the year prior to your desired start date.</p>
+          <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. Also, <span class="wl-who">mountain huts and our partner organizations</span> often don't open their bookings until closer to the start date. For both reasons, we can't complete a reservation until the year prior to your desired start date.</p>
           <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect the details of when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
           <p>We'll be in touch shortly to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.</p>
           <p class="wl-soon" hidden></p>
