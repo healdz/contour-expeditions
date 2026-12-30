@@ -1678,6 +1678,7 @@
       // or not; filters that leave nothing show theirs where the trips would be, next to the boxes being ticked.
       var matched = !missed && searchFor(asked).length > 0 && trips.length > 0;
       top.hidden = !missed && !matched;
+      top.classList.toggle("is-found", matched); // a red line on the left instead of the red outline
       none.hidden = trips.length > 0;
       if (matched) message(top, "Our Trips That Match Your Search", (show.length === 1 ? "We have a trip that matches" : "We have a few trips that match") + " your search for “" + asked + "”. Have a look and ", " if you have any questions.",
         "Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", " and we can help build your dream expedition.");

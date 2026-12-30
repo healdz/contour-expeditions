@@ -1322,6 +1322,7 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-chips button:hover { border-color: var(--accent); color: var(--accent-dark); }
 .cat-chips .cat-clear { border-color: transparent; text-decoration: underline; }
 .cat-none { background: #fff; border: 2px solid var(--accent); border-radius: var(--radius); padding: 1.4rem 1.5rem; margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.cat-none.is-found { border: 1px solid var(--rule); border-left: 4px solid var(--accent); }
 .cat-none[hidden] { display: none; }
 .cat-none-top { scroll-margin-top: calc(var(--header-h) + 12px); }
 .cat-none-top:focus { outline: 0; }
