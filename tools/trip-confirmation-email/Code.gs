@@ -766,7 +766,7 @@ var WAIVER = [
     '• falls, slips and trips on steep, loose, wet, icy or exposed ground; rockfall, avalanches, crevasses and collapsing snow or ice;\n' +
     '• severe and fast-changing weather, lightning, cold, heat, sunburn, hypothermia and frostbite;\n' +
     '• altitude illness, including acute mountain sickness, HAPE and HACE, which can be fatal;\n' +
-    '• getting lost, especially on self-guided trips where no guide is present;\n' +
+    '• getting lost, especially on unguided trips where no guide is present;\n' +
     '• physical exertion, exhaustion, dehydration and the worsening of existing medical conditions;\n' +
     '• animals, insects, contaminated food or water and illness;\n' +
     '• equipment failure, and accidents involving vehicles, cable cars, boats or bicycles;\n' +
@@ -777,7 +777,7 @@ var WAIVER = [
     '• I have truthfully completed Contour\'s medical and fitness form, and I will tell Contour and my guide about any change to my health before or during the trip.\n' +
     '• I will carry travel insurance with medical, evacuation and mountain-rescue cover for my whole trip.\n' +
     '• On guided trips, I will follow my guide\'s instructions, and I accept that my guide may stop me from continuing.\n' +
-    '• On self-guided trips, I understand that I travel without a guide, that I am responsible for my own route-finding and safety decisions, and that I will turn back or change my plans when conditions require it.'],
+    '• On unguided trips, I understand that I travel without a guide, that I am responsible for my own route-finding and safety decisions, and that I will turn back or change my plans when conditions require it.'],
   ['3. Assumption of risk', 'I freely and knowingly choose to take part in the Activities. I assume all risks of the Activities, both known and unknown, including risks caused by the ordinary negligence of the Released Parties.'],
   ['4. Release and waiver of liability', '"Released Parties" means Contour Expeditions LLC, its owners, members, employees, contractors and agents.\n\n' +
     'To the fullest extent the law allows, I release, waive and give up any claim against the Released Parties for injury, illness, death, or loss of or damage to property that arises out of or relates to my trip or the Activities, including claims caused by the ordinary negligence of the Released Parties. I agree not to sue the Released Parties for any such claim.\n\n' +

@@ -137,7 +137,7 @@ def kv(rows):
 # The logo takes approx. 0.75in of the cover, so the photo gives that much back.
 doc.add_picture(LOGO, height=Inches(0.55)); doc.paragraphs[-1].paragraph_format.space_after = Pt(12)
 doc.inline_shapes[-1]._inline.docPr.set("descr", "Contour Expeditions")
-label("Self-Guided Trip Sheet")
+label("Unguided Trip Sheet")
 t = doc.add_paragraph(); r = t.add_run(TITLE); r.font.name = HEAD; r.font.size = Pt(32); r.font.all_caps = True; r.font.color.rgb = INK
 t.paragraph_format.space_after = Pt(0)
 para(SUBTITLE, SLATE, 12, italic=True, after=10)

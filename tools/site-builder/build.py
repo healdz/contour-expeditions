@@ -28,15 +28,15 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 103
+VER = 104
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
-    "terms": "December 23, 2026",
-    "cancellation-policy": "December 20, 2026",
+    "terms": "December 29, 2026",
+    "cancellation-policy": "December 29, 2026",
     "privacy": "December 29, 2026",
 }
 
@@ -126,6 +126,7 @@ ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and
 
 
 MAGNIFIER = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
+ENVELOPE = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4.5h16v11H2z M2 5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'  # in the Contact box (owner, 2026-12-29)
 
 def nav(root, active):
     # Search is written twice: in the menu before Contact on wide screens, and beside the menu button on small ones (styles.css shows one).
@@ -162,7 +163,7 @@ def nav(root, active):
           {link("customize", "customize.html", "Customize Your Adventure")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
           <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
-          {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
+          {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta"')}
         </ul>
       </nav>
     </div>
@@ -1120,8 +1121,6 @@ def trip_search(root):
         return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""}{facts} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
                 f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
-    rows += (f'\n            <li hidden data-trip="custom" data-words="custom customize customized private bespoke tailor made own trip"><a href="{root}customize.html">'
-             '<strong>Customize Your Own Adventure</strong><span>We plan a trip with you from scratch</span></a></li>')
     return f'''        <form class="trip-search" role="search" action="{root}trip-catalog.html">
           <div class="ts-bar">
             <label class="visually-hidden" for="trip-q">Search our trips</label>
@@ -1485,6 +1484,7 @@ def build_catalog():
           <div class="cat-none" hidden></div>
           <div class="cat-head"><p class="cat-count" role="status">{len(TRIPS)} trips, {n_opts} options</p>
             <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="level">Easiest first</option></select></label></div>
+          <p class="cat-note cat-help" role="status" hidden></p>
           <p class="cat-note" role="status" hidden></p>
           <div class="cat-chips" hidden></div>
           <ul class="cat-list">
@@ -2150,7 +2150,7 @@ def md_to_html(md):
         if not ln.strip():
             i += 1
         elif ln.startswith("## "):
-            out.append(f"<h2>{md_inline(ln[3:])}</h2>"); i += 1
+            out.append(f'<h2 id="{_re.sub(r"[^a-z]+", "-", ln[3:].lower()).strip("-")}">{md_inline(ln[3:])}</h2>'); i += 1  # the id is for links from the search
         elif ln.startswith("|"):
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
