@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.abspath(sys.argv[1])
 MAIN = [("index", "Home"), ("unguided-trips", "Unguided Adventures"), ("guided-trips", "Guided Expeditions"), ("customize", "Customize"),
-        ("about", "About"), ("trip-catalog", "Full Trip Catalog"), ("merchandise", "Merchandise"), ("photo-gallery", "Photo Gallery"), ("contact", "Get in Touch"), ("enquire", "Ask About a Trip"), ("reserve", "Book Your Adventure"), ("waitlist", "Join the Waitlist"),
+        ("about", "About"), ("trip-catalog", "Full Trip Catalog"), ("merchandise", "Merchandise"), ("photo-gallery", "Photo Gallery"), ("contact", "Get in Touch"), ("reserve", "Book Your Adventure"), ("waitlist", "Join the Waitlist"),
         ("booking-confirmed", "Booking received"), ("404", "Page not found"), ("terms", "Booking terms"),
         ("cancellation-policy", "Cancellation policy"), ("privacy", "Privacy policy")]
 TRIPS = [("swiss-via-alpina", "Via Alpina"), ("dolomites-hut-to-hut", "Dolomites Hut to Hut"), ("picos-de-europa", "Anillo de Picos"),

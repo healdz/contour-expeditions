@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 135
+VER = 136
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -340,7 +340,7 @@ FEATURED = [
 
 def faq_intro(t, root):
     """Under the FAQ heading: a short text and a red button to Ask About a Trip, with the picked option filled in (owner, 2026-12-29)."""
-    btn = lambda v=None: f'<a class="btn" data-ask href="{root}enquire.html?trip={(v or t).get("value") or t["slug"]}#enquiry-form">Contact Us →</a>'
+    btn = lambda v=None: f'<a class="btn" data-ask href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Contact Us →</a>'
     return f'''<div class="tl-faq-intro">
           <p>These are some of the common questions we get. If there's something you'd like to know that isn't covered here, or you want to discuss anything in more detail, please reach out.</p>
           {vpanels(t, btn) if t.get("variants") else btn()}
@@ -364,9 +364,8 @@ CLOSING_BARS = {
     "about": ("Still Have Questions?", "Still have questions about our trips or how we work?", _ASK, _DREAM, _CUSTOM),
     "customize": ("Not Sure Where to Start?", "You don't need a plan yet. Call, email or message us, and we'll talk it through with you.", ("contact.html", "Get in Touch")),
     "contact": ("Have a Trip in Mind?", _BUILD, _CUSTOM),
-    "enquire": ("Not Exactly What You're Dreaming Of?", "We can customize one of our trips to fit what you're looking for, or build an entirely new one from scratch.", _CUSTOM),
     "waitlist": ("Hoping to Travel Sooner?", "Tell us when you'd like to go. We can customize one of our other trips, or build a new one from scratch.", _CUSTOM),
-    "reserve": ("Questions Before You Book?", "If anything about the trip, the dates or the payment isn't clear, ask us first.", ("enquire.html", "Get in Touch")),
+    "reserve": ("Questions Before You Book?", "If anything about the trip, the dates or the payment isn't clear, ask us first.", _ASK),
     "booking-confirmed": ("Questions About Your Booking?", "Tell us your name and your trip, so we can find your booking.", _ASK),
     "terms": ("Questions About These Terms?", "If anything on this page isn't clear, ask us before you book.", _ASK),
     "cancellation-policy": ("Need to Change or Cancel a Trip?", "Contact us, or ask us if anything on this page isn't clear.", _ASK),
@@ -397,7 +396,7 @@ def trip_cta(t, root):
     def links(kind):
         def one(v=None):
             if kind == "ask":
-                return f'<a class="btn" data-ask href="{root}enquire.html?trip={(v or t).get("value") or t["slug"]}#enquiry-form">Get in Touch →</a>'
+                return f'<a class="btn" data-ask href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
             return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}">Customize Your Adventure →</a>'
         return vpanels(t, one) if t.get("variants") else one()
     return f'''    <section class="section cta-band" aria-label="Questions and custom trips">
@@ -498,7 +497,7 @@ def date_fields(t, v=None, checkout=False):
             note += f'</p>\n              <p class="date-fields-note">{e(av["note"])}'
         body = cal_body()
     if checkout:
-        ask = f'<a class="text-link" data-booking-ask target="_blank" rel="noopener" href="enquire.html?trip={slug}#enquiry-form">Tell us when you&#39;re looking to go</a> and we may be able to help.'
+        ask = f'<a class="text-link" data-booking-ask target="_blank" rel="noopener" href="contact.html?trip={slug}#contact-form">Tell us when you&#39;re looking to go</a> and we may be able to help.'
         ask_dialog = ask
     else:
         ask = "Tell us when you're looking to go in your message and we may be able to help."
@@ -634,7 +633,7 @@ def transport_line(t, root):
     if not g:
         return ""
     return (f'\n        <p class="itin-transport"><strong>Getting there:</strong> {e(g["fly"])} '
-            f'<a class="text-link" data-ask href="{root}enquire.html?trip={t.get("value") or t["slug"]}&amp;help=transport#enquiry-form">Ask us to arrange transport →</a></p>')
+            f'<a class="text-link" data-ask href="{root}contact.html?trip={t.get("value") or t["slug"]}&amp;help=transport#contact-form">Ask us to arrange transport →</a></p>')
 
 
 def pay_facts(t, price, deposit, root):
@@ -844,7 +843,7 @@ def dates_section(t, root, sfx="", variant=None):
                 <td><a class="btn btn-small {"btn-outline" if s == "waitlist" else ""}" href="{href}">{"Waitlist" if s == "waitlist" else "Reserve"} →</a></td>
               </tr>''' for label, price, s, href in options)
     av = variant.get("availability") if variant else t.get("availability")
-    contact = f'{root}enquire.html?trip={value}#enquiry-form'
+    contact = f'{root}contact.html?trip={value}#contact-form'
     if av:
         when = (f"The huts on this route are open from <strong>{av.get('season', 'June through September')}</strong>. A start date shows as available in the calendar when every hut has enough beds for your group on the nights you need them."
                 + (f' {e(av["note"])}' if av.get("note") else ""))
@@ -920,7 +919,7 @@ def booking_panel(t):
         <label class="tl-check" hidden><input type="checkbox" class="tl-addon"><span></span></label>
         <a class="btn tl-book" href="../reserve.html?trip={d["value"]}#booking-form">Reserve Your Trip →</a>
         <p class="tl-note" hidden></p>
-        <a class="text-link tl-ask" data-ask href="../enquire.html?trip={d["value"]}#enquiry-form">Not ready to book? Ask a question →</a>
+        <a class="text-link tl-ask" data-ask href="../contact.html?trip={d["value"]}#contact-form">Not ready to book? Ask a question →</a>
       </section>'''
     bar = f'''<div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b class="tl-name">{e(d["name"])} · {e(d["days"])}</b><span>From <strong class="tl-price">{d["price"]}</strong> per person {sample}</span></div><button type="button" class="btn tl-dates">Choose Dates</button></div></div>
     <dialog class="tl-dialog" aria-label="Choose your dates"><button type="button" class="tl-x" aria-label="Close">×</button></dialog>
@@ -1973,42 +1972,21 @@ def calendar_fields(checkout=False):
     return "".join(date_fields(t, checkout=checkout) for t in TRIPS if t.get("availability")) + "".join(date_fields(t, v, checkout) for t in TRIPS for v in t.get("variants", []) if has_calendar(v))
 
 
-def build_contact(kind="contact"):
-    """kind="contact": Get in Touch (general questions). kind="enquire": Ask About a Trip (the old
-    reservation request form, reworded for people not ready to book; owner, 2026-12-20)."""
-    enquire = kind == "enquire"
-    opts = trip_options()
-    if enquire:
-        intro = ("Questions", "Ask About a Trip",
-                 "If you're interested in a trip but not ready to book, tell us which one, roughly when you'd like to go, and how many of you there are. "
-                 "We'll answer your questions and check which dates are available.")
-        trip_field = f'''<div class="field"><label for="trip-interest">Trip you're interested in <span class="req">*</span></label>
-              <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
-            <div class="field"><label for="f-group">Group size</label>
-              <select id="f-group" name="group size">{group_options()}</select>
-              <p class="date-fields-note group-large-note" hidden>Larger groups are welcome. Tell us how many of you there are and we'll check what's possible.</p></div>
-            {calendar_fields()}
-            {addon_fields()}'''
-        form_id, subject, submit = "enquiry-form", "Trip question", "Send My Question →"
-        done = ("Question received", "Thank you for your question. We'll reply with an answer and the dates that are available.")
-        side = f'''<h2>What Happens Next</h2>
-          <ol class="steps steps-compact">
-            <li><span class="pin">1</span><div><h3>You Ask</h3><p>Choose the trip you're interested in and send us your questions.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Reply</h3><p>We answer your questions and check availability for your dates.</p></div></li>
-            <li><span class="pin">3</span><div><h3>You Decide</h3><p>You don't commit to anything until you book.</p></div></li>
-          </ol>
-          <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
-          <p>Would you rather call or email? Our number is <a href="tel:{PHONE_TEL}">{PHONE}</a> and our email is <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-          <p>Something else? <a class="text-link" href="contact.html">Get in touch →</a></p>'''
-        hint = '<p class="field-hint" id="f-msg-hint">For example, you could ask about fitness, gear, travel, dates or dietary needs.</p>'
-    else:
-        intro = ("Contact", "Get in Touch",
-                 "Send us a message about a trip, a custom expedition or anything else, and we'll get back to you.")
-        trip_field = f'''<div class="field"><label for="trip-interest">Trip of interest</label>
-              <select id="trip-interest" name="trip"><option value="">General enquiry</option>{opts}<option value="custom">Custom expedition</option></select></div>'''
-        form_id, subject, submit = "contact-form", "Website enquiry", "Send Message →"
-        done = ("Message received", "Thank you for your message. We'll get back to you.")
-        side = f'''<h2>Reach Us</h2>
+def build_contact():
+    """Get in Touch. The one form for every question (owner, 2026-12-29). When a trip is picked, or comes along
+    from a trip page or the booking page, the group size and dates show below it, filled in."""
+    trip_field = f'''<div class="field"><label for="trip-interest">Trip of interest</label>
+              <select id="trip-interest" name="trip"><option value="">General enquiry</option>{trip_options()}<option value="custom">Custom expedition</option></select></div>
+            <div id="ct-details" hidden>
+              <div class="field"><label for="f-group">Group size</label>
+                <select id="f-group" name="group size" disabled>{group_options()}</select>
+                <p class="date-fields-note group-large-note" hidden>Larger groups are welcome. Tell us how many of you there are and we'll check what's possible.</p></div>
+              {calendar_fields()}
+              <div class="field" id="ct-when" hidden><label for="f-when">Preferred start date</label>
+                <input class="date-input" type="date" id="f-when" name="start date" disabled></div>
+              {addon_fields()}
+            </div>'''
+    side = f'''<h2>Reach Us</h2>
           <ul class="contact-list">
             <li><strong>Email</strong><a href="mailto:{EMAIL}">{EMAIL}</a></li>
             <li><strong>Phone</strong><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
@@ -2017,48 +1995,51 @@ def build_contact(kind="contact"):
             <li><strong>Follow along</strong>{socials()}</li>
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve.html">Book your adventure →</a></p>
-          <p>Questions about a specific trip? <a class="text-link" href="enquire.html">Ask about a trip →</a></p>
           <p>Want us to plan a trip for you? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
-        hint = ""
-    top = f'''    <section class="page-intro">
-      <div class="container">
-        <span class="label">{intro[0]}</span>
-        <h1>{intro[1]}</h1>
-        <p class="lead">{intro[2]}</p>
-      </div>
-    </section>''' if enquire else f'''    <section class="hero hero-small">
+    body = f'''    <section class="hero hero-small">
       <img style="object-position: 70% 45%" src="assets/img/photos/dolomites-hut-to-hut-sunset-rifugio.jpg" alt="Sunset over jagged Dolomite peaks beside a mountain hut with blue shutters" fetchpriority="high">
       <div class="container">
-        <span class="label">{intro[0]}</span>
-        <h1>{intro[1]}</h1>
-        <p class="subtitle">{intro[2]}</p>
+        <span class="label">Contact</span>
+        <h1>Get in Touch</h1>
+        <p class="subtitle">Send us a message about a trip, a custom expedition or anything else, and we'll get back to you.</p>
       </div>
-    </section>'''  # photo at the top (owner, 2026-12-29)
-    body = f'''{top}
+    </section>
 
     <section class="section section-panel" style="padding-top:3rem">
       <div class="container split" style="align-items:start">
-        <div id="{form_id}">
-          {form_open(form_id + "-el", subject, *done)}
+        <div id="contact-form">
+          {form_open("contact-form-el", "Website enquiry", "Message received", "Thank you for your message. We'll get back to you.")}
             <div class="form-row">
               <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
             </div>
             {trip_field}
-            <div class="field"><label for="f-msg">{"Your questions" if enquire else "Message"} <span class="req">*</span></label>{hint}<textarea id="f-msg" name="message" required{' aria-describedby="f-msg-hint"' if hint else ""}{' data-auto="enquire"' if enquire else ""}></textarea></div>
+            <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
             {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">{submit}</button></div>
+            <div><button class="btn" type="submit">Send Message →</button></div>
           </form>
         </div>
         <div>
           {side}
         </div>
       </div>
-    </section>'''
-    if enquire:
-        page("enquire.html", "Ask About a Trip", "Ask us about a trip before you book, including dates, fitness and gear.", "enquire", body)
-    else:
-        page("contact.html", "Contact", "Contact Contour Expeditions by email, phone, WhatsApp or our contact form.", "contact", body)
+    </section>'''  # photo at the top (owner, 2026-12-29)
+    page("contact.html", "Contact", "Contact Contour Expeditions by email, phone, WhatsApp or our contact form.", "contact", body)
+    # Old links to "Ask About a Trip" open the same form, with the trip they carry
+    with open(os.path.join(SITE, "enquire.html"), "w") as f:
+        f.write('''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact | Contour Expeditions</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="''' + abs_url("contact.html") + '''">
+  <script>location.replace("/contact" + location.search + "#contact-form");</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/contact"></noscript>
+</head>
+<body><p><a href="/contact">Get in touch</a></p></body>
+</html>
+''')
 
 
 def checkout_catalog(root=""):
@@ -2268,7 +2249,7 @@ def build_checkout():
               {transfer_fields()}
               <p class="step-error" role="alert" hidden></p>
               {step_actions(False, '<button class="btn step-next" type="button">Continue to Traveller Details →</button>')}
-              <p class="not-ready">Not ready to book yet? <a class="text-link" data-booking-ask target="_blank" rel="noopener" href="enquire.html">Ask us about this trip →</a></p>
+              <p class="not-ready">Not ready to book yet? <a class="text-link" data-booking-ask target="_blank" rel="noopener" href="contact.html#contact-form">Ask us about this trip →</a></p>
             </fieldset>
             <fieldset class="checkout-step" data-step="2" hidden>
               <legend><h2 class="step-title" tabindex="-1">Traveller Details</h2></legend>
@@ -2349,7 +2330,7 @@ def build_checkout():
                 <p class="summary-note"></p>
               </div>
             </div>
-            <p class="summary-help">Have a question first? <a class="text-link" data-booking-ask target="_blank" rel="noopener" href="enquire.html">Ask about this trip →</a></p>
+            <p class="summary-help">Have a question first? <a class="text-link" data-booking-ask target="_blank" rel="noopener" href="contact.html#contact-form">Ask about this trip →</a></p>
           </aside>
         </div>
       </div>
@@ -2519,7 +2500,6 @@ if __name__ == "__main__":
     build_merchandise()
     build_gallery()
     build_contact()
-    build_contact("enquire")
     build_checkout()
     build_waitlist()
     build_404()

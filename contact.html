@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=135">
+  <link rel="stylesheet" href="assets/css/styles.css?v=136">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -90,6 +90,418 @@
             </div>
             <div class="field"><label for="trip-interest">Trip of interest</label>
               <select id="trip-interest" name="trip"><option value="">General enquiry</option><option value="peru-huayhuash-5-day">Peruvian Trekking: 5 Days (Guided)</option><option value="peru-huayhuash-8-day">Peruvian Trekking: 8 Days (Guided)</option><option value="peru-huayhuash-14-day">Peruvian Trekking: 14 Days (Guided)</option><option value="ecuador-mountaineering-chimborazo">Mountaineering Ecuador: Chimborazo · 2 Days (Guided)</option><option value="ecuador-mountaineering-cotopaxi">Mountaineering Ecuador: Cotopaxi · 2 Days (Guided)</option><option value="ecuador-mountaineering-combined">Mountaineering Ecuador: Cotopaxi & Chimborazo · 6 Days (Guided)</option><option value="dolomites-multisport">Dolomites Multisport (Guided)</option><option value="dolomites-hut-to-hut-vajolet">Dolomites Hut to Hut: Vajolet Towers · 4 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-1">Dolomites Hut to Hut: Alta Via 1 · 9 Days (Unguided)</option><option value="dolomites-hut-to-hut-alta-via-2">Dolomites Hut to Hut: Alta Via 2 · 13 Days (Unguided)</option><option value="morocco-surf-safari">Moroccan Surf Safari (Guided)</option><option value="balkans-bikepacking">Balkans Bike Backpacking (Unguided)</option><option value="picos-de-europa-lakes">Anillo de Picos: Lakes Loop · 3 Days (Unguided)</option><option value="picos-de-europa-vindio">Anillo de Picos: Vindio Ring · 5 Days (Unguided)</option><option value="picos-de-europa-grand">Anillo de Picos: Grand Ring · 8 Days (Unguided)</option><option value="portugal-fishermens-trail-alentejo">Fishermen&#x27;s Trail: Alentejo Coast · 5 Days (Unguided)</option><option value="portugal-fishermens-trail-algarve">Fishermen&#x27;s Trail: Algarve Coast · 8 Days (Unguided)</option><option value="portugal-fishermens-trail-full">Fishermen&#x27;s Trail: Full Trail · 13 Days (Unguided)</option><option value="slovenia-julian-alps-lakes">Julian Alps Hut to Hut: Seven Lakes · 3 Days (Unguided)</option><option value="slovenia-julian-alps-traverse">Julian Alps Hut to Hut: Triglav Traverse · 5 Days (Unguided)</option><option value="slovenia-julian-alps-summit">Julian Alps Hut to Hut: Triglav Summit · 6 Days (Unguided)</option><option value="swiss-via-alpina">Swiss Alps: Via Alpina: Best of the Bernese Oberland · 4 Days (Unguided)</option><option value="swiss-via-alpina-bernese">Swiss Alps: Via Alpina: Full Bernese Oberland · 6 Days (Unguided)</option><option value="swiss-via-alpina-full">Swiss Alps: Via Alpina: Full Via Alpina · 23 Days (Unguided)</option><option value="custom">Custom expedition</option></select></div>
+            <div id="ct-details" hidden>
+              <div class="field"><label for="f-group">Group size</label>
+                <select id="f-group" name="group size" disabled><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7+">7 or more</option></select>
+                <p class="date-fields-note group-large-note" hidden>Larger groups are welcome. Tell us how many of you there are and we'll check what's possible.</p></div>
+              
+            <div class="date-fields" data-trip="peru-huayhuash-5-day" data-trip-short="the Huayhuash 5-day trek" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-peru-huayhuash-5-day">Start date</label>
+                  <input class="date-input" id="f-start-peru-huayhuash-5-day" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-peru-huayhuash-5-day">End date</label>
+                  <input class="date-input" id="f-end-peru-huayhuash-5-day" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This trek takes 5 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-peru-huayhuash-5-day">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/peru-huayhuash-5-day.json" data-trip="peru-huayhuash-5-day" data-nights="4">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-peru-huayhuash-5-day">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="peru-huayhuash-8-day" data-trip-short="the Huayhuash 8-day trek" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-peru-huayhuash-8-day">Start date</label>
+                  <input class="date-input" id="f-start-peru-huayhuash-8-day" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-peru-huayhuash-8-day">End date</label>
+                  <input class="date-input" id="f-end-peru-huayhuash-8-day" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This trek takes 8 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-peru-huayhuash-8-day">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/peru-huayhuash-8-day.json" data-trip="peru-huayhuash-8-day" data-nights="7">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-peru-huayhuash-8-day">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="peru-huayhuash-14-day" data-trip-short="the Huayhuash full circuit" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-peru-huayhuash-14-day">Start date</label>
+                  <input class="date-input" id="f-start-peru-huayhuash-14-day" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-peru-huayhuash-14-day">End date</label>
+                  <input class="date-input" id="f-end-peru-huayhuash-14-day" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This trek takes 14 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-peru-huayhuash-14-day">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/peru-huayhuash-14-day.json" data-trip="peru-huayhuash-14-day" data-nights="13">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-peru-huayhuash-14-day">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="ecuador-mountaineering-chimborazo" data-trip-short="the Chimborazo climb" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-ecuador-mountaineering-chimborazo">Start date</label>
+                  <input class="date-input" id="f-start-ecuador-mountaineering-chimborazo" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-ecuador-mountaineering-chimborazo">End date</label>
+                  <input class="date-input" id="f-end-ecuador-mountaineering-chimborazo" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This climb takes 2 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-ecuador-mountaineering-chimborazo">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/ecuador-mountaineering-chimborazo.json" data-trip="ecuador-mountaineering-chimborazo" data-nights="1">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-ecuador-mountaineering-chimborazo">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="ecuador-mountaineering-cotopaxi" data-trip-short="the Cotopaxi climb" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-ecuador-mountaineering-cotopaxi">Start date</label>
+                  <input class="date-input" id="f-start-ecuador-mountaineering-cotopaxi" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-ecuador-mountaineering-cotopaxi">End date</label>
+                  <input class="date-input" id="f-end-ecuador-mountaineering-cotopaxi" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This climb takes 2 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-ecuador-mountaineering-cotopaxi">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/ecuador-mountaineering-cotopaxi.json" data-trip="ecuador-mountaineering-cotopaxi" data-nights="1">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-ecuador-mountaineering-cotopaxi">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="ecuador-mountaineering-combined" data-trip-short="the two-volcano climb" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-ecuador-mountaineering-combined">Start date</label>
+                  <input class="date-input" id="f-start-ecuador-mountaineering-combined" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-ecuador-mountaineering-combined">End date</label>
+                  <input class="date-input" id="f-end-ecuador-mountaineering-combined" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Choose one of the dates our groups leave. This climb takes 6 days, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-ecuador-mountaineering-combined">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/ecuador-mountaineering-combined.json" data-trip="ecuador-mountaineering-combined" data-nights="5">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-ecuador-mountaineering-combined">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>No departure</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="dolomites-hut-to-hut-vajolet" data-trip-short="the Vajolet Towers trek" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-dolomites-hut-to-hut-vajolet">Start date</label>
+                  <input class="date-input" id="f-start-dolomites-hut-to-hut-vajolet" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-dolomites-hut-to-hut-vajolet">End date</label>
+                  <input class="date-input" id="f-end-dolomites-hut-to-hut-vajolet" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open June* through early October. This trip takes 4 days and 3 nights, so we fill in the end date for you.</p>
+              <p class="date-fields-note">* Due to variable snowfall, we&#x27;ll check trail conditions before you go to make sure everything is open.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-dolomites-hut-to-hut-vajolet">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/dolomites-hut-to-hut-vajolet.json" data-trip="dolomites-hut-to-hut-vajolet" data-nights="3">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-dolomites-hut-to-hut-vajolet">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="picos-de-europa-lakes" data-trip-short="the Lakes Loop" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-picos-de-europa-lakes">Start date</label>
+                  <input class="date-input" id="f-start-picos-de-europa-lakes" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-picos-de-europa-lakes">End date</label>
+                  <input class="date-input" id="f-end-picos-de-europa-lakes" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open mid-June through September. This trip takes 3 days and 2 nights, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-picos-de-europa-lakes">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/picos-de-europa-lakes.json" data-trip="picos-de-europa-lakes" data-nights="2">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-picos-de-europa-lakes">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="picos-de-europa-vindio" data-trip-short="the Vindio Ring" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-picos-de-europa-vindio">Start date</label>
+                  <input class="date-input" id="f-start-picos-de-europa-vindio" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-picos-de-europa-vindio">End date</label>
+                  <input class="date-input" id="f-end-picos-de-europa-vindio" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open mid-June through September. This trip takes 5 days and 4 nights, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-picos-de-europa-vindio">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/picos-de-europa-vindio.json" data-trip="picos-de-europa-vindio" data-nights="4">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-picos-de-europa-vindio">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="picos-de-europa-grand" data-trip-short="the Grand Ring" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-picos-de-europa-grand">Start date</label>
+                  <input class="date-input" id="f-start-picos-de-europa-grand" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-picos-de-europa-grand">End date</label>
+                  <input class="date-input" id="f-end-picos-de-europa-grand" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open late June through mid-September. This trip takes 8 days and 7 nights, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-picos-de-europa-grand">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/picos-de-europa-grand.json" data-trip="picos-de-europa-grand" data-nights="7">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-picos-de-europa-grand">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <div class="date-fields" data-trip="swiss-via-alpina" data-trip-short="the Best of the Bernese Oberland trek" hidden>
+              <div class="form-row">
+                <div class="field"><label for="f-start-swiss-via-alpina">Start date</label>
+                  <input class="date-input" id="f-start-swiss-via-alpina" name="start date" placeholder="Select start date" readonly aria-haspopup="dialog"></div>
+                <div class="field"><label for="f-end-swiss-via-alpina">End date</label>
+                  <input class="date-input" id="f-end-swiss-via-alpina" name="end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+              </div>
+              <p class="date-fields-note">Huts are open June through September. This trip takes 4 days and 3 nights, so we fill in the end date for you.</p>
+              <p class="date-fields-note">Don't see your dates? Tell us when you're looking to go in your message and we may be able to help.</p>
+              <dialog class="date-dialog" aria-labelledby="dd-title-swiss-via-alpina">
+                <div class="hut-cal hut-cal-picker" data-src="/assets/data/huts/swiss-via-alpina.json" data-trip="swiss-via-alpina" data-nights="3">
+                  <div class="hut-cal-head">
+                    <h3 id="dd-title-swiss-via-alpina">Available Dates</h3>
+                    <button type="button" class="date-dialog-close" aria-label="Close">×</button>
+                  </div>
+          <p class="hut-cal-summary" aria-live="polite">Loading availability…</p>
+          <div class="hut-cal-nav">
+            <button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button>
+            <span class="hut-cal-month"></span>
+            <button type="button" class="hut-cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="hut-cal-grid"></div>
+          <ul class="hut-cal-legend">
+            <li><i class="available"></i>Available</li>
+            <li><i class="full"></i>Fully booked</li>
+            <li><i class="closed"></i>Closed</li>
+          </ul>
+                  <p class="hut-cal-selection" aria-live="polite">Choose an available start date.</p>
+                  <p class="cal-help">Don't see your dates? Close this and tell us when you'd like to go in your message. We may be able to help.</p>
+                  <div class="date-dialog-actions">
+                    <button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button>
+                    <button type="button" class="btn btn-small date-apply" disabled>Select Dates</button>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+              <div class="field" id="ct-when" hidden><label for="f-when">Preferred start date</label>
+                <input class="date-input" type="date" id="f-when" name="start date" disabled></div>
+              <div class="field addon-field" data-addon-for="peru-huayhuash-5-day peru-huayhuash-8-day" hidden>
+              <div class="checks"><label><input type="checkbox" name="add-on" value="Huaraz Arrival &amp; Acclimatization (3 extra days before the start date)" disabled> Add Huaraz Arrival &amp; Acclimatization (3 days, +$650 per person)</label></div>
+              <p class="date-fields-note">You arrive in Huaraz three days before your trek starts, to give your body time to get used to the altitude. The package includes three hotel nights, a welcome dinner, a gear check and two hikes, to Laguna Wilcacocha and Laguna 69. Your start date above is the first day of the trek.</p>
+            </div><div class="field addon-field" data-addon-for="ecuador-mountaineering-chimborazo ecuador-mountaineering-cotopaxi ecuador-mountaineering-combined" hidden>
+              <div class="checks"><label><input type="checkbox" name="add-on" value="Highland Acclimatization (4 extra days before the start date)" disabled> Add Highland Acclimatization (4 days, +$550 per person)</label></div>
+              <p class="date-fields-note">You arrive four days before your climb starts, to give your body time to get used to the altitude. You spend one night in Riobamba at approx. 2,750 m and three nights at a mountain lodge at approx. 4,000 m, and go on guided hikes from the lodge. Your start date above is the first day of the climb.</p>
+            </div>
+            </div>
             <div class="field"><label for="f-msg">Message <span class="req">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
             <p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy">Privacy Policy</a>.</p>
             <div class="form-status" role="status" tabindex="-1" hidden></div>
@@ -110,7 +522,6 @@
           </div></li>
           </ul>
           <p>Ready to book? <a class="text-link" href="reserve">Book your adventure →</a></p>
-          <p>Questions about a specific trip? <a class="text-link" href="enquire">Ask about a trip →</a></p>
           <p>Want us to plan a trip for you? See <a class="text-link" href="customize">Customize Your Adventure →</a></p>
         </div>
       </div>
@@ -170,6 +581,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=135"></script>
+  <script src="assets/js/main.js?v=136"></script>
 </body>
 </html>
