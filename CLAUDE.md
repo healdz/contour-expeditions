@@ -285,7 +285,8 @@ Optional trip fields:
 ## Google Drive trip folders (owner, 2026-12-22)
 - The shared Drive folder "Contour Expeditions Trip Sheets" (ID `1mhEILRdEAOTQgajoaBJaj1NLvERjXILa`) holds one folder per trip: every website trip (all lengths share one folder) plus Camino de Santiago (an idea). The owner's Contour account is an editor of the parent, and everything inside inherits that.
 - Each trip folder has the current trip sheets (Word and PDF), a `Photos` subfolder, a blank "Trip Booking Checklist" Google Sheet for the owner to fill in, and a "Trip Information" Google Doc (a snapshot of the website content, open to-dos and internal notes; HTML copies in the project folder, `trips/drive-docs/`). Trips with traced routes also have "Route Files (GPX and KML)".
-- **Put new or rebuilt trip sheets and route files in the trip's own folder, not the parent.** Move replaced ones to "Older versions" (the Dolomites Hut to Hut folder has one).
+- **"Trip Information" docs:** all ten rebuilt from the website on 2026-12-29 (owner). Make them with `tools/trip-docs/build_docs.py` after `build.py`; the private notes and to-dos it needs are in the project folder (`trips/drive-docs/internal.json`), never in this repo. Refresh that file from the to-do Sheet first. Upload as `text/html` with conversion left on, from a copy under `/home/user`, and move the replaced doc to "Older versions". Update them whenever a trip's route, hours, difficulty or price changes.
+- **Put new or rebuilt trip sheets and route files in the trip's own folder, not the parent.** Move replaced ones to "Older versions" (every website trip's folder has one).
 - When uploading photos, PDFs or Word files with the Drive connector, set `disableConversionToGoogleType`, or Drive turns them into Google Docs. Files over approx. 7.5 MB can't be sent.
 
 ## Backups (owner, 2026-12-17)
