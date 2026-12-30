@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 126
+VER = 127
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1844,7 +1844,7 @@ def build_customize():
           <div class="field" id="cz-trip"><label for="c-trip">Which trip would you like to customize? <span class="req">*</span></label>
             <select id="c-trip" name="trip"><option value="">Select a trip…</option>{trip_options()}</select></div>
           <div class="field" id="cz-dest"><label for="c-dest">Where would you like to go? <span class="req">*</span></label><input id="c-dest" name="destination" placeholder="e.g. Cordillera Real, Bolivia"></div>
-          <fieldset class="field">
+          <fieldset class="field" id="cz-act">
             <legend>Activities</legend>
             <div class="checks">
               {"".join(f'<label><input type="checkbox" name="activities" value="{a}"> {a}</label>' for a in ["Trekking", "Mountaineering", "Ski touring", "Climbing", "Bikepacking", "Surf", "Paddling", "Other"])}
