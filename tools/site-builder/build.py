@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 144
+VER = 145
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1308,12 +1308,20 @@ def build_home():
 
     <hr class="route-divider">
 
-    <section class="section section-panel" aria-labelledby="feat-h">
+    <section class="section section-panel" aria-labelledby="trips-h">
       <div class="container">
+        <div class="section-head trips-head">
+          <span class="label">Our Trips</span>
+          <h2 id="trips-h">The Trips We Offer</h2>
+          <div class="stats">
+            <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
+            <div><strong>10</strong><span>Countries</span></div>
+            <div><strong>6,263 m</strong><span>Highest Summit</span></div>
+          </div>
+        </div>
         <div class="section-head feat-head">
           <div>
-          <span class="label">Our Trips</span>
-          <h2 id="feat-h">Featured Trips</h2>
+          <h3 id="feat-h">Featured Trips</h3>
           <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our full trip catalog.</p>
           </div>
           <a class="btn" href="trip-catalog.html">Full Trip Catalog →</a>
@@ -1324,17 +1332,17 @@ def build_home():
       </div>
     </section>
 
-    <section class="section" aria-labelledby="approach-h">
+    <section class="section" aria-labelledby="how-h">
       <div class="container">
         <div class="section-head">
           <span class="label">How We Work</span>
-          <h2 id="approach-h">What You Can Expect</h2>
+          <h2 id="how-h">How a Trip Comes Together</h2>
         </div>
-        <div class="grid grid-3 numbered">
-          <div class="item"><h3>A Plan for Each Day</h3><p>Before you go, we send you a day-by-day plan. You'll know where you're heading and where you'll sleep each night.</p></div>
-          <div class="item"><h3>Personalized Support</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></div>
-          <div class="item"><h3>Small Groups, Local People</h3><p>We keep groups small, use locally owned lodging, and pay fair wages to the guides, mule drivers and hosts we work with.</p></div>
-        </div>
+        <ol class="steps steps-3">
+          <li><span class="pin" aria-hidden="true">1</span><div><h3>Choose Your Trip</h3><p>Pick a trip from our catalog, customize one of them, or build your own from scratch with us.</p></div></li>
+          <li><span class="pin" aria-hidden="true">2</span><div><h3>We Handle the Logistics</h3><p>We plan the route and book the places you'll stay. On guided trips, we also arrange the guides, permits and transport.</p></div></li>
+          <li><span class="pin" aria-hidden="true">3</span><div><h3>You Go Explore</h3><p>Follow the route at your own pace, or travel with an experienced local guide. You can call us 24/7.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -1344,23 +1352,24 @@ def build_home():
         <div>
           <span class="label">The Contour App</span>
           <h2 id="home-app-h">Your Trip on Your Phone</h2>
-          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
+          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX-backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
           <p><a class="btn" href="unguided-trips.html#app">See How the App Works →</a></p>
           {store_badges("", "app-stores app-stores-left")}
         </div>
       </div>
     </section>
 
-    <section class="section section-wash">
+    <section class="section" aria-labelledby="why-h">
       <div class="container">
-        <div class="testimonial">
-          <!-- Guest quotes go here once real guests give them (with permission). Never a placeholder. -->
-          <h2 class="stats-title">Our Trips in Numbers</h2>
-          <div class="stats">
-            <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
-            <div><strong>10</strong><span>Countries</span></div>
-            <div><strong>6,263 m</strong><span>Highest Summit</span></div>
-          </div>
+        <!-- Guest quotes go near here once real guests give them (with permission). Never a placeholder. -->
+        <div class="section-head">
+          <span class="label">Why Contour</span>
+          <h2 id="why-h">Why Travel with Contour</h2>
+        </div>
+        <div class="grid grid-3 numbered">
+          <div class="item"><h3>Local Experience</h3><p>Experienced local guides lead our Guided Expeditions, and we use locally owned lodging.</p></div>
+          <div class="item"><h3>Small Groups</h3><p>Our guided groups are small. On an Unguided Adventure, you travel only with the people you came with.</p></div>
+          <div class="item"><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></div>
         </div>
       </div>
     </section>
