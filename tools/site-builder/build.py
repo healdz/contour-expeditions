@@ -1839,9 +1839,10 @@ WAITLIST_WHO = {
 }
 # The natural events named first in that explanation (owner, 2026-12-29). Trips not listed use the mountain one.
 WAITLIST_EVENTS = {
+    "swiss-via-alpina": "heavy snow, changes to glaciers, or rockfall that can close huts, change routes, or make trails unsafe",  # owner's words; only where there are glaciers
     "portugal-fishermens-trail": "storms, wildfires or cliff erosion that can close guesthouses, change routes, or make trails unsafe",
     "peru-huayhuash": "heavy rain, snow or landslides that can close roads, change routes, or make trails unsafe",
-    "ecuador-mountaineering": "storms, heavy snow or volcanic activity that can close huts, change routes, or make a climb unsafe",
+    "ecuador-mountaineering": "heavy snow, changes to glaciers, or volcanic activity that can close huts, change routes, or make a climb unsafe",
 }
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
