@@ -1853,7 +1853,7 @@ def waitlist_catalog():
             c = base[value]
             out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
                           "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
-                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.search(r"20\d\d", d)[0] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
+                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.findall(r"20\d\d", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
     return out
 
