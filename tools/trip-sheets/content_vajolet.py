@@ -50,7 +50,7 @@ def num(key): return next(i for i, (k, _) in enumerate(SECTIONS, 1) if k == key)
 def heading(key): return f"{num(key)}. " + dict(SECTIONS)[key]
 
 GLANCE = [
-    ("Trip style", "Unguided hut-to-hut trek"),
+    ("Trip style", "Self-guided hut-to-hut trek"),
     ("Duration", "3 days / 2 nights"),
     ("Start / finish", "Nova Levante (gondolas to the Kölner Hütte) → Mazzin (buses back to Nova Levante)"),
     ("Distance", "Approx. 16 km (10 miles)"),

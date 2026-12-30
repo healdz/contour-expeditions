@@ -13,7 +13,7 @@ export default function Explore() {
   return (
     <ScrollView contentContainerStyle={st.page}>
       <P>Your next adventure. Tap a trip for the full details; booking opens on our website.</P>
-      <H2>Unguided adventures</H2>
+      <H2>Self-guided adventures</H2>
       {unguided.map((t) => <TripCard key={t.slug} t={t} />)}
       <H2>Guided expeditions</H2>
       {guided.map((t) => <TripCard key={t.slug} t={t} />)}

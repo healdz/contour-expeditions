@@ -40,7 +40,7 @@ def build_parts(pages):
     # The logo takes 0.75in of the cover, so the photo gives that much back.
     parts.append(f"""<section class="page cover">
 <img class="logo" src="file://{LOGO}" alt="Contour Expeditions">
-{lbl("Unguided Trip Sheet")}
+{lbl("Self-Guided Trip Sheet")}
 <h1 class="title">{e(TITLE)}</h1>
 <p class="sub">{e(SUBTITLE)}</p>
 <img class="hero" style="height:{(COVER_H or 3.9) - 0.75:.2f}in;object-position:50% {COVER_Y:.0%}" src="file://{COVER}">
