@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 102
+VER = 103
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -125,7 +125,10 @@ ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
 
+MAGNIFIER = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg>'
+
 def nav(root, active):
+    # Search is written twice: in the menu before Contact on wide screens, and beside the menu button on small ones (styles.css shows one).
     # Clicking the name opens the page; hovering, or the small arrow on touch screens and keyboards, opens the list (owner, 2026-12-29).
     def dd(key, title, href, items):
         cur = ' class="has-dropdown is-current"' if active == key else ' class="has-dropdown"'
@@ -148,7 +151,7 @@ def nav(root, active):
         {LOGO_H}
         <img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="">
       </a>
-      <a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6h18M2 11h18M2 16h18" stroke="currentColor" stroke-width="1.8"/></svg>
       </button>
@@ -158,6 +161,7 @@ def nav(root, active):
           {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "All Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
+          <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
           {link("contact", "contact.html", "Contact", ' class="nav-cta"')}
         </ul>
       </nav>
