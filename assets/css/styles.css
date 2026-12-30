@@ -331,7 +331,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   background: var(--ink);
 }
 .path-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-.path-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, rgba(20, 24, 27, 0.82)); }
+.path-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 24, 27, 0.2), rgba(20, 24, 27, 0.58) 32%, rgba(20, 24, 27, 0.86)); }
 .path-card:hover img { transform: scale(1.04); }
 .path-card > *:not(img) { position: relative; z-index: 1; }
 .path-card .num { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.2em; opacity: 0.8; }

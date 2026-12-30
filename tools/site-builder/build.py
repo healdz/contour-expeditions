@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 139
+VER = 140
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1299,7 +1299,7 @@ def build_home():
             <img style="object-position: 45% 40%" src="assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy">
             <span class="num">03 · CUSTOM</span>
             <h3>Customize Your Own Adventure</h3>
-            <p>Build your trip from scratch, or customize one of our existing trips. We can also put you in touch with guides in the area.</p>
+            <p>Don't see your dream trip in our catalog? Or looking to customize one of our existing trips? With an extensive set of partner organizations around the globe and knowledge of what it takes to put an expedition together, we can help you explore anywhere in the world.</p>
             <span class="text-link">Plan a Custom Trip →</span>
           </a>
         </div>
