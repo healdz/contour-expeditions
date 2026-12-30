@@ -462,7 +462,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   opacity: 0.12; filter: invert(1);
 }
 .cta-band .container { position: relative; }
-.cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto 1.75rem; }
+.cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto 1.75rem; text-wrap: balance; }
+.cta-band h2 { text-wrap: balance; }
 /* Trip pages: two questions side by side, one above the other on small screens */
 .cta-two .container { display: grid; grid-template-columns: 1fr 1fr; }
 .cta-two .container > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(1.5rem, 4vw, 3.5rem); }
