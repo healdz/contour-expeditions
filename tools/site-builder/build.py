@@ -1314,7 +1314,7 @@ def build_home():
         <div class="section-head center trips-head">
           <span class="label">Our Trips</span>
           <h2 id="trips-h">The Trips We Offer</h2>
-          <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb to a 23-day trek across Switzerland. See a few featured ones below.</p>
+          <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb up the tallest peak in Ecuador to a 23-day trek across Switzerland. See a few featured ones below.</p>
         </div>
         <div class="stats trips-stats">
           <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
