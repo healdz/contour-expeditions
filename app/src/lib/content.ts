@@ -9,7 +9,9 @@ import ftAlgarve from "../data/trips/portugal-fishermens-trail-algarve.json";
 import ftFull from "../data/trips/portugal-fishermens-trail-full.json";
 import jaSummit from "../data/trips/slovenia-julian-alps-summit.json";
 import viaAlpina from "../data/trips/swiss-via-alpina.json";
+import { useStore } from "./store";
 import type { CatalogTrip, TripContent } from "./types";
+import { inUnits } from "./units";
 
 // Trip content is generated from the website and trip sheet by tools/app-data/export.py,
 // and bundled in the app so it works with no signal.
@@ -30,6 +32,16 @@ const contents: Record<string, TripContent> = {
 
 export function tripContent(slug: string): TripContent | undefined {
   return contents[slug];
+}
+
+// The same content in the guest's units. Screens that show text use these; tripContent() and catalog are always metric.
+export function useTripContent(slug: string | undefined): TripContent | undefined {
+  const { units } = useStore();
+  const trip = slug ? tripContent(slug) : undefined;
+  return trip && inUnits(trip, units);
+}
+export function useCatalog(): CatalogTrip[] {
+  return inUnits(catalog, useStore().units);
 }
 
 // Trip photos bundled in the app, so a booked trip's photo shows with no signal.

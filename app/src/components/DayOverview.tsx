@@ -1,11 +1,14 @@
 import Feather from "@expo/vector-icons/Feather";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useStore } from "../lib/store";
 import { colors, fonts } from "../lib/theme";
 import { type Stop, stopIcon } from "../lib/stops";
 import type { TripDay } from "../lib/types";
+import { convertText, fmtKm } from "../lib/units";
 
 // The day's written overview (same text as the trip sheet), shown over the map above the elevation profile.
 export function DayOverview({ day, color, stops = [], onClose }: { day: TripDay; color: string; stops?: Stop[]; onClose: () => void }) {
+  const { units } = useStore();
   return (
     <View style={st.card}>
       <View style={[st.bar, { backgroundColor: color }]} />
@@ -34,7 +37,7 @@ export function DayOverview({ day, color, stops = [], onClose }: { day: TripDay;
               <View key={x.name} style={st.stop}>
                 <Feather name={stopIcon[x.kind]} size={15} color={colors.red} style={{ marginTop: 3 }} />
                 <Text style={[st.p, { flex: 1 }]}>
-                  <Text style={{ fontFamily: fonts.bodyBold }}>{x.name}</Text> (approx. {x.km.toFixed(1)} km). {x.text}
+                  <Text style={{ fontFamily: fonts.bodyBold }}>{x.name}</Text> (approx. {fmtKm(x.km, units)}). {convertText(x.text, units)}
                 </Text>
               </View>
             ))}

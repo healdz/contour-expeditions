@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import manifest from "../../assets/map/maps.json";
 import type { TripContent } from "./types";
+import { styleInUnits, type Units } from "./units";
 
 // Our own topo map (made by tools/map-builder from OpenStreetMap and Copernicus elevation data).
 // Since 2026-12-25 (owner) each map reaches 15 miles past the route, too big to build every trip's map into the app,
@@ -47,8 +48,8 @@ export const hasMap = (slug: string) => !!AREA[slug] && !!MANIFEST.areas[AREA[sl
 const files = (area: string) => MANIFEST.areas[area]?.files ?? [];
 export const mapMB = (area: string) => Math.max(1, Math.round(files(area).reduce((n, f) => n + f.bytes, 0) / 1e6));
 
-export function mapStyle(slug: string): string {
-  return JSON.stringify(STYLES[AREA[slug]])
+export function mapStyle(slug: string, units: Units): string {
+  return JSON.stringify(styleInUnits(STYLES[AREA[slug]], units))
     .replaceAll("{MAP}", "asset://ContourMap.bundle")
     .replaceAll("{MAPFILES}", DIR.replace(/\/$/, ""));
 }

@@ -1,12 +1,13 @@
 import { router } from "expo-router";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button, Card, H2, H3, P, Tag } from "../../components/ui";
-import { catalog } from "../../lib/content";
+import { useCatalog } from "../../lib/content";
 import { colors, fonts } from "../../lib/theme";
 import type { CatalogTrip } from "../../lib/types";
 
 // Other trips to book. Each opens an in-app trip page; booking itself opens the website.
 export default function Explore() {
+  const catalog = useCatalog();
   const unguided = catalog.filter((t) => t.type === "unguided");
   const guided = catalog.filter((t) => t.type === "guided");
   return (

@@ -6,16 +6,17 @@ import Svg, { Circle, G, Path, Text as SvgText } from "react-native-svg";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
-import { tripContent } from "../../lib/content";
-import { boundsOf, km, progressOn, projector } from "../../lib/geo";
+import { useTripContent } from "../../lib/content";
+import { boundsOf, progressOn, projector } from "../../lib/geo";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
+import { fmtClimb, fmtFar, fmtM, scaleBar } from "../../lib/units";
 
 // Web preview only (the iPhone uses map.tsx with the real topo map). Everything drawn here is bundled in the app, and the phone's GPS works with no signal,
 // so the route and the blue "you are here" dot show in airplane mode too.
 export default function MapScreen() {
-  const { activeBooking } = useStore();
-  const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
+  const { activeBooking, units } = useStore();
+  const trip = useTripContent(activeBooking?.trip);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [focus, setFocus] = useState("all");
   const [here, setHere] = useState<{ lat: number; lon: number; acc: number } | null>(null);
@@ -61,14 +62,14 @@ export default function MapScreen() {
     const best = trip.days
       .map((d) => ({ d, p: progressOn(d.route, [here.lat, here.lon]) }))
       .sort((a, b) => a.p.offRouteM - b.p.offRouteM)[0];
-    if (best.p.offRouteM > 2000) status = `You're ${km(best.p.offRouteM)} from the route.`;
+    if (best.p.offRouteM > 2000) status = `You're ${fmtFar(best.p.offRouteM, units)} from the route.`;
     else
       status =
-        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.stops[best.d.stops.length - 1]}` +
-        (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
+        `Day ${best.d.n}: ${fmtFar(best.p.leftM, units)} and approx. ${fmtClimb(best.p.upM, units)} to ${best.d.stops[best.d.stops.length - 1]}` +
+        (best.p.offRouteM > 150 ? ` · ${fmtM(best.p.offRouteM, units)} off the route` : "");
   }
 
-  const scaleBar = view ? niceScale(view.metresPerPx * 90) : null;
+  const scale = view ? scaleBar(view.metresPerPx, 110, units) : null;
 
   return (
     <View style={{ flex: 1 }}>
@@ -143,10 +144,10 @@ export default function MapScreen() {
           </Svg>
         ) : null}
 
-        {scaleBar ? (
+        {scale ? (
           <View style={st.scale}>
-            <View style={{ width: scaleBar.m / (view?.metresPerPx || 1), height: 4, backgroundColor: colors.ink }} />
-            <Text style={st.scaleText}>{scaleBar.label}</Text>
+            <View style={{ width: scale.px, height: 4, backgroundColor: colors.ink }} />
+            <Text style={st.scaleText}>{scale.label}</Text>
           </View>
         ) : null}
 
@@ -167,12 +168,6 @@ export default function MapScreen() {
       {sos ? <Emergency trip={trip.emergency} onClose={() => setSos(false)} here={here} /> : null}
     </View>
   );
-}
-
-function niceScale(m: number) {
-  const steps = [100, 200, 500, 1000, 2000, 5000, 10000];
-  const v = steps.reduce((a, b) => (Math.abs(b - m) < Math.abs(a - m) ? b : a));
-  return { m: v, label: v >= 1000 ? `${v / 1000} km` : `${v} m` };
 }
 
 
