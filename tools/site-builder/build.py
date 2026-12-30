@@ -2029,13 +2029,21 @@ def build_contact(kind="contact"):
           <p>Questions about a specific trip? <a class="text-link" href="enquire.html">Ask about a trip →</a></p>
           <p>Want us to plan a trip for you? See <a class="text-link" href="customize.html">Customize Your Adventure →</a></p>'''
         hint = ""
-    body = f'''    <section class="page-intro">
+    top = f'''    <section class="page-intro">
       <div class="container">
         <span class="label">{intro[0]}</span>
         <h1>{intro[1]}</h1>
         <p class="lead">{intro[2]}</p>
       </div>
-    </section>
+    </section>''' if enquire else f'''    <section class="hero hero-small">
+      <img style="object-position: 70% 45%" src="assets/img/photos/dolomites-hut-to-hut-sunset-rifugio.jpg" alt="Sunset over jagged Dolomite peaks beside a mountain hut with blue shutters" fetchpriority="high">
+      <div class="container">
+        <span class="label">{intro[0]}</span>
+        <h1>{intro[1]}</h1>
+        <p class="subtitle">{intro[2]}</p>
+      </div>
+    </section>'''  # photo at the top (owner, 2026-12-29)
+    body = f'''{top}
 
     <section class="section section-panel" style="padding-top:3rem">
       <div class="container split" style="align-items:start">
