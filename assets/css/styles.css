@@ -1428,6 +1428,10 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 @media (max-width: 560px) { .pg-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.75rem; } .pg-grid figcaption a { font-size: 0.78rem; } }
 
 /* ---------- Guided and Unguided overview pages (owner, 2026-12-30) ---------- */
+/* link to the whole catalog beside the title (owner, 2026-12-29); red button, because red text can't be read on the photo */
+.ov-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
+.ov-title .btn { flex: none; }
+@media (max-width: 900px) { .hero-small .container:has(.ov-title) { display: flex; flex-direction: column; align-items: flex-start; } .ov-title { display: contents; } .ov-title .btn { order: 1; } }
 .ov-intro { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
 .ov-jump, .ov-other { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 1.25rem 0 0; }
 .ov-lists { margin-top: clamp(2.5rem, 5vw, 3.75rem); gap: 2rem clamp(2rem, 5vw, 4rem); }
