@@ -353,9 +353,9 @@ _CUSTOM = ("customize.html", "Customize Your Adventure")
 _ASK = ("contact.html#contact-form", "Get in Touch")
 _CATALOG = ("trip-catalog.html", "See the Full Trip Catalog")
 _BUILD = "Build your trip from scratch, or customize one of our existing trips to get more out of your travels."
-_DREAM = "Not exactly what you're dreaming of? Reach out and we can customize one of our trips to fit what you're looking for or build an entirely new one from scratch."
+_DREAM = "Have something else in mind? We can customize one of our trips for you, or build a new one from scratch."  # owner, 2026-12-29
 CLOSING_BARS = {
-    "index": ("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", _CATALOG, "Have something else in mind? We can customize one of our trips for you, or build a new one from scratch.", _CUSTOM),
+    "index": ("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", _CATALOG, _DREAM, _CUSTOM),
     "unguided-trips": ("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", _ASK),
     "guided-trips": ("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", _ASK),
     "trip-catalog": ("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", _CUSTOM),
