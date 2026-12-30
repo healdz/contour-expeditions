@@ -549,7 +549,8 @@
           var a = document.createElement("dt"), b = document.createElement("dd");
           a.textContent = r[0]; b.textContent = r[1]; dl.appendChild(a); dl.appendChild(b);
         });
-        one(".wl-sooner").hidden = !t.bookable;
+        one(".wl-sooner").hidden = !t.open;
+        one(".wl-sooner a").textContent = "See available dates for the " + t.open + " season →";
         one(".wl-sooner a").setAttribute("href", "reserve?trip=" + tripField.value);
         one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". Please note that the season for this trip is typically " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
       }

@@ -1853,7 +1853,7 @@ def waitlist_catalog():
             c = base[value]
             out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
                           "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
-                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "bookable": any(s != "waitlist" for _, s in rows),
+                          "year": year, "when": when, "from": f"{year}-{first:02d}-01", "open": next((_re.search(r"20\d\d", d)[0] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
     return out
 
@@ -1913,7 +1913,7 @@ def build_waitlist():
             <h3 class="summary-name"></h3>
             <p class="summary-version"></p>
             <dl class="summary-rows"></dl>
-            <p class="summary-note wl-sooner" hidden>Would you like to go sooner? <a class="text-link" href="reserve.html">See the dates you can book now →</a></p>
+            <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
           </div>
         </aside>
         <div class="wl-next">
