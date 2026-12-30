@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 128
+VER = 129
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -348,32 +348,29 @@ def faq_intro(t, root):
 
 
 # The dark bar at the bottom of every page except the trip pages, which have trip_cta() (owner, 2026-12-29).
-# One part or two per page: title, text, link, button. A new page needs a line here, or the build stops.
+# One title and text per page, all centered, with one or two buttons (link, label) below. A new page needs a line here, or the build stops.
 _CUSTOM = ("customize.html", "Customize Your Adventure")
 _ASK = ("contact.html#contact-form", "Get in Touch")
 _CATALOG = ("trip-catalog.html", "See the Full Trip Catalog")
 _BUILD = "Build your trip from scratch, or customize one of our existing trips to get more out of your travels."
 CLOSING_BARS = {
-    "index": [("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", *_CATALOG),
-              ("Have Something Else in Mind?", _BUILD, *_CUSTOM)],
-    "unguided-trips": [("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", *_ASK)],
-    "guided-trips": [("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", *_ASK)],
-    "trip-catalog": [("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", *_CUSTOM)],
-    "photo-gallery": [("Found a Place You Like?", "Search and filter all our trips by country, length, dates and difficulty.", *_CATALOG),
-                      ("Want to Go Somewhere Else?", _BUILD, *_CUSTOM)],
-    "merchandise": [("Planning Your Next Trip?", _BUILD, *_CUSTOM)],
-    "about": [("Talk to Us", "Tell us which trip you're interested in, or ask us anything about how we work.", *_ASK),
-              ("Have a Trip in Mind?", _BUILD, *_CUSTOM)],
-    "customize": [("Not Sure Where to Start?", "You don't need a plan yet. Call, email or message us, and we'll talk it through with you.", "contact.html", "Get in Touch")],
-    "contact": [("Have a Trip in Mind?", _BUILD, *_CUSTOM)],
-    "enquire": [("Not Exactly What You're Dreaming Of?", "We can customize one of our trips to fit what you're looking for, or build an entirely new one from scratch.", *_CUSTOM)],
-    "waitlist": [("Hoping to Travel Sooner?", "Tell us when you'd like to go. We can customize one of our other trips, or build a new one from scratch.", *_CUSTOM)],
-    "reserve": [("Questions Before You Book?", "If anything about the trip, the dates or the payment isn't clear, ask us first.", *_ASK)],
-    "booking-confirmed": [("Questions About Your Booking?", "Tell us your name and your trip, so we can find your booking.", *_ASK)],
-    "terms": [("Questions About These Terms?", "If anything on this page isn't clear, ask us before you book.", *_ASK)],
-    "cancellation-policy": [("Need to Change or Cancel a Trip?", "Contact us, or ask us if anything on this page isn't clear.", *_ASK)],
-    "privacy": [("Questions About Your Details?", "Ask us what we keep and how we use it.", *_ASK)],
-    "404": [("Still Can't Find It?", "Tell us what you were looking for, and we'll point you to it.", *_ASK)],
+    "index": ("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price. If none of them is quite right, we can customize one of them or build a new trip from scratch.", _CATALOG, _CUSTOM),
+    "unguided-trips": ("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", _ASK),
+    "guided-trips": ("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", _ASK),
+    "trip-catalog": ("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", _CUSTOM),
+    "photo-gallery": ("Found a Place You Like?", "Search all our trips by country, length, dates and difficulty. If you'd like to go somewhere else, we can build a new trip from scratch.", _CATALOG, _CUSTOM),
+    "merchandise": ("Planning Your Next Trip?", _BUILD, _CUSTOM),
+    "about": ("Have a Trip in Mind?", "Ask us about a trip you're interested in, or anything about how we work. We can also customize one of our trips, or build an entirely new one from scratch.", _ASK, _CUSTOM),
+    "customize": ("Not Sure Where to Start?", "You don't need a plan yet. Call, email or message us, and we'll talk it through with you.", ("contact.html", "Get in Touch")),
+    "contact": ("Have a Trip in Mind?", _BUILD, _CUSTOM),
+    "enquire": ("Not Exactly What You're Dreaming Of?", "We can customize one of our trips to fit what you're looking for, or build an entirely new one from scratch.", _CUSTOM),
+    "waitlist": ("Hoping to Travel Sooner?", "Tell us when you'd like to go. We can customize one of our other trips, or build a new one from scratch.", _CUSTOM),
+    "reserve": ("Questions Before You Book?", "If anything about the trip, the dates or the payment isn't clear, ask us first.", _ASK),
+    "booking-confirmed": ("Questions About Your Booking?", "Tell us your name and your trip, so we can find your booking.", _ASK),
+    "terms": ("Questions About These Terms?", "If anything on this page isn't clear, ask us before you book.", _ASK),
+    "cancellation-policy": ("Need to Change or Cancel a Trip?", "Contact us, or ask us if anything on this page isn't clear.", _ASK),
+    "privacy": ("Questions About Your Details?", "Ask us what we keep and how we use it.", _ASK),
+    "404": ("Still Can't Find It?", "Tell us what you were looking for, and we'll point you to it.", _ASK),
 }
 
 
@@ -381,21 +378,15 @@ def closing_bar(path, root):
     name = path[:-5]
     if name not in CLOSING_BARS:
         raise SystemExit(f"{path}: add a closing bar for this page to CLOSING_BARS.")
-    parts = CLOSING_BARS[name]
+    title, text, *buttons = CLOSING_BARS[name]
     tab = ' target="_blank" rel="noopener"' if name == "reserve" else ""  # keeps a half-filled booking open
-    inner = lambda title, text, href, label: f'''<h2>{e(title)}</h2>
-          <p>{e(text)}</p>
-          <a class="btn" href="{root}{href}"{tab}>{label} →</a>'''
-    if len(parts) == 1:
-        html = inner(*parts[0])
-    else:
-        html = "".join(f'''<div>
-          {inner(*x)}
-        </div>''' for x in parts)
+    links = "".join(f'<a class="btn" href="{root}{href}"{tab}>{label} →</a>' for href, label in buttons)
     return f'''
-    <section class="section cta-band{" cta-two" if len(parts) > 1 else ""}" aria-label="What to do next">
+    <section class="section cta-band" aria-label="What to do next">
       <div class="container">
-        {html}
+        <h2>{e(title)}</h2>
+        <p>{e(text)}</p>
+        <div class="cta-btns">{links}</div>
       </div>
     </section>'''
 
@@ -408,17 +399,11 @@ def trip_cta(t, root):
                 return f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
             return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}#custom-form">Customize Your Adventure →</a>'
         return vpanels(t, one) if t.get("variants") else one()
-    return f'''    <section class="section cta-band cta-two" aria-label="Questions and custom trips">
+    return f'''    <section class="section cta-band" aria-label="Questions and custom trips">
       <div class="container">
-        <div>
-          <h2>Still Have Questions About This Trip?</h2>
-          {links("ask")}
-        </div>
-        <div>
-          <h2>Not Exactly What You're Dreaming Of?</h2>
-          <p>Reach out and we can customize this trip to fit what you're looking for or build an entirely new one from scratch.</p>
-          {links("custom")}
-        </div>
+        <h2>Still Have Questions About This Trip?</h2>
+        <p>Still have questions about the details? Not exactly what you're dreaming of? Reach out and we can customize this trip to fit what you're looking for or build an entirely new one from scratch.</p>
+        <div class="cta-btns">{links("ask")}{links("custom")}</div>
       </div>
     </section>'''
 
@@ -1830,15 +1815,11 @@ def build_customize():
         </div>
         <div class="wl-form">
         {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thank you for telling us about your trip. We'll be in touch to set up a planning call.")}
-          <div class="form-row">
-            <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
-            <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-          </div>
           <fieldset class="field cz-kind">
             <legend>What are you looking for? <span class="req">*</span></legend>
             <div class="cz-options">
-              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span>Customize one of your existing trips</span></label>
-              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span>Build a new trip from scratch</span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span><b>Customize one of your existing trips</b><small>Start from one of our trips and tell us what you'd like to change.</small></span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span><b>Build a new trip from scratch</b><small>Tell us where you want to go and what you'd like to do there.</small></span></label>
             </div>
           </fieldset>
           <div class="field" id="cz-trip"><label for="c-trip">Which trip would you like to customize? <span class="req">*</span></label>
@@ -1850,6 +1831,10 @@ def build_customize():
               {"".join(f'<label><input type="checkbox" name="activities" value="{a}"> {a}</label>' for a in ["Trekking", "Mountaineering", "Ski touring", "Climbing", "Bikepacking", "Surf", "Paddling", "Other"])}
             </div>
           </fieldset>
+          <div class="form-row">
+            <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
           <div class="form-row">
             <div class="field"><label for="c-dates">Dates or season</label><input id="c-dates" name="dates" placeholder="e.g. July 2027, flexible"></div>
             <div class="field"><label for="c-size">Group size</label><input id="c-size" name="group size" type="number" min="1" max="50"></div>

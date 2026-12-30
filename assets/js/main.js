@@ -1865,7 +1865,7 @@
   })();
   /* Trip pages: every link to the Customize page (menu, footer, FAQ) takes the picked trip along. */
   if (document.querySelector("[data-customize]")) document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[href]"), now = document.querySelector(".cta-two .variant:not([hidden]) [data-customize]") || document.querySelector("[data-customize]");
+    var a = e.target.closest && e.target.closest("a[href]"), now = document.querySelector(".cta-band .variant:not([hidden]) [data-customize]") || document.querySelector("[data-customize]");
     if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = now.search;
   }, true);
 

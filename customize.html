@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css?v=128">
+  <link rel="stylesheet" href="assets/css/styles.css?v=129">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -112,15 +112,11 @@
           <input type="hidden" name="subject" value="Custom expedition enquiry">
           <input type="hidden" name="from_name" value="Contour Expeditions website">
           <label class="hp" aria-hidden="true">Leave blank <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
-          <div class="form-row">
-            <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
-            <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
-          </div>
           <fieldset class="field cz-kind">
             <legend>What are you looking for? <span class="req">*</span></legend>
             <div class="cz-options">
-              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span>Customize one of your existing trips</span></label>
-              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span>Build a new trip from scratch</span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span><b>Customize one of your existing trips</b><small>Start from one of our trips and tell us what you'd like to change.</small></span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span><b>Build a new trip from scratch</b><small>Tell us where you want to go and what you'd like to do there.</small></span></label>
             </div>
           </fieldset>
           <div class="field" id="cz-trip"><label for="c-trip">Which trip would you like to customize? <span class="req">*</span></label>
@@ -132,6 +128,10 @@
               <label><input type="checkbox" name="activities" value="Trekking"> Trekking</label><label><input type="checkbox" name="activities" value="Mountaineering"> Mountaineering</label><label><input type="checkbox" name="activities" value="Ski touring"> Ski touring</label><label><input type="checkbox" name="activities" value="Climbing"> Climbing</label><label><input type="checkbox" name="activities" value="Bikepacking"> Bikepacking</label><label><input type="checkbox" name="activities" value="Surf"> Surf</label><label><input type="checkbox" name="activities" value="Paddling"> Paddling</label><label><input type="checkbox" name="activities" value="Other"> Other</label>
             </div>
           </fieldset>
+          <div class="form-row">
+            <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
           <div class="form-row">
             <div class="field"><label for="c-dates">Dates or season</label><input id="c-dates" name="dates" placeholder="e.g. July 2027, flexible"></div>
             <div class="field"><label for="c-size">Group size</label><input id="c-size" name="group size" type="number" min="1" max="50"></div>
@@ -155,8 +155,8 @@
     <section class="section cta-band" aria-label="What to do next">
       <div class="container">
         <h2>Not Sure Where to Start?</h2>
-          <p>You don&#x27;t need a plan yet. Call, email or message us, and we&#x27;ll talk it through with you.</p>
-          <a class="btn" href="contact">Get in Touch →</a>
+        <p>You don&#x27;t need a plan yet. Call, email or message us, and we&#x27;ll talk it through with you.</p>
+        <div class="cta-btns"><a class="btn" href="contact">Get in Touch →</a></div>
       </div>
     </section>
   </main>
@@ -207,6 +207,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=128"></script>
+  <script src="assets/js/main.js?v=129"></script>
 </body>
 </html>
