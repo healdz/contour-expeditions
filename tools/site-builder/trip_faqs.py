@@ -20,12 +20,12 @@ _TENT = "Yes, and it doesn't cost extra. You'll share a tent with another travel
 
 def _peru(nights, meals, not_covered):
     return (f"The price covers an experienced local partner guide, a cook, donkeys and their handlers to carry the gear, {nights}, {meals}, "
-            f"private transfers from Huaraz and back, and camping and park fees. It doesn't cover {not_covered}." + _LIST)
+            f"private transfers from Huaraz and back, camping and park fees, and the Contour app. It doesn't cover {not_covered}." + _LIST)
 
 
 def _ecuador(night, extra="hotel nights in Quito"):
     return ("The price covers experienced local partner mountain guides, with one guide for every two climbers on the summit climb, " + night +
-            f", climbing equipment, park fees and permits, and transport from Quito and back. It doesn't cover flights, {extra} or travel insurance." + _LIST)
+            f", climbing equipment, park fees and permits, transport from Quito and back, and the Contour app. It doesn't cover flights, {extra} or travel insurance." + _LIST)
 
 
 def _rooms(what, also, not_covered):
