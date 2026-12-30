@@ -137,8 +137,8 @@ const tests = {
   'waiver: new wording goes into the same form, once; a changed heading is left for remakeForms'() {
     env.setUpConfirmations(); run(); assert.equal(mails.length, 0); // a new form already has the latest wording
     const f = Object.values(forms)[0], part = t => f.items.find(q => q.Title.startsWith(t)), link = store.FORM_TRAVELER_URL, count = f.items.length;
-    const latest = part('1. ').HelpText; assert(latest.includes('on unguided trips')); assert(!JSON.stringify(f.items).match(/self-guided/i));
-    part('1. ').HelpText = latest.replace('unguided', 'self-guided'); delete store.WAIVER_VERSION; // the form as it was installed on 2026-12-24
+    const latest = part('1. ').HelpText; assert(latest.includes('on self-guided trips')); assert(!JSON.stringify(f.items).match(/unguided/i));
+    part('1. ').HelpText = latest.replace('self-guided', 'unguided'); delete store.WAIVER_VERSION; // the form as it was installed on 2026-12-29
     run(); run(); assert.equal(part('1. ').HelpText, latest); assert.equal(mails.length, 1); assert.equal(mails[0].to, env.OWNER);
     assert.equal(store.FORM_TRAVELER_URL, link); assert.equal(Object.keys(forms).length, 3); assert.equal(f.items.length, count);
     part('1. ').HelpText = 'old'; part('2. ').Title = 'Something else'; delete store.WAIVER_VERSION; run(); run();

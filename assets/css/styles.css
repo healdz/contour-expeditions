@@ -1587,3 +1587,13 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cz-help .checklist { font-size: 0.9rem; line-height: 1.5; background: rgba(255, 255, 255, 0.92); }
 .cz-help .checklist li:last-child { border-bottom: 0; }
 @media (max-width: 860px) { .cz-two { grid-template-columns: minmax(0, 1fr); } .cz-help { order: 2; } }
+
+/* Guided page: the app section, text beside one phone */
+.ov-gapp { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 2.5rem; align-items: center; }
+.ov-d .ov-gapp .app-list { grid-template-columns: 1fr 1fr; }
+.ov-d .ov-gapp .app-note { text-align: left; }
+.ov-gphone { margin: 0; }
+.ov-gphone .phone { max-width: 210px; margin: 0 auto; }
+.ov-gphone figcaption { margin-top: 0.75rem; color: var(--slate); font-size: 0.85rem; text-align: center; }
+@media (max-width: 760px) { .ov-gapp { grid-template-columns: 1fr; gap: 1.5rem; } }
+@media (max-width: 560px) { .ov-d .ov-gapp .app-list { grid-template-columns: 1fr; } }
