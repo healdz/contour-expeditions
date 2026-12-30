@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 119
+VER = 120
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -841,6 +841,8 @@ def included_section(t, root, photos, sfx=""):
 
 def dates_section(t, root, sfx="", variant=None):
     """Prices and how payment works. The calendar itself is in the booking panel."""
+    # The photo beside "How Payment Works" (owner, 2026-12-29): every trip needs a "dates" photo
+    pics = {**t.get("photos", {}), **((variant or {}).get("photos") or {})}
     value = t.get("value") or t["slug"]
     status_label = {"available": "Available", "limited": "Limited", "waitlist": "Waitlist"}
     if variant:
@@ -878,7 +880,10 @@ def dates_section(t, root, sfx="", variant=None):
         </div>
         {when}
         </div>
+        <div class="pay-split">
+        {side_photo({"slug": t["slug"], "photos": pics}, root, "dates")}
 {pay_facts(t, t["price"], t["deposit"], root).rstrip()}
+        </div>
         </div>
       </div>
     </section>'''
@@ -1050,7 +1055,7 @@ def build_trip(t):
       </div><div class="container">{why_grid(t["why"])}{about}</div>
     </section>
 
-    {anchor("itinerary")}{days_html}
+    {'<div class="container tl-wide">' + side_photo(t, root, "wide") + "</div>" + chr(10) + "    " if "wide" in photos else ""}{anchor("itinerary")}{days_html}
 
     {anchor("included")}{inc_html}
 
