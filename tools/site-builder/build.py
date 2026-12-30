@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 124
+VER = 125
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1798,46 +1798,36 @@ def build_customize():
       </div>
     </section>
 
-    <section class="section cz-sec section-panel">
-      <div class="container split">
-        <div>
-          <span class="label">What We Do</span>
-          <h2>A Trip Planned for You</h2>
-          <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups build trips like these from scratch, anywhere in the world.</p>
-          <p>You can also start from one of our existing trips. Tell us which one, and what you'd like to change. You could add days, slow the pace, bring your own group or hire a guide.</p>
-          <p>We work out the route, the timing, the permits and the travel with you. If you want a guide or need to rent gear, we can put you in touch with guiding organizations and outfitters. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
+    <section class="section cz-page" id="custom-form" aria-labelledby="form-h">
+      <div class="container wl cz-two">
+        <div class="wl-top">
+          <h2 id="form-h">Tell Us About Your Dream Trip</h2>
+          <p class="cz-lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We can build a trip like these from scratch, anywhere in the world. You can also start from one of our existing trips and tell us what you'd like to change.</p>
         </div>
-        <img style="object-position: 70% 50%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" loading="lazy">
-      </div>
-    </section>
-
-    <section class="section cz-sec" aria-labelledby="how-h">
-      <div class="container">
-        <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It Works</h2></div>
-        <ol class="steps">
-          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
-          <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
-          <li><span class="pin">3</span><div><h3>Route &amp; Guide Matching</h3><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
-          <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section cz-sec section-panel" aria-labelledby="svc-h">
-      <div class="container">
-        <div class="section-head"><span class="label">Services</span><h2 id="svc-h">How We Can Help</h2></div>
-        <div class="grid grid-4 numbered">
-          <div class="item"><h3>Route Planning</h3><p>We map each day, including time to acclimatize and ways to cut the route short if you need to.</p></div>
-          <div class="item"><h3>Guide Connections</h3><p>We introduce you to guiding organizations and outfitters in the area you're visiting.</p></div>
-          <div class="item"><h3>Permits &amp; Logistics</h3><p>We arrange permits, park fees, transfers, accommodation and gear rental.</p></div>
-          <div class="item"><h3>On-Trip Support</h3><p>We send you updates on the weather and trail conditions, and you can call our support line 24/7.</p></div>
+        <div class="wl-side">
+        <div class="wl-follow">
+        <div class="wl-next">
+          <h2>How It Works</h2>
+          <ol class="steps steps-compact">
+            <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
+            <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
+            <li><span class="pin">3</span><div><h3>Route &amp; Guide Matching</h3><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
+            <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
+          </ol>
         </div>
-      </div>
-    </section>
-
-    <section class="section cz-sec" id="custom-form" aria-labelledby="form-h">
-      <div class="container narrow">
-        <div class="section-head"><span class="label">Get Started</span><h2 id="form-h">Tell Us About Your Dream Trip</h2></div>
+        <div class="cz-help">
+          <h2>How We Can Help</h2>
+          <img style="object-position: 70% 62%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks">
+          <ul class="checklist">
+            <li><strong>Route planning:</strong> we map each day, with time to acclimatize and ways to cut the route short.</li>
+            <li><strong>Guide connections:</strong> we introduce you to guiding organizations and outfitters in the area.</li>
+            <li><strong>Permits and logistics:</strong> we arrange permits, park fees, transfers, accommodation and gear rental.</li>
+            <li><strong>On-trip support:</strong> we send weather and trail updates, and you can call our support line 24/7.</li>
+          </ul>
+        </div>
+        </div>
+        </div>
+        <div class="wl-form">
         {form_open("custom-expedition-form", "Custom expedition enquiry", "Enquiry received", "Thank you for telling us about your trip. We'll be in touch to set up a planning call.")}
           <div class="form-row">
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
@@ -1875,6 +1865,7 @@ def build_customize():
           <div class="form-status" role="status" tabindex="-1" hidden></div>
           {PRIVACY_NOTE}<div><button class="btn" type="submit">Send Enquiry →</button></div>
         </form>
+        </div>
       </div>
     </section>'''
     page("customize.html", "Customize Your Adventure", "Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.", "customize", body)
