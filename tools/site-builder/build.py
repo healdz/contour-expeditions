@@ -1910,7 +1910,7 @@ def build_waitlist():
             <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
             <div class="field"><label for="f-msg">Requests</label><p class="field-hint" id="f-msg-hint">Tell us about anything you'd like us to know or plan for, or ask us a question.</p><textarea id="f-msg" name="requests" aria-describedby="f-msg-hint"></textarea></div>
             {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
-            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservations open we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
+            <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservation window opens we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
           </form>
         </div>
         <div class="wl-next">
@@ -1919,7 +1919,7 @@ def build_waitlist():
             <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
             <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
             <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
-            <li><span class="pin">4</span><div><h3>You Go on Your Trip</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
+            <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
           </ol>
         </div>
       </div>
