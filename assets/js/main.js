@@ -98,20 +98,35 @@
   }
   /* "Help arranging transportation?" links from trip pages: ?help=transport */
   var msgField = document.getElementById("f-msg");
-  if (msgField && !msgField.value && params.get("help") === "transport" && (document.getElementById("enquiry-form") || document.getElementById("contact-form"))) {
+  if (msgField && !msgField.value && params.get("help") === "transport" && document.getElementById("contact-form")) {
     var tripName = tripField && tripField.value ? tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") : "my trip";
     msgField.value = "Hi, I'd like help arranging transportation for " + tripName + ". My travel plans: ";
   }
 
-  /* Ask About a Trip, for a trip without a calendar: write the group size and date picked on the trip page */
-  if (msgField && !msgField.value && msgField.hasAttribute("data-auto") && tripField && tripField.value && params.get("group") &&
-      !document.querySelector('.date-fields[data-trip="' + tripField.value + '"]')) {
-    var askN = parseInt(params.get("group"), 10) || 2, askDate = params.get("start");
-    var askSize = document.getElementById("f-group");
-    if (askSize) { askSize.value = askN >= 7 ? "7+" : String(askN); if (!askSize.value) askSize.selectedIndex = 0; }
-    msgField.value = "Hi, I'm interested in " + tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") + " for " +
-      (askN >= 7 ? "7 or more people" : askN + (askN === 1 ? " person" : " people")) +
-      (/^\d{4}-\d{2}-\d{2}$/.test(askDate || "") ? " starting on " + new Date(askDate + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "") + ". ";
+  /* Contact form: once a trip is picked, the group size and dates show below it. Coming from a trip page or the
+     booking page they are filled in, with a first line for the message (owner, 2026-12-29). */
+  var ctDetails = document.getElementById("ct-details");
+  if (ctDetails) {
+    var ctWhen = document.getElementById("ct-when"), ctDate = document.getElementById("f-when"), ctSize = document.getElementById("f-group");
+    var syncDetails = function () {
+      var on = !!tripField.value && tripField.value !== "custom";
+      var plain = on && !document.querySelector('.date-fields[data-trip="' + tripField.value + '"]');
+      ctDetails.hidden = !on; ctSize.disabled = !on;
+      ctWhen.hidden = !plain; ctDate.disabled = !plain;
+    };
+    tripField.addEventListener("change", syncDetails);
+    syncDetails();
+    if (tripField.value && params.get("group")) {
+      var askN = parseInt(params.get("group"), 10) || 2, askDate = /^\d{4}-\d{2}-\d{2}$/.test(params.get("start") || "") ? params.get("start") : "";
+      ctSize.value = askN >= 7 ? "7+" : String(askN); if (!ctSize.value) ctSize.selectedIndex = 0;
+      msgField.setAttribute("data-auto", "");
+      if (!ctWhen.hidden) {
+        ctDate.value = askDate;
+        if (!msgField.value) msgField.value = "Hi, I'm interested in " + tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") + " for " +
+          (askN >= 7 ? "7 or more people" : askN + (askN === 1 ? " person" : " people")) +
+          (askDate ? " starting on " + new Date(askDate + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "") + ". ";
+      }
+    }
   }
 
   /* Optional add-on (reserve form): shown only for the treks that offer it */
@@ -385,16 +400,16 @@
       if (!options) plan.appendChild(h); // the two choices say it all
     };
 
-    // Every question link on the booking page carries the trip, group and date over to Ask About a Trip
+    // Every question link on the booking page carries the trip, group and date over to the Contact form
     var syncNotReady = function () {
       var base = document.body.getAttribute("data-root") || "";
       var q = [];
       if (tripField.value) q.push("trip=" + encodeURIComponent(tripField.value));
       if (tripField.value) q.push("group=" + encodeURIComponent(groupSel.value.replace("+", "")));
       var key = startKey();
-      if (key && !(noCal && !noCal.hidden)) q.push("start=" + key);
+      if (key) q.push("start=" + key);
       document.querySelectorAll("[data-booking-ask]").forEach(function (a) {
-        a.href = base + "enquire" + (q.length ? "?" + q.join("&") : "") + "#enquiry-form";
+        a.href = base + "contact" + (q.length ? "?" + q.join("&") : "") + "#contact-form";
       });
     };
 
@@ -955,7 +970,7 @@
       var writeMessage = function () {
         if (!msg || !msg.hasAttribute("data-auto") || (msg.value && msg.value !== autoText)) return; // respect the visitor's own words
         autoText = "Hi, I'm interested in " + short + " for " + (sizeSelect.value.indexOf("+") !== -1 ? sizeSelect.value.replace("+", " or more") + " people" : people(groupSize())) +
-          " starting on " + (committed ? fmt(parse(committed), fmtLong) : "___") + ". ";
+          (committed ? " starting on " + fmt(parse(committed), fmtLong) : "") + ". ";
         msg.value = autoText;
       };
       var clearMessage = function () {
@@ -1429,7 +1444,7 @@
       book.href = o.cal ? root + "reserve?" + q + (o.addon && check.checked ? "&addon=1" : "") + "#booking-form" : root + "waitlist?trip=" + o.value;
       // Every question link on the page opens the same form, with the same details filled in
       document.querySelectorAll("[data-ask]").forEach(function (a) {
-        a.href = root + "enquire?" + q + (/[?&]help=transport/.test(a.href) ? "&help=transport" : "") + "#enquiry-form";
+        a.href = root + "contact?" + q + (/[?&]help=transport/.test(a.href) ? "&help=transport" : "") + "#contact-form";
       });
       calendar();
     }
@@ -1864,10 +1879,17 @@
     if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = now.search;
   }, true);
 
-  /* Pages with a trip list (Ask About a Trip, Waitlist, Contact): links to another form take the picked trip along. */
-  if (tripField) document.addEventListener("click", function (e) {
+  /* Pages with a trip list (Contact, Customize, Waitlist): links to another form take the picked trip along. */
+  var listed = tripField || document.getElementById("c-trip");
+  if (listed) document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
-    if (a && tripField.value && tripField.value !== "custom" && a.host === location.host && /\/(customize|reserve|enquire)(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = "?trip=" + encodeURIComponent(tripField.value);
+    if (a && listed.value && listed.value !== "custom" && !listed.disabled && a.host === location.host && /\/(customize|reserve|contact)(\.html)?$/.test(a.pathname) && a.pathname !== location.pathname && !a.search) a.search = "?trip=" + encodeURIComponent(listed.value);
+  }, true);
+
+  /* Trip pages and the booking page: the Contact links in the menu and footer carry the same details as the question links. */
+  if (document.querySelector("[data-ask], [data-booking-ask]")) document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"), ask = document.querySelector("[data-ask], [data-booking-ask]");
+    if (a && a.host === location.host && /\/contact(\.html)?$/.test(a.pathname) && !/trip=/.test(a.search)) a.search = ask.search.replace("&help=transport", "");
   }, true);
 
   /* ---------- Home trip search ---------- */
