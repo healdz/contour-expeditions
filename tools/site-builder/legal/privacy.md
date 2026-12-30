@@ -4,7 +4,7 @@ This policy explains what personal information Contour Expeditions LLC ("Contour
 
 | What | When | Why |
 | --- | --- | --- |
-| Name, email, phone, trip, dates, group size and your message | When you send a contact, reservation or custom-trip form | To answer you and arrange your trip |
+| Name, email, phone, trip, dates, group size and your message | When you send a contact, reservation, waitlist or custom-trip form | To answer you and arrange your trip |
 | Booking details: home and billing address, country, the names of everyone in your group, an emergency contact (name, relationship, phone and email), dietary restrictions or allergies, and anything else you tell us | When you book on our checkout page | To confirm your booking, book huts, guides and meals, and reach someone if there is an emergency. Allergies count as health information: we only share them with the huts, guides and other suppliers who need them to keep you safe |
 | Payment details | When you pay online | To take your deposit and balance. Card details go straight to Stripe; we never see or store your full card number |
 | Other guest details: dates of birth and passport details where needed | After you book | To book huts, guides, transport and permits |
