@@ -96,7 +96,7 @@ DAYS = {
         ("Food and water", ["Lunch in Burgau or Luz. Carry 1.5 litres of water."])]),
 }
 VERSIONS = {
-    "alentejo": dict(days=[3, 4, 5], transfer="approx. 2 hours from Lisbon, 2.5 from Faro", name="Alentejo Coast", price="$875", difficulty="Moderate (2 of 5): 16–22 km a day on sand and cliff paths, little climbing",
+    "alentejo": dict(days=[3, 4, 5], transfer="approx. 2 hours from Lisbon, 2.5 from Faro", name="Alentejo Coast", price="$875", difficulty="Moderate (2 of 5): 15–22 km a day on sand and cliff paths, little climbing",
                      lead="The classic Alentejo stretch of the Fishermen's Trail: dunes, dark cliffs, the storks of Cabo Sardão and the fishing coves on the way to Odeceixe."),
     "algarve": dict(days=[7, 8, 9, 10, 11, 12], transfer="approx. 1.5 hours from Faro, 3 from Lisbon", name="Algarve Coast", price="$1,295", difficulty="Moderate to challenging (3 of 5): 15–23 km a day, with climbs in and out of coves",
                     lead="The wild west coast of the Algarve, Cape St. Vincent at the tip of Europe, and the sheltered south coast to Lagos."),
