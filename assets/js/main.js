@@ -556,7 +556,7 @@
       // The thank-you message repeats what they asked for
       var d = date1.value && new Date(date1.value + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       waitForm.setAttribute("data-done-text", (t && d ? "Thank you. You asked for " + full + ", starting " + d + ", for " + groupSel.options[groupSel.selectedIndex].text + ". " : "Thank you. ") +
-        "We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.");
+        "We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.");
     };
     waitForm.addEventListener("change", sync);
     waitForm.addEventListener("input", sync);

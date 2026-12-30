@@ -1871,7 +1871,7 @@ def build_waitlist():
         <div class="wl-why">
           <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. <strong class="wl-priority">Due to these variable conditions, we don't accept trip deposits until the year prior to the reservation start date.</strong></p>
           <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
-          <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.</p>
+          <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p>
           <p class="wl-soon" hidden></p>
         </div>
       </div>
@@ -1880,7 +1880,7 @@ def build_waitlist():
     <section class="section section-panel checkout-section">
       <div class="container wl">
         <div class="wl-form" id="waitlist-form">
-          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.")}
+          {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.")}
             <input type="hidden" name="season" value="">
             <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
@@ -1920,7 +1920,7 @@ def build_waitlist():
           <h2>What Happens Next</h2>
           <ol class="steps steps-compact">
             <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Get in Touch</h3><p>We confirm your place on the waitlist, and the date when you'll be able to fully book your reservation.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Get in Touch</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
             <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
           </ol>
         </div>
