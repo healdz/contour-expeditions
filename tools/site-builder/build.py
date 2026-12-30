@@ -197,7 +197,7 @@ def footer(root):
           <p class="footer-tagline">We Plan the Route,<br>You Make the Memories.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
-          <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
+          <p class="footer-app-h">Get the Contour app</p>
           {store_badges(root, "footer-stores")}
         </div>
         <div>
@@ -1413,8 +1413,8 @@ def store_badges(root, cls, href="unguided-trips.html#app"):
     """App Store and Google Play badges. Placeholders until the app is live (to-do T168): both point at the app section."""
     h = f"{root}{href}" if not href.startswith("#") else href
     return (f'<div class="{cls}"><!-- TODO: real store links when the app is live (T168) -->'
-            f'<a class="store-badge" href="{h}" data-todo="app-store-link" aria-label="Download on the App Store (coming soon)">{STORE_APPLE}<span><small>Download on the</small>App Store</span></a>'
-            f'<a class="store-badge" href="{h}" data-todo="google-play-link" aria-label="Get it on Google Play (coming soon)">{STORE_GPLAY}<span><small>Get it on</small>Google Play</span></a></div>')
+            f'<a class="store-badge" href="{h}" data-todo="app-store-link" aria-label="Download on the App Store">{STORE_APPLE}<span><small>Download on the</small>App Store</span></a>'
+            f'<a class="store-badge" href="{h}" data-todo="google-play-link" aria-label="Get it on Google Play">{STORE_GPLAY}<span><small>Get it on</small>Google Play</span></a></div>')
 
 
 def app_section():
@@ -1439,7 +1439,7 @@ def app_section():
         </div>
         <ul class="app-list">{feats}</ul>
         {store_badges("", "app-stores", "#app")}
-        <p class="app-note">The app launches for the 2027 season, and the store links will work from then. If you prefer paper, every trip also comes with a trip sheet you can print.</p>
+        <p class="app-note">If you prefer paper, every trip also comes with a trip sheet you can print.</p>
       </div>
     </section>
 '''
@@ -2375,7 +2375,7 @@ def build_booking_confirmed():
         <div class="section-head"><span class="label">After You Book</span><h2 id="next-h">What Happens Next</h2></div>
         <ol class="steps">
           <li><span class="pin">1</span><div><h3>We Book Your Huts</h3><p>We aim to confirm every hut within 3 business days. If a hut's booking season hasn't opened yet, we book as soon as it does.</p></div></li>
-          <li><span class="pin">2</span><div><h3>Welcome Pack</h3><p>We send you a packing list, travel details, and access to the Contour app with your trip map (launching for the 2027 season). We'll also ask for your travel insurance details, medical form and signed waiver.</p></div></li>
+          <li><span class="pin">2</span><div><h3>Welcome Pack</h3><p>We send you a packing list, travel details, and access to the Contour app with your trip map. We'll also ask for your travel insurance details, medical form and signed waiver.</p></div></li>
           <li><span class="pin">3</span><div><h3>Planning Call</h3><p>About 8 weeks before you go, we call you to talk about the route, how to get there and back, your gear and any questions you have.</p></div></li>
           <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, you'll have your trip sheet, GPX route, hut booking details and the number for our 24/7 support line.</p></div></li>
         </ol>
