@@ -74,6 +74,7 @@ TRIPS = [
           "Private vehicle from Huaraz to the trailhead and back",
           "Community camping fees and national park entry",
           "Satellite communicator, first-aid kit, and emergency oxygen",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Lima and transport to Huaraz",
@@ -117,6 +118,7 @@ TRIPS = [
           "Private vehicle from Huaraz to the trailhead and back",
           "Community camping fees and national park entry",
           "Satellite communicator, first-aid kit, and emergency oxygen",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Lima and transport to Huaraz",
@@ -165,6 +167,7 @@ TRIPS = [
           "Private transfers between Huaraz and the trailheads",
           "Community camping fees and national park entry",
           "Satellite communicator, first-aid kit, and emergency oxygen",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Lima",
@@ -317,6 +320,7 @@ TRIPS = [
           "Climbing equipment: boots, crampons, ice axe and warm layers",
           "National park entry and climbing permits",
           "Snacks and drinks during the climb",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Quito",
@@ -354,6 +358,7 @@ TRIPS = [
           "Climbing equipment: boots, crampons, ice axe and warm layers",
           "National park entry and climbing permits",
           "Snacks and drinks during the climb",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Quito",
@@ -395,6 +400,7 @@ TRIPS = [
           "Climbing equipment: boots, crampons, ice axe and warm layers",
           "National park entry and climbing permits",
           "Snacks and drinks during the climbs",
+          "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
         ],
         "excluded": [
           "International flights to Quito",
@@ -472,6 +478,7 @@ TRIPS = [
       "7 breakfasts • 5 dinners",
       "All lift tickets on the itinerary",
       "Private Venice transfers and all ground transport",
+      "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
     ],
     "excluded": [
       "International flights",
@@ -732,6 +739,7 @@ TRIPS = [
       "Packed lunches on surf days",
       "Surfboard and wetsuit for the week",
       "24/7 support line",
+      "The Contour app: your bookings, packing list, emergency numbers and a map that works offline",
     ],
     "excluded": [
       "International flights",
