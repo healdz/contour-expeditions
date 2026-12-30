@@ -1010,6 +1010,15 @@ a.addon-callout-link .text-link { display: inline-block; }
 .feat-head .lead { margin: 0; }
 .feat-head .btn { justify-self: end; white-space: nowrap; }
 .feat-head h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: 0.6rem; }
+/* Why Travel with Contour: a photo beside the three points, no boxes */
+.why-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: stretch; }
+.why-split img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 60% 60%; border-radius: var(--radius); }
+.why-split ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.why-split li { padding: 0.35rem 0 0.35rem 1.4rem; border-left: 3px solid var(--accent); }
+.why-split li + li { margin-top: 1.25rem; }
+.why-split h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+.why-split p { margin: 0; color: var(--slate); }
+@media (max-width: 860px) { .why-split { grid-template-columns: 1fr; gap: 2rem; } .why-split img { height: auto; min-height: 0; aspect-ratio: 3 / 2; } }
 /* The Trips We Offer: four numbers in a row across the middle of the page */
 .section-head.trips-head { margin-bottom: 2rem; }
 .trips-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 900px; margin: 0 auto 3.5rem; padding: 1.75rem 0; border-block: 1px solid var(--rule); background: #fff; }

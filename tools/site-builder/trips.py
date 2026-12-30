@@ -538,7 +538,7 @@ TRIPS = [
       {
         "key": "vajolet", "alias": ["vajolet-towers", "violet-towers", "3-day"], "value": "dolomites-hut-to-hut-vajolet",
         "label": "Vajolet Towers · 4 Days", "name": "Catinaccio Loop",
-        "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in rifugios.",
+        "blurb": "A moderate four-day loop starting in Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in the rifugios of the Rosengarten formation.",
         "tags": ["3 rifugio nights", "Moderate"],
         "duration": "4 Days / 3 Nights", "difficulty": 2, "max_elev": "2,770 m",
         "start_end": "Vigo di Fassa (round trip, Val di Fassa)",

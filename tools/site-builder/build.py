@@ -1352,8 +1352,9 @@ def build_home():
     <section class="section section-panel home-app" aria-labelledby="home-app-h">
       <div class="container">
         <div class="section-head center">
-          <span class="label">The Contour App</span>
-          <h2 id="home-app-h">Your Trip on Your Phone</h2>
+          <span class="label">Your Trip on Your Phone</span>
+          <h2 id="home-app-h">The Contour Expeditions App</h2>
+          <p class="lead">All of the details of your trip in your pocket, with you the whole way.</p>
         </div>
         <div class="home-app-grid">
         <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
@@ -1373,10 +1374,13 @@ def build_home():
           <span class="label">Why Contour</span>
           <h2 id="why-h">Why Travel with Contour</h2>
         </div>
-        <div class="grid grid-3 numbered">
-          <div class="item"><h3>Local Experience</h3><p>Experienced local guides lead our Guided Expeditions, and we use locally owned lodging.</p></div>
-          <div class="item"><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></div>
-          <div class="item"><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></div>
+        <div class="why-split">
+          <img src="assets/img/photos/dolomites-hut-to-hut-summit-break.jpg" alt="Four hikers taking a break together on a grassy summit in the Dolomites" width="1920" height="1280" loading="lazy">
+          <ul>
+            <li><h3>Local Experience</h3><p>Experienced local guides lead our Guided Expeditions, and we use locally owned lodging.</p></li>
+            <li><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></li>
+            <li><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></li>
+          </ul>
         </div>
       </div>
     </section>
