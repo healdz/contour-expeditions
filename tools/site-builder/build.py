@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 130
+VER = 131
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -961,7 +961,7 @@ def build_trip(t):
         faqs.append(("What's included in the trip?", "The price includes: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + "; and more. It doesn't cover flights or travel insurance. You'll find the full list under What's Included above."))
         faqs[1:1] = trip_faqs.EXTRA.get(t["slug"], [])
     if not guided:
-        support = lambda x: ("We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
+        support = lambda x: ("You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
                              + ("The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
                              + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
         faqs.append(("What support do I get on the trip?", "" if variants else support(t)))
@@ -980,8 +980,6 @@ def build_trip(t):
             <div class="content">{vpanels(t, lambda v: "<p>" + e(mine[v["key"]].get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
           </details>''' for q, a in faqs)
 
-    def why_grid(items):
-        return '<ul class="tl-points">' + "".join(f'<li><strong>{e(h)}</strong><p>{e(p)}</p></li>' for h, p in items) + "</ul>"
     kind = "Guided Expedition" if guided else "Unguided Adventure"
     ad = t.get("addon")
 
@@ -1036,7 +1034,7 @@ def build_trip(t):
     {anchor("overview")}<section class="section" data-sec="overview" aria-labelledby="over-h">
       <div class="container{" media-split" if "overview" in photos else ""}">
         <div><h2 id="over-h">Overview</h2>{over_text}</div>{side_photo(t, root, "overview") if "overview" in photos else ""}
-      </div><div class="container">{why_grid(t["why"])}{about}</div>
+      </div><div class="container">{about}</div>
     </section>
 
     {'<div class="container tl-wide">' + side_photo(t, root, "wide") + "</div>" + chr(10) + "    " if "wide" in photos else ""}{anchor("itinerary")}{days_html}
