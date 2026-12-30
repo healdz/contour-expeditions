@@ -295,7 +295,7 @@ TRIPS = [
         "key": "chimborazo", "alias": ["chimborazo-2-day", "chimborazo-climb", "2-day"], "value": "ecuador-mountaineering-chimborazo",
         "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("condor-cocha", "Hikers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"), "dates": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge", "40% 50%")},
         "label": "Chimborazo · 2 Days", "name": "Chimborazo Climb",
-        "blurb": "You sleep at high camp (approx. 5,300 m), then climb Ecuador's highest mountain in time for sunrise.",
+        "blurb": "Chimborazo is Ecuador's tallest mountain, often called the closest mountain on Earth to the Sun. Climb this famous peak in 2 days, staying at high camp before climbing to the summit at 6,263 m (20,548 ft).",
         "tags": ["High camp", "Summit 6,263 m"],
         "duration": "2 Days / 1 Night", "difficulty": 5, "max_elev": "6,263 m",
         "start_end": "Quito ⟶ Quito (by private vehicle)",
