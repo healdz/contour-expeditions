@@ -35,21 +35,23 @@ const fakeForm = title => {
   for (const kind of ['PageBreak', 'SectionHeader', 'Date', 'ParagraphText', 'MultipleChoice', 'Checkbox', 'Text']) f['add' + kind + 'Item'] = () => {
     const it = { kind, createResponse: v => v, createChoice: (v, to) => ({ v, to }) };
     for (const k of ['Title', 'HelpText', 'Required', 'ChoiceValues', 'Choices', 'Validation']) it['set' + k] = v => { it[k] = v; return it; };
+    it.getTitle = () => it.Title; it.getHelpText = () => it.HelpText; it.asSectionHeaderItem = () => it;
     f.items.push(it); return it;
   };
+  f.getItems = kind => f.items.filter(q => q.kind === kind);
   f.answer = a => f.responses.push({ getItemResponses: () => Object.entries(a).map(([t, x]) => { assert(f.items.some(q => q.Title === t), 'no question: ' + t); return { getItem: () => ({ getTitle: () => t }), getResponse: () => x }; }) });
   return forms[title] = f;
 };
 const chain = new Proxy({}, { get: () => () => chain });
 const env = {
   SpreadsheetApp: { create: (name, rows, cols) => { sheet = fakeSheet(); sheet.cols = cols; return sheet; }, openById: () => sheet, flush() {}, newDataValidation: () => ({ requireValueInList: v => { if (sheet && !v.includes('Sent') && !v.includes('Deposit')) sheet.menu = [...v]; return chain; } }), newConditionalFormatRule: () => chain },
-  FormApp: { create: fakeForm, openById: id => forms[id], createTextValidation: () => chain, PageNavigationType: { SUBMIT: 'SUBMIT' } },
+  FormApp: { create: fakeForm, openById: id => forms[id], createTextValidation: () => chain, PageNavigationType: { SUBMIT: 'SUBMIT' }, ItemType: { SECTION_HEADER: 'SectionHeader' } },
   Date: FakeDate, console: { log() {} },
   PropertiesService: { getScriptProperties: () => ({
     getProperties: () => ({ ...store }), getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getOAuthToken: () => 'token', getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
-  Utilities: { Charset: { UTF_8: 'utf8' }, getUuid: () => 'x' + ++n, base64Encode: s => Buffer.from(s).toString('base64'),
+  Utilities: { Charset: { UTF_8: 'utf8' }, DigestAlgorithm: { SHA_256: 'sha256' }, computeDigest: (a, s) => require('crypto').createHash(a).update(s, 'utf8').digest(), getUuid: () => 'x' + ++n, base64Encode: s => Buffer.from(s).toString('base64'),
     base64EncodeWebSafe: s => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_'),
     formatDate: d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver' }).format(d) },
   Gmail: { Users: { Drafts: { get: (me, id) => { if (failSend) throw new Error('Gmail is down'); if (!drafts[id]) throw new Error('Requested entity was not found.'); return drafts[id]; } }, Messages: { send: (m, me) => { assert.equal(me, 'me'); if (failSend) throw new Error('mail down'); mails.push(readMail(m.raw)); } } } },
@@ -131,6 +133,16 @@ const tests = {
     confirmReady(); cell('Email', 'Send to guest'); run(); const first = cell('What happened');
     for (let i = 0; i < 2; i++) { cell('Email', 'Send test to Zane'); run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').startsWith(first + '\nLatest: Test sent')); }
     failSend = true; cell('Email', 'Send to guest'); run(); assert.equal(cell('Email'), 'Sent'); assert(cell('What happened').startsWith(first + '\nLatest: NOT SENT')); assert.equal(mails.length, 3);
+  },
+  'waiver: new wording goes into the same form, once; a changed heading is left for remakeForms'() {
+    env.setUpConfirmations(); run(); assert.equal(mails.length, 0); // a new form already has the latest wording
+    const f = Object.values(forms)[0], part = t => f.items.find(q => q.Title.startsWith(t)), link = store.FORM_TRAVELER_URL, count = f.items.length;
+    const latest = part('1. ').HelpText; assert(latest.includes('on unguided trips')); assert(!JSON.stringify(f.items).match(/self-guided/i));
+    part('1. ').HelpText = latest.replace('unguided', 'self-guided'); delete store.WAIVER_VERSION; // the form as it was installed on 2026-12-24
+    run(); run(); assert.equal(part('1. ').HelpText, latest); assert.equal(mails.length, 1); assert.equal(mails[0].to, env.OWNER);
+    assert.equal(store.FORM_TRAVELER_URL, link); assert.equal(Object.keys(forms).length, 3); assert.equal(f.items.length, count);
+    part('1. ').HelpText = 'old'; part('2. ').Title = 'Something else'; delete store.WAIVER_VERSION; run(); run();
+    assert.equal(part('1. ').HelpText, 'old'); assert.equal(mails.length, 2); assert(mails[1].subject.includes('by hand'));
   },
   'every status has one color'() {
     const all = env.COLORS.flatMap(c => [...c[1]]); assert.equal(new Set(all).size, all.length);
