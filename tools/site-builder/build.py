@@ -5,7 +5,6 @@ import json
 import os
 import random
 import sys
-import urllib.parse
 
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
@@ -31,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 115
+VER = 116
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -353,8 +352,7 @@ def trip_cta(t, root):
         def one(v=None):
             if kind == "ask":
                 return f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
-            name = t["name"] + (f", {option_names(t, v)[0]}" if v else "")
-            return f'<a class="btn" href="{root}customize.html#destination={urllib.parse.quote(name)}">Customize Your Adventure →</a>'
+            return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}#custom-form">Customize Your Adventure →</a>'
         return vpanels(t, one) if t.get("variants") else one()
     return f'''    <section class="section cta-band cta-two" aria-label="Questions and custom trips">
       <div class="container">
@@ -1238,7 +1236,7 @@ def build_home():
         <div class="section-head center">
           <span class="label">How It Works</span>
           <h2 id="ways-h">Three Ways to Travel</h2>
-          <p class="lead">You can go on your own with our planning and support, join a small group with an experienced local guide, or ask us to plan a trip from scratch.</p>
+          <p class="lead">You can go on your own with our planning and support, join a small group with an experienced local guide, or ask us to customize one of our trips or build a new one from scratch.</p>
         </div>
         <div class="grid grid-3">
           <a class="path-card" href="unguided-trips.html">
@@ -1259,7 +1257,7 @@ def build_home():
             <img style="object-position: 45% 40%" src="assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy">
             <span class="num">03 · CUSTOM</span>
             <h3>Customize Your Own Adventure</h3>
-            <p>Already have a trip in mind? We'll help you plan it and put you in touch with guides in the area.</p>
+            <p>Build your trip from scratch, or customize one of our existing trips. We can also put you in touch with guides in the area.</p>
             <span class="text-link">Plan a Custom Trip →</span>
           </a>
         </div>
@@ -1707,7 +1705,7 @@ def build_customize():
       <div class="container">
         <span class="label">Custom Expeditions</span>
         <h1>Customize Your Adventure</h1>
-        <p class="subtitle">Tell us where you want to go, and we'll help you plan it.</p>
+        <p class="subtitle">Build your trip from scratch, or customize one of our existing trips to get more out of your travels.</p>
         <div class="hero-actions"><a class="btn" href="#custom-form">Tell Us Your Idea →</a></div>
       </div>
     </section>
@@ -1717,7 +1715,8 @@ def build_customize():
         <div>
           <span class="label">What We Do</span>
           <h2>A Trip Planned for You</h2>
-          <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups plan trips like these anywhere in the world.</p>
+          <p class="lead">You might want to ski across the Caucasus in Georgia, climb your first 6,000-metre peak in Bolivia, or paddle through Patagonia. We help individuals, clubs and private groups build trips like these from scratch, anywhere in the world.</p>
+          <p>You can also start from one of our existing trips. Tell us which one, and what you'd like to change. You could add days, slow the pace, bring your own group or hire a guide.</p>
           <p>We work out the route, the timing, the permits and the travel with you. If you want a guide or need to rent gear, we can put you in touch with guiding organizations and outfitters. We can plan the whole trip, or only the parts you don't want to do yourself.</p>
         </div>
         <img style="object-position: 70% 50%" src="assets/img/photos/customize-planning.jpg" alt="Red gondolas rising through clouds above a snowy ridge scarred with ski tracks" loading="lazy">
@@ -1728,7 +1727,7 @@ def build_customize():
       <div class="container">
         <div class="section-head center"><span class="label">Step by Step</span><h2 id="how-h">How It Works</h2></div>
         <ol class="steps">
-          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to tell us where you want to go, when, and what you want to do.</p></div></li>
+          <li><span class="pin">1</span><div><h3>Tell Us Your Idea</h3><p>Use the form below to pick one of our trips to customize, or tell us where you want to go. Then tell us when, and what you want to do.</p></div></li>
           <li><span class="pin">2</span><div><h3>Planning Call</h3><p>We talk for 30 minutes about your plans, your experience and your budget. The call is free.</p></div></li>
           <li><span class="pin">3</span><div><h3>Route &amp; Guide Matching</h3><p>We write a draft itinerary and introduce you to guides and outfitters who suit your trip.</p></div></li>
           <li><span class="pin">4</span><div><h3>Your Trip</h3><p>Before you leave, we confirm your bookings and send your GPX tracks and notes. You can call us 24/7 while you're away.</p></div></li>
@@ -1756,7 +1755,16 @@ def build_customize():
             <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
             <div class="field"><label for="c-email">Email <span class="req">*</span></label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
           </div>
-          <div class="field"><label for="c-dest">Destination or region <span class="req">*</span></label><input id="c-dest" name="destination" required placeholder="e.g. Cordillera Real, Bolivia"></div>
+          <fieldset class="field cz-kind">
+            <legend>What are you looking for? <span class="req">*</span></legend>
+            <div class="cz-options">
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Customize an existing trip" data-show="cz-trip" required><span>Customize one of your existing trips</span></label>
+              <label class="pay-choice-option"><input type="radio" name="looking to" value="Build a trip from scratch" data-show="cz-dest" required><span>Build a new trip from scratch</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="cz-trip"><label for="c-trip">Which trip would you like to customize? <span class="req">*</span></label>
+            <select id="c-trip" name="trip"><option value="">Select a trip…</option>{trip_options()}</select></div>
+          <div class="field" id="cz-dest"><label for="c-dest">Where would you like to go? <span class="req">*</span></label><input id="c-dest" name="destination" placeholder="e.g. Cordillera Real, Bolivia"></div>
           <fieldset class="field">
             <legend>Activities</legend>
             <div class="checks">
@@ -1775,13 +1783,13 @@ def build_customize():
           </div>
           <div class="field"><label for="c-budget">Budget per person (USD)</label>
             <select id="c-budget" name="budget"><option value="">Select…</option><option>Under $2,000</option><option>$2,000 – $4,000</option><option>$4,000 – $7,000</option><option>$7,000+</option></select></div>
-          <div class="field"><label for="c-details">Tell us more <span class="req">*</span></label><textarea id="c-details" name="details" required placeholder="What would you like to do? Is there anything we need to plan around?"></textarea></div>
+          <div class="field"><label for="c-details">Tell us more <span class="req">*</span></label><textarea id="c-details" name="details" required placeholder="What would you like to do or change? Is there anything we need to plan around?"></textarea></div>
           <div class="form-status" role="status" tabindex="-1" hidden></div>
           {PRIVACY_NOTE}<div><button class="btn" type="submit">Send Enquiry →</button></div>
         </form>
       </div>
     </section>'''
-    page("customize.html", "Customize Your Adventure", "Tell us where you want to go and we'll help you plan it: the route, the permits, the travel, and a guide if you want one.", "customize", body)
+    page("customize.html", "Customize Your Adventure", "Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.", "customize", body)
 
 
 def build_about():
