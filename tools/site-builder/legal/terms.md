@@ -3,7 +3,7 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 ## 1. Who we are and what we sell
 
 - **Guided trips** (for example Peru Huayhuash, Ecuador Mountaineering and Dolomites Multisport) are planned and sold by Contour and led on the ground by experienced local partner guides from independent companies we work with.
-- **Self-guided trips** (for example Swiss Via Alpina, Dolomites Hut to Hut and Anillo de Picos) are planned and sold by Contour. You walk without a guide. We book your huts, refuges and other services named on the trip page, and give you a trip sheet, route files and a support line.
+- **Unguided trips** (for example Swiss Via Alpina, Dolomites Hut to Hut and Anillo de Picos) are planned and sold by Contour. You walk without a guide. We book your huts, refuges and other services named on the trip page, and give you a trip sheet, route files and a support line.
 - We act as the organizer of your trip. Guides, huts, refuges, hotels, transport and other services are provided by independent businesses ("suppliers") under their own terms. We choose suppliers with care, but we do not own or control them.
 
 ## 2. Making a booking
@@ -26,7 +26,7 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 
 | Trip type | Deposit at booking | Balance | How the balance is paid |
 | --- | --- | --- | --- |
-| Self-guided trips | As shown on the trip page (for example $200 per person) | 45 days before the start date | Charged automatically to the card or bank account you used for the deposit |
+| Unguided trips | As shown on the trip page (for example $200 per person) | 45 days before the start date | Charged automatically to the card or bank account you used for the deposit |
 | Guided trips | As shown on the trip page | 60 days before the start date | Payment link sent by email |
 
 - Bookings made after the balance date are paid in full at booking.
@@ -62,7 +62,7 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 - Every guest must complete our medical and fitness form and sign our liability waiver before the trip.
 - You must carry a valid passport and any visas, vaccinations or entry documents required for your trip, and arrive at the start point on time.
 - On guided trips, follow your guide's instructions. A guide may stop a guest from continuing if they believe the guest is a danger to themselves or others; no refund is due in that case.
-- On self-guided trips, you are responsible for your own decisions on the trail, including checking the weather and turning back when conditions require it.
+- On unguided trips, you are responsible for your own decisions on the trail, including checking the weather and turning back when conditions require it.
 - You are responsible for any damage you cause and for following hut rules, park rules and local laws.
 
 ## 9. Travel insurance

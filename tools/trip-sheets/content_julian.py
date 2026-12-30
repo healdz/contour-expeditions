@@ -110,7 +110,7 @@ def build(key):
                   "Emergency: call 112 first. Route is a planning guide: always follow the marked trail and local conditions."),
         GPX_START=("Start: Stara Fužina", "Village above the eastern end of Lake Bohinj, at the foot of the Voje valley."),
         GLANCE=[
-            ("Trip style", "Self-guided hut-to-hut trek"), ("Duration", f"{nd} days / {nd - 1} nights"),
+            ("Trip style", "Unguided hut-to-hut trek"), ("Duration", f"{nd} days / {nd - 1} nights"),
             ("Start / finish", "Stara Fužina / Ribčev Laz, both at the eastern end of Lake Bohinj"),
             ("Distance", f"Approx. {round(km)} km ({round(km / 1.609)} miles)"), ("Total ascent / descent", f"Approx. {_near(up, 100):,} m up / {_near(down, 100):,} m down"),
             ("Highest point", "Triglav, 2,864 m"), ("Difficulty", T["difficulty"]), ("Season", "July to mid-September, when every hut is open"),

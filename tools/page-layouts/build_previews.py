@@ -118,7 +118,7 @@ def head(h, cls=""):
 def layout_a():
     return f'''<main id="main" class="tl tl-a"><div class="tl-wrap">
   <div class="tl-main">
-    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Unguided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
     <div class="tl-strip">{"".join(shot(i) for i in range(1, 5))}</div>
     <nav class="tl-nav" aria-label="On this page"><a href="#overview">Overview</a><a href="#days">Itinerary &amp; Map</a><a href="#included">Included</a><a href="#payment">Payment</a><a href="#faq">Questions</a></nav>
     <section id="overview">{head("Overview")}{OVERVIEW}{SUMMARY}{per(stats)}</section>
@@ -141,7 +141,7 @@ def layout_b():
             ("faq", "Questions", FAQ + CTA),
             ("photos", "Photos", '<div class="tl-photos">' + "".join(shot(i, big=i == 0) for i in range(5)) + "</div>")]
     return f'''<main id="main" class="tl tl-b">
-  <div class="tl-top"><img src="{ph("")}" alt="{e(t["alt"])}"><div class="tl-in"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+  <div class="tl-top"><img src="{ph("")}" alt="{e(t["alt"])}"><div class="tl-in"><span class="label">Unguided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
   <div class="tl-in">{cards()}
     <div class="tl-tabs" role="tablist" aria-label="Trip details">{"".join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="p-{k}" aria-selected="{"true" if i == 0 else "false"}"{"" if i == 0 else " tabindex=-1"}>{n}</button>' for i, (k, n, _) in enumerate(tabs))}</div>
     {"".join(f'<div class="tl-tab" role="tabpanel" id="p-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>{h}</div>' for i, (k, n, h) in enumerate(tabs))}
@@ -153,7 +153,7 @@ def layout_c():
     return f'''<main id="main" class="tl tl-c">
   <div class="tl-mapside"><div class="tl-map" role="img" aria-label="Map of the walk"></div><button type="button" class="tl-whole" hidden>Show whole walk</button><p class="tl-credit">© OpenStreetMap contributors · Elevation: Copernicus DEM</p></div>
   <div class="tl-info">
-    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Self-Guided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
+    <div class="tl-hero">{shot(0, "tl-hero-img", True)}<div class="tl-hero-t"><span class="label">Unguided Adventure</span><h1>{e(t["name"])}</h1><p>{e(t["subtitle"])}</p></div></div>
     <div class="tl-pad">{seg()}{SUMMARY}
     {per(lambda v, tv: head("Day by <em>Day</em>"))}
     {per(days)}

@@ -1616,6 +1616,41 @@
     });
     return answer("none", order, { first: first, note: first.length ? "The trips closest to your search come first." : "" });
   }
+  /* Help searches (owner, 2026-12-29): words that belong to a page, not a trip. Only these words: Search opens the page. With a
+     trip or place as well ("Peru refund"): the trips, with a link to the page above them. "near" also finds half-typed and
+     misspelled words, but those only ever show the page as a suggestion. */
+  var HELP = [
+    { page: "cancellation-policy", title: "Cancellation Policy", text: "What you get back if you cancel, and how to change your dates", near: "refund cancel cancellation reschedule postpone",
+      say: "refund(s|able)?|cancel(l?ing|l?ed|l?ations?)?|chang(e|ing) (of )?((my|our|the) )?(dates?|bookings?)|date changes?|reschedul(e|ing)|postpon(e|ing)" },
+    { page: "terms#travel-insurance", title: "Travel Insurance", text: "The cover you need for your trip, in our Booking Terms", near: "insurance", say: "(travel )?insurance|insured" },
+    { page: "terms#deposits-and-balances", title: "Deposits and Payments", text: "When you pay and how, in our Booking Terms", near: "deposit payment installments", say: "deposits?|payments?( plans?)?|pay(ing)?|credit cards?|instal?lments?|billing" },
+    { page: "terms", title: "Booking Terms", text: "What you agree to when you book, including the liability waiver", near: "waiver liability", say: "waivers?|liability|terms( and conditions)?|booking terms" },
+    { page: "contact", title: "Get in Touch", text: "Email, phone and WhatsApp", near: "contact email whatsapp telephone", say: "contact( us)?|(tele)?phones?( number)?|call( us)?|e-?mails?|whatsapp|customer service" },
+    { page: "unguided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
+    { page: "customize", title: "Customize Your Adventure", text: "We plan a trip with you from scratch", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
+    { page: "photo-gallery", title: "Photo Gallery", text: "Photos from all our trips", near: "photos pictures gallery", say: "photo(s|graphs?)?|pictures?|gallery|images?" },
+    { page: "merchandise", title: "Contour Merchandise", text: "Clothing and stickers, coming soon", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
+    { page: "about", title: "About Contour Expeditions", text: "Who we are", near: "", say: "about (us|you|contour)|contour expeditions" }
+  ];
+  function helpFor(text) {
+    var s = " " + text.trim() + " ", pages = [], whole = /^\s*(about|contour)\s*$/i.test(text);
+    HELP.forEach(function (h) {
+      s = s.replace(new RegExp("(^|[^a-z0-9])(" + h.say + ")(?=[^a-z0-9])", "gi"), function (m, before) { if (pages.indexOf(h) < 0) pages.push(h); return before + " "; });
+    });
+    if (whole) return { pages: [HELP[HELP.length - 1]], rest: "", only: true };
+    if (!pages.length) return { pages: pages, rest: text, only: false };
+    pages.sort(function (a, b) { return at(a) - at(b); }); // in the order they typed them
+    function at(h) { return text.search(new RegExp("\\b(" + h.say + ")\\b", "i")); }
+    var rest = s.split(/\s+/).filter(function (t) { return t && !/^(polic(y|ies)|info(rmation)?|details?|numbers?|address|questions?|company|page|rules)\W*$/i.test(t); }).join(" ");
+    return { pages: pages, rest: rest, only: words(rest).every(function (w) { return SKIP.test(w); }) };
+  }
+  function helpNear(text) {
+    return HELP.filter(function (h) {
+      return words(text).some(function (w) { return !SKIP.test(w) && h.near.split(" ").some(function (n) { return (w.length > 3 && n.indexOf(w) === 0) || (w.length > 5 && typos(w, n) < 2); }); });
+    });
+  }
+  function helpLink(h, base) { return new URL(h.page, new URL(base, window.location.href)).href; }
+
   // The search details that build.py writes into the page (search_data), and the words of all trips as we spell them.
   function searchPlaces() { return JSON.parse(document.getElementById("search-places").textContent); }
   function vocabulary(texts) {
@@ -1643,7 +1678,8 @@
         box.append(input, go); bar.append(box);
         bar.addEventListener("submit", function (e) {
           e.preventDefault();
-          var text = input.value.trim(), hash = text ? "#q=" + encodeURIComponent(text) : ""; // after "#", so it never reaches a server
+          var text = input.value.trim(), help = helpFor(text), hash = text ? "#q=" + encodeURIComponent(text) : ""; // after "#", so it never reaches a server
+          if (help.only) { show(false); window.location.href = helpLink(help.pages[0], icon.href); return; }
           if (!catalog) { window.location.href = icon.href + hash; return; }
           // Already in the catalog: a new search there, without the old filters, as from any other page.
           show(false);
@@ -1689,10 +1725,9 @@
     small.addEventListener("change", setHint);
 
     // One option per version (or per trip without versions), with the facts build.py wrote on its row.
-    var options = [], trips = [], custom, texts = [], places = searchPlaces();
+    var options = [], trips = [], texts = [], places = searchPlaces();
     form.querySelectorAll("li").forEach(function (li) {
       var text = li.getAttribute("data-words"), slug = li.getAttribute("data-trip");
-      if (slug === "custom") { custom = { li: li, w: words(text) }; return; }
       texts.push(text);
       if (!li.hasAttribute("data-version")) trips.push({ li: li, w: words(text), options: [] });
       var t = trips[trips.length - 1];
@@ -1714,13 +1749,20 @@
     }
     var allRows = [].slice.call(form.querySelectorAll("li")), rowList = allRows[0].parentNode;
     function update() {
-      var text = input.value.trim(), r = searchTrips(text, options, vocab, places), found = r.kind === "none" ? r.options.filter(function (o) { return r.first.indexOf(o.trip) >= 0; }) : r.options;
+      var text = input.value.trim(), help = helpFor(text), r = searchTrips(help.rest, options, vocab, places), found = r.kind === "none" ? r.options.filter(function (o) { return r.first.indexOf(o.trip) >= 0; }) : r.options;
       var show = rows(found);
-      if (r.words.length && r.kind !== "match" && r.words.every(function (w) { return hit(w, custom.w); })) { r.kind = "match"; show = [custom.li]; }
+      var pages = help.pages.length || r.kind !== "none" || show.length ? help.pages : helpNear(text);
+      if (help.only) show = [];
+      rowList.querySelectorAll(".ts-help").forEach(function (li) { li.remove(); });
       allRows.forEach(function (li) { li.hidden = show.indexOf(li) < 0; rowList.appendChild(li); });
       if (r.kind === "none") show.forEach(function (li) { rowList.appendChild(li); }); // closest first
+      pages.slice().reverse().forEach(function (h) {
+        var li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("strong"), about = document.createElement("span");
+        li.className = "ts-help"; a.href = helpLink(h, catalog); name.textContent = h.title; about.textContent = h.text;
+        a.append(name, about); li.append(a); rowList.prepend(li);
+      });
       var n = show.length + (show.length === 1 ? " match" : " matches");
-      count.textContent = r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
+      count.textContent = help.only || (pages.length && r.kind === "none" && !show.length) ? (pages.length === 1 ? "This page can help:" : "These pages can help:") : r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
         : r.kind !== "none" ? "We didn't find that exact trip. These are the closest:"
         : "We don't have a trip that matches “" + text + "” yet." + (show.length ? " These are the closest:" : "");
       box.scrollTop = 0;
@@ -1728,13 +1770,13 @@
       all.href = catalog + (r.kind !== "all" ? "#q=" + encodeURIComponent(text) : "");
       all.textContent = r.kind === "none" ? "See all the trips we have →" : "Search and filter in our full trip catalog →";
       another.href = r.kind === "none" ? customizeLink(customize, text) : customize;
-      return { kind: r.kind, rows: show, words: r.words };
+      return { kind: r.kind, rows: show, words: r.words, help: help };
     }
     // Did they type the name of this trip, not just where it is or what you do there?
     function named(li, q) {
       function typed(w) { return q.some(function (x) { return hit(x, [w]); }); }
       var title = words(li.querySelector("strong").textContent).filter(function (w) { return !SKIP.test(w); });
-      return li === custom.li || words(li.getAttribute("data-names")).some(typed) || title.every(typed);
+      return words(li.getAttribute("data-names")).some(typed) || title.every(typed);
     }
     function open() {
       if (box.hidden) {
@@ -1755,7 +1797,8 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var r = update();
-      if (r.kind === "match" && r.rows.length === 1 && named(r.rows[0], r.words)) { close(); r.rows[0].querySelector("a").click(); return; }
+      if (r.help.only) { close(); window.location.href = helpLink(r.help.pages[0], catalog); return; }
+      if (r.kind === "match" && r.rows.length === 1 && !r.help.pages.length && named(r.rows[0], r.words)) { close(); r.rows[0].querySelector("a").click(); return; }
       if (r.kind !== "all") { all.click(); return; } // a place, activity or length, a guess, or nothing fits: the catalog shows the trips and says so (owner, 2026-12-29)
       open();
       if (document.activeElement !== input) input.focus();
@@ -1794,7 +1837,7 @@
     });
     var options = [].concat.apply([], data.trips.map(function (t) { return t.options; }));
     var vocab = vocabulary(data.trips.map(function (t) { return t.words + " " + t.options.map(function (o) { return o.words; }).join(" "); })), places = searchPlaces();
-    var note = main.querySelector(".cat-note");
+    var note = main.querySelector(".cat-note:not(.cat-help)"), helpNote = main.querySelector(".cat-help");
 
     /* Dates: hut beds and group departures come from the same files as the trip pages' calendars, loaded when first needed. */
     var files = {}, now = new Date();
@@ -1869,7 +1912,7 @@
       hint.textContent = wrong ? "The second date is before the first one." : "Most dates are samples or still to be confirmed. Trips without dates yet are left out.";
 
       // A search that finds nothing shows every trip, the closest first, with a message on top.
-      var result = searchTrips(asked, options, vocab, places), base = result.options, missed = result.kind === "none";
+      var help = helpFor(asked), result = searchTrips(help.rest, options, vocab, places), base = result.options, missed = result.kind === "none";
       var place = new Map(); // where the search puts each trip in the list
       if (missed) base.forEach(function (o, i) { if (!place.has(o.card)) place.set(o.card, i); });
       var fitText = new Map();
@@ -1930,6 +1973,11 @@
       top.hidden = !missed && !matched && !close;
       note.hidden = !(result.note && trips.length);
       note.textContent = result.note || "";
+      var pages = help.pages.length || !missed || result.first.length ? help.pages : helpNear(asked);
+      helpNote.hidden = !pages.length;
+      helpNote.textContent = pages.length > 1 ? "These pages may help: " : "This page may help: ";
+      if (pages.length && !help.pages.length) top.hidden = true; // a half-typed or misspelled help word, not a trip we don't have
+      pages.forEach(function (h, i) { helpNote.append(i ? (i < pages.length - 1 ? ", " : " and ") : "", link(h.page, h.title)); });
       top.classList.toggle("is-found", matched); // a red line on the left instead of the red outline
       none.hidden = trips.length > 0;
       function reach() { return link("contact", "reach out"); }
@@ -1957,7 +2005,7 @@
     // When filters leave nothing: the one filter to take away to see trips again, or all of them if one isn't enough.
     function blocking() {
       var on = BOXES.filter(function (n) { return picked(n).length; }), lines = LINES.filter(function (n) { return form.elements[n].value; });
-      var found = searchTrips(asked, options, vocab, places).options;
+      var found = searchTrips(helpFor(asked).rest, options, vocab, places).options;
       function left(without) {
         var useDates = lines.some(function (n) { return without.indexOf(n) < 0; });
         if (useDates && without.some(function (n) { return LINES.indexOf(n) >= 0; })) return 0; // dates and group size are taken away together
@@ -2023,6 +2071,8 @@
     search.addEventListener("input", function () { if (!search.value.trim() && asked) { asked = ""; changed(); } });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var help = helpFor(search.value);
+      if (help.only) { window.location.href = helpLink(help.pages[0], window.location.href); return; }
       asked = search.value.trim(); changed();
       if (window.innerWidth <= 900) { openPanel(false); search.blur(); }
       if (!top.hidden) { top.scrollIntoView(); top.focus({ preventScroll: true }); }
