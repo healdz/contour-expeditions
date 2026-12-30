@@ -98,7 +98,7 @@
   }
   /* "Help arranging transportation?" links from trip pages: ?help=transport */
   var msgField = document.getElementById("f-msg");
-  if (msgField && !msgField.value && params.get("help") === "transport" && document.getElementById("contact-form")) {
+  if (msgField && !msgField.value && params.get("help") === "transport" && (document.getElementById("enquiry-form") || document.getElementById("contact-form"))) {
     var tripName = tripField && tripField.value ? tripField.options[tripField.selectedIndex].text.replace(/\s*\((un)?guided\)$/i, "") : "my trip";
     msgField.value = "Hi, I'd like help arranging transportation for " + tripName + ". My travel plans: ";
   }
@@ -385,7 +385,7 @@
       if (!options) plan.appendChild(h); // the two choices say it all
     };
 
-    // "Not ready to book yet?" carries the trip, group and date over to Ask About a Trip
+    // Every question link on the booking page carries the trip, group and date over to Ask About a Trip
     var syncNotReady = function () {
       var base = document.body.getAttribute("data-root") || "";
       var q = [];
@@ -393,7 +393,7 @@
       if (tripField.value) q.push("group=" + encodeURIComponent(groupSel.value.replace("+", "")));
       var key = startKey();
       if (key && !(noCal && !noCal.hidden)) q.push("start=" + key);
-      document.querySelectorAll(".not-ready-link").forEach(function (a) {
+      document.querySelectorAll("[data-booking-ask]").forEach(function (a) {
         a.href = base + "enquire" + (q.length ? "?" + q.join("&") : "") + "#enquiry-form";
       });
     };
@@ -1427,7 +1427,10 @@
       var book = one(".tl-book");
       book.textContent = o.cal ? "Reserve Your Trip →" : "Join the Waitlist →";
       book.href = o.cal ? root + "reserve?" + q + (o.addon && check.checked ? "&addon=1" : "") + "#booking-form" : root + "waitlist?trip=" + o.value;
-      one(".tl-ask").href = root + "enquire?" + q + "#enquiry-form";
+      // Every question link on the page opens the same form, with the same details filled in
+      document.querySelectorAll("[data-ask]").forEach(function (a) {
+        a.href = root + "enquire?" + q + (/[?&]help=transport/.test(a.href) ? "&help=transport" : "") + "#enquiry-form";
+      });
       calendar();
     }
     one(".tl-prev").addEventListener("click", function () { step(-1); });
@@ -1859,6 +1862,12 @@
   if (document.querySelector("[data-customize]")) document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"), now = document.querySelector(".cta-band .variant:not([hidden]) [data-customize]") || document.querySelector("[data-customize]");
     if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = now.search;
+  }, true);
+
+  /* Pages with a trip list (Ask About a Trip, Waitlist, Contact): links to another form take the picked trip along. */
+  if (tripField) document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (a && tripField.value && tripField.value !== "custom" && a.host === location.host && /\/(customize|reserve|enquire)(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = "?trip=" + encodeURIComponent(tripField.value);
   }, true);
 
   /* ---------- Home trip search ---------- */
