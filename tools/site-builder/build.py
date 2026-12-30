@@ -9,7 +9,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
 import payments
-from trip_stats import stats_for, STAY
+from trip_stats import stats_for, STAY, check as check_figures
+import trip_faqs
 from trip_summaries import SUMMARIES
 import trip_emails
 import catalog
@@ -690,7 +691,7 @@ def stats_box(t, root):
     rooms, rooms_more, meals, meals_more, when = STAY[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
     small = lambda a, b: f'{e(a)}<span class="stat-note">{e(b)}</span>'
     rows = [("Duration", e(t["duration"])), ("Accommodation", small(rooms, rooms_more)), ("Meals Included", small(meals, meals_more)),
-            ("Difficulty", difficulty(t["difficulty"]))]
+            ("Difficulty", difficulty(t["difficulty"]) + f'<span class="stat-note">{e(st["level"])}</span>')]
     if st.get("km"):
         rows.append(("Total Distance", _dist(st["km"])))
     if st.get("gain"):
@@ -890,30 +891,37 @@ def build_trip(t):
     faqs = [
         ("How fit do I need to be?", t["fitness"]),
         ("Can I join solo?" if guided else "Can I do this trip solo?",
-         "Yes, and it doesn't cost extra. You'll share a room or tent with another traveller. If you'd rather have your own, you can pay a single supplement." if guided
+         "Yes, and it doesn't cost extra. You'll share a room with another traveller. If you'd rather have your own, you can pay a single supplement." if guided
          else t.get("solo_faq", "Yes, but we recommend going with at least one other person for safety. Solo travellers pay the same price per person as everyone else.")),
     ]
     if variants:
         ex = t["extra_faqs"]
         faqs = [ex[0],
-                ("How fit do I need to be?", " ".join(f'{v["label"]}: {v["fitness"]}' for v in variants)),
+                faqs[0],
                 faqs[1],
                 ("What's included in the trip?", t.get("included_faq") or "The price covers an experienced local partner guide, a cook, donkeys and their handlers to carry the gear, all meals on the trek, private transfers and camping fees. It doesn't cover flights or travel insurance. You'll find the full list for your trek under What's Included above."),
                 ] + ex[1:]
     else:
         faqs.append(("What's included in the trip?", "The price includes: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + "; and more. It doesn't cover flights or travel insurance. You'll find the full list under What's Included above."))
+        faqs[1:1] = trip_faqs.EXTRA.get(t["slug"], [])
     if not guided:
-        app = f"{t['app_faq']} Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if t.get("app_faq") else ""
-        faqs.append(("What support do I get on the trip?", "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. " + app + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."))
+        support = lambda x: ("We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
+                             + ("The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
+                             + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
+        faqs.append(("What support do I get on the trip?", "" if variants else support(t)))
     faqs += [
         ("What happens after I book?", "We send you a welcome pack with your packing list, travel details and suggestions for training. About 8 weeks before you leave, we also have a planning call with you to go through the trip."),
         ("What's your cancellation policy?", "You get your full deposit back if you cancel 90 days or more before departure. After that, what you get back depends on how close to the start you cancel. If something comes up, we'll work with you to move your dates as availability allows. You can read the details in our Cancellation and Refund Policy."),
     ]
-    # A version can answer a question its own way (v["faqs"]): only the picked version's answer shows
-    own = [q for q, _ in faqs if variants and any(q in v.get("faqs", {}) for v in variants)]
+    # A version can answer a question its own way (trip_faqs.py): only the picked version's answer shows
+    mine = {v["key"]: {**({} if guided else {"What support do I get on the trip?": support(v)}), **trip_faqs.answers(t, v)} for v in variants or []}
+    unknown = {q for a in mine.values() for q in a} - {q for q, _ in faqs}
+    if unknown:
+        raise SystemExit(f'trip_faqs.py: {t["slug"]} has no question called {", ".join(sorted(unknown))}')
+    own = [q for q, _ in faqs if any(q in a for a in mine.values())]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
-            <div class="content">{vpanels(t, lambda v: "<p>" + e(v.get("faqs", {}).get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
+            <div class="content">{vpanels(t, lambda v: "<p>" + e(mine[v["key"]].get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
           </details>''' for q, a in faqs)
 
     def why_grid(items):
@@ -1734,6 +1742,7 @@ def transfer_fields():
     """Airport pickup and drop-off for trips that include transfers (owner, 2026-12-21: Fishermen's Trail).
     "No flights yet" lets the guest book now and confirm the places later."""
     out = ""
+    check_figures(TRIPS, os.path.join(SITE, "tools/trip-sheets"))
     for t in TRIPS:
         tr = t.get("transfers")
         if not tr:

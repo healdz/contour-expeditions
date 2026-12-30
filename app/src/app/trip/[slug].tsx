@@ -29,6 +29,8 @@ export default function TripPage() {
   const itinerary = v ? v.itinerary : t.itinerary;
   const included = v ? v.included : t.included;
   const excluded = v ? v.excluded : t.excluded;
+  const fitness = v ? v.fitness : t.fitness;
+  const faqs = v ? v.faqs : t.faqs;
   const book = v ? v.book : t.book;
 
   return (
@@ -104,10 +106,10 @@ export default function TripPage() {
             </Card>
           ) : null}
 
-          {t.fitness ? (
+          {fitness ? (
             <Card>
               <H3>Fitness</H3>
-              <P style={{ marginBottom: 0 }}>{t.fitness}</P>
+              <P style={{ marginBottom: 0 }}>{fitness}</P>
             </Card>
           ) : null}
 
@@ -122,10 +124,10 @@ export default function TripPage() {
             </>
           ) : null}
 
-          {t.faqs.length ? (
+          {faqs.length ? (
             <>
               <H2 style={{ marginTop: 18 }}>Questions</H2>
-              {t.faqs.map(([q, a]) => (
+              {faqs.map(([q, a]) => (
                 <Card key={q}>
                   <H3>{q}</H3>
                   <P style={{ marginBottom: 0 }}>{a}</P>
