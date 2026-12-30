@@ -163,6 +163,7 @@ Optional trip fields:
 - JSON-LD:
   - Home: WebSite + TravelAgency
   - Each trip: TouristTrip, with an Offer only where the price is confirmed
+- The text under the home heading is the owner's (2026-12-30, "Contour lines are the fingerprints ..."); the search-result description keeps the owner's shorter earlier sentence, because search engines cut long ones.
 - The home H1 is "We Plan the Route, You Make the Memories." on two lines (owner, 2026-12-29; it replaced "We Make the Plan, You Make the Memories." and "Guided, Unguided, and Customized Expeditions Around the Globe" the same day), with the owner's one-sentence description and the trip search under it. The description says "Unguided" (see "Say unguided"). The About page heading is "About Contour Expeditions", with "It started with planning trips for friends. Then their friends started asking." under it as normal text, not a title (owner, 2026-12-29). "Let Curiosity Chart the Course" is no longer used anywhere. The headline is also the line under the logo in the footer of every page (`.footer-tagline`; owner, 2026-12-29).
 
 ## Design
