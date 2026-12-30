@@ -2,6 +2,8 @@
   "use strict";
   var S = window.SHOP, $ = function (s, r) { return (r || document).querySelector(s); }, root = $("#shop");
   var IMG = "assets/shop/", st = { trip: "via-alpina", fit: "men", view: null, img: 0, size: "", color: 0, qty: 1, amount: 50 }, basket = [], last = null;
+  try { basket = JSON.parse(sessionStorage.getItem("cart")) || []; } catch (e) { basket = []; }
+  if (S.orders) S.products = S.products.filter(function (p) { return !p.later; });
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var trip = function (id) { return S.trips.filter(function (t) { return t.id === id; })[0]; };
   var prod = function (id) { return S.products.filter(function (p) { return p.id === id; })[0]; };
@@ -75,6 +77,17 @@
       return '<li><img src="' + l.img + '" alt=""><div><b>' + l.name + "</b><span>" + esc(l.note) + '</span><span class="sh-qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="One fewer ' + l.name + '">−</button><output>' + l.qty + '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="One more ' + l.name + '">+</button></span></div><strong>$' + l.price * l.qty + "</strong></li>"; }).join("") : '<li class="sh-none">Your cart is empty.</li>';
     $("#sh-total").textContent = "$" + basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
     $("#sh-pay").disabled = !basket.length; $("#sh-note").hidden = true;
+    try { sessionStorage.setItem("cart", JSON.stringify(basket)); } catch (e) { /* the cart just isn't kept after a reload */ }
+  }
+
+  // Sends the cart to our order script, which checks every price itself and answers with a Stripe payment page.
+  function pay() {
+    var note = $("#sh-note"), b = $("#sh-pay"); note.hidden = false;
+    if (!S.orders) { note.textContent = "This is a preview, so nothing is ordered. In the real shop, this opens the Stripe payment page."; return; }
+    b.disabled = true; note.textContent = "Opening the payment page…";
+    var bad = function (t) { b.disabled = false; note.textContent = t || "We couldn't open the payment page. Please try again, or contact us and we'll help you order."; };
+    fetch(S.orders, { method: "POST", body: JSON.stringify({ items: basket.map(function (l) { return { id: l.id, trip: l.trip, fit: l.fit, size: l.size, color: l.color, qty: l.qty }; }) }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (/^https:\/\/checkout\.stripe\.com\//.test(r.url || "")) location.href = r.url; else bad(r.error); }).catch(function () { bad(); });
   }
 
   root.addEventListener("click", function (ev) {
@@ -93,17 +106,19 @@
     ev.preventDefault(); var p = prod(st.view); if (p.sizes && !st.size) { $(".sh-err").hidden = false; return; }
     var note = [p.map && trip(st.trip).name, p.fits && (st.fit === "men" ? "Men's" : "Women's"), p.sizes && st.size, p.colors && p.colors[st.color]].filter(Boolean).join(", "), pr = p.amounts ? st.amount : p.price;
     var same = basket.filter(function (l) { return l.name === p.name && l.note === note && l.price === pr; })[0];
-    if (same) same.qty += st.qty; else basket.push({ name: p.name, note: note, price: pr, qty: st.qty, img: src(p, 0, st) });
+    if (same) same.qty += st.qty; else basket.push({ id: p.id, trip: p.map ? st.trip : "", fit: p.fits ? st.fit : "", size: p.sizes ? st.size : "", color: p.colors ? p.colors[st.color] : "", name: p.name, note: note, price: pr, qty: st.qty, img: src(p, 0, st) });
     drawBasket(); $("#sh-basket").showModal();
   });
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-line], #sh-open, #sh-close, #sh-pay"); if (!b) { if (ev.target.id === "sh-basket") ev.target.close(); return; }
     if (b.id === "sh-open") { drawBasket(); $("#sh-basket").showModal(); }
     else if (b.id === "sh-close") $("#sh-basket").close();
-    else if (b.id === "sh-pay") $("#sh-note").hidden = false;
+    else if (b.id === "sh-pay") pay();
     else { var i = +b.getAttribute("data-line"), d = +b.getAttribute("data-d"); basket[i].qty += d; if (!basket[i].qty) basket.splice(i, 1); drawBasket(); }
   });
   window.addEventListener("popstate", function () { var v = history.state && history.state.v; if (!v && !st.view) return; st.view = v || null; draw(true); if (!v && last !== null) window.scrollTo(0, last); });
   var first = location.hash.slice(1); if (prod(first)) { st.view = first; history.replaceState({ v: first }, "", "#" + first); } else if (trip(first.replace("trip-", ""))) st.trip = first.replace("trip-", "");   // links such as /merchandise#hoodie-hex or #trip-vajolet
+  if (/[?&]order=done/.test(location.search)) { basket = []; $("#sh-thanks").hidden = false; history.replaceState(null, "", location.pathname); }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) drawBasket(); });   // back from the payment page
   draw(); drawBasket(); if (/^(trip|contour)-merch$/.test(first)) document.getElementById(first).scrollIntoView();
 })();
