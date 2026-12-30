@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 116
+VER = 117
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -344,6 +344,15 @@ def cta(title_html, text, btn_href, btn_label):
         <a class="btn" href="{btn_href}">{btn_label} →</a>
       </div>
     </section>'''
+
+
+def faq_intro(t, root):
+    """Under the FAQ heading: a short text and a red button to the contact form, with the picked option filled in (owner, 2026-12-29)."""
+    btn = lambda v=None: f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Contact Us →</a>'
+    return f'''<div class="tl-faq-intro">
+          <p>These are some of the common questions we get. If there's something you'd like to know that isn't covered here, or you want to discuss anything in more detail, please reach out.</p>
+          {vpanels(t, btn) if t.get("variants") else btn()}
+        </div>'''
 
 
 def trip_cta(t, root):
@@ -1004,6 +1013,7 @@ def build_trip(t):
     {anchor("faq")}<section class="section" data-sec="faq" aria-labelledby="faq-h">
       <div class="container">
         <h2 id="faq-h">FAQ</h2>{vpanels(t, lambda v: option_line(t, v)) if variants else ""}
+        {faq_intro(t, root)}
         <div class="accordion">
 {faq_html}
         </div>

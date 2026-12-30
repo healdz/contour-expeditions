@@ -1244,6 +1244,8 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
   .tl-d .side-map .route-box { order: -1; }
   .tl-d .side-map .route-map { height: 260px; }
 }
+.tl-faq-intro { margin: .75rem 0 1.75rem; }
+.tl-faq-intro p { margin: 0 0 1.1rem; max-width: 62ch; }
 .tl-d [data-sec=faq] summary { flex-wrap: nowrap; justify-content: space-between; }
 @media (max-height: 720px) { .tl-side .hut-cal-legend { display: none; } }
 .tl-barin > div { min-width: 0; }
