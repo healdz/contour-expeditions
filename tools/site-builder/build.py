@@ -28,7 +28,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 104
+VER = 105
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -333,14 +333,15 @@ def variant_card(t, key, root, heading, image=None):
           </a>'''
 
 
-# Home page "Signature Routes" (owner, 2026-12-16): two Huayhuash versions, Chimborazo,
-# Via Alpina, Morocco and Dolomites Hut to Hut. (slug, version key or None, card heading, card photo)
+# Home page "Signature Routes" (owner, 2026-12-16): one Huayhuash version, Chimborazo,
+# Via Alpina, Morocco, Dolomites Hut to Hut, and the 8-day Fishermen's Trail instead of the
+# Huayhuash Full Circuit (owner, 2026-12-29). (slug, version key or None, card heading, card photo)
 FEATURED = [
     ("swiss-via-alpina", None, None, None),
     ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", None),
+    ("portugal-fishermens-trail", "algarve", "Fishermen's Trail, Algarve Coast", None),
     ("morocco-surf-safari", None, None, None),
     ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", None),
-    ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "peru-huayhuash-tents-peaks-sm.jpg"),
     ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "ecuador-mountaineering-chimborazo-sm.jpg"),
 ]
 
@@ -1153,8 +1154,8 @@ HOME_PHOTOS = [
      "A surfer on the rocks at Anchor Point, Taghazout, watching a wave", "50% 85%", "88% 50%"),
     ("peru-huayhuash", "5-day", "Huayhuash Highlights Trek", "Peru", "guided-trips-hero.jpg",
      "Two blue-green lakes below snowy peaks in Peru", "50% 70%", "55% 50%"),
-    ("peru-huayhuash", "14-day", "Huayhuash Full Circuit", "Peru", "peru-huayhuash-tents-peaks.jpg",
-     "Red and yellow tents below snowy peaks in Peru", "50% 45%", "88% 50%"),
+    ("portugal-fishermens-trail", "algarve", "Fishermen's Trail", "Algarve Coast, Portugal", "portugal-fishermens-trail-long-beach.jpg",
+     "Waves rolling onto a long sandy beach below dark hills on Portugal's Atlantic coast", "50% 60%", "70% 50%"),
     ("ecuador-mountaineering", "chimborazo", "Chimborazo Climb", "Ecuador", "ecuador-mountaineering-summit-light.jpg",
      "Evening light on the snowy summit of Chimborazo", "50% 45%", "45% 50%"),
 ]
