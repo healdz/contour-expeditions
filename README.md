@@ -16,7 +16,7 @@ Then open http://localhost:8000.
 | --- | --- |
 | Home | `index.html` |
 | Guided Trips (listing) | `guided-trips.html` |
-| Unguided Trips (listing) | `unguided-trips.html` |
+| Self-Guided Trips (listing) | `self-guided-trips.html` |
 | Customize Your Adventure | `customize.html` |
 | About | `about.html` |
 | Contact | `contact.html` |

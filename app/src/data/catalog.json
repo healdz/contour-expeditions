@@ -8,8 +8,8 @@
   "price_confirmed": true,
   "duration": "4 to 23 Days",
   "difficulty": 4,
-  "summary": "An unguided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
-  "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following unguided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
+  "summary": "A self-guided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
+  "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following self-guided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
   "facts": [
    [
     "Duration",
@@ -78,7 +78,7 @@
      "Half board at every stop (dinner and breakfast)",
      "Detailed route notes and GPX files for every stage",
      "Pre-trip conditions check",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -113,7 +113,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=swiss-via-alpina"
@@ -443,8 +443,8 @@
   "price_confirmed": false,
   "duration": "4 to 13 Days",
   "difficulty": 2,
-  "summary": "Three unguided treks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
-  "overview": "The Dolomites are a good place to hike from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You hike without a guide, and we book every rifugio for you. Choose from the following unguided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
+  "summary": "Three self-guided treks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
+  "overview": "The Dolomites are a good place to hike from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You hike without a guide, and we book every rifugio for you. Choose from the following self-guided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
   "facts": [
    [
     "Duration",
@@ -480,7 +480,7 @@
     "key": "vajolet",
     "label": "Vajolet Towers · 4 Days",
     "name": "Catinaccio Loop",
-    "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in rifugios.",
+    "blurb": "A moderate four-day loop starting in Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in the rifugios of the Rosengarten formation.",
     "duration": "4 Days / 3 Nights",
     "price": "$789",
     "difficulty": 2,
@@ -512,7 +512,7 @@
      "All three rifugios booked for you, 3 nights with half board (breakfast and dinner)",
      "Your one-way cable car ticket from Vigo di Fassa up to Ciampedie",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -544,7 +544,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=dolomites-hut-to-hut-vajolet"
@@ -853,7 +853,7 @@
   "price_confirmed": false,
   "duration": "14 Days",
   "difficulty": 4,
-  "summary": "An unguided bike loop of approx. 700 km through Bosnia and Herzegovina and Montenegro, on gravel and quiet roads.",
+  "summary": "A self-guided bike loop of approx. 700 km through Bosnia and Herzegovina and Montenegro, on gravel and quiet roads.",
   "overview": "This loop starts and ends in Sarajevo. You ride without a guide, on quiet roads, gravel tracks and old railway lines, and carry your gear on your bike. The route goes through Mostar, down to the Bay of Kotor on the coast, then back over the Durmitor mountains.",
   "facts": [
    [
@@ -1019,8 +1019,8 @@
   "price_confirmed": false,
   "duration": "3 to 8 Days",
   "difficulty": 3,
-  "summary": "Three unguided treks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
-  "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a hiking route that links the staffed mountain huts there, called refuges. All three of our treks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following unguided loops that take you around the lakes and the western mountains in 3 or 5 days, or hike the longest ring in 8 days.",
+  "summary": "Three self-guided treks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
+  "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a hiking route that links the staffed mountain huts there, called refuges. All three of our treks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following self-guided loops that take you around the lakes and the western mountains in 3 or 5 days, or hike the longest ring in 8 days.",
   "facts": [
    [
     "Duration",
@@ -1082,7 +1082,7 @@
     "included": [
      "Both refuges booked for you, 2 nights with half board (breakfast and dinner)",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a refuge etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -1117,7 +1117,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-lakes"
@@ -1162,7 +1162,7 @@
     "included": [
      "All four nights booked for you: three refuges with half board (breakfast and dinner) and a guesthouse in Caín",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a refuge etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -1197,7 +1197,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-vindio"
@@ -1257,7 +1257,7 @@
     "included": [
      "All seven nights booked for you: refuges with half board (breakfast and dinner) and guesthouses in Caín, Bulnes and Poncebos",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a refuge etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -1292,7 +1292,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=picos-de-europa-grand"
@@ -1364,8 +1364,8 @@
   "price_confirmed": false,
   "duration": "5 to 13 Days",
   "difficulty": 2,
-  "summary": "An unguided trek along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
-  "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You hike on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following unguided trips that take you along one part of the coast in 5 or 8 days, or hike the entire trail in 13 days.",
+  "summary": "A self-guided trek along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
+  "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You hike on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following self-guided trips that take you along one part of the coast in 5 or 8 days, or hike the entire trail in 13 days.",
   "facts": [
    [
     "Duration",
@@ -1440,7 +1440,7 @@
      "Luggage transfer every hiking day",
      "Private airport pickup (Lisbon or Faro) to Vila Nova de Milfontes, and drop-off from Odeceixe to Lisbon or Faro airport",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app",
      "24/7 support line while you're on the trail"
     ],
@@ -1475,7 +1475,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-alentejo"
@@ -1484,7 +1484,7 @@
     "key": "algarve",
     "label": "Algarve Coast · 8 Days",
     "name": "Aljezur to Lagos",
-    "blurb": "Six days of hiking on the southern half of the trail. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
+    "blurb": "Spend 6 days hiking Portugal's famous Fishermen's Trail, staying in coastal villages with world-class seafood. You follow the west coast to Cape St. Vincent, then the calmer south coast to Lagos.",
     "duration": "8 Days / 7 Nights",
     "price": "$1,295",
     "difficulty": 3,
@@ -1538,7 +1538,7 @@
      "Luggage transfer every hiking day",
      "Private airport pickup (Faro or Lisbon) to Aljezur, and drop-off from Lagos to Faro or Lisbon airport",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app",
      "24/7 support line while you're on the trail"
     ],
@@ -1573,7 +1573,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-algarve"
@@ -1661,7 +1661,7 @@
      "Luggage transfer every hiking day",
      "Private airport pickup (Lisbon or Faro) to Porto Covo, and drop-off from Lagos to Faro or Lisbon airport",
      "Detailed route notes and GPX files for every day",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app",
      "24/7 support line while you're on the trail"
     ],
@@ -1696,7 +1696,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=portugal-fishermens-trail-full"
@@ -1760,8 +1760,8 @@
   "price_confirmed": false,
   "duration": "3 to 6 Days",
   "difficulty": 3,
-  "summary": "An unguided trek between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
-  "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following unguided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
+  "summary": "A self-guided trek between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
+  "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following self-guided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
   "facts": [
    [
     "Duration",
@@ -2006,7 +2006,7 @@
     "included": [
      "All five huts booked for you, with half board (breakfast and dinner)",
      "Detailed route notes and GPX files for every day, including the summit route",
-     "The Contour app, launching for the 2027 season: your GPS route on an offline map with your live location",
+     "The Contour app: your GPS route on an offline map with your live location",
      "Full packing checklist in the app, and a hut etiquette guide",
      "24/7 emergency support line while you're on trail"
     ],
@@ -2051,7 +2051,7 @@
      ],
      [
       "What support do I get on the trip?",
-      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
+      "You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. The Contour app also shows your route and where you are on a map that works offline. If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."
      ]
     ],
     "book": "https://contour-expeditions.com/reserve?trip=slovenia-julian-alps-summit"
@@ -2156,7 +2156,7 @@
     "key": "5-day",
     "label": "5 Days",
     "name": "Highlights Trek",
-    "blurb": "The shortest trek. You spend four nights on the trail, camp at Carhuacocha and cross the two highest passes.",
+    "blurb": "See the best of the Huayhuash in 5 days, spending 4 nights sleeping at high altitude and trekking around the famous Siula Grande of Touching the Void.",
     "duration": "5 Days / 4 Nights",
     "price": "$1,350",
     "difficulty": 4,
@@ -2547,7 +2547,7 @@
     "key": "chimborazo",
     "label": "Chimborazo · 2 Days",
     "name": "Chimborazo Climb",
-    "blurb": "You sleep at high camp (approx. 5,300 m), then climb Ecuador's highest mountain in time for sunrise.",
+    "blurb": "Chimborazo is Ecuador's tallest mountain, often called the closest mountain on Earth to the Sun. Climb this famous peak in 2 days, staying at high camp before climbing to the summit at 6,263 m (20,548 ft).",
     "duration": "2 Days / 1 Night",
     "price": "$950",
     "difficulty": 5,
@@ -2935,7 +2935,7 @@
   "price_confirmed": false,
   "duration": "8 Days",
   "difficulty": 3,
-  "summary": "A guided surf week in Taghazout, Morocco. Each day, a local guide takes you to the beach with the best waves for your level.",
+  "summary": "A week of guided surfing based out of Taghazout, Morocco. Each day, a local surf guide will take you to the best waves in the secret spots of Morocco's southern coast.",
   "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
   "facts": [
    [

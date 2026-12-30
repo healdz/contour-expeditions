@@ -182,7 +182,7 @@ def build(key):
                   "Emergency: call 112 first. Route is a planning guide: always follow the blue-and-green trail markings and local conditions."),
         GPX_START=(f"Start: {first}", f"Start of Day {route[0]['day']}, the first walking day. Our driver brings you here from the airport on Day 1."),
         GLANCE=[
-            ("Trip style", "Unguided inn-to-inn coastal walk, bags moved for you"), ("Duration", f"{total} days / {total - 1} nights ({nw} walking days)"),
+            ("Trip style", "Self-guided inn-to-inn coastal walk, bags moved for you"), ("Duration", f"{total} days / {total - 1} nights ({nw} walking days)"),
             ("Start / finish", f"Private transfer from Lisbon or Faro airport to {first}; from {last} back to the airport"),
             ("Distance", f"Approx. {round(km)} km ({round(km / 1.609)} miles) of walking"), ("Total ascent / descent", f"Approx. {_near(up, 50):,} m up / {_near(down, 50):,} m down"),
             ("Highest point", f"Approx. {_near(hi, 10)} m: sea cliffs, no mountains"), ("Difficulty", V["difficulty"]),
