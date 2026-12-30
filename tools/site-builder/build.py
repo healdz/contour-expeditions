@@ -16,6 +16,9 @@ import trip_emails
 import catalog
 
 SITE = sys.argv[1]
+# The shop is built but stays off the website until the owner has approved it and orders work. To see it, build a copy of
+# the site with CONTOUR_SHOP=1 (tools/merch/shop-preview/build_preview.py does that). To open it, change False to True.
+SHOP_OPEN = False or os.environ.get("CONTOUR_SHOP") == "1"
 GUIDED = [t for t in TRIPS if t["type"] == "guided"]
 # Self-guided order (owner, 2026-12-17): Via Alpina first, then Dolomites, then the rest. Used by the listing, nav and footer columns.
 _UNGUIDED_FIRST = ["swiss-via-alpina", "dolomites-hut-to-hut"]
@@ -122,7 +125,7 @@ ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4
 
 # The About menu (owner, 2026-12-29): (row attributes, page, label)
 ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
-               ("", "merchandise.html", "Contour Merchandise<span>Coming soon</span>"),
+               ("", "merchandise.html", "Contour Merchandise" if SHOP_OPEN else "Contour Merchandise<span>Coming soon</span>"),
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
 
@@ -1774,8 +1777,34 @@ def build_gallery():
     page("photo-gallery.html", "Photo Gallery", "Photos from all Contour Expeditions trips: the Alps, the Dolomites, the Andes, the Balkans, and the coasts of Portugal and Morocco.", "about", body)
 
 
+def build_shop():
+    """Merchandise shop (owner, 2026-12-30): a trip-specific section and a regular Contour section. Items, trips and prices are in shop/data.js."""
+    import shutil
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop"); out = os.path.join(SITE, "assets", "shop")
+    shutil.copytree(os.path.join(here, "photos"), out, dirs_exist_ok=True)
+    for f in ("shop.css", "shop.js", "data.js"):
+        shutil.copy(os.path.join(here, f), out)
+    body = '''    <section class="hero hero-small sh-hero">
+      <img style="object-position: 40% 80%" src="assets/img/photos/peru-huayhuash-ridge-hiker.jpg" alt="Two hikers with backpacks on a grassy ridge, with snow-covered peaks behind them" fetchpriority="high">
+      <div class="container">
+        <h1>Contour Merchandise</h1>
+        <p class="subtitle">Clothing, hats, bottles and stickers, with the map of your trip or with our logo.</p>
+        <div class="hero-actions"><a class="btn" href="#trip-merch">Trip Merch</a><a class="btn btn-light" href="#contour-merch">Contour Merch</a></div>
+      </div>
+    </section>
+    <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
+    <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
+    <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
+      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden>This is a preview, so nothing is ordered. In the real shop, this opens the Stripe payment page.</p></div></dialog>'''
+    page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
+         head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
+         scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=False)
+
+
 def build_merchandise():
     """Placeholder until the shop is built (owner, 2026-12-29). Not in the sitemap, and nothing is for sale."""
+    if SHOP_OPEN:
+        return build_shop()
     body = '''    <section class="page-intro" style="min-height:55vh">
       <div class="container narrow">
         <span class="label">Coming Soon</span>
