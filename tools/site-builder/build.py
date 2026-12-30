@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 123
+VER = 124
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -353,12 +353,11 @@ _CUSTOM = ("customize.html", "Customize Your Adventure")
 _ASK = ("contact.html#contact-form", "Get in Touch")
 _CATALOG = ("trip-catalog.html", "See the Full Trip Catalog")
 _BUILD = "Build your trip from scratch, or customize one of our existing trips to get more out of your travels."
-_DREAM = ("Don't See Your Dream Trip?", "Work with us to create your own customized adventure.", *_CUSTOM)
 CLOSING_BARS = {
     "index": [("Ready to Choose a Trip?", "Look through all our trips by country, length, dates and price.", *_CATALOG),
               ("Have Something Else in Mind?", _BUILD, *_CUSTOM)],
-    "unguided-trips": [("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", *_ASK), _DREAM],
-    "guided-trips": [("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", *_ASK), _DREAM],
+    "unguided-trips": [("Have Questions?", "Ask us how an unguided trip works, what we take care of, or which one would suit you.", *_ASK)],
+    "guided-trips": [("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", *_ASK)],
     "trip-catalog": [("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", *_CUSTOM)],
     "photo-gallery": [("Found a Place You Like?", "Search and filter all our trips by country, length, dates and difficulty.", *_CATALOG),
                       ("Want to Go Somewhere Else?", _BUILD, *_CUSTOM)],
@@ -1515,27 +1514,29 @@ UNGUIDED_LISTS = (
 
 
 def browse_box(kind):
-    '''(box, bar for small screens): follows the scroll and opens the catalog filtered by style, dates and group size (owner, 2026-12-29).
-    The link works without JavaScript; the "Browse box" block in main.js adds the dates and group size to it.'''
+    '''(box, bar for small screens): follows the scroll and opens the catalog, with optional filters for group size, start date and price (owner, 2026-12-29).
+    The link works without JavaScript; the "Browse box" block in main.js adds the filters to it.'''
     word = kind.capitalize()
     sizes = "".join(f'<option value="{n}">{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7">7 or more</option>'
+    prices = "".join(f'<option value="{k}">{a}</option>' for k, a, _, _ in catalog.PRICES)
     box = f'''<section class="ov-box" aria-labelledby="box-h">
         <h2 id="box-h">Browse All {word} Trips</h2>
-        <p>Add your dates and group size to see the trips that fit, or leave them blank to see every trip.</p>
-        <label>Leave on or after <input type="date" name="from"></label>
-        <label>Back by <input type="date" name="to"></label>
-        <label>Group size <select name="group"><option value="">Any size</option>{sizes}</select></label>
-        <p class="ov-wrong" role="status" hidden>The second date is before the first one.</p>
         <a class="btn" href="trip-catalog.html#style={kind}">Browse Trips →</a>
+        <fieldset><legend>Filters <span>(optional)</span></legend>
+        <p>Pick any that matter to you, then press Browse Trips. Leave them blank to see every trip.</p>
+        <label>Group size <select name="group"><option value="">Any size</option>{sizes}</select></label>
+        <label>Start date, on or after <input type="date" name="from"></label>
+        <label>Price per person <select name="price"><option value="">Any price</option>{prices}</select></label>
+        </fieldset>
       </section>'''
-    bar = f'''<div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b>All {word} Trips</b><span>Add dates and group size</span></div><button type="button" class="btn ov-open">Browse Trips</button></div></div>
+    bar = f'''<div class="tl-bar tl-bar-phone"><div class="tl-barin"><div><b>All {word} Trips</b><span>Filters are optional</span></div><button type="button" class="btn ov-open">Browse Trips</button></div></div>
     <dialog class="tl-dialog ov-dialog" aria-label="Browse all {kind} trips"><button type="button" class="tl-x" aria-label="Close">×</button></dialog>'''
     return box, bar
 
 
 def build_listing(kind):
     '''An overview of guided or unguided travel, not a list of every trip: what to expect, the app (or what's included),
-    then six featured trips and a way to the full catalog (owner, 2026-12-30).'''
+    then six featured trips, a link to the full catalog, and customizing a trip (owner, 2026-12-29).'''
     guided = kind == "guided"
     trips = GUIDED if guided else UNGUIDED
     n_opts = sum(len(t.get("variants") or [t]) for t in trips)
@@ -1549,7 +1550,7 @@ def build_listing(kind):
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("unguided-trips.html", "Would you rather go without a guide? See our Unguided Adventures →")
         photo_html = '<img src="assets/img/photos/peru-huayhuash-high-trail-sm.jpg" alt="Two trekkers and a dog descending a high-altitude trail" loading="lazy">'
-        tabs = [("#expect", "What to Expect"), ("#included", "What\'s Included"), ("#trips", "Featured Trips")]
+        tabs = [("#expect", "What to Expect"), ("#included", "What\'s Included"), ("#trips", "Featured Trips"), ("#customize", "Customize Your Trip")]
         lists, middle = "", included_block()
     else:
         title, intro = "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
@@ -1558,7 +1559,7 @@ def build_listing(kind):
                   ("24/7 Support", "If your plans change or something goes wrong, you can call us at any time and speak to a person.")]
         other = ("guided-trips.html", "Would you rather go with a guide? See our Guided Expeditions →")
         photo_html = '<img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest-sm.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">'
-        tabs = [("#expect", "What to Expect"), ("#app", "The Contour App"), ("#trips", "Featured Trips")]
+        tabs = [("#expect", "What to Expect"), ("#app", "The Contour App"), ("#trips", "Featured Trips"), ("#customize", "Customize Your Trip")]
         ours, yours = ("".join(f"<li>{x}</li>" for x in l) for l in UNGUIDED_LISTS)
         lists = f'''
         <div class="grid grid-2 ov-lists">
@@ -1604,11 +1605,25 @@ def build_listing(kind):
         <div class="grid grid-3">
           {featured_cards(rows)}
         </div>
-        <div class="ov-all">
-          <div><h3>Looking for Something Else?</h3><p>These are six of our {n_opts} {word} trip options. Our full catalog has {"all of them" if guided else "all of them, including longer versions of these trips"}, and you can search by country, price, dates and difficulty.</p></div>
-          <a class="btn" href="trip-catalog.html#style={kind}">See All {word.capitalize()} Trips →</a>
+        <p class="ov-other"><a class="text-link" href="trip-catalog.html#style={kind}">See all {n_opts} {word} trip options →</a><a class="text-link" href="{other[0]}">{other[1]}</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="customize" aria-labelledby="custom-h">
+      <div class="container">
+        <div class="split ov-custom">
+          <div><span class="label">Custom Trips</span><h2 id="custom-h">Customize Your Own Trip</h2>
+            <p class="lead">We can customize one of our trips for you, or build a new one from scratch, anywhere in the world.</p>
+            <ul class="checklist">
+              <li>Add days, or slow the pace</li>
+              <li>Bring your own group</li>
+              <li>{"Have a guide for the whole trip, or only on key days" if guided else "Add a guide for the whole trip, or only on key days"}</li>
+              <li>Go somewhere that isn't in our catalog</li>
+            </ul>
+            <p>Tell us your idea, and we'll set up a free 30-minute planning call.</p>
+            <a class="btn" href="customize.html">Customize Your Adventure →</a></div>
+          <img src="assets/img/photos/customize-hero-sm.jpg" alt="Hikers following a trail through a high Andean valley toward a glaciated peak" loading="lazy">
         </div>
-        <p class="ov-other"><a class="text-link" href="{other[0]}">{other[1]}</a></p>
       </div>
     </section>
     </div>
