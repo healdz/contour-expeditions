@@ -492,7 +492,7 @@ TRIPS = [
   {
     "slug": "dolomites-hut-to-hut", "type": "unguided",
     "name": "Dolomites Hut to Hut", "subtitle": "Vajolet Towers, Alta Via 1 & Alta Via 2",
-    "nav": "Italy | Dolomites Hut to Hut", "navsub": "4 to 13 days · Unguided trekking",
+    "nav": "Italy | Dolomites Hut to Hut", "navsub": "4 to 13 days · Self-guided trekking",
     "coords": "46.45°N 11.63°E", "max_elev": "2,770 m",
     "duration": "4 to 13 Days", "group": "Your Group (2–6 recommended)", "difficulty": 2,
     "start_end": "Val di Fassa, Lago di Braies or Bressanone",
@@ -525,8 +525,8 @@ TRIPS = [
       ("valley-view", "Looking down from a rocky ridge over green forests and meadows, with mountains on the horizon"),
       ("cirque", "A rifugio dwarfed by a vast rock cirque and scree slopes"),
     ],
-    "card": "Three unguided treks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
-    "overview": "The Dolomites are a good place to hike from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You hike without a guide, and we book every rifugio for you. Choose from the following unguided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
+    "card": "Three self-guided treks between mountain huts, called rifugios. Choose the four-day Vajolet Towers loop, or the longer Alta Via 1 or Alta Via 2. We book every rifugio for you.",
+    "overview": "The Dolomites are a good place to hike from hut to hut. Waymarked trails link a chain of mountain rifugios, so you can cross the range carrying only a light pack, with dinner and a bed waiting at the end of each day. You hike without a guide, and we book every rifugio for you. Choose from the following self-guided treks that take you past the Vajolet Towers in a long weekend, or cross the range in 9 or 13 days.",
     "picker": {
       "title": "Choose Your Route",
       "eyebrow": "Three Routes",
@@ -538,7 +538,7 @@ TRIPS = [
       {
         "key": "vajolet", "alias": ["vajolet-towers", "violet-towers", "3-day"], "value": "dolomites-hut-to-hut-vajolet",
         "label": "Vajolet Towers · 4 Days", "name": "Catinaccio Loop",
-        "blurb": "A moderate four-day loop from Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in rifugios.",
+        "blurb": "A moderate four-day loop starting in Vigo di Fassa. You cross the Coronelle pass, hike below the Vajolet Towers and spend three nights in the rifugios of the Rosengarten formation.",
         "tags": ["3 rifugio nights", "Moderate"],
         "duration": "4 Days / 3 Nights", "difficulty": 2, "max_elev": "2,770 m",
         "start_end": "Vigo di Fassa (round trip, Val di Fassa)",
@@ -754,7 +754,7 @@ TRIPS = [
     "slug": "balkans-bikepacking", "type": "unguided",
     "start_dates": {"windows": [("2027-05-15", "2027-06-30"), ("2027-09-01", "2027-10-10")]},  # keep in line with "dates"
     "name": "Balkans Bike Backpacking", "subtitle": "Sarajevo · Kotor · Durmitor",
-    "nav": "Balkans | Bike Backpacking", "navsub": "14 days · Unguided gravel",
+    "nav": "Balkans | Bike Backpacking", "navsub": "14 days · Self-guided gravel",
     "coords": "43.16°N 19.12°E", "max_elev": "1,907 m",
     "duration": "14 Days", "group": "Solo or Group (1–6)", "difficulty": 4,
     "start_end": "Sarajevo (SJJ) ⟶ Sarajevo (SJJ)",
@@ -779,7 +779,7 @@ TRIPS = [
       ("durmitor", "Open green pastures below a rocky ridge in Durmitor, Montenegro"),
       ("tara-bridge", "The tall concrete arches of the Đurđevića Tara Bridge above a forested canyon"),
     ],
-    "card": "An unguided bike loop of approx. 700 km through Bosnia and Herzegovina and Montenegro, on gravel and quiet roads.",
+    "card": "A self-guided bike loop of approx. 700 km through Bosnia and Herzegovina and Montenegro, on gravel and quiet roads.",
     "overview": "This loop starts and ends in Sarajevo. You ride without a guide, on quiet roads, gravel tracks and old railway lines, and carry your gear on your bike. The route goes through Mostar, down to the Bay of Kotor on the coast, then back over the Durmitor mountains.",
     "itinerary": [
       ("Arrive in Sarajevo", "", "We pick you up at the airport. You put your bike together or collect your rental, and in the evening we go over the route with you in the old town."),
@@ -823,7 +823,7 @@ TRIPS = [
   {
     "slug": "picos-de-europa", "type": "unguided",
     "name": "Anillo de Picos", "subtitle": "Hiking between mountain refuges in the Picos de Europa",
-    "nav": "Spain | Anillo de Picos", "navsub": "3 to 8 days · Unguided trekking",
+    "nav": "Spain | Anillo de Picos", "navsub": "3 to 8 days · Self-guided trekking",
     "coords": "43.23°N 4.92°W", "max_elev": "2,133 m",
     "duration": "3 to 8 Days", "group": "Your Group (2–6 recommended)", "difficulty": 3,
     "start_end": "Lagos de Covadonga (round trip, near Cangas de Onís)",
@@ -855,8 +855,8 @@ TRIPS = [
       ("Picu Urriellu", "AnaisGoepner", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pico_Urriellu_o_Naranjo_de_Bulnes_desde_su_base-Refugio_Urriellu-PN_Picos_de_Europa-Asturias-Spain.jpg", "https://creativecommons.org/licenses/by-sa/4.0/"),
       ("Cattle above the lakes", "Robot8A", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lagos_de_Covadonga_Ago_2020_22_16_26_275000.jpeg", "https://creativecommons.org/licenses/by-sa/4.0/"),
     ],
-    "card": "Three unguided treks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
-    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a hiking route that links the staffed mountain huts there, called refuges. All three of our treks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following unguided loops that take you around the lakes and the western mountains in 3 or 5 days, or hike the longest ring in 8 days.",
+    "card": "Three self-guided treks between staffed mountain huts, called refuges, in the Picos de Europa in northern Spain. Choose 3, 5 or 8 days. We book every night for you.",
+    "overview": "The Picos de Europa are limestone mountains in northern Spain, approx. 20 km from the Atlantic. The Anillo de Picos, or Ring of the Picos, is a hiking route that links the staffed mountain huts there, called refuges. All three of our treks start and end at the Covadonga lakes. You carry a light pack, and each refuge gives you a bunk, dinner and breakfast. Choose from the following self-guided loops that take you around the lakes and the western mountains in 3 or 5 days, or hike the longest ring in 8 days.",
     "picker": {
       "title": "Choose Your Loop",
       "eyebrow": "Three Loops",
@@ -1006,7 +1006,7 @@ TRIPS = [
     "slug": "portugal-fishermens-trail", "type": "unguided",
     "solo_faq": "Yes, but we recommend going with at least one other person for safety. You'll have your own private room every night, and you pay the same price per person as everyone else.",
     "name": "Fishermen's Trail", "subtitle": "Hiking inn to inn on Portugal's Atlantic coast",
-    "nav": "Portugal | Fishermen's Trail", "navsub": "5 to 13 days · Unguided coastal hiking",
+    "nav": "Portugal | Fishermen's Trail", "navsub": "5 to 13 days · Self-guided coastal hiking",
     "coords": "37.52°N 8.78°W", "max_elev": "approx. 160 m",
     "duration": "5 to 13 Days", "group": "Your Group (2–6 recommended)", "difficulty": 2,
     "start_end": "Lisbon or Faro airport (private transfers included)",
@@ -1030,8 +1030,8 @@ TRIPS = [
       ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
       ("walker", "A hiker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe"),
     ],
-    "card": "An unguided trek along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
-    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You hike on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following unguided trips that take you along one part of the coast in 5 or 8 days, or hike the entire trail in 13 days.",
+    "card": "A self-guided trek along the cliffs of Portugal's Atlantic coast. You stay in guesthouses, we move your bags each day, and airport transfers are included.",
+    "overview": "The Fishermen's Trail follows the paths that fishermen use to reach the sea along Portugal's southwest coast. You hike on sandy tracks along the cliffs, go down to beaches and coves, and finish most days in a small village where you can eat seafood. The best times to go are spring and autumn, when the weather is mild. Choose from the following self-guided trips that take you along one part of the coast in 5 or 8 days, or hike the entire trail in 13 days.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Treks",
@@ -1228,8 +1228,8 @@ TRIPS = [
       ("hut", "A shingled mountain hut on bare limestone slopes, with cloud drifting over the peak behind"),
       ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
     ],
-    "card": "An unguided trek between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
-    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following unguided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
+    "card": "A self-guided trek between mountain huts in Triglav National Park, Slovenia, starting from Lake Bohinj. Choose 3, 5 or 6 days. We book every hut for you.",
+    "overview": "The Julian Alps are limestone mountains on the border between Slovenia and Italy. All three of our treks start near Lake Bohinj, in Triglav National Park. You climb through beech forest and high pastures to staffed mountain huts, where you get a bunk, dinner and breakfast. Triglav is Slovenia's highest mountain, and it's also on the national flag. Choose from the following self-guided treks that take you to the Triglav Lakes in a long weekend, around Triglav in 5 days, or to its summit in 6 days.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Treks",
@@ -1391,8 +1391,8 @@ TRIPS = [
     "price_confirmed": True,  # the 4-day price (JSON-LD offer); longer versions are placeholders (per-version price_confirmed)
     "image": "swiss-via-alpina.jpg", "thumb": "swiss-via-alpina-card.jpg",
     "alt": "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps",
-    "card": "An unguided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
-    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following unguided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
+    "card": "A self-guided trek between mountain huts in Switzerland. Choose four or six days in the Bernese Oberland, or hike the whole Via Alpina from Liechtenstein to Lake Geneva in 23.",
+    "overview": "The full Via Alpina crosses Switzerland on foot, from Liechtenstein in the east to Montreux on Lake Geneva in the west. Its 20 stages cover 390 km (242 miles) and 14 Alpine passes, connecting a system of mountain huts, inns and villages that together let you cross the Swiss Alps on foot with dinner and a bed waiting at the end of each day. Choose from the following self-guided treks that take you through the highlights of the Bernese Oberland in a long weekend, or tackle the entire route in 23 days.",
     "picker": {
       "title": "Choose Your Trek",
       "eyebrow": "Three Lengths",

@@ -1765,7 +1765,7 @@
     { page: "terms#deposits-and-balances", title: "Deposits and Payments", text: "When you pay and how, in our Booking Terms", near: "deposit payment installments", say: "deposits?|payments?( plans?)?|pay(ing)?|credit cards?|instal?lments?|billing" },
     { page: "terms", title: "Booking Terms", text: "What you agree to when you book, including the liability waiver", near: "waiver liability", say: "waivers?|liability|terms( and conditions)?|booking terms" },
     { page: "contact", title: "Get in Touch", text: "Email, phone and WhatsApp", near: "contact email whatsapp telephone", say: "contact( us)?|(tele)?phones?( number)?|call( us)?|e-?mails?|whatsapp|customer service" },
-    { page: "unguided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
+    { page: "self-guided-trips#app", title: "The Contour App", text: "Your route, map and packing list on your phone", near: "", say: "(contour |mobile |phone )?apps?|gps|iphone|android" },
     { page: "customize", title: "Customize Your Adventure", text: "Build a trip from scratch, or customize one of ours", near: "customize customized bespoke", say: "custom(i[sz]e|i[sz]ed|i[sz]ing)?|bespoke|tailor[ -]?made|private(?! (bath|bed)?rooms?)|(my|our|your) own (trip|tour|adventure|expedition)" },
     { page: "photo-gallery", title: "Photo Gallery", text: "Photos from all our trips", near: "photos pictures gallery", say: "photo(s|graphs?)?|pictures?|gallery|images?" },
     { page: "merchandise", title: "Contour Merchandise", text: "Clothing and stickers, coming soon", near: "merchandise", say: "merch(andise)?|shop|store|stickers?|clothing|t-?shirts?" },
