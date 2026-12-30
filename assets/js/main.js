@@ -518,20 +518,101 @@
   })();
 
   /* ---------- Waitlist form (owner, 2026-12-29) ----------
-     The page is about the trip in ?trip=, and follows the trip select. Dates start in the first season that isn't on sale. */
+     The page is about the trip in ?trip=, and follows the trip select. The calendar pop-up works like the booking form's: the trip's next season
+     that isn't on sale is green, and picking a start date fills in the end date (owner, 2026-12-29). */
   var waitForm = document.getElementById("waitlist-form-el");
   if (waitForm) (function () {
     var trips = JSON.parse(document.getElementById("waitlist-trips").textContent);
     var one = function (q) { return document.querySelector(q); };
-    var date1 = one("#f-date1"), date2 = one("#f-date2");
-    var tomorrow = new Date(Date.now() + 864e5), pad = function (n) { return ("0" + n).slice(-2); };
-    tomorrow = tomorrow.getFullYear() + "-" + pad(tomorrow.getMonth() + 1) + "-" + pad(tomorrow.getDate());
+    var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var parse = function (k) { return new Date(k + "T00:00:00"); };
+    var plus = function (k, n) { var d = parse(k); d.setDate(d.getDate() + n); return iso(d); };
+    var fmt = function (k, o) { return parse(k).toLocaleDateString("en-GB", o); };
+    var today = iso(new Date());
+
+    /* ---- the two date choices share one calendar pop-up ---- */
+    var picks = [1, 2].map(function (n) { return { start: one("#f-date" + n), end: one("#f-end" + n), key: null }; });
+    var dialog = one(".wl-dates"), cal = one(".wl-cal"), at = function (q) { return cal.querySelector(q); };
+    var active = picks[0], chosen = null, months = [], month = 0;
+    var inSeason = function (k) {
+      var t = trips[tripField.value];
+      return !!t && k > today && t.windows.some(function (w) { return k >= w[0] && k <= w[1]; });
+    };
+    var setPick = function (p, k) {
+      p.key = k;
+      p.start.value = k ? fmt(k, fmtDay) : "";
+      p.end.value = k ? fmt(plus(k, trips[tripField.value].nights), fmtDay) : "";
+    };
+    var fmtDay = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+    var render = function () {
+      var t = trips[tripField.value], m = months[month], end = chosen && plus(chosen, t.nights), html = "", k, st, cls, title;
+      at(".hut-cal-month").textContent = fmt(m + "-01", { month: "long", year: "numeric" });
+      at(".hut-cal-prev").disabled = month === 0;
+      at(".hut-cal-next").disabled = month === months.length - 1;
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(function (d) { html += '<span class="dow">' + d + "</span>"; });
+      for (var i = (parse(m + "-01").getDay() + 6) % 7; i > 0; i--) html += "<span></span>";
+      for (k = m + "-01"; k.slice(0, 7) === m; k = plus(k, 1)) {
+        st = inSeason(k) ? "available" : "closed";
+        cls = "day " + st + (k === chosen ? " selected" : chosen && k > chosen && k <= end ? " in-trip" : "");
+        title = fmt(k, { weekday: "long", day: "numeric", month: "long" }) + (st === "closed" ? ": Out of season" : "");
+        html += st === "closed" ? '<span class="' + cls + '" title="' + title + '">' + parse(k).getDate() + "</span>"
+          : '<button type="button" class="' + cls + '" data-date="' + k + '" aria-pressed="' + (k === chosen) + '" title="' + title + '" aria-label="' + title + '">' + parse(k).getDate() + "</button>";
+      }
+      at(".hut-cal-grid").innerHTML = html;
+      var short = { weekday: "short", day: "numeric", month: "short" };
+      at(".hut-cal-selection").textContent = chosen
+        ? fmt(chosen, short) + " → " + fmt(end, { weekday: "short", day: "numeric", month: "short", year: "numeric" }) + " (" + t.nights + (t.nights === 1 ? " night)" : " nights)")
+        : "Choose your " + (active === picks[0] ? "preferred" : "second choice") + " start date.";
+      at(".date-apply").disabled = !chosen;
+    };
+    var openCal = function (p) {
+      var t = trips[tripField.value];
+      if (!t) { tripField.reportValidity(); return; } // the dates depend on the trip
+      active = p; chosen = p.key; months = [];
+      t.windows.forEach(function (w) {
+        for (var k = w[0].slice(0, 7) + "-01"; k <= w[1]; k = plus(k, 32).slice(0, 7) + "-01") {
+          if (months.indexOf(k.slice(0, 7)) < 0 && k.slice(0, 7) >= today.slice(0, 7)) months.push(k.slice(0, 7));
+        }
+      });
+      month = Math.max(0, months.indexOf((chosen || picks[0].key || months[0]).slice(0, 7)));
+      one("#wl-dates-title").textContent = p === picks[0] ? "Preferred Dates" : "Second Choice Dates";
+      at(".hut-cal-summary").textContent = "Choose a start date and we'll fill in the end date for you.";
+      render();
+      dialog.showModal();
+    };
+    picks.forEach(function (p) {
+      [p.start, p.end].forEach(function (input) {
+        input.addEventListener("click", function () { openCal(p); });
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") { e.preventDefault(); openCal(p); }
+          if ((e.key === "Backspace" || e.key === "Delete") && p.key) { setPick(p, null); sync(); }
+        });
+      });
+    });
+    at(".hut-cal-grid").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-date]");
+      if (!b) return;
+      chosen = b.getAttribute("data-date");
+      render();
+      at('[data-date="' + chosen + '"]').focus();
+    });
+    at(".hut-cal-prev").addEventListener("click", function () { month--; render(); });
+    at(".hut-cal-next").addEventListener("click", function () { month++; render(); });
+    at(".date-apply").addEventListener("click", function () { setPick(active, chosen); sync(); dialog.close(); active.start.focus(); });
+    [".date-cancel", ".date-dialog-close"].forEach(function (q) { at(q).addEventListener("click", function () { dialog.close(); }); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    // A new trip keeps the dates that fall in its season, with its own end date
+    tripField.addEventListener("change", function () { picks.forEach(function (p) { setPick(p, p.key && inSeason(p.key) ? p.key : null); }); });
+    // Browsers don't check read-only boxes, so a missing start date opens the calendar instead of sending
+    waitForm.addEventListener("submit", function (e) {
+      if (!picks[0].key) { e.preventDefault(); e.stopImmediatePropagation(); openCal(picks[0]); }
+    });
+
     var season = function (t) { return t.year + " (" + t.when.charAt(0).toLowerCase() + t.when.slice(1) + ")"; };
     var fixMonth = function (x) { return x.replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/g, function (m) { return m.charAt(0).toUpperCase() + m.slice(1); }); };
     var sync = function () {
-      var t = trips[tripField.value], from = t && t.from > tomorrow ? t.from : tomorrow;
+      var t = trips[tripField.value];
       var full = t ? t.name + (t.label ? ", " + t.label.replace(" · ", ", ") : "") : "";
-      date1.min = date2.min = from;
       one(".wl-card").hidden = one(".wl-trip").hidden = one("#f-date-hint").hidden = !t;
       one(".wl-soon").hidden = !(t && t.soon);
       waitForm.elements.season.value = t ? t.year : "";
@@ -555,7 +636,7 @@
         one("#f-date-hint").textContent = "This waitlist is for " + t.year + ". Please note that the season for this trip is typically " + fixMonth(t.when.charAt(0).toLowerCase() + t.when.slice(1)) + ".";
       }
       // The thank-you message repeats what they asked for
-      var d = date1.value && new Date(date1.value + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      var d = picks[0].key && parse(picks[0].key).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       waitForm.setAttribute("data-done-text", (t && d ? "Thank you. You asked for " + full + ", starting " + d + ", for " + groupSel.options[groupSel.selectedIndex].text + ". " : "Thank you. ") +
         "We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.");
     };
@@ -759,7 +840,7 @@
      date fields and writes a suggested message. */
   var fmtLong = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
 
-  document.querySelectorAll(".hut-cal").forEach(function (cal) {
+  document.querySelectorAll(".hut-cal:not(.wl-cal)").forEach(function (cal) {
     var picker = cal.classList.contains("hut-cal-picker");
     var trip = cal.getAttribute("data-trip");
     var nights = parseInt(cal.getAttribute("data-nights"), 10) || 1;

@@ -1,4 +1,5 @@
 """One-off generator for the Contour Expeditions static HTML. Run: python3 build.py <site_dir>"""
+import datetime
 import html
 import json
 import os
@@ -28,7 +29,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 105
+VER = 106
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1877,6 +1878,26 @@ WAITLIST_EVENTS = {
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
+def waitlist_windows(x, when, year, nights):
+    """[(first, last)] start dates of the waitlist season: the trip's own booking windows moved to that year, or worked out
+    from the "When to Go" months, with the last start early enough to finish in the season."""
+    wins = (x.get("start_dates") or {}).get("windows")
+    if wins:
+        add = int(year) - int(wins[0][0][:4])
+        return [[f"{int(d[:4]) + add}{d[4:]}" for d in w] for w in wins]
+    out = []
+    part = r"(?:(early|mid|late)[- ])?(" + "|".join(MONTHS) + ")"
+    for a, m1, b, m2 in _re.findall(part + r"(?: to " + part + ")?", when, _re.I):
+        i, j = MONTHS.index(m1) + 1, MONTHS.index(m2 or m1) + 1
+        y = int(year)
+        first = datetime.date(y, i, {"mid": 15, "late": 25}.get(a.lower(), 1))
+        y += j < i
+        end = datetime.date(y, j, {"early": 10, "mid": 15}[b.lower()]) if b and b.lower() != "late" else datetime.date(y + j // 12, j % 12 + 1, 1) - datetime.timedelta(1)
+        out.append([first.isoformat(), (end - datetime.timedelta(nights)).isoformat()])
+    assert out, f"No season dates in {when!r}"
+    return out
+
+
 def waitlist_catalog():
     """Every trip and version with a waitlist row in Dates & Prices, and what its waitlist form shows."""
     base = checkout_catalog()
@@ -1890,11 +1911,11 @@ def waitlist_catalog():
             value = v["value"] if v else t["slug"]
             when = STAY[f'{t["slug"]}/{v["key"]}' if v else t["slug"]][4]
             year = _re.search(r"20\d\d(–\d\d)?", row)[0]  # a winter season reads "2028–29"
-            first = next((i for i, m in enumerate(MONTHS, 1) if _re.match(r"(All year|(\w+-)?(late )?" + m + ")", when, _re.I)), 1)
+            nights = v["nights"] if v else int(_re.match(r"\d+", t["duration"])[0]) - 1
             c = base[value]
             out[value] = {"name": c["name"], "label": c["label"], "duration": c["duration"], "img": c["img"],
                           "events": WAITLIST_EVENTS.get(t["slug"], "heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors"),
-                          "year": year, "when": when, "from": f"{year[:4]}-{first:02d}-01", "open": next((_re.findall(r"20\d\d(?:–\d\d)?", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
+                          "year": year, "when": when, "nights": nights, "windows": waitlist_windows(v or t, when, year[:4], nights), "open": next((_re.findall(r"20\d\d(?:–\d\d)?", d)[-1] for d, s in rows if s != "waitlist"), ""),  # the season people can book now
                           "soon": ((v or t).get("soon") or "").split(". ")[0]}
     return out
 
@@ -1948,8 +1969,12 @@ def build_waitlist():
             <div class="field"><label for="trip-interest">Trip <span class="req">*</span></label>
               <select id="trip-interest" name="trip" required><option value="">Select a trip</option>{opts}</select></div>
             <div class="form-row">
-              <div class="field"><label for="f-date1">Preferred start date <span class="req">*</span></label><input id="f-date1" name="preferred start date" type="date" required aria-describedby="f-date-hint"></div>
-              <div class="field"><label for="f-date2">Second choice</label><input id="f-date2" name="second choice start date" type="date" aria-describedby="f-date-hint"></div>
+              <div class="field"><label for="f-date1">Preferred start date <span class="req">*</span></label><input class="date-input" id="f-date1" name="preferred start date" placeholder="Select start date" readonly aria-haspopup="dialog" aria-describedby="f-date-hint"></div>
+              <div class="field"><label for="f-end1">End date</label><input class="date-input" id="f-end1" name="preferred end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="f-date2">Second choice start date</label><input class="date-input" id="f-date2" name="second choice start date" placeholder="Select start date" readonly aria-haspopup="dialog" aria-describedby="f-date-hint"></div>
+              <div class="field"><label for="f-end2">Second choice end date</label><input class="date-input" id="f-end2" name="second choice end date" placeholder="Select end date" readonly aria-haspopup="dialog"></div>
             </div>
             <p class="date-fields-note wl-hint" id="f-date-hint" hidden></p>
             <div class="form-row">
@@ -1968,6 +1993,18 @@ def build_waitlist():
             {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
             <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservation window opens we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
           </form>
+          <dialog class="date-dialog wl-dates" aria-labelledby="wl-dates-title">
+            <div class="hut-cal wl-cal">
+              <div class="hut-cal-head"><h3 id="wl-dates-title">Preferred Dates</h3><button type="button" class="date-dialog-close" aria-label="Close">×</button></div>
+              <p class="hut-cal-summary"></p>
+              <div class="hut-cal-nav"><button type="button" class="hut-cal-prev" aria-label="Previous month">‹</button><span class="hut-cal-month" aria-live="polite"></span><button type="button" class="hut-cal-next" aria-label="Next month">›</button></div>
+              <div class="hut-cal-grid"></div>
+              <ul class="hut-cal-legend"><li><i class="available"></i>In season</li><li><i class="closed"></i>Out of season</li></ul>
+              <p class="hut-cal-selection" aria-live="polite"></p>
+              <p class="cal-help">Need other dates? Tell us under "Requests" and we may be able to help.</p>
+              <div class="date-dialog-actions"><button type="button" class="btn btn-outline btn-small date-cancel">Cancel</button><button type="button" class="btn btn-small date-apply" disabled>Use These Dates</button></div>
+            </div>
+          </dialog>
         </div>
       </div>
     </section>'''
