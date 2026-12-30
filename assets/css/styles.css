@@ -363,8 +363,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .testimonial blockquote { margin: 0 0 1rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.35; font-weight: 400; }
 .testimonial cite { font-style: normal; color: var(--slate-light); font-size: 0.95rem; }
 .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 3.5rem; margin-top: 2.75rem; }
-.testimonial .stats-title { text-align: center; margin: 0 auto; }
-.stats-title + .stats { margin-top: 1.75rem; }
 .stats div { text-align: center; }
 .stats strong { display: block; font-family: var(--font-display); font-size: 2.6rem; font-weight: 500; line-height: 1; }
 .stats span { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: var(--slate-light); }
@@ -1009,6 +1007,12 @@ a.addon-callout-link .text-link { display: inline-block; }
 .feat-head > div { max-width: 720px; }
 .feat-head .lead { margin-bottom: 0; }
 .feat-head .btn { flex: none; }
+.feat-head h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: 0.6rem; }
+/* The Trips We Offer: the numbers under the title, in line with it */
+.trips-head .stats { justify-content: flex-start; margin-top: 1.5rem; }
+.trips-head .stats div { text-align: left; }
+@media (min-width: 861px) { .steps-3 { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .steps-3::before { left: 16%; right: 16%; } }
+@media (max-width: 760px) { .trips-head .stats { justify-content: space-between; gap: 1rem; } .trips-head .stats strong { font-size: 2rem; } .trips-head .stats span { font-size: 0.7rem; letter-spacing: 0.1em; } }
 @media (max-width: 900px) { .feat-head { display: block; } .feat-head .btn { margin-top: 1.25rem; } }
 @media (max-width: 760px) { .home-app-grid { grid-template-columns: 1fr; gap: 2rem; } .home-app .phone { max-width: 200px; margin: 0 auto; } }
 .footer-app-h { margin: 1.4rem 0 0.6rem; font-size: 0.9rem; font-weight: 600; }
