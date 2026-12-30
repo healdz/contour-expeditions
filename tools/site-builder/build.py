@@ -1652,9 +1652,8 @@ def build_about():
     body = f'''    <section class="hero hero-small">
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
-        <span class="label">About</span>
-        <h1 style="font-size: clamp(1.9rem, 4.2vw, 3.5rem); line-height: 1.2">It started with planning trips for friends.<br>Then their friends started asking.</h1>
-        <p class="subtitle">Every trail you explore opens a door to the next.</p>
+        <h1>About Contour Expeditions</h1>
+        <p style="margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.6">It started with planning trips for friends.<br>Then their friends started asking.</p>
       </div>
     </section>
 
