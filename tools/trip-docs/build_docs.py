@@ -58,7 +58,8 @@ def option(page, t, v):
 def faqs(page, t):
     out = ""
     for d in page.select("details"):
-        if d.has_attr("data-day") or not d.select_one(".content"):
+        # Itinerary days and the acclimatization days are also drop-downs, but not questions
+        if d.has_attr("data-day") or d.select_one("summary .day") or not d.select_one(".content"):
             continue
         out += f'<p><b>{e(text(d.select_one(".title")))}</b>'
         parts = d.select(".content .variant")
@@ -76,7 +77,6 @@ def faqs(page, t):
 
 def doc(t, x, when):
     page = BeautifulSoup(open(os.path.join(ROOT, "trips", t["slug"] + ".html")).read(), "html.parser")
-    faq_page = page.select_one('[id^="faq"]')
     url = f'contour-expeditions.com/trips/{t["slug"]}'
     o = f"<h1>{e(x['title'])}</h1><p>Internal working document, collected on {e(when)} from the website, trip sheets and to-do list. It is a copy, so later website changes do not appear here.</p>"
     o += f"<p>Website page: <a href='https://{url}'>{url}</a></p><h2>Overview</h2><p>{e(t['overview'])}</p>"
