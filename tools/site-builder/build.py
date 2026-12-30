@@ -1282,7 +1282,7 @@ def build_home():
         <div class="section-head center">
           <span class="label">How It Works</span>
           <h2 id="ways-h">Three Ways to Travel</h2>
-          <p class="lead">Explore at your own pace with one of our self-guided adventures, travel with an experienced local guide, or work with us to build a personalized expedition from scratch anywhere in the world. Whatever the dream, we're here to enable your adventures.</p>
+          <p class="lead">Explore at your own pace with one of our self-guided adventures, travel with a local certified guide, or work with us to build a personalized expedition from scratch anywhere in the world. Whatever the dream, we're here to enable your adventures.</p>
         </div>
         <div class="grid grid-3">
           <a class="path-card" href="self-guided-trips.html">
@@ -1296,7 +1296,7 @@ def build_home():
             <img style="object-position: 60% 50%" src="assets/img/photos/home-guided.jpg" alt="View from a tent door across a trekking camp to snowy Andean peaks" loading="lazy">
             <span class="num">02 · GUIDED</span>
             <h3>Guided Expeditions</h3>
-            <p>More demanding small group trips led by experienced guides from our partner organizations across the globe. We arrange the permits, guides, lodging and transport – you challenge your limits.</p>
+            <p>More demanding small group trips led by certified guides from our partner organizations across the globe. We arrange the permits, guides, lodging and transport – you challenge your limits.</p>
             <span class="text-link">View Guided Expeditions →</span>
           </a>
           <a class="path-card" href="customize.html">
