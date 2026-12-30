@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 136
+VER = 137
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1230,7 +1230,7 @@ def trip_search(root):
 HOME_PHOTOS = [
     ("dolomites-hut-to-hut", "vajolet", "Vajolet Towers Hut to Hut", "Dolomites, Italy", "dolomites-hut-to-hut-cirque.jpg",
      "A mountain hut below tall rock walls and scree slopes in the Dolomites",
-     "60% min(0px, max(min(82vh, 760px) - 66.7vw, min(72vh, 669px) - 49.3vw))", None),  # keeps the hut just below the search bar
+     "60% min(0px, max(min(65.6vh, 608px) - 66.7vw, min(58.5vh, 545px) - 49.3vw))", None),  # keeps the hut just below the search bar; heights follow .hero-home
     ("swiss-via-alpina", None, "Swiss Via Alpina", "Switzerland", "swiss-via-alpina-ridges.jpg",
      "Green ridges and a small lake below snowy peaks in Switzerland", "50% 45%", "72% 50%"),
     ("morocco-surf-safari", None, "Moroccan Surf Safari", "Taghazout, Morocco", "morocco-surf-safari.jpg",
