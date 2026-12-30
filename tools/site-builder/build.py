@@ -193,7 +193,7 @@ def footer(root):
       <div class="footer-grid">
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
-          <p class="footer-tagline">Guided, unguided and custom trips in the mountains and along the coast.</p>
+          <p class="footer-tagline">We Make the Plan, You Make the Memories.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
           <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
