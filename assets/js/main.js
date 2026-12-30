@@ -749,7 +749,8 @@
       p.appendChild(document.createTextNode("."));
       var links = document.createElement("div");
       links.className = "form-success-links";
-      [["Browse Guided Expeditions", "guided-trips", ""], ["Browse Unguided Adventures", "unguided-trips", " btn-outline"]].forEach(function (l) {
+      [["Browse Our Trip Catalog", "trip-catalog", ""], ["Customize Your Own Adventure", "customize", " btn-outline"]].forEach(function (l) {
+        if (l[1] === "customize" && /custom/i.test(form.elements.subject.value)) return; // they just sent that form
         var a = document.createElement("a");
         a.className = "btn" + l[2];
         a.href = base + l[1];
