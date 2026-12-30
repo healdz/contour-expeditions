@@ -465,6 +465,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 .cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 640px; margin: 0 auto 1.75rem; text-wrap: balance; }
 .cta-band h2 { text-wrap: balance; }
 .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+.cta-split h2 + .cta-btns { margin-top: 2rem; }
+.cta-split p { margin: 1.75rem auto 1.25rem; }
 
 /* ---------- Forms ---------- */
 .form { display: grid; gap: 1.25rem; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); }

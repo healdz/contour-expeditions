@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 131
+VER = 132
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -399,11 +399,12 @@ def trip_cta(t, root):
                 return f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
             return f'<a class="btn" data-customize href="{root}customize.html?trip={(v or t).get("value") or t["slug"]}">Customize Your Adventure →</a>'
         return vpanels(t, one) if t.get("variants") else one()
-    return f'''    <section class="section cta-band" aria-label="Questions and custom trips">
+    return f'''    <section class="section cta-band cta-split" aria-label="Questions and custom trips">
       <div class="container">
         <h2>Still Have Questions About This Trip?</h2>
-        <p>Still have questions about the details? Not exactly what you're dreaming of? Reach out and we can customize this trip to fit what you're looking for or build an entirely new one from scratch.</p>
-        <div class="cta-btns">{links("ask")}{links("custom")}</div>
+        <div class="cta-btns">{links("ask")}</div>
+        <p>Not exactly what you're dreaming of? Reach out and we can customize this trip to fit what you're looking for or build an entirely new one from scratch.</p>
+        <div class="cta-btns">{links("custom")}</div>
       </div>
     </section>'''
 
