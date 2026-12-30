@@ -1876,6 +1876,8 @@ def build_waitlist():
           <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p>
           <p class="wl-soon" hidden></p>
         </div>
+        <div class="wl-side">
+        <div class="wl-follow">
         <aside class="summary-card wl-card" aria-label="Your trip" hidden>
           <img class="summary-img" alt="">
           <div class="summary-body">
@@ -1886,6 +1888,17 @@ def build_waitlist():
             <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
           </div>
         </aside>
+        </div>
+        <div class="wl-next">
+          <h2>What Happens Next</h2>
+          <ol class="steps steps-compact">
+            <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
+            <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
+            <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
+            <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
+          </ol>
+        </div>
+        </div>
         <div class="wl-form" id="waitlist-form">
           {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.")}
             <input type="hidden" name="season" value="">
@@ -1912,15 +1925,6 @@ def build_waitlist():
             {PRIVACY_NOTE}<div class="form-status" role="status" tabindex="-1" hidden></div>
             <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservation window opens we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
           </form>
-        </div>
-        <div class="wl-next">
-          <h2>What Happens Next</h2>
-          <ol class="steps steps-compact">
-            <li><span class="pin">1</span><div><h3>You Send Your Request</h3><p>Tell us your trip, your dates and how to reach you.</p></div></li>
-            <li><span class="pin">2</span><div><h3>We Confirm the Details</h3><p>We confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p></div></li>
-            <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
-            <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
-          </ol>
         </div>
       </div>
     </section>'''
