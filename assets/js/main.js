@@ -1849,9 +1849,6 @@
     kinds.forEach(function (k) { k.addEventListener("change", sync); });
     window.addEventListener("pageshow", sync); // Back brings earlier answers back
     sync();
-    // The steps beside the form stay in view together; the styles need their height
-    var follow = document.querySelector(".wl-follow");
-    if (follow && window.ResizeObserver) new ResizeObserver(function () { follow.style.setProperty("--wl-h", follow.offsetHeight + "px"); }).observe(follow);
     // Everyone who arrives lands on the form, not the top of the page (owner). Back and reload keep their place.
     var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     if (nav && nav.type !== "navigate") return;
