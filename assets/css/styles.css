@@ -1003,6 +1003,13 @@ a.addon-callout-link .text-link { display: inline-block; }
 .home-app-grid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 3.5rem; align-items: center; max-width: 960px; }
 .home-app .phone { max-width: 240px; }
 .home-app .btn { margin-top: 0.5rem; }
+.home-app .lead a { color: var(--accent-dark); font-weight: 500; }
+/* Featured Trips on the home page: the red catalog button sits to the right of the text */
+.feat-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; max-width: none; }
+.feat-head > div { max-width: 720px; }
+.feat-head .lead { margin-bottom: 0; }
+.feat-head .btn { flex: none; }
+@media (max-width: 900px) { .feat-head { display: block; } .feat-head .btn { margin-top: 1.25rem; } }
 @media (max-width: 760px) { .home-app-grid { grid-template-columns: 1fr; gap: 2rem; } .home-app .phone { max-width: 200px; margin: 0 auto; } }
 .footer-app-h { margin: 1.4rem 0 0.6rem; font-size: 0.9rem; font-weight: 600; }
 .footer-app-h span { font-weight: 400; color: var(--slate); }
