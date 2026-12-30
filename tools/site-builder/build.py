@@ -1863,22 +1863,29 @@ def build_waitlist():
     we can't book more than a year ahead. Don't promise more than the owner's own wording does, and take no payment."""
     cat = waitlist_catalog()
     opts = "".join(f'<option value="{k}">{e(c["name"])}{": " + e(c["label"]) if c["label"] else ""}</option>' for k, c in cat.items())
-    body = f'''    <section class="page-intro page-intro-tight">
+    body = f'''    <section class="page-intro">
       <div class="container">
         <span class="label">Waitlist</span>
         <h1>Join the Waitlist</h1>
         <p class="wl-trip" aria-live="polite" hidden></p>
+      </div>
+      <div class="container wl">
         <div class="wl-why">
           <p>Going into the wild places of the world can often present unpredictable events such as <span class="wl-events">heavy snow or rockfall that can close huts, change routes, or make trails unsafe for visitors</span>. <strong class="wl-priority">Due to these variable conditions, we don't accept trip deposits until the year prior to the reservation start date.</strong></p>
           <p>Instead, we have a waitlist for <strong class="wl-name">our trips</strong> to collect when you'd like to go and any special requests. Once we receive your request <strong class="wl-priority">you'll have priority on your requested dates</strong> as soon as they become available and we'll work with you to build your dream expedition.</p>
           <p>Once you submit the following form, we'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.</p>
           <p class="wl-soon" hidden></p>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-panel checkout-section">
-      <div class="container wl">
+        <aside class="summary-card wl-card" aria-label="Your trip" hidden>
+          <img class="summary-img" alt="">
+          <div class="summary-body">
+            <span class="label">Your Trip</span>
+            <h3 class="summary-name"></h3>
+            <p class="summary-version"></p>
+            <dl class="summary-rows"></dl>
+            <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
+          </div>
+        </aside>
         <div class="wl-form" id="waitlist-form">
           {form_open("waitlist-form-el", "Waitlist request", "Waitlist Request Received", "Thank you. We'll be in touch to confirm your place on the waitlist, and the date when you'll be able to place a deposit on your reservation.")}
             <input type="hidden" name="season" value="">
@@ -1906,16 +1913,6 @@ def build_waitlist():
             <div><button class="btn" type="submit">Join the Waitlist →</button><p class="field-hint wl-free">You don't pay anything now. Once the reservations open we'll take a deposit and finalize your reservation details. By joining the waitlist, you will have priority on your selected dates but we are not able to confirm your reservation at this time.</p></div>
           </form>
         </div>
-        <aside class="summary-card wl-card" aria-label="Your trip" hidden>
-          <img class="summary-img" alt="">
-          <div class="summary-body">
-            <span class="label">Your Trip</span>
-            <h3 class="summary-name"></h3>
-            <p class="summary-version"></p>
-            <dl class="summary-rows"></dl>
-            <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
-          </div>
-        </aside>
         <div class="wl-next">
           <h2>What Happens Next</h2>
           <ol class="steps steps-compact">

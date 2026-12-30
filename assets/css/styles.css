@@ -1383,10 +1383,10 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .lightbox figcaption a { color: #fff; }
 @media (max-width: 560px) { .pg-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.75rem; } .pg-grid figcaption a { font-size: 0.78rem; } }
 
-/* ---------- Waitlist form (2026-12-29): form on the left; trip card, then the steps, on the right ---------- */
-.wl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
-.wl-form { grid-row: 1 / 3; }
-.wl-card, .wl-next { grid-column: 2; }
+/* ---------- Waitlist form (2026-12-29): message, form and steps on the left; the trip card on the right follows the scroll (owner) ---------- */
+.wl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.wl-why, .wl-form, .wl-next { grid-column: 1; }
+.wl-card { grid-column: 2; grid-row: 1 / 4; position: sticky; top: calc(var(--header-h) + 1.25rem); }
 .wl-card[hidden], .wl-hint[hidden] { display: none; }
 .wl-trip { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.25rem; color: var(--accent-dark); margin: 0 0 1rem; }
 .wl-why { max-width: 46rem; border-left: 3px solid var(--accent); padding-left: 1.25rem; font-size: 1.08rem; }
@@ -1397,5 +1397,5 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .wl-free { margin: 0.75rem 0 0; }
 .wl #f-msg { min-height: 110px; }
 .wl input[type="date"] { min-height: 3.1rem; -webkit-appearance: none; appearance: none; }
-@media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .wl-form, .wl-card, .wl-next { grid-column: 1; grid-row: auto; } .wl-card { order: -1; } }
+@media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl-card { grid-column: 1; grid-row: auto; position: static; } }
 .wl-priority { color: var(--accent-dark); }
