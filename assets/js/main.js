@@ -1625,10 +1625,10 @@
   }
   function customizeLink(href, text) { return href + "#destination=" + encodeURIComponent(text.trim().slice(0, 80)); }
 
-  /* The magnifying glass in the top bar (owner, 2026-12-29): on the home page and in the catalog it goes to the search box that is
-     there; on every other page it opens one under the bar. Without JavaScript it is a link to the catalog. */
+  /* The magnifying glass in the top bar (owner, 2026-12-29): opens a search box under the bar on every page, the home page and the
+     catalog too. Without JavaScript it is a link to the catalog. */
   (function () {
-    var icon = document.querySelector(".nav-search"), here = document.getElementById("trip-q") || document.getElementById("cat-q"), bar;
+    var icon = document.querySelector(".nav-search"), catalog = document.getElementById("cat-q"), bar;
     if (!icon) return;
     icon.setAttribute("role", "button");
     function show(open) {
@@ -1643,21 +1643,26 @@
         box.append(input, go); bar.append(box);
         bar.addEventListener("submit", function (e) {
           e.preventDefault();
-          var text = input.value.trim();
-          window.location.href = icon.href + (text ? "#q=" + encodeURIComponent(text) : ""); // after "#", so it never reaches a server
+          var text = input.value.trim(), hash = text ? "#q=" + encodeURIComponent(text) : ""; // after "#", so it never reaches a server
+          if (!catalog) { window.location.href = icon.href + hash; return; }
+          // Already in the catalog: a new search there, without the old filters, as from any other page.
+          show(false);
+          history.replaceState(null, "", window.location.pathname + window.location.search + hash);
+          window.dispatchEvent(new Event("hashchange"));
+          catalog.form.scrollIntoView();
+          catalog.form.requestSubmit(); // moves to the message about the search
         });
         icon.closest(".site-header").append(bar);
         icon.setAttribute("aria-controls", "nav-searchbar");
       }
       if (bar) bar.hidden = !open;
-      if (!here) icon.setAttribute("aria-expanded", String(open));
+      icon.setAttribute("aria-expanded", String(open));
       if (open) bar.querySelector("input").focus();
     }
-    if (!here) icon.setAttribute("aria-expanded", "false");
+    icon.setAttribute("aria-expanded", "false");
     function press(e) {
       e.preventDefault();
       if (toggle && toggle.getAttribute("aria-expanded") === "true") toggle.click(); // close the phone menu
-      if (here) { here.scrollIntoView({ block: "center" }); here.focus({ preventScroll: true }); return; }
       show(!bar || bar.hidden);
     }
     icon.addEventListener("click", press);
