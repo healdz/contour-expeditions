@@ -1628,9 +1628,9 @@
   /* The magnifying glass in the top bar (owner, 2026-12-29): opens a search box under the bar on every page, the home page and the
      catalog too. Without JavaScript it is a link to the catalog. */
   (function () {
-    var icon = document.querySelector(".nav-search"), catalog = document.getElementById("cat-q"), bar;
+    var icons = [].slice.call(document.querySelectorAll(".nav-search")), icon = icons[0], catalog = document.getElementById("cat-q"), bar;
     if (!icon) return;
-    icon.setAttribute("role", "button");
+    icons.forEach(function (i) { i.setAttribute("role", "button"); i.setAttribute("aria-expanded", "false"); i.addEventListener("click", press); i.addEventListener("keydown", function (e) { if (e.key === " ") press(e); }); }); // one is in the menu, one beside the menu button; only one shows
     function show(open) {
       if (open && !bar) {
         bar = document.createElement("form");
@@ -1653,22 +1653,19 @@
           catalog.form.requestSubmit(); // moves to the message about the search
         });
         icon.closest(".site-header").append(bar);
-        icon.setAttribute("aria-controls", "nav-searchbar");
+        icons.forEach(function (i) { i.setAttribute("aria-controls", "nav-searchbar"); });
       }
       if (bar) bar.hidden = !open;
-      icon.setAttribute("aria-expanded", String(open));
+      icons.forEach(function (i) { i.setAttribute("aria-expanded", String(open)); });
       if (open) bar.querySelector("input").focus();
     }
-    icon.setAttribute("aria-expanded", "false");
     function press(e) {
       e.preventDefault();
       if (toggle && toggle.getAttribute("aria-expanded") === "true") toggle.click(); // close the phone menu
       show(!bar || bar.hidden);
     }
-    icon.addEventListener("click", press);
-    icon.addEventListener("keydown", function (e) { if (e.key === " ") press(e); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar && !bar.hidden) { show(false); icon.focus(); } });
-    document.addEventListener("pointerdown", function (e) { if (bar && !bar.hidden && !bar.contains(e.target) && !icon.contains(e.target)) show(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar && !bar.hidden) { show(false); icons.forEach(function (i) { i.focus(); }); } });
+    document.addEventListener("pointerdown", function (e) { if (bar && !bar.hidden && !bar.contains(e.target) && !icons.some(function (i) { return i.contains(e.target); })) show(false); });
     if (toggle) toggle.addEventListener("click", function () { if (bar) show(false); });
   })();
 
