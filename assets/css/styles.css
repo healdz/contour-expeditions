@@ -656,6 +656,20 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .dates-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: stretch; }
 .dates-main { display: flex; flex-direction: column; }
 .pay-facts { margin-top: 1.25rem; padding: 1.15rem 1.25rem; background: #fff; border: 1px solid var(--rule); }
+/* Wide photo between the Overview and the itinerary */
+.tl-wide .side-photo img { aspect-ratio: 21 / 8; }
+@media (max-width: 760px) { .tl-wide .side-photo img { aspect-ratio: 16 / 9; } }
+/* Photo beside "How Payment Works": as tall as the box; above it on phones */
+.pay-split { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.75rem; order: 2; }
+.pay-split > * { min-width: 0; }
+.pay-split .pay-facts { margin-top: 0; }
+.pay-split .side-photo { position: relative; min-height: 240px; }
+.pay-split .photo-open { position: absolute; inset: 0; height: 100%; }
+.pay-split .side-photo img { height: 100%; aspect-ratio: auto; }
+@media (max-width: 760px) {
+  .pay-split { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .pay-split .side-photo { min-height: 0; aspect-ratio: 4 / 3; }
+}
 .pay-facts h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
 .pay-facts dl { margin: 0; }
 .pay-facts dl > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.25rem 1rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }

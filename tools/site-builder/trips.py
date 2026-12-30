@@ -212,6 +212,7 @@ TRIPS = [
     "photos": {
       "overview": ("camp", "A tent pitched on a high meadow with snow-capped peaks beyond"),
       "included": ("trail", "A loaded burro and trekkers on a mountain trail, with snow-capped peaks behind", "82% 50%"),  # owner, 2026-12-29: must show mountains
+      "dates": ("valley-lake", "A turquoise lake far below a rugged valley and snowy summits", "70% 50%"),
     },
     "gallery": [
       ("ridge-hiker", "A trekker on a ridge trail beneath a glaciated peak"),
@@ -292,7 +293,7 @@ TRIPS = [
     "variants": [
       {
         "key": "chimborazo", "alias": ["chimborazo-2-day", "chimborazo-climb", "2-day"], "value": "ecuador-mountaineering-chimborazo",
-        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water")},
+        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("condor-cocha", "Walkers beside Laguna Cóndor Cocha, with snowy slopes reflected in the water"), "dates": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge", "40% 50%")},
         "label": "Chimborazo · 2 Days", "name": "Chimborazo Climb",
         "blurb": "You sleep at high camp (approx. 5,300 m), then climb Ecuador's highest mountain in time for sunrise.",
         "tags": ["High camp", "Summit 6,263 m"],
@@ -329,7 +330,7 @@ TRIPS = [
       },
       {
         "key": "cotopaxi", "alias": ["cotopaxi-2-day", "cotopaxi-climb"], "value": "ecuador-mountaineering-cotopaxi",
-        "photos": {"itinerary": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"), "included": ("cotopaxi-steps", "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind")},
+        "photos": {"itinerary": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"), "included": ("cotopaxi-steps", "Wooden steps climbing a grassy hillside to a red lodge, with Cotopaxi behind"), "dates": ("cotopaxi-llamas", "Llamas grazing on the green plain below Cotopaxi", "52% 50%")},
         "label": "Cotopaxi · 2 Days", "name": "Cotopaxi Climb",
         "blurb": "You sleep at the José Rivas refuge, then climb one of the highest active volcanoes in the world.",
         "tags": ["Mountain refuge", "Summit 5,897 m"],
@@ -366,7 +367,7 @@ TRIPS = [
       },
       {
         "key": "combined", "alias": ["both", "cotopaxi-chimborazo", "6-day"], "value": "ecuador-mountaineering-combined",
-        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi")},
+        "photos": {"itinerary": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge"), "included": ("cotopaxi-sunrise", "Sunrise on the snow-covered cone of Cotopaxi"), "dates": ("summit-light", "Evening light on the glaciated summit of Chimborazo, with clouds below the ridge", "40% 50%")},
         "label": "Cotopaxi & Chimborazo · 6 Days", "name": "Two Volcanoes",
         "blurb": "You climb Cotopaxi first, rest for a day at a mountain lodge, then climb Chimborazo from high camp.",
         "tags": ["Two summits", "Lodge rest day"],
@@ -442,6 +443,7 @@ TRIPS = [
       "overview": ("ferrata-view", "A climber in a helmet looking out from a rock opening at the north faces of the Tre Cime di Lavaredo"),
       "itinerary": ("towers-dusk", "Tre Cime di Lavaredo in the last light of the day"),
       "included": ("seceda", "The jagged Seceda ridge above a slope of yellow and blue wildflowers"),
+      "dates": ("cable-route", "Climbers in helmets following a steel cable up a steep limestone face", "60% 50%"),
     },
     "gallery": [
       ("", "Pink fireweed in front of the three rock towers of Tre Cime di Lavaredo"),
@@ -504,6 +506,7 @@ TRIPS = [
       "overview": ("sunset-rifugio", "Sunset over jagged Dolomite peaks beside a rifugio with blue shutters", "100% 50%"),
       "itinerary": ("meadow-rest", "Two hikers resting in an alpine meadow, looking out at Dolomite peaks", "40% 50%"),
       "included": ("spires", "Limestone spires catching the last sun between towering Dolomite rock walls"),
+      "dates": ("towers", "Slender rock towers rising above a small rifugio perched on a ledge", "50% 60%"),
     },
     "gallery": [
       ("vista", "Green ridges rolling toward distant Dolomite massifs under a blue sky"),
@@ -698,6 +701,7 @@ TRIPS = [
       "overview": ("blue-boats", "Blue fishing boats pulled up on the beach below the white houses of Taghazout"),
       "itinerary": ("imsouane", "Surfers wading through the shallows at Imsouane, with bare brown hills behind the bay"),
       "included": ("surf-shop", "Surfboards stacked outside a surf shop in a sunny Taghazout alley"),
+      "dates": ("anchor-point", "Surfers on a long green wave at Anchor Point, Taghazout", "50% 50%"),
     },
     "gallery": [
       ("", "A surfer standing on the rocks at Anchor Point, Taghazout, watching others ride a green breaking wave"),
@@ -764,6 +768,7 @@ TRIPS = [
       "overview": ("mostar", "The Old Bridge arching over the green Neretva river in Mostar"),
       "itinerary": ("durmitor", "Open green pastures below a rocky ridge in Durmitor, Montenegro"),
       "included": ("kotor-church", "A stone church tower above the town and the Bay of Kotor"),
+      "dates": ("kotor-town", "The red roofs of Kotor's old town beside the bay, seen from above", "35% 50%"),
     },
     "gallery": [
       ("", "Morning mist over Black Lake in Durmitor National Park, with a rocky peak above the pine forest"),
@@ -830,6 +835,7 @@ TRIPS = [
       "overview": ("stone-barn", "A stone barn with a red tile roof in a green valley between limestone peaks", "32% 50%"),
       "itinerary": ("urriellu", "The sheer limestone tower of Picu Urriellu (Naranjo de Bulnes) against a deep blue sky"),
       "included": ("peaks-dawn", "Limestone peaks catching the light through low cloud above dark green meadows"),
+      "dates": ("trail-hikers", "Two hikers on a rocky trail through autumn woodland near Bulnes in the Picos de Europa", "82% 50%"),
     },
     "gallery": [
       ("stone-barn", "A stone barn with a red tile roof in a green valley between limestone peaks"),
@@ -1013,6 +1019,7 @@ TRIPS = [
       "overview": ("cliffs-surf", "Ochre cliffs above a turquoise sea with lines of white surf"),
       "itinerary": ("river-mouth", "A river curling around a wide sandbar to the sea at Odeceixe, with the white village houses on the hill"),
       "included": ("sea-cliff", "A tall sea cliff of folded, layered rock near Zambujeira do Mar, with yellow flowers in the foreground"),
+      "dates": ("walker", "A walker with a backpack on a sandy cliff-top path above dark sea stacks and Atlantic surf near Odeceixe", "55% 50%"),
     },
     "gallery": [
       ("", "Waves rolling onto a long, empty sandy beach below dark hills, seen from the air"),
@@ -1211,6 +1218,7 @@ TRIPS = [
       "overview": ("triglav-ridge", "A grassy ridge in low sun beneath the grey walls of Triglav"),
       "itinerary": ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps"),
       "included": ("hut", "A shingled mountain hut on bare limestone slopes, with cloud drifting over the peak behind"),
+      "dates": ("ridge-hiker", "A hiker on a faint path across a grassy ridge, facing a wall of limestone peaks in the Julian Alps", "70% 50%"),
     },
     "gallery": [
       ("", "A small green lake in a wooded limestone valley seen from a rocky ridge, with the high karst plateau of Triglav National Park beyond"),
@@ -1580,6 +1588,8 @@ TRIPS = [
       "overview": ("ridges", "Green ridges and an alpine tarn below the snow-capped Bernese Alps"),
       "itinerary": ("snowfield", "Two hikers crossing a wide snowfield between bands of rock"),
       "included": ("hut", "Stone mountain hut with red-and-white shutters beneath a snowy peak"),
+      "dates": ("snowfield", "Two hikers crossing a wide snowfield between bands of rock", "60% 60%"),
+      "wide": ("lake", "A lone figure wading at the edge of a turquoise glacial lake", "50% 78%"),
     },
     "gallery": [
       ("", "Cows grazing on a flower-filled alpine meadow below glaciated Bernese Alps"),
