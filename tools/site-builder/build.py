@@ -30,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 136
+VER = 137
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1516,6 +1516,32 @@ def browse_box(kind):
     return box, bar
 
 
+# DRAFT, waiting for the owner: guests on guided trips get the app too, in a slightly different version (owner, 2026-12-29).
+# Only features that don't depend on that difference are listed. No route map, GPS or route notes: a guide leads the way.
+GUIDED_APP = [
+    ("Details for Each Day", "You can read what's planned for each day of your trip, before you leave and while you're away."),
+    ("Packing List", "The packing list is written for your trip. You can tick things off as you pack."),
+    ("Trip Information", "Your trip dates and trip sheet are in the app, so you don't have to search your email for them."),
+    ("Emergency Numbers", "One screen has the local emergency numbers and our phone number. Tap a number to call it."),
+]
+
+
+def guided_app_section():
+    feats = "".join(f"<li><h3>{h}</h3><p>{p}</p></li>" for h, p in GUIDED_APP)
+    return f'''    <section class="section app-feature" id="app" aria-labelledby="app-h">
+      <div class="container ov-gapp">
+        <div><span class="label">The Contour App</span><h2 id="app-h">Your Trip on Your Phone</h2>
+          <p class="lead">Your guide leads the way, and the Contour Expeditions app keeps your trip details together on your phone. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p>
+          <ul class="app-list">{feats}</ul>
+          {store_badges("", "app-stores app-stores-left", "#app")}
+          <p class="app-note">The app is for iPhone and Android. It launches for the 2027 season, and the store links will work from then.</p></div>
+        <figure class="ov-gphone"><div class="phone"><img src="assets/img/photos/app-packing.jpg" alt="The Packing screen of the Contour app, with a checklist for each day" width="390" height="844" loading="lazy"></div>
+          <figcaption>This packing list is from one of our unguided trips. The app for guided trips is slightly different.</figcaption></figure>
+      </div>
+    </section>
+'''
+
+
 def build_listing(kind):
     '''An overview of guided or unguided travel, not a list of every trip: what to expect, the app (or what's included),
     then six featured trips, a link to the full catalog, and customizing a trip (owner, 2026-12-29).'''
@@ -1532,8 +1558,8 @@ def build_listing(kind):
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("unguided-trips.html", "Would you rather go without a guide? See our Unguided Adventures →")
         photo_html = '<img src="assets/img/photos/peru-huayhuash-high-trail-sm.jpg" alt="Two trekkers and a dog descending a high-altitude trail" loading="lazy">'
-        tabs = [("#expect", "What to Expect"), ("#included", "What\'s Included"), ("#trips", "Featured Trips"), ("#customize", "Customize Your Trip")]
-        lists, middle = "", included_block()
+        tabs = [("#expect", "What to Expect"), ("#included", "What\'s Included"), ("#app", "The Contour App"), ("#trips", "Featured Trips"), ("#customize", "Customize Your Trip")]
+        lists, middle = "", included_block() + guided_app_section()
     else:
         title, intro = "Unguided Adventures", "On an unguided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
         points = [("A Route to Follow", "You get GPX tracks for your phone or GPS watch, and notes for each day. You can read through the whole route before you leave."),
