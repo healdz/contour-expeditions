@@ -1678,19 +1678,26 @@
       // or not; filters that leave nothing show theirs where the trips would be, next to the boxes being ticked.
       var matched = !missed && searchFor(asked).length > 0 && trips.length > 0;
       top.hidden = !missed && !matched;
+      top.classList.toggle("is-found", matched); // a red line on the left instead of the red outline
       none.hidden = trips.length > 0;
-      if (matched) message(top, "Our Trips That Match Your Search", "Please see the trips below that match your search for “" + asked + "”. Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", " and we can help build your dream expedition.");
+      if (matched) message(top, "Our Trips That Match Your Search", (show.length === 1 ? "We have a trip that matches" : "We have a few trips that match") + " your search for “" + asked + "”. Have a look and ", " if you have any questions.",
+        "Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", " and we can help build your dream expedition.");
       else message(top, "Sorry, That Trip's Not On Our Map Yet", "Your search for “" + asked + "” didn't match any of our existing trips. If you have something in mind, please ", " and we'd love to help you build your dream trip. Otherwise, please see our catalog of trips below:");
       message(none, "No Trips Match Your Filters", "Try removing a filter to see more trips. If we don't have the trip you want, please ", " and we'd love to help you plan it.");
     }
-    function message(box, title, before, after) {
+    // After the title: the text before and after each "reach out" link, one pair per paragraph.
+    function message(box, title) {
       box.textContent = "";
       if (box.hidden) return;
-      var text = document.createElement("div"), h = document.createElement("h2"), p = document.createElement("p"), btn = link("customize", "Customize Your Adventure →");
+      var text = document.createElement("div"), h = document.createElement("h2"), btn = link("customize", "Customize Your Adventure →");
       h.textContent = title;
-      p.append(before, link("contact", "reach out"), after);
+      text.append(h);
+      for (var i = 2; i < arguments.length; i += 2) {
+        var p = document.createElement("p");
+        p.append(arguments[i], link("contact", "reach out"), arguments[i + 1]);
+        text.append(p);
+      }
       btn.className = "btn";
-      text.append(h, p);
       box.append(text, btn);
     }
 
