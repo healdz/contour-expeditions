@@ -49,7 +49,7 @@ TRIPS = [
         "key": "5-day", "alias": ["5"], "value": "peru-huayhuash-5-day",
         "card_line": "Over the two highest passes",
         "label": "5 Days", "name": "Highlights Trek",
-        "blurb": "The shortest trek. You spend four nights on the trail, camp at Carhuacocha and cross the two highest passes.",
+        "blurb": "See the best of the Huayhuash in 5 days, spending 4 nights sleeping at high altitude and trekking around the famous Siula Grande of Touching the Void.",
         "tags": ["4 nights on trail", "Finishes at Huayllapa"],
         "duration": "5 Days / 4 Nights", "difficulty": 4, "max_elev": "5,050 m",
         "start_end": "Huaraz ⟶ Huaraz (by private vehicle)",
@@ -713,7 +713,7 @@ TRIPS = [
     ],
     # Guided since 2026-12-24 (owner): a partner organization runs daily surf trips from Taghazout; transport from Agadir can be provided.
     # Length, price, group size, inclusions and the daily plan are proposals until the partner confirms them.
-    "card": "A guided surf week in Taghazout, Morocco. Each day, a local guide takes you to the beach with the best waves for your level.",
+    "card": "A week of guided surfing based out of Taghazout, Morocco. Each day, a local surf guide will take you to the best waves in the secret spots of Morocco's southern coast.",
     "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
     "itinerary": [
       ("Arrive in Taghazout", "", "You fly into Agadir and travel up the coast to Taghazout. We can arrange the transport. At the guesthouse, you meet your guide and get your surfboard and wetsuit."),
