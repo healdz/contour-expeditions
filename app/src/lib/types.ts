@@ -47,6 +47,8 @@ export type CatalogVariant = {
   difficulty?: number;
   max_elev: string;
   accommodation: string;
+  fitness: string;
+  faqs: Pair[];
   itinerary: ItineraryDay[];
   included: string[];
   excluded: string[];
