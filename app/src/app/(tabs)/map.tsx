@@ -12,11 +12,12 @@ import { ElevationProfile } from "../../components/ElevationProfile";
 import { Emergency } from "../../components/Emergency";
 import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Chips } from "../../components/ui";
-import { tripContent } from "../../lib/content";
-import { km, progressOn } from "../../lib/geo";
+import { useTripContent } from "../../lib/content";
+import { progressOn } from "../../lib/geo";
 import { areaFor, downloadMap, hasMap, mapMB, mapStyle, tripBounds, useMapState } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, dayColors, fonts } from "../../lib/theme";
+import { fmtClimb, fmtFar, fmtM, scaleBar } from "../../lib/units";
 import type { TripContent } from "../../lib/types";
 
 // The route map: our own topo map with the route on top, pinch to zoom and drag to move.
@@ -24,7 +25,7 @@ import type { TripContent } from "../../lib/types";
 // so the map, route and blue location dot all work in airplane mode.
 export default function MapScreen() {
   const { activeBooking } = useStore();
-  const trip = activeBooking ? tripContent(activeBooking.trip) : undefined;
+  const trip = useTripContent(activeBooking?.trip);
   if (!activeBooking) return <NoTrip what="route map" />;
   if (!trip || !hasMap(trip.slug)) return <NoContent name={activeBooking.tripName} />;
   return <MapGate key={trip.slug} trip={trip} start={activeBooking.start} />;
@@ -32,6 +33,7 @@ export default function MapScreen() {
 
 // Until the trip's map is on the phone, offer the download (it starts by itself when the code is added).
 function MapGate({ trip, start }: { trip: TripContent; start: string }) {
+  const { units } = useStore();
   const area = areaFor(trip.slug);
   const map = useMapState(area);
   if (map.state === "ready") return <TripMap trip={trip} start={start} />;
@@ -41,7 +43,7 @@ function MapGate({ trip, start }: { trip: TripContent; start: string }) {
       <Feather name={map.state === "error" ? "wifi-off" : "map"} size={36} color={colors.red} />
       <Text style={st.gateTitle}>{map.state === "downloading" ? "Downloading your trip map" : "Download your trip map"}</Text>
       <Text style={st.gateText}>
-        The topo map covers the whole route and 15 miles around it, and works with no signal once it's on your phone.
+        The topo map covers the whole route and {units === "metric" ? "24 km" : "15 miles"} around it, and works with no signal once it's on your phone.
         {" "}Approx. {mapMB(area)} MB, best on wifi before you leave home.
       </Text>
       {map.state === "downloading" ? (
@@ -76,6 +78,7 @@ function boundsOfDays(trip: TripContent, days: number[] | null): [number, number
 }
 
 function TripMap({ trip, start }: { trip: TripContent; start: string }) {
+  const { units } = useStore();
   const camera = useRef<CameraRef>(null);
   const map = useRef<MapRef>(null);
   const zoomBy = async (dz: number) => {
@@ -112,7 +115,10 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
     return () => sub?.remove();
   }, []);
 
-  const style = useMemo(() => mapStyle(trip.slug), [trip.slug]);
+  const style = useMemo(() => mapStyle(trip.slug, units), [trip.slug, units]);
+  // Where the map is now. Changing units swaps the map's height labels, which means drawing the map again: it opens at the same spot.
+  const [view, setView] = useState<{ center: [number, number]; zoom: number } | null>(null);
+  const scale = view ? scaleBar((40075016.7 * Math.cos((view.center[1] * Math.PI) / 180)) / (512 * 2 ** view.zoom), 100, units) : null;
 
   // On a loop trip, part of a day can retrace an earlier one: shift each line to the right of the walking direction
   // so both colours show side by side.
@@ -192,11 +198,11 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
     const best = trip.days
       .map((d) => ({ d, p: progressOn(d.route, [here.lat, here.lon]) }))
       .sort((a, b) => onToday(b) - onToday(a) || a.p.offRouteM - b.p.offRouteM)[0];
-    if (best.p.offRouteM > 2000) status = `You're ${km(best.p.offRouteM)} from the route.`;
+    if (best.p.offRouteM > 2000) status = `You're ${fmtFar(best.p.offRouteM, units)} from the route.`;
     else
       status =
-        `Day ${best.d.n}: ${km(best.p.leftM)} and approx. +${Math.round(best.p.upM / 10) * 10} m to ${best.d.lift?.after ? best.d.lift.from : best.d.stops[best.d.stops.length - 1]}` +
-        (best.p.offRouteM > 150 ? ` · ${Math.round(best.p.offRouteM)} m off the route` : "");
+        `Day ${best.d.n}: ${fmtFar(best.p.leftM, units)} and approx. ${fmtClimb(best.p.upM, units)} to ${best.d.lift?.after ? best.d.lift.from : best.d.stops[best.d.stops.length - 1]}` +
+        (best.p.offRouteM > 150 ? ` · ${fmtM(best.p.offRouteM, units)} off the route` : "");
   }
 
   const [w, s, e, n] = tripBounds(trip);
@@ -215,6 +221,7 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
 
       <View style={{ flex: 1 }}>
         <Map
+          key={units}
           ref={map}
           style={{ flex: 1 }}
           mapStyle={style}
@@ -223,12 +230,11 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
           attributionPosition={{ bottom: 8, left: 8 }}
           compass
           compassPosition={{ top: 12, right: 12 }}
-          scaleBar
-          scaleBarPosition={{ top: 12, left: 12 }}
+          onRegionDidChange={(ev) => setView({ center: ev.nativeEvent.center as [number, number], zoom: ev.nativeEvent.zoom })}
         >
           <Camera
             ref={camera}
-            initialViewState={{ bounds: boundsOfDays(trip, null), padding: { top: 50, bottom: 50, left: 40, right: 40 } }}
+            initialViewState={view ?? { bounds: boundsOfDays(trip, null), padding: { top: 50, bottom: 50, left: 40, right: 40 } }}
             minZoom={8}
             maxZoom={17}
             maxBounds={[w, s, e, n]}
@@ -339,6 +345,14 @@ function TripMap({ trip, start }: { trip: TripContent; start: string }) {
           </GeoJSONSource>
         </Map>
 
+        {/* Our own scale bar: the map's built-in one follows the phone's settings, not the switch in the header. */}
+        {scale ? (
+          <View style={st.scale} pointerEvents="none">
+            <Text style={st.scaleText}>{scale.label}</Text>
+            <View style={{ width: scale.px, height: 4, backgroundColor: colors.ink, borderWidth: 1, borderColor: "#fff" }} />
+          </View>
+        ) : null}
+
         <View style={st.fabs}>
           <View style={st.zoom}>
             <Pressable style={st.zoomBtn} onPress={() => zoomBy(1)} accessibilityLabel="Zoom in">
@@ -402,6 +416,8 @@ const st = StyleSheet.create({
     fontFamily: fonts.bodyBold, fontSize: 12, color: colors.ink, backgroundColor: "rgba(255,255,255,0.85)",
     paddingHorizontal: 4, paddingVertical: 1, borderRadius: 3, overflow: "hidden",
   },
+  scale: { position: "absolute", left: 12, top: 12, alignItems: "flex-start" },
+  scaleText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.ink, backgroundColor: "rgba(255,255,255,0.85)", paddingHorizontal: 3, borderRadius: 2, marginBottom: 2 },
   fabs: { position: "absolute", right: 12, bottom: 34, gap: 10 },
   fab: {
     width: 48, height: 48, borderRadius: 24, backgroundColor: colors.paper, alignItems: "center", justifyContent: "center",

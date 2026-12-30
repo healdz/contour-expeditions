@@ -5,11 +5,12 @@ import { NoContent, NoTrip } from "../../components/NoTrip";
 import { Button, Card, H3, P } from "../../components/ui";
 import { tripContent } from "../../lib/content";
 import { useStore } from "../../lib/store";
+import { convertText } from "../../lib/units";
 import { colors, fonts } from "../../lib/theme";
 
 // Packing checklist: the trip sheet's list plus the guest's own items. Ticks are saved on the phone.
 export default function Packing() {
-  const { activeBooking, checked, custom, toggleItem, addItem, removeItem, resetPacking } = useStore();
+  const { activeBooking, checked, custom, toggleItem, addItem, removeItem, resetPacking, units } = useStore();
   const [text, setText] = useState("");
   if (!activeBooking) return <NoTrip what="packing list" />;
   const trip = tripContent(activeBooking.trip);
@@ -44,7 +45,8 @@ export default function Packing() {
           {g.items.map((item) => {
             const key = `${g.heading}|${item}`;
             const on = !!ticks[key];
-            const [name, ...rest] = item.split(" — ");
+            // Ticks are saved under the metric wording, so they stay put when the units change. The guest's own items are never reworded.
+            const [name, ...rest] = (g.heading === "My own items" ? item : convertText(item, units)).split(" — ");
             return (
               <Pressable key={key} onPress={() => toggleItem(key)} style={st.item}>
                 <View style={[st.box, on && st.boxOn]}>{on ? <Feather name="check" size={16} color="#fff" /> : null}</View>

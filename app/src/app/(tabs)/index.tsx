@@ -4,7 +4,7 @@ import Feather from "@expo/vector-icons/Feather";
 import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
 import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
-import { catalog, tripContent, tripPhoto } from "../../lib/content";
+import { tripPhoto, useCatalog, useTripContent } from "../../lib/content";
 import { areaFor, downloadMap, hasMap, mapMB, useMapState } from "../../lib/offlineMap";
 import { useStore } from "../../lib/store";
 import { colors, fonts } from "../../lib/theme";
@@ -117,8 +117,8 @@ function daysUntil(iso: string) {
 function TripCard({ b, active, open, onToggle, onRemove }: { b: Booking; active: boolean; open: boolean; onToggle: () => void; onRemove: () => void }) {
   const status = tripStatus(b);
   const photo = tripPhoto(b.trip);
-  const info = catalog.find((c) => c.slug === b.trip);
-  const trip = tripContent(b.trip);
+  const info = useCatalog().find((c) => c.slug === b.trip);
+  const trip = useTripContent(b.trip);
   const n = daysUntil(b.start);
   const kicker =
     status === "current" ? "On your trip now" : status === "past" ? "Past trip" : n === 1 ? "Starts tomorrow" : `Starts in ${n} days`;
@@ -150,7 +150,7 @@ function TripCard({ b, active, open, onToggle, onRemove }: { b: Booking; active:
 function TripBody({ b, onRemove }: { b: Booking; onRemove: () => void }) {
   const { checked } = useStore();
   const [details, setDetails] = useState(false);
-  const trip = tripContent(b.trip);
+  const trip = useTripContent(b.trip);
   const glance = Object.fromEntries(trip?.glance ?? []);
   const nights = b.huts.length;
   const total = trip ? trip.packing.reduce((n, g) => n + g.items.length, 0) : 0;

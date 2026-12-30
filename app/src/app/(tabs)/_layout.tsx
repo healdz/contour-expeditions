@@ -1,6 +1,7 @@
 import Feather from "@expo/vector-icons/Feather";
 import { Tabs } from "expo-router/js-tabs";
 import { Text, View } from "react-native";
+import { UnitSwitch } from "../../components/UnitSwitch";
 import { Logo } from "../../components/ui";
 import { colors, fonts } from "../../lib/theme";
 
@@ -29,6 +30,8 @@ export default function TabLayout() {
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 11 },
         headerTitleAlign: "left",
+        headerRight: () => <UnitSwitch />,
+        headerRightContainerStyle: { paddingRight: 16 },
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.paper, borderBottomWidth: 1, borderBottomColor: colors.line },
         sceneStyle: { backgroundColor: colors.mist },

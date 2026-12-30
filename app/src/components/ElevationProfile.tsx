@@ -3,10 +3,12 @@ import { useMemo, useState } from "react";
 import { type LayoutChangeEvent, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Line, Path, Text as SvgText } from "react-native-svg";
 import { distanceM } from "../lib/geo";
+import { useStore } from "../lib/store";
 import { colors, fonts } from "../lib/theme";
 import type { TripDay, TripPoint } from "../lib/types";
+import { fmtClimb, fmtKm, fmtM, profileTicks } from "../lib/units";
 
-const PAD = { left: 38, right: 12, top: 26, bottom: 22 };
+const PAD = { left: 42, right: 12, top: 26, bottom: 22 };
 
 // A day's elevation profile. Drag a finger along it: the readout shows distance and height, and onScrub
 // reports the matching point on the route so the map can show it.
@@ -27,6 +29,7 @@ export function ElevationProfile({
   onTitlePress: () => void;
   overviewOpen: boolean;
 }) {
+  const { units } = useStore();
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [at, setAt] = useState<number | null>(null);
 
@@ -68,12 +71,7 @@ export function ElevationProfile({
 
   const line = day.route.map((p, i) => `${i ? "L" : "M"}${x(dist[i]).toFixed(1)} ${y(p[2]).toFixed(1)}`).join(" ");
   const area = `${line} L${x(total)} ${PAD.top + plotH} L${x(0)} ${PAD.top + plotH} Z`;
-  const step = hi - lo > 1200 ? 500 : hi - lo > 500 ? 200 : 100;
-  const grid: number[] = [];
-  for (let e = Math.ceil(lo / step) * step; e <= hi; e += step) grid.push(e);
-  const kmStep = total > 15000 ? 5 : total > 6000 ? 2 : 1;
-  const kms: number[] = [];
-  for (let k = kmStep; k * 1000 < total * 0.93; k += kmStep) kms.push(k);
+  const { heights: grid, distances: kms } = profileTicks(lo, hi, total, units);
 
   const scrub = (px: number) => {
     const m = Math.max(0, Math.min(total, ((px - PAD.left) / plotW) * total));
@@ -97,8 +95,8 @@ export function ElevationProfile({
           </View>
           <Text style={st.read}>
             {at === null
-              ? `${(total / 1000).toFixed(1)} km · drag along the profile to see where you'd be`
-              : `${(dist[at] / 1000).toFixed(1)} km · ${Math.round(day.route[at][2]).toLocaleString("en-US")} m · +${Math.round(climbed / 10) * 10} m climbed so far`}
+              ? `${fmtKm(total / 1000, units)} · drag along the profile to see where you'd be`
+              : `${fmtKm(dist[at] / 1000, units)} · ${fmtM(day.route[at][2], units)} · ${fmtClimb(climbed, units)} climbed so far`}
           </Text>
         </Pressable>
         <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close elevation profile">
@@ -117,16 +115,16 @@ export function ElevationProfile({
         {size.w ? (
           <Svg width={size.w} height={size.h}>
             {grid.map((e) => (
-              <Line key={e} x1={PAD.left} x2={PAD.left + plotW} y1={y(e)} y2={y(e)} stroke={colors.line} strokeWidth={1} />
+              <Line key={e.label} x1={PAD.left} x2={PAD.left + plotW} y1={y(e.at)} y2={y(e.at)} stroke={colors.line} strokeWidth={1} />
             ))}
             {grid.map((e) => (
-              <SvgText key={`t${e}`} x={PAD.left - 5} y={y(e) + 4} fontSize={10} fill={colors.muted} textAnchor="end" fontFamily={fonts.body}>
-                {e.toLocaleString("en-US")}
+              <SvgText key={`t${e.label}`} x={PAD.left - 5} y={y(e.at) + 4} fontSize={10} fill={colors.muted} textAnchor="end" fontFamily={fonts.body}>
+                {e.label}
               </SvgText>
             ))}
             {kms.map((k) => (
-              <SvgText key={`k${k}`} x={x(k * 1000)} y={size.h - 6} fontSize={10} fill={colors.muted} textAnchor="middle" fontFamily={fonts.body}>
-                {k} km
+              <SvgText key={`k${k.label}`} x={x(k.at)} y={size.h - 6} fontSize={10} fill={colors.muted} textAnchor="middle" fontFamily={fonts.body}>
+                {k.label}
               </SvgText>
             ))}
             <Path d={area} fill={color} opacity={0.16} />

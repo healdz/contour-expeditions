@@ -1,10 +1,13 @@
 import Feather from "@expo/vector-icons/Feather";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { type Stop, stopIcon } from "../lib/stops";
+import { useStore } from "../lib/store";
 import { colors, fonts } from "../lib/theme";
+import { convertText, fmtKm } from "../lib/units";
 
 // A notable stop (lunch, swim, sight), shown over the map when its marker is tapped.
 export function StopCard({ s, onClose }: { s: Stop; onClose: () => void }) {
+  const { units } = useStore();
   return (
     <View style={st.card}>
       <View style={st.head}>
@@ -12,14 +15,14 @@ export function StopCard({ s, onClose }: { s: Stop; onClose: () => void }) {
           <Feather name={stopIcon[s.kind]} size={15} color="#fff" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={st.eyebrow}>DAY {s.day} · NOTABLE STOP · {s.km ? `APPROX. ${s.km.toFixed(1)} KM` : "AT THE START"}</Text>
+          <Text style={st.eyebrow}>DAY {s.day} · NOTABLE STOP · {s.km ? `APPROX. ${fmtKm(s.km, units).toUpperCase()}` : "AT THE START"}</Text>
           <Text style={st.title}>{s.name}</Text>
         </View>
         <Pressable onPress={onClose} hitSlop={12} accessibilityLabel="Close">
           <Feather name="x" size={22} color={colors.ink} />
         </Pressable>
       </View>
-      <Text style={st.text}>{s.text}</Text>
+      <Text style={st.text}>{convertText(s.text, units)}</Text>
     </View>
   );
 }
