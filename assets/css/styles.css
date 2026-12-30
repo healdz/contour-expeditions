@@ -1398,3 +1398,4 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .wl #f-msg { min-height: 110px; }
 .wl input[type="date"] { min-height: 3.1rem; -webkit-appearance: none; appearance: none; }
 @media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .wl-form, .wl-card, .wl-next { grid-column: 1; grid-row: auto; } .wl-card { order: -1; } }
+.wl-priority { color: var(--accent-dark); }
