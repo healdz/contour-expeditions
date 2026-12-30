@@ -463,6 +463,18 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
 }
 .cta-band .container { position: relative; }
 .cta-band p { color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto 1.75rem; }
+/* Trip pages: two questions side by side, one above the other on small screens */
+.cta-two .container { display: grid; grid-template-columns: 1fr 1fr; }
+.cta-two .container > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 clamp(1.5rem, 4vw, 3.5rem); }
+.cta-two .container > div + div { border-left: 1px solid rgba(255, 255, 255, 0.25); }
+.cta-two h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); text-wrap: balance; }
+.cta-two h2:not(:has(+ p)) { margin-bottom: 1.5rem; }
+.cta-two p { max-width: 460px; text-wrap: balance; }
+@media (max-width: 800px) {
+  .cta-two .container { grid-template-columns: 1fr; }
+  .cta-two .container > div { padding: 0; }
+  .cta-two .container > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.25); margin-top: 2.25rem; padding-top: 2.25rem; }
+}
 
 /* ---------- Forms ---------- */
 .form { display: grid; gap: 1.25rem; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); }

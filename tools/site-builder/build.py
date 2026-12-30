@@ -5,6 +5,7 @@ import json
 import os
 import random
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
@@ -30,7 +31,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 114
+VER = 115
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -342,6 +343,30 @@ def cta(title_html, text, btn_href, btn_label):
         <h2>{title_html}</h2>
         <p>{e(text)}</p>
         <a class="btn" href="{btn_href}">{btn_label} →</a>
+      </div>
+    </section>'''
+
+
+def trip_cta(t, root):
+    """The dark bar at the bottom of a trip page (owner's wording, 2026-12-29). Both buttons carry the picked option along."""
+    def links(kind):
+        def one(v=None):
+            if kind == "ask":
+                return f'<a class="btn" href="{root}contact.html?trip={(v or t).get("value") or t["slug"]}#contact-form">Get in Touch →</a>'
+            name = t["name"] + (f", {option_names(t, v)[0]}" if v else "")
+            return f'<a class="btn" href="{root}customize.html#destination={urllib.parse.quote(name)}">Customize Your Adventure →</a>'
+        return vpanels(t, one) if t.get("variants") else one()
+    return f'''    <section class="section cta-band cta-two" aria-label="Questions and custom trips">
+      <div class="container">
+        <div>
+          <h2>Still Have Questions About This Trip?</h2>
+          {links("ask")}
+        </div>
+        <div>
+          <h2>Not Exactly What You're Dreaming Of?</h2>
+          <p>Reach out and we can customize this trip to fit what you're looking for or build an entirely new one from scratch.</p>
+          {links("custom")}
+        </div>
       </div>
     </section>'''
 
@@ -989,7 +1014,7 @@ def build_trip(t):
 
 {gallery(tg, root).replace('<section class="section" id="gallery"', '<section class="section" id="gallery" data-sec="gallery"') if tg["gallery"] else ""}{photo_credits(t)}    </div>
     <aside class="tl-side">{panel}</aside></div>
-{cta("Still Have Questions?", "Want to customize this trip to your needs? Reach out and we'll work with you to build your dream trip.", f"{root}customize.html", "Customize Your Adventure")}
+{trip_cta(t, root)}
     {bar}</div>'''
     traced = map_data(t["slug"])
     leaflet = not all(v["key"] in traced for v in variants) if variants else True
@@ -1612,7 +1637,8 @@ def build_catalog():
       <script type="application/json" id="catalog-data">{json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")}</script>
       {search_places()}
       <noscript><style>.cat {{ display: block }} .cat-side, .cat-head label {{ display: none }}</style></noscript>
-    </section>'''
+    </section>
+''' + cta("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", "customize.html", "Customize Your Adventure")
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Contour Expeditions trips",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": abs_url(f'trips/{t["slug"]}.html')} for i, t in enumerate(UNGUIDED + GUIDED)]}
     page("trip-catalog.html", "Full Trip Catalog", "Every Contour Expeditions trip on one page. Search and filter by country, length, dates, difficulty and trip type.", "catalog", body, ld=ld)
