@@ -1168,6 +1168,7 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
   .tl-d .hero::after { background: linear-gradient(180deg, rgba(20, 24, 27, .1) 0, rgba(20, 24, 27, .5) 24%, rgba(20, 24, 27, .74) 100%); }
   .tl-d .hero-meta { gap: .2rem .8rem; font-size: .8rem; }
   .tl-navrow .tl-in { width: 100%; }
+  .tl-d .tl-main .section, .tl-anchor { scroll-margin-top: 16px; } /* keeps headings clear of the section links */
   .tl-navrow .tl-nav { padding: 0 .4rem; }
   .tl-navrow .tl-nav a { flex: none; padding: .8rem .75rem .65rem; font-size: .9rem; }
   .tl-d .side-map .tl-zoom { right: .4rem; bottom: .4rem; }
@@ -1258,7 +1259,7 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 /* ---------- Home trip search (owner, 2026-12-29) ---------- */
 .hero-home { align-items: center; overflow: visible; z-index: 2; }
 .hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
-.hero-home .container { padding: 10rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
+.hero-home .container { padding: 5.25rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
 .hero-home .container { z-index: 2; pointer-events: none; } /* clicks beside the search reach the trip link */
 .hero-home .container > * { pointer-events: auto; }
 /* Rotating photos with the trip's name and link (owner, 2026-12-29); positions are set in HOME_PHOTOS in build.py */
@@ -1280,7 +1281,9 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .hp-toggle svg { width: 16px; height: 16px; fill: #fff; }
 .hp-play, .is-paused .hp-pause { display: none; }
 .is-paused .hp-play { display: inline; }
-.hero-home h1 { max-width: 19em; margin: 0 0 0.6em; font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.2; text-wrap: balance; }
+.home-lead { max-width: 36em; margin: 0 0 1.75rem; color: #fff; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; text-shadow: 0 1px 6px rgba(20, 24, 27, 0.6); text-wrap: pretty; }
+.hero-home h1 { max-width: 19em; margin: 0 0 0.45em; font-size: clamp(min(2.1rem, 8vw), 4.6vw, 3.7rem); line-height: 1.2; }
+.hero-home h1 span { display: block; }
 .trip-search { position: relative; max-width: 800px; }
 .ts-example { display: none; margin: 0.7rem 0 0 1.4rem; font-size: 0.95rem; }
 .ts-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: #fff; border-radius: 999px; box-shadow: 0 8px 28px rgba(20, 24, 27, 0.28); }
@@ -1296,11 +1299,14 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .ts-results a:hover, .ts-results a:focus-visible { background: var(--wash); outline: 0; box-shadow: inset 3px 0 0 var(--accent); }
 .ts-results strong { display: block; font-family: var(--font-display); font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.3; }
 .ts-results span { display: block; font-size: 0.88rem; line-height: 1.4; color: var(--slate); }
+.ts-fine { margin: 0.4rem 0 0; padding: 0 1.5rem 0.4rem; font-size: 0.82rem; color: var(--slate-light); }
+.ts-fine[hidden] { display: none; }
 .ts-results .ts-custom { margin-top: 0.4rem; padding: 0.85rem 1.5rem; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--accent-dark); }
 @media (max-width: 900px) {
   .ts-example { display: block; }
   .hero-home { align-items: flex-start; } /* text at the top, so the hut shows under it */
-  .hero-home .container { padding: 2.75rem 0 6rem; } /* room for the trip name at the bottom */
+  .hero-home .container { padding: 2.75rem 0 9rem; } /* room for the trip name at the bottom */
+  @media (max-height: 500px) { .hero-home .container { padding-bottom: 6.5rem; } }
   .hp-slide img { object-position: var(--pos-small); }
   .hp-trip { left: 1.25rem; right: 80px; align-items: flex-start; text-align: left; }
   .hp-trip span { font-size: clamp(1rem, 5vw, 1.2rem); }
@@ -1438,9 +1444,16 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 /* ---------- Waitlist form (2026-12-29): message and form on the left; on the right the trip card follows the scroll down to the steps (owner) ---------- */
 .wl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .wl-top, .wl-form { grid-column: 1; }
-.wl-side { grid-column: 2; grid-row: 1 / 3; align-self: stretch; display: flex; flex-direction: column; gap: 2rem; }
-.wl-follow { flex: 1; }
-.wl-card { position: sticky; top: calc(var(--header-h) + 1.25rem); }
+.wl-side { grid-column: 2; grid-row: 1 / 3; align-self: stretch; }
+/* The trip card and the steps scroll together (owner). On screens too short for both, they stop once the last step is in view. --wl-h: their height, from main.js */
+.wl-follow { position: sticky; top: min(var(--header-h) + 1.25rem, 100vh - var(--wl-h, 0px) - 1.25rem); display: grid; gap: 1.5rem; }
+@media (min-width: 861px) {
+  .wl-card .summary-img { aspect-ratio: 16 / 5; }
+  .wl-card .summary-body { padding: 1rem 1.4rem 1.1rem; }
+  .wl-next h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+  .wl-next .steps.steps-compact { gap: 0.8rem; }
+  .wl-next .steps p { font-size: 0.9rem; line-height: 1.5; margin: 0; }
+}
 .wl-next .steps { margin-bottom: 0; }
 .wl-card[hidden], .wl-hint[hidden] { display: none; }
 .wl-trip { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.25rem; color: var(--accent-dark); line-height: 1.3; margin: -0.3rem 0 1rem; } /* the lettering starts level with the top of the trip card (owner) */
@@ -1452,5 +1465,5 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .wl-free { margin: 0.75rem 0 0; }
 .wl #f-msg { min-height: 110px; }
 .wl input[type="date"] { min-height: 3.1rem; -webkit-appearance: none; appearance: none; }
-@media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl-top { margin-top: 0.9rem; } .wl-side { display: contents; } .wl-card { position: static; } .wl-next { order: 1; } }
+@media (max-width: 860px) { .wl { grid-template-columns: minmax(0, 1fr); } .wl-top { margin-top: 0.9rem; } .wl-side, .wl-follow { display: contents; } .wl-next { order: 1; } }
 .wl-priority { color: var(--accent-dark); }

@@ -530,6 +530,10 @@
     var fmt = function (k, o) { return parse(k).toLocaleDateString("en-GB", o); };
     var today = iso(new Date());
 
+    // The trip card and the steps stay in view together; the styles need their height
+    var follow = one(".wl-follow");
+    if (window.ResizeObserver) new ResizeObserver(function () { follow.style.setProperty("--wl-h", follow.offsetHeight + "px"); }).observe(follow);
+
     /* ---- the two date choices share one calendar pop-up ---- */
     var picks = [1, 2].map(function (n) { return { start: one("#f-date" + n), end: one("#f-end" + n), key: null }; });
     var dialog = one(".wl-dates"), cal = one(".wl-cal"), at = function (q) { return cal.querySelector(q); };
@@ -745,7 +749,8 @@
       p.appendChild(document.createTextNode("."));
       var links = document.createElement("div");
       links.className = "form-success-links";
-      [["Browse Guided Expeditions", "guided-trips", ""], ["Browse Unguided Adventures", "unguided-trips", " btn-outline"]].forEach(function (l) {
+      [["Browse Our Trip Catalog", "trip-catalog", ""], ["Customize Your Own Adventure", "customize", " btn-outline"]].forEach(function (l) {
+        if (l[1] === "customize" && /custom/i.test(form.elements.subject.value)) return; // they just sent that form
         var a = document.createElement("a");
         a.className = "btn" + l[2];
         a.href = base + l[1];
@@ -1846,6 +1851,7 @@
       count.textContent = help.only || (pages.length && r.kind === "none" && !show.length) ? (pages.length === 1 ? "This page can help:" : "These pages can help:") : r.kind === "all" ? "All our trips" : r.kind === "match" ? n : r.kind === "guess" ? "Did you mean “" + r.guess + "”?"
         : r.kind !== "none" ? "We didn't find that exact trip. These are the closest:"
         : "We don't have a trip that matches “" + text + "” yet." + (show.length ? " These are the closest:" : "");
+      form.querySelector(".ts-fine").hidden = !show.length;
       box.scrollTop = 0;
       // After "#", so what people type never reaches a server.
       all.href = catalog + (r.kind !== "all" ? "#q=" + encodeURIComponent(text) : "");

@@ -74,6 +74,7 @@ def _photo_url(t, key, size="sm"):
 def catalog():
     """Every trip on the website, with enough detail for the in-app trip pages (Explore tab)."""
     trips = load("tools/site-builder", "trips").TRIPS
+    faq = load("tools/site-builder", "trip_faqs")
     out = []
     for t in trips:
         photo = t.get("thumb") or t.get("image")
@@ -90,6 +91,8 @@ def catalog():
                 "accommodation": strip_html(v.get("accommodation", "")),
                 "itinerary": _itinerary(v.get("itinerary")), "included": [strip_html(x) for x in v.get("included", [])],
                 "excluded": [strip_html(x) for x in v.get("excluded", [])],
+                "fitness": strip_html(v["fitness"]),
+                "faqs": [[strip_html(q), strip_html(faq.answers(t, v).get(q, a))] for q, a in t.get("extra_faqs", [])],
                 "book": f"{SITE}/reserve?trip={v.get('value', t['slug'])}",
             })
         out.append({
@@ -110,7 +113,7 @@ def catalog():
             "included": [strip_html(x) for x in t.get("included", [])],
             "excluded": [strip_html(x) for x in t.get("excluded", [])],
             "variants": variants,
-            "faqs": [[strip_html(q), strip_html(a)] for q, a in t.get("extra_faqs", [])],
+            "faqs": [[strip_html(q), strip_html(a)] for q, a in t.get("extra_faqs", faq.EXTRA.get(t["slug"], []))],
             "image": f"{SITE}/assets/img/photos/{photo}" if photo else None,
             "hero": f"{SITE}/assets/img/photos/{t['image']}" if t.get("image") else None,
             "gallery": [{"url": _photo_url(t, k), "alt": alt} for k, alt in t.get("gallery", [])],

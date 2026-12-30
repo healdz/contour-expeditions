@@ -9,7 +9,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from trips import TRIPS
 import payments
-from trip_stats import stats_for, STAY
+from trip_stats import stats_for, STAY, check as check_figures
+import trip_faqs
 from trip_summaries import SUMMARIES
 import trip_emails
 import catalog
@@ -29,7 +30,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 107
+VER = 112
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -193,7 +194,7 @@ def footer(root):
       <div class="footer-grid">
         <div>
           <a class="brand" href="{root}index.html">{LOGO_F}<img class="brand-name" src="{root}assets/img/logo-name.svg" width="110" height="38" alt="Contour Expeditions"></a>
-          <p class="footer-tagline">Guided, unguided and custom trips in the mountains and along the coast.</p>
+          <p class="footer-tagline">We Plan the Route,<br>You Make the Memories.</p>
           <p class="footer-base">Based in {BASE_CITY}</p>
           {socials()}
           <p class="footer-app-h">Get the Contour app <span>(coming 2027)</span></p>
@@ -626,10 +627,11 @@ def addon_section(t, default):
               <p class="addon-price">Included <small>in the {v["label"].replace(" Days", "-day")} {ad.get("noun", "trek")}. No need to add it.</small></p>
               <a class="btn" href="../reserve.html?trip={v["value"]}#booking-form">Reserve the {v["label"].replace(" Days", "-Day")} {ad.get("noun", "trek").title()} →</a>
             </div>'''
-    return f'''    <section class="section section-panel" id="acclimatization" aria-labelledby="accl-h">
+    # Its own section with its own link at the top of the page (owner, 2026-12-29)
+    return f'''<section class="section" data-sec="acclimatization" aria-labelledby="accl-h">
       <div class="container">
-        <span class="label">Optional Add-On</span>
-        <h2 id="accl-h">{e(ad["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h2>
+        <h2 id="accl-h">Acclimatization</h2>{vpanels(t, lambda v: option_line(t, v))}
+        <h3>{e(ad["name"])}{vspans(t, {True: " – Optional", False: " – Included"})}</h3>
         {vblocks(t, {True: f'<p class="lead">{e(ad["text"])}</p>', False: f'<p class="lead">{e(ad["text_included"])}</p>'})}
         <div class="grid grid-2 addon-grid">
           <div>
@@ -678,7 +680,7 @@ def stats_box(t, root):
     rooms, rooms_more, meals, meals_more, when = STAY[f'{t["slug"]}/{t["key"]}' if t.get("variants") else t["slug"]]
     small = lambda a, b: f'{e(a)}<span class="stat-note">{e(b)}</span>'
     rows = [("Duration", e(t["duration"])), ("Accommodation", small(rooms, rooms_more)), ("Meals Included", small(meals, meals_more)),
-            ("Difficulty", difficulty(t["difficulty"]))]
+            ("Difficulty", difficulty(t["difficulty"]) + f'<span class="stat-note">{e(st["level"])}</span>')]
     if st.get("km"):
         rows.append(("Total Distance", _dist(st["km"])))
     if st.get("gain"):
@@ -878,30 +880,37 @@ def build_trip(t):
     faqs = [
         ("How fit do I need to be?", t["fitness"]),
         ("Can I join solo?" if guided else "Can I do this trip solo?",
-         "Yes, and it doesn't cost extra. You'll share a room or tent with another traveller. If you'd rather have your own, you can pay a single supplement." if guided
+         "Yes, and it doesn't cost extra. You'll share a room with another traveller. If you'd rather have your own, you can pay a single supplement." if guided
          else t.get("solo_faq", "Yes, but we recommend going with at least one other person for safety. Solo travellers pay the same price per person as everyone else.")),
     ]
     if variants:
         ex = t["extra_faqs"]
         faqs = [ex[0],
-                ("How fit do I need to be?", " ".join(f'{v["label"]}: {v["fitness"]}' for v in variants)),
+                faqs[0],
                 faqs[1],
                 ("What's included in the trip?", t.get("included_faq") or "The price covers an experienced local partner guide, a cook, donkeys and their handlers to carry the gear, all meals on the trek, private transfers and camping fees. It doesn't cover flights or travel insurance. You'll find the full list for your trek under What's Included above."),
                 ] + ex[1:]
     else:
         faqs.append(("What's included in the trip?", "The price includes: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + "; and more. It doesn't cover flights or travel insurance. You'll find the full list under What's Included above."))
+        faqs[1:1] = trip_faqs.EXTRA.get(t["slug"], [])
     if not guided:
-        app = f"{t['app_faq']} Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if t.get("app_faq") else ""
-        faqs.append(("What support do I get on the trip?", "We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. " + app + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services."))
+        support = lambda x: ("We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
+                             + ("The Contour app, which launches for the 2027 season, also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
+                             + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
+        faqs.append(("What support do I get on the trip?", "" if variants else support(t)))
     faqs += [
         ("What happens after I book?", "We send you a welcome pack with your packing list, travel details and suggestions for training. About 8 weeks before you leave, we also have a planning call with you to go through the trip."),
         ("What's your cancellation policy?", "You get your full deposit back if you cancel 90 days or more before departure. After that, what you get back depends on how close to the start you cancel. If something comes up, we'll work with you to move your dates as availability allows. You can read the details in our Cancellation and Refund Policy."),
     ]
-    # A version can answer a question its own way (v["faqs"]): only the picked version's answer shows
-    own = [q for q, _ in faqs if variants and any(q in v.get("faqs", {}) for v in variants)]
+    # A version can answer a question its own way (trip_faqs.py): only the picked version's answer shows
+    mine = {v["key"]: {**({} if guided else {"What support do I get on the trip?": support(v)}), **trip_faqs.answers(t, v)} for v in variants or []}
+    unknown = {q for a in mine.values() for q in a} - {q for q, _ in faqs}
+    if unknown:
+        raise SystemExit(f'trip_faqs.py: {t["slug"]} has no question called {", ".join(sorted(unknown))}')
+    own = [q for q, _ in faqs if any(q in a for a in mine.values())]
     faq_html = "\n".join(f'''          <details>
             <summary><span class="title">{e(q)}</span></summary>
-            <div class="content">{vpanels(t, lambda v: "<p>" + e(v.get("faqs", {}).get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
+            <div class="content">{vpanels(t, lambda v: "<p>" + e(mine[v["key"]].get(q, a)) + "</p>") if q in own else "<p>" + e(a).replace("Cancellation and Refund Policy", f'<a class="text-link" href="{root}cancellation-policy.html">Cancellation and Refund Policy</a>') + "</p>"}</div>
           </details>''' for q, a in faqs)
 
     def why_grid(items):
@@ -925,7 +934,7 @@ def build_trip(t):
         over_text = per(lambda v, tv: f'{option_line(t, v)}<p>{e(SUMMARIES[t["slug"] + "/" + v["key"]])}</p>')
         days_html = per(lambda v, tv: itinerary_section(tv, root, "-" + v["key"]))
         inc_html = per(lambda v, tv: included_section(tv, root, photos if "photos" not in v else v["photos"], "-" + v["key"]))
-        dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v)) + ("\n\n" + addon_section(t, default) if ad else "")
+        dates_html = per(lambda v, tv: dates_section(tv, root, "-" + v["key"], v))
     else:
         about = stats_box(t, root)
         over_text = f'<p>{e(SUMMARIES[t["slug"]])}</p>'
@@ -938,7 +947,8 @@ def build_trip(t):
             shown.append(x["itinerary"][0]); spare.append(tuple(x["itinerary"][:2]))
     tg = {**t, "gallery": list(t.get("gallery", [])) + spare}
     anchor = lambda i: f'<div id="{i}" class="tl-anchor"></div>'
-    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos")) if k != "gallery" or tg["gallery"])
+    nav = "".join(f'<a href="#{k}">{h}</a>' for k, h in (("overview", "Overview"), ("itinerary", "Itinerary &amp; Map"), ("included", "Included"), ("acclimatization", "Acclimatization"), ("dates-prices", "Dates &amp; Prices"), ("faq", "FAQ"), ("gallery", "Photos"))
+                  if (k != "gallery" or tg["gallery"]) and (k != "acclimatization" or t.get("addon")))
     panel, bar = booking_panel(t)
     # The picture describes the whole area, the Overview only the picked option (owner, 2026-12-29)
     sub = f'<p class="tl-area">{e(t["overview"])}</p>'
@@ -966,7 +976,7 @@ def build_trip(t):
 
     {anchor("included")}{inc_html}
 
-    {anchor("dates-prices")}{dates_html}
+    {anchor("acclimatization") + addon_section(t, default) + chr(10) + chr(10) + "    " if t.get("addon") else ""}{anchor("dates-prices")}{dates_html}
 
     {anchor("faq")}<section class="section" data-sec="faq" aria-labelledby="faq-h">
       <div class="container">
@@ -1096,6 +1106,20 @@ def search_places():
     return f'<script type="application/json" id="search-places">{json.dumps(rows)}</script>'
 
 
+def season_text(months):
+    """[6, 7, 8, 9] is "June to September"; a season over New Year is one season; all twelve are "All year"."""
+    if len(months) == 12:
+        return "All year"
+    starts = [m for m in sorted(months) if (m - 2) % 12 + 1 not in months]
+    out = []
+    for m in starts:
+        end = m
+        while end % 12 + 1 in months:
+            end = end % 12 + 1
+        out.append(_MONTHS[m - 1] + (f" to {_MONTHS[end - 1]}" if end != m else ""))
+    return ", ".join(out)
+
+
 def trip_search(root):
     """The search bar on the home page. Every trip and version is a link in the list; main.js shows the ones that match."""
     def row(t, v=None):
@@ -1106,10 +1130,14 @@ def trip_search(root):
         if v:
             title = option_names(t, v)[0]
         sub = [t["name"]] if v else []
-        sub += [SEARCH_PLACE[t["slug"]], x["duration"].split(" / ")[0], kind]
+        # Length, season and price (owner, 2026-12-29). A trip with versions shows the whole range and its lowest price.
+        every = [search_facts(t, v)] if v or not t.get("variants") else [search_facts(t, w) for w in t["variants"]]
+        days, prices = [f["days"] for f in every], [f["price"] for f in every]
+        sub += [SEARCH_PLACE[t["slug"]], (f"{min(days)} to {max(days)}" if min(days) != max(days) else str(days[0])) + " days", kind]
+        sub2 = season_text({m for f in every for m in f["months"]}) + " · " + ("From " if min(prices) != max(prices) else "") + f"${min(prices):,}"
         facts = f' data-facts="{e(json.dumps(search_facts(t, v)))}"' if v or not t.get("variants") else ""
         return (f'<li hidden data-trip="{t["slug"]}"{" data-version" if v else ""}{facts} data-words="{e(words)}" data-names="{e(SEARCH_NAMES[t["slug"]])}"><a href="{href}">'
-                f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span></a></li>')
+                f'<strong>{e(title)}</strong><span>{e(" · ".join(sub))}</span><span>{e(sub2)}</span></a></li>')
     rows = "\n            ".join(row(t, v) for t in UNGUIDED + GUIDED for v in [None] + t.get("variants", []))
     return f'''        <form class="trip-search" role="search" action="{root}trip-catalog.html">
           <div class="ts-bar">
@@ -1123,6 +1151,7 @@ def trip_search(root):
             <ul>
             {rows}
             </ul>
+            <p class="ts-fine">Prices are per person. Some are samples and may change.</p>
             <a class="ts-custom ts-all" href="{root}trip-catalog.html">Search and filter in our full trip catalog →</a>
             <a class="ts-custom" href="{root}customize.html">Have something else in mind? Plan a custom trip →</a>
           </div>
@@ -1173,7 +1202,8 @@ def build_home():
     body = f'''    <section class="hero hero-home">
 {home_photos(root)}
       <div class="container">
-        <h1>Guided, Unguided, and Customized Expeditions Around the Globe</h1>
+        <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
+        <p class="home-lead">Guided, Unguided and Customized small group adventures planned to help you access the remote corners of the globe.</p>
 {trip_search(root)}
       </div>
     </section>
@@ -1284,7 +1314,7 @@ def build_home():
         {"@type": "WebSite", "@id": SITE_URL + "#website", "name": "Contour Expeditions", "alternateName": "contour-expeditions.com",
          "url": SITE_URL, "publisher": {"@id": SITE_URL + "#organization"}},
         home_ld]}
-    page("index.html", "", "Guided, unguided and custom trips in Peru, Ecuador, the Alps, the Dolomites, Morocco and the Balkans. We plan the route and book the places you'll stay.", "home", body, ld=home_ld)
+    page("index.html", "", "Guided, Unguided and Customized small group adventures planned to help you access the remote corners of the globe.", "home", body, ld=home_ld)
 
 
 APP_FEATURES = [
@@ -1731,9 +1761,8 @@ def build_about():
     body = f'''    <section class="hero hero-small">
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
-        <span class="label">About</span>
-        <h1>Let Curiosity Chart the Course</h1>
-        <p class="subtitle">Every trail you explore opens a door to the next.</p>
+        <h1>About Contour Expeditions</h1>
+        <p style="margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.6">It started with planning trips for friends.<br>Then their friends started asking.</p>
       </div>
     </section>
 
@@ -1813,6 +1842,7 @@ def transfer_fields():
     """Airport pickup and drop-off for trips that include transfers (owner, 2026-12-21: Fishermen's Trail).
     "No flights yet" lets the guest book now and confirm the places later."""
     out = ""
+    check_figures(TRIPS, os.path.join(SITE, "tools/trip-sheets"))
     for t in TRIPS:
         tr = t.get("transfers")
         if not tr:
@@ -2031,7 +2061,6 @@ def build_waitlist():
             <p class="summary-note wl-sooner" hidden><a class="text-link" href="reserve.html">See available dates →</a></p>
           </div>
         </aside>
-        </div>
         <div class="wl-next">
           <h2>What Happens Next</h2>
           <ol class="steps steps-compact">
@@ -2040,6 +2069,7 @@ def build_waitlist():
             <li><span class="pin">3</span><div><h3>You Book</h3><p>Once booking opens for your dates, you can reserve your trip. Your trip isn't reserved until then.</p></div></li>
             <li><span class="pin">4</span><div><h3>Begin Your Adventure</h3><p>We send you your trip details before you leave. Then it's time to go.</p></div></li>
           </ol>
+        </div>
         </div>
         </div>
         <div class="wl-form" id="waitlist-form">
