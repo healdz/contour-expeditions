@@ -1349,24 +1349,6 @@ def build_home():
       </div>
     </section>
 
-    <section class="section section-panel home-app" aria-labelledby="home-app-h">
-      <div class="container">
-        <div class="section-head center">
-          <span class="label">Your Trip on Your Phone</span>
-          <h2 id="home-app-h">The Contour Expeditions App</h2>
-          <p class="lead">All of the details of your trip in your pocket, with you the whole way.</p>
-        </div>
-        <div class="home-app-grid">
-        <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
-        <div>
-          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX-backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
-          <p><a class="btn" href="self-guided-trips.html#app">See How the App Works →</a></p>
-          {store_badges("", "app-stores app-stores-left")}
-        </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="why-h">
       <div class="container">
         <!-- Guest quotes go near here once real guests give them (with permission). Never a placeholder. -->
@@ -1381,6 +1363,24 @@ def build_home():
             <li><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></li>
             <li><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-panel home-app" aria-labelledby="home-app-h">
+      <div class="container">
+        <div class="section-head center">
+          <span class="label">Your Trip on Your Phone</span>
+          <h2 id="home-app-h">The Contour Expeditions App</h2>
+          <p class="lead">All of the details of your trip in your pocket, with you the whole way.</p>
+        </div>
+        <div class="home-app-grid">
+        <figure class="phone"><img src="assets/img/photos/app-map.jpg" alt="The Map screen of the Contour app: Day 2 of the Via Alpina on the topo map, with the day's elevation profile below" width="390" height="844" loading="lazy"></figure>
+        <div>
+          <p class="lead"><a href="trip-catalog.html">All of our trips</a> come with all of the details of your trip in the Contour Expeditions App. This includes a live offline GPX-backed topo map showing your daily routes and optional stops, a full packing list for each trip, local emergency numbers and support lines, and all of the booking details you'll need along the way. If you prefer paper, we also include this information as a PDF for every trip.</p>
+          <p><a class="btn" href="self-guided-trips.html#app">See How the App Works →</a></p>
+          {store_badges("", "app-stores app-stores-left")}
+        </div>
         </div>
       </div>
     </section>
