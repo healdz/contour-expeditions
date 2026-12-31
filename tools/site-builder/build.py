@@ -1274,17 +1274,37 @@ def trip_numbers():
         </div>'''
 
 
-# Our values, on the home page and the About page (owner, 2026-12-31: the two must match).
-# The third text is only added on the About page.
+# "Why Travel with Contour": the same on the home page and the About page (owner, 2026-12-31).
+WHY = [
+    ('Local Experience', 'Certified local guides lead our Guided Expeditions, and we use locally owned lodging.'),
+    ('Small Groups', 'Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.'),
+    ('Personally Planned', 'While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.'),
+]
+
+# "What Matters to Us" on the About page: the owner's own words (2026-12-31).
 VALUES = [
-    ('Local Experience', 'Certified local guides lead our Guided Expeditions, and we use locally owned lodging.', 'We work with local guides, hut keepers and hosts, and we pay them fairly.'),
-    ('Small Groups', 'Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.', 'We follow Leave No Trace principles.'),
-    ('Personally Planned', 'While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.', 'Every trip also has an emergency plan.'),
+    ("Curiosity", "Curiosity is our guiding principle at Contour Expeditions: curiosity to see the world and grow through experience."),
+    ("Local Partnerships", "Working at the local level is the best way to understand a culture and its natural environment. We always work with local partners to create the best experience."),
+    ("One of a Kind", "Contour lines are the fingerprints of the mountains, and your journey in them is just as unique. We believe in personalizing every trip to give you the best experience."),
+    ("Conservation", "The wild places of our world are slowly disappearing, and it is our responsibility to operate with sustainable practices to help keep our planet wild."),
 ]
 
 
-def values_list(more=False):
-    return "".join(f"<li><h3>{h}</h3><p>{t}{' ' + x if more else ''}</p></li>" for h, t, x in VALUES)
+def points_list(points):
+    return "".join(f"<li><h3>{h}</h3><p>{t}</p></li>" for h, t in points)
+
+
+def why_contour():
+    return f'''<div class="section-head center">
+          <span class="label">Why Contour</span>
+          <h2 id="why-h">Why Travel with Contour</h2>
+        </div>
+        <div class="why-split">
+          <img src="assets/img/photos/dolomites-hut-to-hut-summit-break.jpg" alt="Four hikers taking a break together on a grassy summit in the Dolomites" width="1920" height="1280" loading="lazy">
+          <ul>
+            {points_list(WHY)}
+          </ul>
+        </div>'''
 
 
 def build_home():
@@ -1373,16 +1393,7 @@ def build_home():
     <section class="section" aria-labelledby="why-h">
       <div class="container">
         <!-- Guest quotes go near here once real guests give them (with permission). Never a placeholder. -->
-        <div class="section-head center">
-          <span class="label">Why Contour</span>
-          <h2 id="why-h">Why Travel with Contour</h2>
-        </div>
-        <div class="why-split">
-          <img src="assets/img/photos/dolomites-hut-to-hut-summit-break.jpg" alt="Four hikers taking a break together on a grassy summit in the Dolomites" width="1920" height="1280" loading="lazy">
-          <ul>
-            {values_list()}
-          </ul>
-        </div>
+        {why_contour()}
       </div>
     </section>
 
@@ -1980,7 +1991,7 @@ def build_about():
       </div>
     </section>
 
-    <div class="tl-navrow ab-tabs"><nav class="tl-nav tl-in" aria-label="On this page"><a href="#who">Who We Are</a><a href="#trips">Our Trips</a><a href="#why">Why Travel with Us</a><a href="#values">What Matters to Us</a><a href="#zane">Meet Zane</a></nav></div>
+    <div class="tl-navrow ab-tabs"><nav class="tl-nav tl-in" aria-label="On this page"><a href="#who">Who We Are</a><a href="#trips">Our Trips</a><a href="#why">Why Contour</a><a href="#values">What Matters to Us</a><a href="#zane">Meet Zane</a></nav></div>
 
     <section class="section section-panel" id="who">
       <div class="container split">
@@ -2005,18 +2016,9 @@ def build_about():
       </div>
     </section>
 
-    <section class="section section-panel" id="why">
+    <section class="section section-panel" id="why" aria-labelledby="why-h">
       <div class="container">
-        <div class="section-head center"><span class="label">Why Contour</span><h2>Why Travel with Us</h2></div>
-        <div class="why-split">
-          <img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">
-          <ul>
-          <li><h3>A Real Person to Talk To</h3><p>When you contact us, Zane, the founder, answers you. That's true from your first email to the end of your trip.</p></li>
-          <li><h3>Bookings Done for You</h3><p>We book your huts and other lodging before you leave home, and send you the reservation codes.</p></li>
-          <li><h3>Our Own Trip App</h3><p>Our app has your maps, route notes and bookings, and it works without a phone signal. <a class="text-link" href="self-guided-trips.html#app">See the app →</a></p></li>
-          <li><h3>Help at Any Hour</h3><p>On Self-Guided Adventures, you can call our support line 24/7. On Guided Expeditions, you have a certified local partner guide with you.</p></li>
-          </ul>
-        </div>
+        {why_contour()}
       </div>
     </section>
 
@@ -2026,7 +2028,7 @@ def build_about():
         <div class="why-split why-flip">
           <img src="assets/img/photos/peru-huayhuash-pack-train.jpg" alt="A muleteer leading pack animals along a rocky ridge in Peru" loading="lazy">
           <ul>
-            {values_list(more=True)}
+            {points_list(VALUES)}
           </ul>
         </div>
       </div>
