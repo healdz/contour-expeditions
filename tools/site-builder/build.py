@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 151
+VER = 152
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -2033,7 +2033,14 @@ def build_about():
           <div>
             <span class="label">The Founder</span>
             <h2>Meet Zane Heald</h2>
-            <p class="lead">As the founder of Contour Expeditions, Zane is looking to share his lifelong passion for exploring the world's mountains with you.</p>
+            <!-- The bio and the quote are the owner's own words (2026-12-31). -->
+            <p>Raised in the mountains of Colorado, Zane has spent his life exploring the wilderness and planning adventures around the world.</p>
+            <p>Traveling to Chamonix, France as a teenager to climb and ski kick-started a dream to take the passion for his hometown mountains and apply it to seeing the remote corners of the world.</p>
+            <p>Two decades later, and after many stints spent living in South America, West Africa, and Europe, Zane founded Contour Expeditions to share his love for wild places with as many people as possible.</p>
+            <blockquote class="founder-quote">
+              <p>“Seeing the world firsthand is the best way to understand it and grow passionate about preserving it. Contour Expeditions exists to bring that experience and passion that has shaped me to as many people as possible.”</p>
+              <footer>Zane Heald, Founder, Contour Expeditions</footer>
+            </blockquote>
             {socials()}
           </div>
         </div>
