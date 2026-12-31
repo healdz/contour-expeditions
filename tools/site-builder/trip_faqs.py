@@ -29,10 +29,9 @@ def _ecuador(night, extra="hotel nights in Quito"):
 
 
 def _rooms(what, also, not_covered):
-    return f"The price covers {what}, {also}route notes, GPX files and a 24/7 support line. It doesn't cover {not_covered} or travel insurance." + _LIST
+    return f"The price covers {what}, {also}route notes, GPX files, the Contour app and a 24/7 support line. It doesn't cover {not_covered} or travel insurance." + _LIST
 
 
-APP = "the Contour app, "
 _HB = "Half board means the price includes breakfast and dinner at {where}. {more}You pay for your own lunches, snacks and drinks. "
 _PICOS_HB = "The dinners are simple and filling. "
 _PICOS_CASH = "The refuges sell drinks and often packed lunches. Bring cash, because most don't take cards."
@@ -72,7 +71,7 @@ ANSWERS = {
     "dolomites-hut-to-hut/vajolet": {
         HALF: _HB.format(where="all three rifugios", more="Dinner usually has several courses. ") + "Most rifugios sell packed lunches.",
         FERRATA: "No. The climb to Passo delle Coronelle has a few short sections with cables to hold on to. You need to be comfortable with heights.",
-        INC: _rooms("three nights in rifugios with half board (breakfast and dinner)", "your cable car ticket up to Ciampedie, " + APP, "flights, the local bus back to Vigo"),
+        INC: _rooms("three nights in rifugios with half board (breakfast and dinner)", "your cable car ticket up to Ciampedie, ", "flights, the local bus back to Vigo"),
     },
     "dolomites-hut-to-hut/alta-via-1": {
         FERRATA: "No. There are a few short sections with cables to hold on to.",
@@ -84,16 +83,16 @@ ANSWERS = {
     },
     "picos-de-europa/lakes": {
         HALF: _HB.format(where="both refuges", more=_PICOS_HB) + _PICOS_CASH,
-        INC: _rooms("two nights in refuges with half board (breakfast and dinner)", APP, "flights, the bus to the lakes"),
+        INC: _rooms("two nights in refuges with half board (breakfast and dinner)", "", "flights, the bus to the lakes"),
     },
     "picos-de-europa/vindio": {
         HALF: _HB.format(where="all three refuges", more=_PICOS_HB) + "Dinner on your night in Caín isn't included. " + _PICOS_CASH,
-        INC: _rooms("three nights in refuges with half board (breakfast and dinner), and a night in a guesthouse in Caín", APP, "flights, the bus to the lakes, dinner in Caín"),
+        INC: _rooms("three nights in refuges with half board (breakfast and dinner), and a night in a guesthouse in Caín", "", "flights, the bus to the lakes, dinner in Caín"),
         WHEN: "Go between mid-June and the end of September. There can still be snow on the high passes in June, so July to September is best for this loop. From October, the days are short and the weather is less reliable.",
     },
     "picos-de-europa/grand": {
         HALF: _HB.format(where="all four refuges", more=_PICOS_HB) + "Dinners at the guesthouses in Caín, Bulnes and Poncebos aren't included. " + _PICOS_CASH,
-        INC: _rooms("four nights in refuges with half board (breakfast and dinner), and three nights in village guesthouses", APP, "flights, the bus to the lakes, the Bulnes funicular, dinners at the guesthouses"),
+        INC: _rooms("four nights in refuges with half board (breakfast and dinner), and three nights in village guesthouses", "", "flights, the bus to the lakes, the Bulnes funicular, dinners at the guesthouses"),
         WHEN: "Go between late June and mid-September. There can still be snow on the high passes in June. Later in the autumn, the days are short and the weather is less reliable.",
     },
     "portugal-fishermens-trail/alentejo": {
@@ -120,7 +119,7 @@ ANSWERS = {
     },
     "slovenia-julian-alps/summit": {
         FERRATA: "Yes, or you can add a local partner guide for the summit day. The route to the top of Triglav is a via ferrata, with big drops on both sides of the last ridge. You need a harness, a via ferrata lanyard and a helmet. They aren't included, but we can arrange rental.",
-        INC: _rooms("five nights in huts with half board (breakfast and dinner)", APP, "flights, luggage transfer, via ferrata equipment"),
+        INC: _rooms("five nights in huts with half board (breakfast and dinner)", "", "flights, luggage transfer, via ferrata equipment"),
         WHEN: "Go between July and mid-September, when every hut is open. There can still be snow on the high paths in July. " + _STORM,
     },
 }
@@ -143,9 +142,9 @@ SUPPORT = "What support do I get on the trip?"
 
 
 def support(x):
-    """The support answer on every unguided trip, for a trip or one version of it. It mentions the app only if the included list does."""
+    """The support answer on every unguided trip, for a trip or one version of it. Every self-guided trip comes with the app (owner, 2026-12-31)."""
     return ("You travel only with the people you came with, and at your own pace. We give you route notes and GPX tracks, which are map files you can follow on a phone or GPS watch. You can also call our 24/7 support line and reach our team. "
-            + ("The Contour app also shows your route and where you are on a map that works offline. " if any("Contour app" in i for i in x["included"]) else "")
+            + "The Contour app also shows your route and where you are on a map that works offline. "
             + "If something changes, we can rebook accommodation, arrange transfers, or coordinate with local rescue services.")
 
 

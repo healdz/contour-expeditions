@@ -1469,7 +1469,7 @@ def app_section():
     return f'''    <section class="section app-feature" id="app">
       <div class="container">
         <div class="section-head"><span class="label">The Contour App</span><h2>Your Trip on Your Phone</h2>
-          <p class="lead">Most of our self-guided trips come with the Contour Expeditions app, for iPhone and Android. Each trip page says whether the app is included. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p></div>
+          <p class="lead">All of our self-guided trips come with the Contour Expeditions app, for iPhone and Android. Before you travel, we send you a trip code. Enter it in the app to load your trip. After that, you can use the app without a phone signal.</p></div>
         <div class="app-layout">
           <div class="phones">{phones}</div>
           <figure class="app-video">
