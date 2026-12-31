@@ -34,6 +34,27 @@ BASES = {
     "bottle":       dict(url=US("1602143407151-7111542de6e8"), crop=(120, 880, 2160)),
     "bottle-wide":  dict(url=US("1787920814270-15fb7cadf3c3").replace("w=2400", "w=4800"), crop=(1420, 270, 2000)),
     "laptop":       dict(url=US("1663354027456-ce6a7e07d212"), crop=(520, 0, 1440)),
+    # closer and other views of the Contour Merch items (big: fetch the photo at twice the size; mask: outline to use)
+    "hoodie-front-close": dict(url=PX(8217400), big=1, crop=(1010, 1740, 700), recolor=BLACK, mask="hoodie-front"),
+    "tee-front-close": dict(url=US("1571455786673-9d9d6c194f90"), big=1, crop=(1160, 330, 700), neutral=True),
+    "tee-hang":     dict(url=PX(8532616), crop=(560, 60, 1230)),
+    "crew-close":   dict(url=US("1620799140408-edc6dcb6d633"), big=1, crop=(800, 330, 860), recolor=FOREST, mask="crew"),
+    "crew-worn":    dict(url=US("1595211877493-41a4e5f236b3"), crop=(330, 1150, 1760), recolor=FOREST, mask="crew-worn"),
+    "quarterzip-close": dict(url=US("1793055840883-65ac35599c2e"), big=1, crop=(1180, 1440, 640), grey_bg=True),
+    "quarterzip-worn": dict(url=US("1788169709821-8800cc91284b"), crop=(480, 1500, 1720), recolor=(250, 247, 241), unblue=True, mask="quarterzip-worn"),
+    "trucker-close": dict(url=PX(9558708).replace("w=2400", "w=4800"), crop=(2100, 830, 920)),
+    "trucker-flat": dict(url=US("1678721938524-1a3ee398de2a"), crop=(610, 100, 1190)),
+    "beanie-rust-close": dict(url=US("1618354691792-d1d42acfd860"), crop=(800, 1640, 780), recolor=RUST),
+    "beanie-black-close": dict(url=US("1618354691792-d1d42acfd860"), crop=(800, 1640, 780)),
+    "beanie-rust-held": dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280), recolor=RUST, mask="beanie-held"),
+    "beanie-black-held": dict(url=US("1612887726773-e64e20cf08fe"), crop=(700, 0, 1280), recolor=(46, 45, 46), mask="beanie-held"),
+    "bottle-close": dict(url=US("1602143407151-7111542de6e8"), crop=(740, 1610, 920)),
+    "bottle-cap":   dict(url=US("1602143407151-7111542de6e8"), crop=(700, 900, 1000)),
+    "bottle-wide-close": dict(url=US("1787920814270-15fb7cadf3c3").replace("w=2400", "w=4800"), crop=(1900, 1080, 1040)),
+    "bottle-wide-cap": dict(url=US("1787920814270-15fb7cadf3c3").replace("w=2400", "w=4800"), crop=(1820, 330, 1130)),
+    "laptop-close": dict(url=US("1663354027456-ce6a7e07d212"), crop=(845, 405, 800)),
+    # plain cloth and paper, drawn, for the designs up close
+    "cloth-black":  dict(solid=(27, 28, 30)), "paper": dict(solid=(226, 223, 216)),
     "card":         dict(url=US("1627618998627-70a92a874cc2"), crop=(690, 0, 1280)),
 }
 # foreground box (or polygon) in 2400px photo coordinates, for the garments we recolour
@@ -58,6 +79,9 @@ def wide_bottle(im):
 
 def clean(im, key):
     """Take the stock item's own label off, so only our logo is on it: copy plain cloth from beside it."""
+    if "1612887726773" in key:   # leather patch on the cuff of the held beanie
+        q = im.astype(np.float32); m = np.zeros(im.shape[:2], np.float32); m[968:1158, 1222:1420] = 1; m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+        return np.clip(q * (1 - m) + np.roll(q, (-3, 215), (0, 1)) * m, 0, 255).astype(np.uint8)
     def copy(dst, off, feather=9):
         x0, y0, x1, y1 = dst; m = np.zeros(im.shape[:2], np.float32); m[y0:y1, x0:x1] = 1; m = cv2.GaussianBlur(m, (0, 0), feather)[..., None]
         src = np.roll(im, (off[1], off[0]), (0, 1)).astype(np.float32); f = lambda a: cv2.GaussianBlur(a, (0, 0), 40)
@@ -70,17 +94,24 @@ def clean(im, key):
     return im
 
 def crop(name):
-    b = BASES[name]; key = b["url"].split("/")[-1].split("?")[0]; p = os.path.join(SRC, key.replace(".jpeg", "") + ".jpg")
+    b = BASES[name]
+    if "solid" in b:
+        g = np.random.default_rng(1); im = np.ones((H, W, 3), np.float32) * np.float32(b["solid"][::-1]) / 255; yy, xx = np.mgrid[0:H, 0:W]
+        n = cv2.GaussianBlur(g.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .8) * .5 + (np.sin(xx * 1.9) * np.sin(yy * 1.5) * .35 if name == "cloth-black" else 0)
+        im *= (1 + .10 * n * (1 if name == "cloth-black" else .12) + .16 * (.5 - np.hypot(xx - W * .4, yy - H * .3) / 1100))[..., None]; return np.clip(im, 0, 1).astype(np.float32), (0, 0, 1)
+    if b.get("big"): b = dict(b, url=b["url"].replace("w=2400", "w=4800"))
+    key = ("big-" if b.get("big") else "") + b["url"].split("/")[-1].split("?")[0]; p = os.path.join(SRC, key.replace(".jpeg", "") + ".jpg")
     if not os.path.exists(p):
         os.makedirs(SRC, exist_ok=True); subprocess.run(["curl", "-sf", "-o", p, b["url"]], check=True)
     im = clean(cv2.imread(p), key); x, y, w = b["crop"]; h = int(w * 1.25); k = W / w
-    im = im[y:y + h, x:x + w]
+    if b.get("big"): z = im.shape[1] / 2400; im = im[round(y * z):round((y + h) * z), round(x * z):round((x + w) * z)]; w, h = im.shape[1], im.shape[0]
+    else: im = im[y:y + h, x:x + w]
     if im.shape[0] < h - 3 or im.shape[1] < w - 3: print("crop outside photo", name, im.shape, w, h)
     return cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, (x, y, k)
 
 def mask_for(name, im, M):
     """Garment mask: a rough outline (masks.json) sharpened with GrabCut."""
-    x, y, k = M; key = "fivepanel" if name.startswith(("fivepanel", "closeup")) else name.split("-")[0] if name.startswith("beanie") else name
+    x, y, k = M; key = BASES[name]["mask"] if "mask" in BASES[name] else "fivepanel" if name.startswith(("fivepanel", "closeup")) else name.split("-")[0] if name.startswith("beanie") else name
     m = np.full((H, W), cv2.GC_BGD, np.uint8)
     outer = np.zeros((H, W), np.uint8); 
     for poly in POLY[key]["in"]: cv2.fillPoly(outer, [np.int32([((a - x) * k, (b - y) * k) for a, b in poly])], 1)
@@ -89,7 +120,7 @@ def mask_for(name, im, M):
     m[(cv2.dilate(outer, el) > 0) & (outer == 0)] = cv2.GC_PR_BGD
     m[cv2.erode(cv2.copyMakeBorder(outer, 40, 40, 40, 40, cv2.BORDER_REPLICATE), el)[40:-40, 40:-40] > 0] = cv2.GC_FGD
     for poly in POLY[key].get("out", []): cv2.fillPoly(m, [np.int32([((a - x) * k, (b - y) * k) for a, b in poly])], cv2.GC_BGD)
-    if POLY[key].get("grab", True):
+    if POLY[key].get("grab", True) and (outer == 0).mean() > .02:
         cv2.grabCut((im * 255).astype(np.uint8), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
     a = ((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD)).astype(np.uint8)
     a = cv2.morphologyEx(cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((5, 5)))
@@ -123,6 +154,8 @@ def load(name):
         hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); w = np.clip((hsv[..., 1] - .28) / .12, 0, 1) * ((hsv[..., 0] > 48) & (hsv[..., 0] < 72))
         w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.2)[..., None]; L = lum(im)[..., None]
         im = im * (1 - w) + (L ** .8 * np.array([.80, .84, .78])) * w
+    if b.get("unblue"):
+        hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); w = (((hsv[..., 0] > 180) & (hsv[..., 0] < 250)) * .8).astype(np.float32); w = cv2.GaussianBlur(w, (0, 0), 2)[..., None]; im = im * (1 - w) + lum(im)[..., None] * 1.05 * w
     if "recolor" in b: im = recolor(im, mask_for(name, im, M), b["recolor"])
     return np.clip(im, 0, 1).astype(np.float32), M
 
@@ -202,7 +235,7 @@ def laptop(a, r, h=640):
     return f
 
 def jobs():
-    trips = list(json.load(open(os.path.join(HERE, "build", "topo.json")))["areas"]); J = {}
+    trips = [t for t in json.load(open(os.path.join(HERE, "build", "topo.json")))["areas"] if not t.endswith("-card")]; J = {}
     for t in trips:
         J[f"hoodie-hex-men-{t}"] = ("hoodie-men", hoodie_men("hex-" + t, HX)); J[f"hoodie-hex-women-{t}"] = ("hoodie-women", hoodie_women("hex-" + t, HX))
         J[f"hoodie-line-men-{t}"] = ("hoodie-men", hoodie_men("line-" + t, LN)); J[f"hoodie-line-women-{t}"] = ("hoodie-women", hoodie_women("line-" + t, LN))
@@ -227,6 +260,27 @@ def jobs():
     J["beanie-rust"] = ("beanie-rust", lambda im, M: sew(im, M, WHT, INKT, 1190, 2262, 400, R=6, lit=.97))
     J["beanie-black"] = ("beanie-black", lambda im, M: sew(im, M, WHT, REDT, 1190, 2262, 400, R=6, lit=.95))
     J["bottlewide-logo"] = ("bottle-wide", lambda im, M: put(im, M, "bottle-logo", quad(2420, 1680, 760, 400 / 560), warp=0, fold=.1, cyl=.7, alpha=.96))
+    # closer looks and other views, so every item has a few pictures
+    J["hoodie-front-close"] = ("hoodie-front-close", J["hoodie-front"][1]); J["tee-front-close"] = ("tee-front-close", J["tee-front"][1])
+    J["hoodie-plain-men"] = ("hoodie-men", lambda im, M: im); J["hoodie-plain-women"] = ("hoodie-women", lambda im, M: im); J["tee-plain"] = ("tee-men", lambda im, M: im)
+    J["tee-hang"] = ("tee-hang", lambda im, M: put(im, M, "lockup", quad(1430, 640, 215, 400 / 560), warp=1, fold=.6, alpha=1))
+    J["crew-close"] = ("crew-close", J["crew-ridge"][1]); J["crew-worn"] = ("crew-worn", lambda im, M: put(im, M, "ridges", quad(1190, 1960, 560, 1.8), warp=3, alpha=.95))
+    J["quarterzip-close"] = ("quarterzip-close", J["quarterzip"][1]); J["quarterzip-worn"] = ("quarterzip-worn", lambda im, M: sew(im, M, INKT, REDT, 1690, 2110, 215, rot=1, R=5, phi=6))
+    J["trucker-close"] = ("trucker-close", J["trucker"][1]); J["trucker-flat"] = ("trucker-flat", lambda im, M: sew(im, M, INKT, REDT, 1225, 690, 330, rot=2, R=2.6, phi=6, sag=.10))
+    for c, a in (("rust", INKT), ("black", REDT)):
+        J["beanie-close-" + c] = (f"beanie-{c}-close", J["beanie-" + c][1]); J["beanie-held-" + c] = (f"beanie-{c}-held", lambda im, M, a=a: sew(im, M, WHT, a, 1335, 1045, 205, rot=1, R=6, lit=.95))
+    J["bottle-close"] = ("bottle-close", bottle("bottle-logo", 400 / 560)); J["bottle-cap"] = ("bottle-cap", bottle("bottle-logo", 400 / 560))
+    J["bottlewide-close"] = ("bottle-wide-close", J["bottlewide-logo"][1]); J["bottlewide-cap"] = ("bottle-wide-cap", J["bottlewide-logo"][1])
+    flat = lambda a, r, w: (lambda im, M: put(im, M, a, (lambda h: quad(480, 600, h, r, rot=-4))(w / r), warp=0, fold=.05, alpha=1, shadow=7))
+    onb = lambda a, r, w: (lambda im, M: put(im, M, a, quad(1200, 2150, w / r, r, rot=-3), warp=0, fold=.1, cyl=.72, alpha=1, shadow=2, gloss=.04))
+    for n, r in (("logo", 960 / 1090), ("words", 1240 / 520), ("ridges", 1240 / 520), ("round", 1), ("topo", 960 / 1090)):
+        J["st-flat-" + n] = ("paper", flat("st-" + n, r, 840 if r > 2 else 720)); J["st-bottle-" + n] = ("bottle", onb("st-" + n, r, 780 if r > 2 else 610)); J["st-close-" + n] = ("laptop-close", laptop("st-" + n, r, 370 if r > 2 else 620 if r == 1 else 640))
+    # each trip item's own design up close (never another item's design: the white map used to stand in for all of them)
+    for t in trips:
+        J["close-hex-" + t] = ("cloth-black", lambda im, M, t=t: put(im, M, "hex-" + t, quad(480, 600, 1110, HX), warp=0, fold=.8))
+        J["close-line-" + t] = ("cloth-black", lambda im, M, t=t: put(im, M, "line-" + t, quad(480, 600, 1110, LN), warp=0, fold=.8))
+        J["close-bottle-" + t] = ("bottle-close", bottle("bottle-" + t, LB))
+        for n, r, w in (("sticker", 960 / 1090, 830), ("stickerdark", 960 / 1090, 830), ("stickername", 2, 880)): J[f"close-{n}-{t}"] = ("paper", flat(f"{n}-{t}", r, w))
     J["bottle-logo"] = ("bottle", bottle("bottle-logo", 400 / 560))
     for n, a, h in (("logo", 960 / 1090, 640), ("words", 1240 / 520, 370), ("ridges", 1240 / 520, 370), ("round", 1, 620), ("topo", 960 / 1090, 640)): J["st-" + n] = ("laptop", laptop("st-" + n, a, h))
     def pack(im, M):

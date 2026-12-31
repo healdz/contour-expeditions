@@ -48,12 +48,10 @@
   }
 
   function item() {
-    var p = prod(st.view), t = trip(st.trip), h = '<section class="sh-sec sh-first"><div class="container"><a class="sh-back" href="#trip-merch" data-back>← Back to the shop</a><div class="sh-item"><div class="sh-shots' + (p.map || p.imgs.length > 1 ? "" : " sh-one") + '">';
-    h += '<div class="sh-main"><img src="' + (st.img === 9 ? IMG + "map-" + st.trip + ".webp" : src(p, st.img, st)) + '" class="' + (st.img === 9 ? "is-map" : "") + '" alt="' + esc(st.img === 9 ? "The " + t.name + " map" : st.img ? (p.colors ? "Close-up of the stitched logo" : "Front, with our logo and name on the left chest") : alt(p, st)) + '" width="960" height="1200"></div>';
-    if (p.map || p.imgs.length > 1) {
-      h += '<div class="sh-thumbs">' + p.imgs.map(function (_, i) { return '<button type="button" data-img="' + i + '" aria-pressed="' + (st.img === i) + '" aria-label="' + (p.colors ? (i ? "Close-up" : "Whole hat") : i ? "Front" : p.imgs.length > 1 ? "Back" : "Photo") + '"><img src="' + src(p, i, st) + '" alt=""></button>'; }).join("") + (!p.map ? "" :
-        '<button type="button" data-img="9" aria-pressed="' + (st.img === 9) + '" aria-label="Map close up"><img class="is-map" src="' + IMG + 'map-' + st.trip + '.webp" alt=""></button>') + "</div>";
-    }
+    var p = prod(st.view), t = trip(st.trip), h = '<section class="sh-sec sh-first"><div class="container"><a class="sh-back" href="#trip-merch" data-back>← Back to the shop</a><div class="sh-item"><div class="sh-shots' + (p.imgs.length > 1 ? "" : " sh-one") + '">';
+    var shot = function (i) { return (p.shots || [])[i] || "Photo"; };
+    h += '<div class="sh-main"><img src="' + src(p, st.img, st) + '" alt="' + esc(st.img ? p.name + ": " + shot(st.img) : alt(p, st)) + '" width="960" height="1200"></div>';
+    if (p.imgs.length > 1) h += '<div class="sh-thumbs">' + p.imgs.map(function (_, i) { return '<button type="button" data-img="' + i + '" aria-pressed="' + (st.img === i) + '" aria-label="' + esc(shot(i)) + '"><img src="' + src(p, i, st) + '" alt=""></button>'; }).join("") + "</div>";
     h += '</div><form class="sh-buy" novalidate><h2 tabindex="-1">' + p.name + '</h2><p class="sh-price">$' + (p.amounts ? st.amount : p.price) + (p.unit ? " " + p.unit : "") + (p.amounts ? "" : S.orders ? "" : ' <span class="sh-sample">Sample price</span>') + "</p><p>" + p.text + "</p>";
     if (p.map) h += '<div class="sh-f"><div class="sh-lab">Trip map: <b>' + esc(t.name) + "</b></div>" + hexes() + "</div>";
     if (p.fits) h += '<div class="sh-f"><div class="sh-lab">Fit</div>' + fitBar() + "</div>";
@@ -92,12 +90,14 @@
       .then(function (r) { return r.json(); }).then(function (r) { if (/^https:\/\/checkout\.stripe\.com\//.test(r.url || "")) location.href = r.url; else bad(r.error); }).catch(function () { bad(); });
   }
 
+  // After a change of trip or fit, go back to the first photo if the one showing doesn't show that choice.
+  function keep(what) { var p = st.view && prod(st.view); if (p && p.imgs[st.img].indexOf(what) < 0) st.img = 0; }
   root.addEventListener("click", function (ev) {
     var b = ev.target.closest("button, a"); if (!b) return; var g = function (k) { return b.getAttribute("data-" + k); };
     if (b.hasAttribute("data-go")) { ev.preventDefault(); last = window.pageYOffset; var p = prod(g("go")); st.view = p.id; st.img = 0; st.size = ""; st.color = 0; st.qty = 1; st.fromShop = true; history.pushState({ v: p.id }, "", "#" + p.id); return draw(true); }
     if (b.hasAttribute("data-back")) { ev.preventDefault(); if (st.fromShop) return history.back(); st.view = null; history.replaceState(null, "", location.pathname); return draw(true); }
-    if (g("trip")) { st.trip = g("trip"); if (st.img === 1) st.img = 0; return draw(); }
-    if (g("fit")) { st.fit = g("fit"); if (st.view) st.img = 0; return draw(); }
+    if (g("trip")) { st.trip = g("trip"); keep("{trip}"); return draw(); }
+    if (g("fit")) { st.fit = g("fit"); keep("{fit}"); return draw(); }
     if (g("img")) { st.img = +g("img"); return draw(); }
     if (g("size")) { st.size = g("size"); return draw(); }
     if (g("color")) { st.color = +g("color"); return draw(); }

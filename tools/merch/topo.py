@@ -24,19 +24,24 @@ AREAS = {
     "via-alpina":  dict(route="route.json", step=100, sigma=2.6),
     "vajolet":     dict(route="vajolet-loop/route.json", step=60, sigma=2.4),
     "triglav":     dict(route="julian/route-summit.json", step=80, sigma=2.6),
-    "huayhuash":   dict(c=(-10.268, -76.905), half=9.0, step=100, sigma=2.6),
-    "chimborazo":  dict(c=(-1.469, -78.817), half=7.5, step=100, sigma=2.6),
-    "cotopaxi":    dict(c=(-0.6806, -78.4378), half=6.0, step=80, sigma=2.4),
+    "huayhuash":   dict(route="../business-kit/route-huayhuash-5-day.json", step=100, sigma=2.6),
+    "huayhuash-card": dict(c=(-10.268, -76.905), half=9.0, step=100, sigma=2.6),   # only the background of the business cards
+    "chimborazo":  dict(route="../merch/routes/chimborazo.json", c=(-1.469, -78.817), half=6.0, step=100, sigma=2.6),
+    "cotopaxi":    dict(route="../merch/routes/cotopaxi.json", c=(-0.6806, -78.4378), half=5.0, step=80, sigma=2.4),
     "picos":       dict(route="picos/route-vindio.json", step=100, sigma=2.6),
     "fishermens":  dict(route="fishermens/route-alentejo.json", step=20, sigma=2.2, coast=True),
-    "balkans":     dict(c=(43.14, 19.04), half=8.0, step=100, sigma=2.6),
-    "multisport":  dict(c=(46.535, 11.815), half=8.0, step=100, sigma=2.6),
-    "morocco":     dict(c=(30.56, -9.70), half=9.0, step=40, sigma=2.4, coast=True),
+    "balkans":     dict(route="../merch/routes/balkans.json", z=9, step=200, sigma=2.4, coast=True),
+    "multisport":  dict(route="../merch/routes/multisport.json", step=100, sigma=2.6),
+    "morocco":     dict(route="../merch/routes/morocco.json", z=10, step=100, sigma=2.4, coast=True),
 }
 
 def px(lat, lon, z):
     n = 256 * 2 ** z
     return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
+
+def back(x, y, z):
+    n = 256 * 2 ** z
+    return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n)))), x / n * 360 - 180
 
 def tile(z, x, y):
     p = f"{CACHE}/{z}-{x}-{y}.png"
@@ -71,7 +76,7 @@ def sea(g, ax):
 def build(name, a):
     z = a.get("z", 13)
     r = route(a["route"]) if "route" in a else []
-    if r:
+    if r and "c" not in a:
         P = [px(la, lo, z) for d in r for la, lo in d]
         xs, ys = [p[0] for p in P], [p[1] for p in P]
         cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
@@ -114,6 +119,7 @@ def build(name, a):
     ends = [[round((px(*d[-1], z)[0]-cx)*k, 1), round((px(*d[-1], z)[1]-cy)*k, 1)] for d in r]
     if r: ends.insert(0, [round((px(*r[0][0], z)[0]-cx)*k, 1), round((px(*r[0][0], z)[1]-cy)*k, 1)])
     la = r[0][0][0] if r else a["c"][0]
+    print(name, "middle", [round(v, 2) for v in back(cx, cy, z)])
     km = 2 * half * 156543.034 * math.cos(math.radians(la)) / 2 ** z / 1000
     print(name, "height km %.1f" % km, "levels", len(lines), int(g.min()), int(g.max()))
     return dict(lines=lines, route=rt, ends=ends, sea=sea(g, ax) if a.get("coast") else "", step=a["step"], km=round(km, 1), lo=int(g.min()), hi=int(g.max()))

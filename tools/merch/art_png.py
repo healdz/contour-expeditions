@@ -6,16 +6,16 @@ from art import INK, RED, WHITE, BONE, topo, logo_print, ridges, profile, T
 OUT = os.path.join(art.HERE, "build", "art"); os.makedirs(OUT, exist_ok=True)
 A = {}
 # the words printed under the map on every back: trip name and the middle of the map
-CAP = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "triglav": ("Triglav", "46.33° N   13.83° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
+CAP = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "triglav": ("Triglav", "46.33° N   13.83° E"), "huayhuash": ("Huayhuash", "10.31° S   76.92° W"),
        "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "cotopaxi": ("Cotopaxi", "0.68° S   78.44° W"), "picos": ("Anillo de Picos", "43.21° N   4.95° W"), "fishermens": ("Fishermen's Trail", "37.58° N   8.79° W"),
-       "balkans": ("Balkans Bikepacking", "43.14° N   19.04° E"), "multisport": ("Dolomites Multisport", "46.54° N   11.82° E"), "morocco": ("Moroccan Surf Safari", "30.56° N   9.70° W")}
+       "balkans": ("Balkans Bikepacking", "43.13° N   18.42° E"), "multisport": ("Dolomites Multisport", "46.52° N   11.82° E"), "morocco": ("Moroccan Surf Safari", "30.65° N   9.77° W")}
 NAME = re.search(r"<svg[^>]*>(.*)</svg>", open(os.path.join(art.HERE, "..", "..", "assets", "img", "logo-name.svg")).read(), re.S)[1]
 def words(w, col, x=0, y=0):
     """The words Contour Expeditions in the logo's own lettering, w wide, centred on x, top at y."""
     k = w / 366; return f'<g transform="translate({x - w / 2} {y}) scale({k:.4f}) translate(-255 -52)">{re.sub("#[0-9a-fA-F]{6}", col, NAME)}</g>'
 def under(s, k, col=WHITE):
     n, c = CAP[k]; return f'<g transform="translate(0 -110)">{s}</g>' + art.text(n.upper(), 0, 497, 66, col, 7, 500).replace("<text", '<text xml:space="preserve"') + art.text(c, 0, 560, 38, col, 5, 400).replace("<text", '<text xml:space="preserve"')
-for k in list(T["areas"]):
+for k in CAP:
     A["hex-" + k] = (900, 1240, under(topo(k, 1000, thin=2.4, bold=5.5), k)); A["pick-" + k] = (900, 1020, topo(k, 990, thin=3, bold=7.5, route_w=17, border=INK)); A["map-" + k] = (900, 1020, topo(k, 990, thin=2.4, bold=5.5, border=INK))
     A["line-" + k] = (900, 1240, under(topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=2.6, bold=6), k))
     A["bottle-" + k] = (900, 1040, topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=3, bold=6.5, accent=WHITE if False else "#e4694e", route_w=14))
@@ -37,7 +37,7 @@ A["st-words"] = (1240, 520, f'<rect x="-610" y="-250" width="1220" height="500" 
 A["st-ridges"] = (1240, 520, f'<rect x="-610" y="-250" width="1220" height="500" rx="250" fill="#fff"/><clipPath id="sr"><rect x="-584" y="-224" width="1168" height="448" rx="224"/></clipPath><g clip-path="url(#sr)"><rect x="-600" y="-250" width="1200" height="500" fill="#33483d"/>{ridges(-620, 620, -150, 210, 9, 38, BONE, "#e8745a", w=4, bold=10, every=3, red=3)}</g>')
 sun = f'<circle r="500" fill="#fff"/><clipPath id="sc"><circle r="352"/></clipPath><circle r="472" fill="{INK}"/><g clip-path="url(#sc)"><rect x="-400" y="-400" width="800" height="800" fill="#f0e7d6"/><circle cx="70" cy="-95" r="120" fill="{RED}"/><path transform="translate(-420 -60) scale({840/34:.4f} {250/13:.4f})" d="M0 9{art.RIDGE}V60H0Z" fill="#f0e7d6"/>{ridges(-420, 420, -60, 250, 10, 46, INK, None, w=5, bold=12, every=3)}</g><circle r="352" fill="none" stroke="{BONE}" stroke-width="10"/>'
 A["st-round"] = (1040, 1040, sun + f'<path id="ca" d="M-392 0A392 392 0 0 1 392 0" fill="none"/><path id="cb" d="M-440 0A440 440 0 0 0 440 0" fill="none"/><g font-family="Oswald" font-weight="500" fill="{WHITE}" text-anchor="middle"><text font-size="68" letter-spacing="13"><textPath href="#ca" startOffset="50%">CONTOUR EXPEDITIONS</textPath></text><text font-size="40" letter-spacing="5"><textPath href="#cb" startOffset="50%">WE PLAN THE ROUTE, YOU MAKE THE MEMORIES</textPath></text></g>')
-A["st-topo"] = (960, 1090, cut(H5) + f'<g transform="scale(.93)">{topo("chimborazo", 1000, fill="#33483d", line=BONE, thin=3.4, bold=8)}</g>' + f'<g transform="translate(0 0)">{logo_print(300)}</g>')
+A["st-topo"] = (960, 1090, cut(H5) + f'<g transform="scale(.93)">{topo("chimborazo", 1000, route=False, fill="#33483d", line=BONE, thin=3.4, bold=8)}</g>' + f'<g transform="translate(0 0)">{logo_print(300)}</g>')
 A["ridges"] = (1200, 667, ridges(-590, 590, -190, 300, 7, 40, BONE, RED, w=3, bold=8, every=3, red=3))
 p, _ = profile(1000, 330, INK, RED)
 A["profile"] = (1060, 480, f'<g transform="translate(0 -210)">{p}</g>' + art.text("SWISS VIA ALPINA", 0, 185, 44, INK, 11) + art.text("LAUTERBRUNNEN TO KANDERSTEG", 0, 225, 21, "#4a535b", 5, 400))
