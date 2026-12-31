@@ -959,7 +959,7 @@ def build_trip(t):
         faqs = [ex[0],
                 faqs[0],
                 faqs[1],
-                ("What's included in the trip?", t.get("included_faq") or "The price covers an experienced local partner guide, a cook, donkeys and their handlers to carry the gear, all meals on the trek, private transfers and camping fees. It doesn't cover flights or travel insurance. You'll find the full list for your trek under What's Included above."),
+                ("What's included in the trip?", t.get("included_faq") or "The price covers a certified local partner guide, a cook, donkeys and their handlers to carry the gear, all meals on the trek, private transfers and camping fees. It doesn't cover flights or travel insurance. You'll find the full list for your trek under What's Included above."),
                 ] + ex[1:]
     else:
         faqs.append(("What's included in the trip?", "The price includes: " + "; ".join(x[0].lower() + x[1:] for x in t["included"][:3]) + "; and more. It doesn't cover flights or travel insurance. You'll find the full list under What's Included above."))
@@ -1346,7 +1346,7 @@ def build_home():
         <ol class="steps steps-3">
           <li><span class="pin" aria-hidden="true">1</span><div><h3>Choose Your Trip</h3><p>Pick a trip from our catalog, customize one of them, or build your own from scratch with us.</p></div></li>
           <li><span class="pin" aria-hidden="true">2</span><div><h3>We Handle the Logistics</h3><p>We plan the route and book the places you'll stay. On guided trips, we also arrange the guides, permits and transport.</p></div></li>
-          <li><span class="pin" aria-hidden="true">3</span><div><h3>You Go Explore</h3><p>Follow the route at your own pace, or travel with an experienced local guide. You can call us 24/7.</p></div></li>
+          <li><span class="pin" aria-hidden="true">3</span><div><h3>You Go Explore</h3><p>Follow the route at your own pace, or travel with a certified local guide. You can call us 24/7.</p></div></li>
         </ol>
       </div>
     </section>
@@ -1361,7 +1361,7 @@ def build_home():
         <div class="why-split">
           <img src="assets/img/photos/dolomites-hut-to-hut-summit-break.jpg" alt="Four hikers taking a break together on a grassy summit in the Dolomites" width="1920" height="1280" loading="lazy">
           <ul>
-            <li><h3>Local Experience</h3><p>Experienced local guides lead our Guided Expeditions, and we use locally owned lodging.</p></li>
+            <li><h3>Local Experience</h3><p>Certified local guides lead our Guided Expeditions, and we use locally owned lodging.</p></li>
             <li><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></li>
             <li><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></li>
           </ul>
@@ -1486,7 +1486,7 @@ def featured_cards(rows, root=""):
 
 # Guided page: what the price covers. Every line must match the "included" lists of the guided trips in trips.py.
 GUIDED_INCLUDED = [
-    ("Your Guide", "An experienced guide from a local partner organization leads your trip. On the volcanoes in Ecuador, each guide climbs with two people on summit day."),
+    ("Your Guide", "A certified guide from a local partner organization leads your trip. On the volcanoes in Ecuador, each guide climbs with two people on summit day."),
     ("Places to Stay", "We book them for every night of the trip. Depending on the trip, you sleep in a tent, a mountain hut, a guesthouse or a hotel."),
     ("Meals", "In Peru, a cook makes all your meals on the trail. On the other trips, some meals are included, and the trip page lists which ones."),
     ("Transport", "We drive you between the places on the itinerary. The trip page says where we pick you up, such as Huaraz, Quito or Venice."),
@@ -1579,8 +1579,8 @@ def build_listing(kind):
     rows = FEATURED_BY_KIND[kind]
     assert len(rows) == 6 and all(any(t["slug"] == sl for t in trips) for sl, *_ in rows), f"FEATURED_BY_KIND: check the {kind} trips"
     if guided:
-        title, intro = "Guided Expeditions", "On a guided expedition, you travel in a small group led by an experienced local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
-        points = [("Local Partner Guides", "Every expedition is led by an experienced guide from one of the local partner organizations we work with."),
+        title, intro = "Guided Expeditions", "On a guided expedition, you travel in a small group led by a certified local guide from one of our partner organizations. We arrange the permits, meals, transport and places to stay."
+        points = [("Local Partner Guides", "Every expedition is led by a certified guide from one of the local partner organizations we work with."),
                   ("Small Groups", "We take no more than 10 guests on a trip. On summit days, each guide has fewer people to look after."),
                   ("Travel Arranged", "We arrange your transport and places to stay during the trip. Each trip page lists what's included and what isn't.")]
         other = ("self-guided-trips.html", "Would you rather go without a guide? See our Self-Guided Adventures →")
@@ -1615,7 +1615,7 @@ def build_listing(kind):
       <div class="container">
         <span class="label">{"Expeditions" if guided else "Adventures"}</span>
         <h1>{title}</h1>
-        <p class="subtitle">{"Small group trips with experienced local guides." if guided else "Travel at your own pace. We do the planning and booking."}</p>
+        <p class="subtitle">{"Small group trips with certified local guides." if guided else "Travel at your own pace. We do the planning and booking."}</p>
         <p class="ov-all-link"><a class="btn" href="trip-catalog.html#style={kind}">View All {title} →</a></p>
       </div>
     </section>
@@ -1966,7 +1966,7 @@ def build_about():
           <h2>Who We Are</h2>
           <p class="lead">Contour lines are the lines on a map that show how steep the land is. We plan our trips the same way: we study the land first, then work out the route.</p>
           <p>Contour Expeditions is a small company based in {BASE_CITY}. It started with planning trips for friends in the Andes, the Alps and the Balkans.</p>
-          <p>Our Guided Expeditions are led by experienced local partner guides. On our Self-Guided Adventures, we do the planning and booking, and you travel on your own. We also plan custom trips for people who already know where they want to go.</p>
+          <p>Our Guided Expeditions are led by certified local partner guides. On our Self-Guided Adventures, we do the planning and booking, and you travel on your own. We also plan custom trips for people who already know where they want to go.</p>
         </div>
         <img style="aspect-ratio: 4 / 5; object-position: 50% 62%" src="assets/img/photos/about-story-ridge.jpg" alt="Three climbers on a rocky ridge look out over glaciers and jagged peaks in early morning light" loading="lazy">
       </div>
@@ -1979,7 +1979,7 @@ def build_about():
           <li><h3>A Real Person to Talk To</h3><p>When you contact us, Zane, the founder, answers you. That's true from your first email to the end of your trip.</p></li>
           <li><h3>Bookings Done for You</h3><p>We book your huts and other lodging before you leave home, and send you the reservation codes.</p></li>
           <li><h3>Our Own Trip App</h3><p>Our app has your maps, route notes and bookings, and it works without a phone signal. <a class="text-link" href="self-guided-trips.html#app">See the app →</a></p></li>
-          <li><h3>Help at Any Hour</h3><p>On Self-Guided Adventures, you can call our support line 24/7. On Guided Expeditions, you have an experienced local partner guide with you.</p></li>
+          <li><h3>Help at Any Hour</h3><p>On Self-Guided Adventures, you can call our support line 24/7. On Guided Expeditions, you have a certified local partner guide with you.</p></li>
         </ul>
       </div>
     </section>
@@ -1988,7 +1988,7 @@ def build_about():
       <div class="container">
         <div class="section-head"><span class="label">Our Values</span><h2>What Matters to Us</h2></div>
         <div class="grid grid-3 numbered">
-          <div class="item"><h3>Safety First</h3><p>Every trip has an emergency plan. On guided trips, experienced local guides make cautious decisions and give you time to acclimatize.</p></div>
+          <div class="item"><h3>Safety First</h3><p>Every trip has an emergency plan. On guided trips, certified local guides make cautious decisions and give you time to acclimatize.</p></div>
           <div class="item"><h3>Local Partners</h3><p>We work with local guides, hut keepers and hosts, and we pay them fairly.</p></div>
           <div class="item"><h3>Low Impact</h3><p>We keep groups small, follow Leave No Trace principles, and use locally owned lodging where we can.</p></div>
         </div>

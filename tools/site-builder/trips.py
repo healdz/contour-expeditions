@@ -38,7 +38,7 @@ TRIPS = [
     "image": "peru-huayhuash.jpg", "thumb": "peru-huayhuash-card.jpg",
     "alt": "A turquoise glacial lake below the snow-covered peaks of the Cordillera Huayhuash",
     "card": "A guided camping trek in Peru's Cordillera Huayhuash. You cross passes above 5,000 m and camp below 6,000-metre peaks. Choose 5, 8 or 14 days.",
-    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You hike with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or hike the full circuit in 14 days.",
+    "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You hike with a certified local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or hike the full circuit in 14 days.",
     "picker": {
       "title": "Choose Your Trek",
       "intro": "All three treks follow the same loop. The 5-day trek takes in Laguna Carhuacocha, the Huayhuash camp and the two highest passes. The 8-day trek starts at the northern end, so it has two more passes, and it includes a rest day at Carhuacocha. Both of these finish at the village of Huayllapa. The 14-day trek goes all the way around. It starts with time in Huaraz to get used to the altitude, and has a rest day by a lake near the end.",
@@ -67,7 +67,7 @@ TRIPS = [
           ("Drive back to Huaraz", "Long drive", "After breakfast, you drive back to Huaraz on mountain roads and arrive in the evening. We can arrange a transfer to Lima for the next day."),
         ],
         "included": [
-          "Experienced local partner guide and camp cook",
+          "Certified local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals from the first day's lunch to the last day's breakfast",
           "3 nights camping and 1 night in Huayllapa",
@@ -111,7 +111,7 @@ TRIPS = [
           ("Drive back to Huaraz", "Long drive", "After breakfast, you drive back to Huaraz on mountain roads and arrive in the evening. We can arrange a transfer to Lima for the next day."),
         ],
         "included": [
-          "Experienced local partner guide and camp cook",
+          "Certified local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals from the first day's lunch to the last day's breakfast",
           "6 nights camping and 1 night in Huayllapa",
@@ -160,7 +160,7 @@ TRIPS = [
           ("Depart", "", "You travel back to Lima for your flight home."),
         ],
         "included": [
-          "Experienced local partner guide and camp cook",
+          "Certified local partner guide and camp cook",
           "Arrieros and burros to carry group and personal gear",
           "All meals on trek • breakfasts in Huaraz",
           "4 hotel nights in Huaraz • 9 nights full-service camping",
@@ -196,7 +196,7 @@ TRIPS = [
       "timing": "Your start date is the first day of the trek. The add-on is the three days before it. For example, if your trek starts on June 5, you arrive in Huaraz on June 2.",
     },
     "why": [
-      ("You Hike with a Guide", "An experienced local partner guide is with you for the whole trek. A cook comes too, and makes all your meals on the trail."),
+      ("You Hike with a Guide", "A certified local partner guide is with you for the whole trek. A cook comes too, and makes all your meals on the trail."),
       ("You Carry Only a Daypack", "Local arrieros and their burros move the camp each day, along with your overnight gear. Your daypack holds water, snacks and extra layers."),
       ("Time to Get Used to the Altitude", "The treks start above 4,000 m. You can spend three days in Huaraz first, so the high passes are easier on your body."),
     ],
@@ -268,7 +268,7 @@ TRIPS = [
     ],
     "colors": ("#6d7f7a", "#dfe5e2", "#2f3a36"),
     "card": "Climb Chimborazo, Cotopaxi or both with a local mountain guide. Both volcanoes have glaciers and are above 5,800 m.",
-    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides. Choose from the following guided climbs that take you up one of the volcanoes in 2 days, or climb both in 6 days.",
+    "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with certified local partner guides. Choose from the following guided climbs that take you up one of the volcanoes in 2 days, or climb both in 6 days.",
     "picker": {
       "title": "Choose Your Climb",
       "eyebrow": "Three Climbs",
@@ -314,7 +314,7 @@ TRIPS = [
           ("Summit night and return to Quito", "Start approx. 11 pm · summit window approx. 6–7:30 am · 6,263 m", "You start late in the evening and climb by headlamp for six to seven hours, crossing glaciers, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, collect your gear, hike to the vehicles and drive back to Quito. You arrive in the evening."),
         ],
         "included": [
-          "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+          "Certified local partner mountain guides (1 guide per 2 climbers on summit day)",
           "Transport from Quito and back",
           "Night at high camp with meals and water on the mountain",
           "Climbing equipment: boots, crampons, ice axe and warm layers",
@@ -352,7 +352,7 @@ TRIPS = [
           ("Summit night and return to Quito", "Start around midnight · summit approx. 5,897 m", "You start around midnight and climb the glacier by headlamp for six to seven hours, to reach the rim of the crater around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to the refuge for a hot drink, hike to the vehicles and drive back to Quito. Whether you can reach the summit depends on the state of the volcano and the glacier at the time."),
         ],
         "included": [
-          "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+          "Certified local partner mountain guides (1 guide per 2 climbers on summit day)",
           "Transport from Quito and back",
           "Night at the José Rivas refuge with meals",
           "Climbing equipment: boots, crampons, ice axe and warm layers",
@@ -393,7 +393,7 @@ TRIPS = [
           ("Chimborazo summit and return to Quito", "Start approx. 11 pm · summit 6,263 m", "You start late in the evening and climb the glacier by headlamp for six to seven hours, to reach the summit around sunrise. You're roped together in teams of two climbers and a guide. If there are more than two of you, you split into teams, each with its own guide. Afterwards, you climb down to high camp, hike to the vehicles and drive back to Quito. You arrive in the evening."),
         ],
         "included": [
-          "Experienced local partner mountain guides (1 guide per 2 climbers on summit days)",
+          "Certified local partner mountain guides (1 guide per 2 climbers on summit days)",
           "Transport throughout, from Quito and back",
           "Night at the José Rivas refuge, a mountain lodge and high camp, with meals",
           "1 night in a Quito hotel (breakfast)",
@@ -424,7 +424,7 @@ TRIPS = [
       ("Does the climb include acclimatization days?", "No. Every climb starts above 4,800 m, so we recommend arriving in Ecuador a few days early. You can also add our four acclimatization days to any climb when you book. We see greatly improved chances of summit success with a proper acclimatization plan."),
       ("Can transport to other parts of Ecuador be arranged?", "Yes. The price includes transport from Quito to the mountains and back. If you want to see other parts of Ecuador, we can arrange transport and extra nights. Ask us when you book."),
     ],
-    "included_faq": "The price covers experienced local partner mountain guides, climbing equipment, park fees and permits, meals and lodging on the mountain, and transport from Quito. It doesn't cover flights or travel insurance. You'll find the full list for your climb under What's Included above.",
+    "included_faq": "The price covers certified local partner mountain guides, climbing equipment, park fees and permits, meals and lodging on the mountain, and transport from Quito. It doesn't cover flights or travel insurance. You'll find the full list for your climb under What's Included above.",
     "fitness": "Fitness requirements vary by climb. All reach summits above 5,800 m on long overnight pushes. No technical skills are needed, but altitude and cold are the real challenge. See each version's details above.",
     "dates": [],
     "loop_note": "The faint line shows both volcanoes.",
@@ -471,7 +471,7 @@ TRIPS = [
       ("Depart", "", "We drive you back to Venice."),
     ],
     "included": [
-      "Local partner mountain guide for via ferrata and climbing days",
+      "Certified local partner mountain guide for via ferrata and climbing days",
       "Cycling guide and road or e-bike rental",
       "Via ferrata kit, harness, and helmet",
       "6 hotel nights • 1 rifugio night",
@@ -489,7 +489,7 @@ TRIPS = [
     ],
     "why": [
       ("Something New Every Day", "You hike, cycle, climb rock and climb via ferratas, all in one week."),
-      ("Beginners Welcome", "Experienced local guides are with you on the climbing and via ferrata days, so you can try both for the first time."),
+      ("Beginners Welcome", "Certified local guides are with you on the climbing and via ferrata days, so you can try both for the first time."),
       ("Equipment and Transport Included", "The price covers your bike, via ferrata kit and helmet, the lift tickets, and transport from Venice and back."),
     ],
     "dates": [("2027: Jul 3 – Jul 10", "$3,900 USD", "available"), ("2027: Sep 4 – Sep 11", "$3,900 USD", "available"), ("2028: Early July", "TBD", "waitlist")],
@@ -721,7 +721,7 @@ TRIPS = [
     # Guided since 2026-12-24 (owner): a partner organization runs daily surf trips from Taghazout; transport from Agadir can be provided.
     # Length, price, group size, inclusions and the daily plan are proposals until the partner confirms them.
     "card": "A week of guided surfing based out of Taghazout, Morocco. Each day, a local surf guide will take you to the best waves in the secret spots of Morocco's southern coast.",
-    "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
+    "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with a certified local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
     "itinerary": [
       ("Arrive in Taghazout", "", "You fly into Agadir and travel up the coast to Taghazout. We can arrange the transport. At the guesthouse, you meet your guide and get your surfboard and wetsuit."),
       ("Warm-up day around Tamraght", "", "You start on the easier waves just south of the village, at places such as Banana Point and Devil's Rock. This gives your guide a chance to see how well everyone surfs."),
@@ -733,7 +733,7 @@ TRIPS = [
       ("Depart", "", "You travel home. We can arrange your transport back to Agadir."),
     ],
     "included": [
-      "Experienced local partner surf guide on all 6 surf days",
+      "Certified local partner surf guide on all 6 surf days",
       "Daily transport from Taghazout to the best breaks",
       "7 nights in a surf guesthouse in Taghazout with breakfast",
       "Packed lunches on surf days",
@@ -1353,7 +1353,7 @@ TRIPS = [
           "24/7 emergency support line while you're on trail",
         ],
         "excluded": [
-          "A guide (an experienced local partner guide for the summit day can be added; ask us)",
+          "A guide (a certified local partner guide for the summit day can be added; ask us)",
           "Via ferrata kit: harness, via ferrata lanyard and helmet (we can arrange rental)",
           "Flights and travel to Lake Bohinj",
           "Hotel nights before or after the trek (we can book them)",

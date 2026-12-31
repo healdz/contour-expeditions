@@ -19,12 +19,12 @@ _TENT = "Yes, and it doesn't cost extra. You'll share a tent with another travel
 
 
 def _peru(nights, meals, not_covered):
-    return (f"The price covers an experienced local partner guide, a cook, donkeys and their handlers to carry the gear, {nights}, {meals}, "
+    return (f"The price covers a certified local partner guide, a cook, donkeys and their handlers to carry the gear, {nights}, {meals}, "
             f"private transfers from Huaraz and back, camping and park fees, and the Contour app. It doesn't cover {not_covered}." + _LIST)
 
 
 def _ecuador(night, extra="hotel nights in Quito"):
-    return ("The price covers experienced local partner mountain guides, with one guide for every two climbers on the summit climb, " + night +
+    return ("The price covers certified local partner mountain guides, with one guide for every two climbers on the summit climb, " + night +
             f", climbing equipment, park fees and permits, transport from Quito and back, and the Contour app. It doesn't cover flights, {extra} or travel insurance." + _LIST)
 
 
@@ -131,7 +131,7 @@ EXTRA = {
         ("When is the best time to go?", "The trip runs from October to March, when this coast gets its best swell."),
     ],
     "dolomites-multisport": [
-        ("Do I need climbing or cycling experience?", "You don't need any climbing or via ferrata experience. Partner guides teach you, and the equipment is included. For the Sella Ronda, you need to be comfortable riding a bike on mountain roads. You can choose a road bike or an e-bike."),
+        ("Do I need climbing or cycling experience?", "You don't need any climbing or via ferrata experience. Certified partner guides teach you, and the equipment is included. For the Sella Ronda, you need to be comfortable riding a bike on mountain roads. You can choose a road bike or an e-bike."),
     ],
     "balkans-bikepacking": [
         ("What kind of bike do I need?", "You need a gravel bike with bags, because the route mixes gravel tracks and quiet roads. You can bring your own, or rent a gravel bike and bags from us as an add-on. If your bike breaks on the trip, we can put you in touch with a local mechanic."),

@@ -2011,7 +2011,7 @@
      "24/7 emergency support line while you're on trail"
     ],
     "excluded": [
-     "A guide (an experienced local partner guide for the summit day can be added; ask us)",
+     "A guide (a certified local partner guide for the summit day can be added; ask us)",
      "Via ferrata kit: harness, via ferrata lanyard and helmet (we can arrange rental)",
      "Flights and travel to Lake Bohinj",
      "Hotel nights before or after the trek (we can book them)",
@@ -2120,7 +2120,7 @@
   "duration": "5, 8 or 14 Days",
   "difficulty": 4,
   "summary": "A guided camping trek in Peru's Cordillera Huayhuash. You cross passes above 5,000 m and camp below 6,000-metre peaks. Choose 5, 8 or 14 days.",
-  "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You hike with an experienced local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or hike the full circuit in 14 days.",
+  "overview": "The Huayhuash is a small range of 6,000-metre peaks in the Peruvian Andes. A trail runs all the way around it, over passes above 5,000 m and past lakes fed by glaciers. You hike with a certified local guide. Local mule drivers, called arrieros, load the camp onto burros (donkeys), so you carry only a daypack. Choose from the following guided treks that take you through the highlights of the range in 5 or 8 days, or hike the full circuit in 14 days.",
   "facts": [
    [
     "Duration",
@@ -2190,13 +2190,14 @@
      }
     ],
     "included": [
-     "Experienced local partner guide and camp cook",
+     "Certified local partner guide and camp cook",
      "Arrieros and burros to carry group and personal gear",
      "All meals from the first day's lunch to the last day's breakfast",
      "3 nights camping and 1 night in Huayllapa",
      "Private vehicle from Huaraz to the trailhead and back",
      "Community camping fees and national park entry",
-     "Satellite communicator, first-aid kit, and emergency oxygen"
+     "Satellite communicator, first-aid kit, and emergency oxygen",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Lima and transport to Huaraz",
@@ -2271,13 +2272,14 @@
      }
     ],
     "included": [
-     "Experienced local partner guide and camp cook",
+     "Certified local partner guide and camp cook",
      "Arrieros and burros to carry group and personal gear",
      "All meals from the first day's lunch to the last day's breakfast",
      "6 nights camping and 1 night in Huayllapa",
      "Private vehicle from Huaraz to the trailhead and back",
      "Community camping fees and national park entry",
-     "Satellite communicator, first-aid kit, and emergency oxygen"
+     "Satellite communicator, first-aid kit, and emergency oxygen",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Lima and transport to Huaraz",
@@ -2382,13 +2384,14 @@
      }
     ],
     "included": [
-     "Experienced local partner guide and camp cook",
+     "Certified local partner guide and camp cook",
      "Arrieros and burros to carry group and personal gear",
      "All meals on trek • breakfasts in Huaraz",
      "4 hotel nights in Huaraz • 9 nights full-service camping",
      "Private transfers between Huaraz and the trailheads",
      "Community camping fees and national park entry",
-     "Satellite communicator, first-aid kit, and emergency oxygen"
+     "Satellite communicator, first-aid kit, and emergency oxygen",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Lima",
@@ -2511,7 +2514,7 @@
   "duration": "2 or 6 Days",
   "difficulty": 5,
   "summary": "Climb Chimborazo, Cotopaxi or both with a local mountain guide. Both volcanoes have glaciers and are above 5,800 m.",
-  "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with experienced local partner guides. Choose from the following guided climbs that take you up one of the volcanoes in 2 days, or climb both in 6 days.",
+  "overview": "The Avenue of the Volcanoes is a long valley south of Quito with high volcanoes on both sides. Fit beginners can climb two of them. Cotopaxi (5,897 m) is one of the highest active volcanoes in the world. Chimborazo (6,263 m) is Ecuador's highest mountain, and its summit is the farthest point from the centre of the Earth. You climb with certified local partner guides. Choose from the following guided climbs that take you up one of the volcanoes in 2 days, or climb both in 6 days.",
   "facts": [
    [
     "Duration",
@@ -2566,12 +2569,13 @@
      }
     ],
     "included": [
-     "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+     "Certified local partner mountain guides (1 guide per 2 climbers on summit day)",
      "Transport from Quito and back",
      "Night at high camp with meals and water on the mountain",
      "Climbing equipment: boots, crampons, ice axe and warm layers",
      "National park entry and climbing permits",
-     "Snacks and drinks during the climb"
+     "Snacks and drinks during the climb",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Quito",
@@ -2624,12 +2628,13 @@
      }
     ],
     "included": [
-     "Experienced local partner mountain guides (1 guide per 2 climbers on summit day)",
+     "Certified local partner mountain guides (1 guide per 2 climbers on summit day)",
      "Transport from Quito and back",
      "Night at the José Rivas refuge with meals",
      "Climbing equipment: boots, crampons, ice axe and warm layers",
      "National park entry and climbing permits",
-     "Snacks and drinks during the climb"
+     "Snacks and drinks during the climb",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Quito",
@@ -2702,13 +2707,14 @@
      }
     ],
     "included": [
-     "Experienced local partner mountain guides (1 guide per 2 climbers on summit days)",
+     "Certified local partner mountain guides (1 guide per 2 climbers on summit days)",
      "Transport throughout, from Quito and back",
      "Night at the José Rivas refuge, a mountain lodge and high camp, with meals",
      "1 night in a Quito hotel (breakfast)",
      "Climbing equipment: boots, crampons, ice axe and warm layers",
      "National park entry and climbing permits",
-     "Snacks and drinks during the climbs"
+     "Snacks and drinks during the climbs",
+     "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
     ],
     "excluded": [
      "International flights to Quito",
@@ -2877,13 +2883,14 @@
    }
   ],
   "included": [
-   "Local partner mountain guide for via ferrata and climbing days",
+   "Certified local partner mountain guide for via ferrata and climbing days",
    "Cycling guide and road or e-bike rental",
    "Via ferrata kit, harness, and helmet",
    "6 hotel nights • 1 rifugio night",
    "7 breakfasts • 5 dinners",
    "All lift tickets on the itinerary",
-   "Private Venice transfers and all ground transport"
+   "Private Venice transfers and all ground transport",
+   "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
   ],
   "excluded": [
    "International flights",
@@ -2896,7 +2903,7 @@
   "faqs": [
    [
     "Do I need climbing or cycling experience?",
-    "You don't need any climbing or via ferrata experience. Partner guides teach you, and the equipment is included. For the Sella Ronda, you need to be comfortable riding a bike on mountain roads. You can choose a road bike or an e-bike."
+    "You don't need any climbing or via ferrata experience. Certified partner guides teach you, and the equipment is included. For the Sella Ronda, you need to be comfortable riding a bike on mountain roads. You can choose a road bike or an e-bike."
    ]
   ],
   "image": "https://contour-expeditions.com/assets/img/photos/dolomites-multisport-card.jpg",
@@ -2936,7 +2943,7 @@
   "duration": "8 Days",
   "difficulty": 3,
   "summary": "A week of guided surfing based out of Taghazout, Morocco. Each day, a local surf guide will take you to the best waves in the secret spots of Morocco's southern coast.",
-  "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with an experienced local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
+  "overview": "Taghazout is a fishing village on Morocco's Atlantic coast that has become known for its surf. You stay there all week and go out each day with a certified local partner guide. The guide chooses where to surf based on the swell, the wind and your level.",
   "facts": [
    [
     "Duration",
@@ -3007,12 +3014,13 @@
    }
   ],
   "included": [
-   "Experienced local partner surf guide on all 6 surf days",
+   "Certified local partner surf guide on all 6 surf days",
    "Daily transport from Taghazout to the best breaks",
    "7 nights in a surf guesthouse in Taghazout with breakfast",
    "Packed lunches on surf days",
    "Surfboard and wetsuit for the week",
-   "24/7 support line"
+   "24/7 support line",
+   "The Contour app: your bookings, packing list, emergency numbers and a map that works offline"
   ],
   "excluded": [
    "International flights",
