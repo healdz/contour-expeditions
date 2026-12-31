@@ -18,7 +18,7 @@ def under(s, k, col=WHITE):
 for k in CAP:
     A["hex-" + k] = (900, 1240, under(topo(k, 1000, thin=2.4, bold=5.5), k)); A["pick-" + k] = (900, 1020, topo(k, 990, thin=3, bold=7.5, route_w=17, border=INK)); A["map-" + k] = (900, 1020, topo(k, 990, thin=2.4, bold=5.5, border=INK))
     A["line-" + k] = (900, 1240, under(topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=2.6, bold=6), k))
-    A["bottle-" + k] = (900, 1040, topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=3, bold=6.5, accent=WHITE if False else "#e4694e", route_w=14))
+    A["bottle-" + k] = (900, 1240, under(topo(k, 980, fill="none", line=WHITE, border=WHITE, thin=3, bold=6.5, accent="#e4694e", route_w=14), k))
     A["sticker-" + k] = (960, 1090, f'<g stroke-linejoin="round"><polygon points="{art.HEX}" fill="#fff" stroke="#fff" stroke-width="76"/></g>' + topo(k, 1000, thin=2.6, bold=6)
         + f'<polygon points="{art.HEX}" fill="none" stroke="{INK}" stroke-width="16" stroke-linejoin="round"/>')
     dark = f'<g stroke-linejoin="round"><polygon points="{art.HEX}" fill="#17181a" stroke="#17181a" stroke-width="76"/></g>' + topo(k, 1000, fill="none", line=WHITE, thin=2.6, bold=6, accent="#e4694e") + f'<polygon points="{art.HEX}" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'
