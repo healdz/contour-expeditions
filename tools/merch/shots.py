@@ -36,6 +36,10 @@ for c, v in (("black", 11256), ("grey", 11261), ("navy", 13254)): J["crew-" + c]
 for c, v in (("black", 16717), ("light-grey", 16737)): J["quarterzip-" + c] = (674, v, {"embroidery_chest_left": E("stitch-chest")}, {f"quarterzip-{c}": 6480, f"quarterzip-men-{c}": 6473, f"quarterzip-women-{c}": 6478, f"quarterzip-back-{c}": 6479})
 for s in ("logo", "words", "ridges", "round", "topo"): J["st-" + s] = (957, 24966, {"front": ("digital", "st-" + s)}, {f"st-{s}": 28014, f"st-{s}-lid": 28024, f"st-{s}-book": 28019})
 J["fronts"] = (*men, {"front": D("chest-a")}, {"hoodie-front-men": 19837, "hoodie-logo": 27309, "hoodie-logo-women": 27310, "hoodie-logo-folded": 19934, "hoodie-logo-back": 19982})
+# Trip quarter zip: Printful can't stitch the logo and print the back on the same one, so both are printed (DTF).
+for c, v in (("", 16717), ("-navy", 16742), ("-light-grey", 16737)):
+    for t in TRIPS: J[f"quarterzip-trip-{t}{c}"] = (674, v, {"chest_left_dtf": ("dtfilm", "stitch-chest"), "back_dtf": ("dtfilm", f"back-line{'inkw' if 'light' in c else 'w'}-{t}")},
+        {f"quarterzip-trip-{t}{c}": 6467} | ({f"quarterzip-trip-front{c}": 6466, f"quarterzip-trip-side{c}": 6488} if t == TRIPS[0] else {}))
 J["fronts-women"] = (*women, {"front": D("chest-d")}, {"hoodie-front-women": 29021})
 J["tee-fronts"] = (*tee, {"front": D("chest-b")}, {"tee-front-men": 2305, "tee-logo": 2280, "tee-logo-women": 25998, "tee-logo-folded": 25726, "tee-logo-back": 2259})
 J["tee-front-women"] = (*teew, {"front": D("chest-d")}, {"tee-front-women": 20552})
