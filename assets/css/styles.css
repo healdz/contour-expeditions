@@ -799,6 +799,9 @@ a.addon-callout-link .text-link { display: inline-block; }
 .founder img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); max-width: 420px; width: 100%; }
 .founder figure { margin: 0; max-width: 420px; }
 .founder figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 0.85rem; }
+.founder-quote { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.4rem; border: 0; border-left: 3px solid var(--accent); }
+.founder-quote p { margin: 0; font-family: var(--font-body); font-size: 1.12rem; font-style: italic; line-height: 1.6; text-transform: none; letter-spacing: 0; }
+.founder-quote footer { margin-top: 0.6rem; color: var(--slate); font-size: 0.9rem; }
 .footer-base { color: var(--slate); margin-top: 0.5rem; font-size: 0.9rem; }
 .contact-list .socials { margin-top: 0.5rem; }
 
