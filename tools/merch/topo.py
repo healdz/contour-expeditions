@@ -3,7 +3,7 @@
 Elevation: AWS Terrain Tiles (Terrarium), a free public elevation model. Routes: our traced trip routes.
 Writes build/topo.json: per design, contour paths in a 1000-unit box, with the hexagon and the route.
 """
-import io, json, math, os, urllib.request
+import time, io, json, math, os, urllib.request
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, label, zoom as nzoom
@@ -41,7 +41,11 @@ def px(lat, lon, z):
 def tile(z, x, y):
     p = f"{CACHE}/{z}-{x}-{y}.png"
     if not os.path.exists(p):
-        urllib.request.urlretrieve(f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png", p)
+        for i in range(4):   # the server drops a connection now and then
+            try: urllib.request.urlretrieve(f"https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png", p); break
+            except OSError:
+                if i == 3: raise
+                time.sleep(1 + i)
     a = np.asarray(Image.open(p).convert("RGB")).astype(float)
     return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
 
@@ -65,7 +69,7 @@ def sea(g, ax):
     return out
 
 def build(name, a):
-    z = 13
+    z = a.get("z", 13)
     r = route(a["route"]) if "route" in a else []
     if r:
         P = [px(la, lo, z) for d in r for la, lo in d]
@@ -76,7 +80,7 @@ def build(name, a):
         for x, y in P:
             dx, dy = abs(x - cx), abs(y - cy)
             m = max(m, dx / (14.6 / 16.8), dy + dx * (8.4 / 14.6))
-        half = m * 1.13
+        half = m * 1.13 * a.get("wide", 1)   # wide: more country around the route (business cards)
     else:
         cx, cy = px(*a["c"], z)
         mpp = 156543.034 * math.cos(math.radians(a["c"][0])) / 2 ** z

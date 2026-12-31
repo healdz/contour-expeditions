@@ -233,6 +233,10 @@ Optional trip fields:
   - Huts are shared dorms; slippers are not provided, so bring flip-flops or spare shoes.
   - Liner rental is €10 per night. The owner gave euros, but CHF may be correct; still to confirm.
 
+## Business cards and letterhead (owner, 2026-12-30)
+- Made by `tools/business-kit/` (see its README). Finished files are in the project folder, `business/cards and letterhead/`; the letterhead Google Docs are in Drive, "Contour Letterhead and Business Cards" inside the shared trip sheets folder.
+- Three card designs are waiting for the owner's pick. Suggested printer: MOO, Luxe paper, because one pack can have a different trip map on each back.
+
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.
 - **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; bio and portrait are still placeholders.

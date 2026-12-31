@@ -2,3 +2,5 @@
 __pycache__/
 tools/merch/build/
 tools/merch/__pycache__/
+tools/business-kit/maps.json
+tools/business-kit/__pycache__/
