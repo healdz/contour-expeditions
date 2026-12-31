@@ -16,7 +16,8 @@ for t in TRIPS:
     J[f"tee-hex-women-{t}"] = (*teew, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}": 20550, f"tee-hex-flat-women-{t}": 26080})
     J["bottle-" + t] = (382, 16030, {"default": ("uv", "bottle-" + t)}, {"bottle-" + t: 22986, "bottle-hand-" + t: 20019})
     J["mug-" + t] = (407, 11189, {"default": ("sublimation", "mug-" + t)}, {"mug-" + t: 3325, "mug-out-" + t: 3330, "mug-hand-" + t: 3328})
-    for s in ("sticker", "stickerdark", "stickername"): J[f"{s}-{t}"] = (957, 24966, {"front": ("digital", f"{s}-{t}")}, {f"{s}-{t}": 28014, f"{s}-lid-{t}": 28024, f"{s}-book-{t}": 28019})
+    for s in ("sticker", "stickerdark"): J[f"{s}-{t}"] = (358, 10165, {"default": ("digital", f"{s}-{t}")}, {f"{s}-{t}": 19014, f"{s}-flat-{t}": 19002, f"{s}-book-{t}": 19050, f"{s}-car-{t}": 19066})   # 5.5 in kiss-cut
+    for s in ("stickername",): J[f"{s}-{t}"] = (957, 24966, {"front": ("digital", f"{s}-{t}")}, {f"{s}-{t}": 28014, f"{s}-lid-{t}": 28024, f"{s}-book-{t}": 28019})
 for s in ("logo", "words", "ridges", "round", "topo"): J["st-" + s] = (957, 24966, {"front": ("digital", "st-" + s)}, {f"st-{s}": 28014, f"st-{s}-lid": 28024, f"st-{s}-book": 28019})
 J["fronts"] = (*men, {"front": D("chest-a")}, {"hoodie-front-men": 19837, "hoodie-logo": 27309, "hoodie-logo-women": 27310, "hoodie-logo-folded": 19934, "hoodie-logo-back": 19982})
 J["fronts-women"] = (*women, {"front": D("chest-d")}, {"hoodie-front-women": 29021})
@@ -57,5 +58,5 @@ if __name__ == "__main__":
             a = Image.new("L", (1000, 1000)); p = (x - m.width // 2, y - m.height // 2); a.paste(m.getchannel("A").point(lambda v: v * 32 // 100), (p[0] + 4, p[1] + 7))
             S.paste("#2a2a2a", (0, 0), a.filter(ImageFilter.GaussianBlur(9))); S.paste(m, p, m)
         S.save(f"{out}/{pic}.jpg", quality=86, optimize=True, progressive=True)
-    for t in TRIPS: sheet("stickerset-" + t, [("sticker-" + t, 400, 270, 310), ("stickerdark-" + t, 400, 730, 310), ("stickername-" + t, 620, 500, 760)])
+    for t in TRIPS: sheet("stickerset-" + t, [("sticker-" + t, 380, 275, 325), ("stickerdark-" + t, 380, 725, 325), ("stickername-" + t, 590, 500, 795)])
     sheet("st-pack", [("st-logo", 285, 185, 250), ("st-topo", 285, 500, 250), ("st-round", 285, 815, 250), ("st-words", 560, 500, 560), ("st-ridges", 560, 500, 830)])
