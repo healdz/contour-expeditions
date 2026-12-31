@@ -1417,6 +1417,7 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .cat-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .cat-head p { margin: 0; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.03em; }
 .cat-count:focus { outline: 0; }
+.cat-pick { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
 .cat-head label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; background: #fff; box-shadow: 0 0 14px 12px #fff; }
 .cat-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .cat-chips[hidden] { display: none; }

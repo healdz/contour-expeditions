@@ -2065,7 +2065,7 @@
     if (!form) return;
     var data = JSON.parse(document.getElementById("catalog-data").textContent);
     var main = document.querySelector(".cat-main"), list = main.querySelector(".cat-list"), none = main.querySelector(".cat-none"), top = document.querySelector(".cat-none-top");
-    var count = main.querySelector(".cat-count"), chips = main.querySelector(".cat-chips"), sort = main.querySelector(".cat-sort");
+    var count = main.querySelector(".cat-count"), chips = main.querySelector(".cat-chips"), sort = main.querySelector(".cat-sort"), price = main.querySelector(".cat-price");
     var search = document.getElementById("cat-q"), toggle = form.querySelector(".cat-toggle"), panel = form.querySelector(".cat-filters");
     var showBtn = form.querySelector(".cat-show"), hint = form.querySelector(".cat-hint");
     var from = form.elements.from, to = form.elements.to, group = form.elements.group;
@@ -2181,12 +2181,13 @@
       });
       data.trips.forEach(function (t) {
         t.el.hidden = trips.indexOf(t) < 0;
-        t.rank = Math.min.apply(null, t.options.filter(function (o) { return !o.el.hidden; }).map(function (o) { return sort.value ? o[sort.value] : place.get(t) || 0; }));
+        t.rank = Math.min.apply(null, t.options.filter(function (o) { return !o.el.hidden; }).map(function (o) { return sort.value === "price-high" ? -o.price : sort.value ? o[sort.value] : place.get(t) || 0; }));
       });
       var order = data.trips.slice().sort(function (a, b) { return a.rank === b.rank ? a.order - b.order : a.rank - b.rank; });
       if (order.some(function (t, i) { return list.children[i] !== t.el; })) order.forEach(function (t) { list.appendChild(t.el); });
 
-      count.textContent = trips.length ? plural(trips.length, "trip") + ", " + plural(show.length, "option") : "No trips";
+      count.textContent = !trips.length ? "No Trips" : show.length === options.length ? "All Our Trips" : "Trips That Fit Your Choices"; // no numbers here (owner, 2026-12-31)
+      price.value = on.price.length > 1 ? "many" : on.price[0] || ""; // the same choice as the price boxes on the left
       toggle.querySelector("span").textContent = active ? "(" + active + ")" : "";
       showBtn.textContent = trips.length ? "Show " + plural(trips.length, "Trip") : "No Trips Fit";
 
@@ -2306,6 +2307,10 @@
     count.tabIndex = -1;
     panel.addEventListener("change", changed);
     sort.addEventListener("change", changed);
+    price.addEventListener("change", function () {
+      form.querySelectorAll('[name="price"]').forEach(function (b) { b.checked = b.value === price.value; });
+      changed();
+    });
     toggle.addEventListener("click", function () { openPanel(toggle.getAttribute("aria-expanded") !== "true"); });
     showBtn.addEventListener("click", function () { openPanel(false); main.scrollIntoView(); count.focus({ preventScroll: true }); });
     // Emptying the box (or its ×) brings every trip back straight away; a new search waits for Search or Enter.
