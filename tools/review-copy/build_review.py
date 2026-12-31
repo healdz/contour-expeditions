@@ -4,7 +4,9 @@
 
 Run it after build.py. It copies the pages and only the files they use, turns clean links into .html links, stops the forms
 from sending, and adds a bar with a page picker. Publish OUT_DIR to the artifact named in CLAUDE.md ("Review copy")."""
-import glob, html, os, re, shutil, sys
+import base64, glob, html, io, json, os, re, shutil, sys
+
+from PIL import Image  # pip install pillow
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -79,5 +81,28 @@ assert js.count("window.location.search") >= 4 and js.count(PIECE) == 1
 os.makedirs(OUT + "/assets/js", exist_ok=True)
 open(OUT + "/assets/js/main.js", "w", encoding="utf-8").write(js.replace(PIECE, "").replace("window.location.search", '(window.CE_QUERY || "")'))
 shutil.copyfile(HERE + "/review.js", OUT + "/review.js")
+# The shop's pictures (over 170 files) go into one small file, because an artifact takes a limited number of files.
+if os.path.isfile(OUT + "/assets/shop/shop.js"):
+    pics = {}
+    for f in sorted(glob.glob(REPO + "/assets/shop/*.jpg") + glob.glob(REPO + "/assets/shop/*.webp")):
+        im = Image.open(f)
+        im.thumbnail((640, 640))
+        b = io.BytesIO()
+        im.save(b, "WEBP", quality=62)
+        pics[os.path.basename(f)] = "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
+    open(OUT + "/assets/shop/pictures.js", "w").write("window.SHOP_PICS = " + json.dumps(pics) + """;
+(function () {
+  if (window.SHOP) window.SHOP.orders = "";  // the review copy never takes an order
+  function fix(i) { var m = /assets\\/shop\\/([\\w-]+\\.(?:jpg|webp))$/.exec(i.getAttribute("src") || ""); if (m && SHOP_PICS[m[1]]) i.src = SHOP_PICS[m[1]]; }
+  function all() { [].forEach.call(document.images, fix); }
+  new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+  all();
+})();
+""")
+    m = OUT + "/merchandise.html"
+    s = open(m, encoding="utf-8").read()
+    s, n = re.subn(r'(<script[^>]*src="assets/shop/shop\.js)', r'<script src="assets/shop/pictures.js"></script>\n\1', s)
+    assert n == 1
+    open(m, "w", encoding="utf-8").write(s)
 files = [os.path.join(d, f) for d, _, fs in os.walk(OUT) for f in fs]
 print(len(PAGES), "pages,", len(files), "files,", round(sum(map(os.path.getsize, files)) / 1e6, 1), "MB")
