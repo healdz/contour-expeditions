@@ -796,7 +796,13 @@ a.addon-callout-link .text-link { display: inline-block; }
 
 /* About: founder block, footer base line */
 .founder { align-items: center; }
+@media (min-width: 861px) { .split.founder { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 3.5rem; } } /* no empty strip beside the photo */
 .founder img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); max-width: 420px; width: 100%; }
+.founder figure { margin: 0; max-width: 420px; }
+.founder figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 0.85rem; }
+.founder-quote { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.4rem; border: 0; border-left: 3px solid var(--accent); }
+.founder-quote p { margin: 0; font-family: var(--font-body); font-size: 1.12rem; font-style: italic; line-height: 1.6; text-transform: none; letter-spacing: 0; }
+.founder-quote footer { margin-top: 0.6rem; color: var(--slate); font-size: 0.9rem; }
 .footer-base { color: var(--slate); margin-top: 0.5rem; font-size: 0.9rem; }
 .contact-list .socials { margin-top: 0.5rem; }
 
@@ -939,12 +945,6 @@ a.addon-callout-link .text-link { display: inline-block; }
 @media (max-width: 560px) { .app-list { grid-template-columns: 1fr; } .phones { gap: 0.5rem; } .phone { padding: 4px; border-radius: 16px; } .phone img { border-radius: 12px; } .phone:nth-child(2) { transform: translateY(-0.75rem); } }
 
 /* About page: Why Contour */
-.why-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
-.why-list li { border-top: 2px solid var(--accent); padding-top: 0.8rem; }
-.why-list h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
-.why-list p { margin: 0; color: var(--slate); font-size: 0.95rem; }
-@media (max-width: 960px) { .why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .why-list { grid-template-columns: 1fr; } }
 .photo-credits { margin: 0 0 2.5rem; font-size: 0.8rem; color: var(--slate); }
 .photo-credits a { color: inherit; }
 
@@ -1018,6 +1018,7 @@ a.addon-callout-link .text-link { display: inline-block; }
 .why-split li + li { margin-top: 1.25rem; }
 .why-split h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
 .why-split p { margin: 0; color: var(--slate); }
+@media (min-width: 861px) { .why-flip { grid-template-columns: 1fr 1.1fr; } .why-flip img { order: 2; } } /* About: photo on the right */
 @media (max-width: 860px) { .why-split { grid-template-columns: 1fr; gap: 2rem; } .why-split img { height: auto; min-height: 0; aspect-ratio: 3 / 2; } }
 /* The Trips We Offer: four numbers in a row across the middle of the page */
 .section-head.trips-head { margin-bottom: 2rem; }
@@ -1316,6 +1317,16 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 /* Home page (owner, 2026-12-30): gaps between sections 30% smaller than .section; the photo keeps the normal .hero height */
 .hero-home { align-items: center; overflow: visible; z-index: 2; }
 .hero-home ~ .section:not(.cta-band) { padding-block: clamp(2.45rem, 5.6vw, 4.55rem); }
+/* About page (owner, 2026-12-31): less space between sections than the home page, like the Guided and Self-Guided pages */
+.hero-about ~ .section:not(.cta-band) { padding-block: clamp(1.6rem, 3vw, 2.4rem); scroll-margin-top: 16px; }
+.hero-about ~ .section .section-head { margin-bottom: 1.25rem; }
+.hero-about ~ .section .trips-stats { margin-bottom: 0; padding: 1.25rem 0; }
+#trips h2 a { color: inherit; text-decoration: none; }
+#trips h2 a:hover { color: var(--accent-dark); }
+.ab-all { margin: 1.5rem 0 0; text-align: center; }
+.hero-quote { margin: 0.9rem 0 0; max-width: 780px; }
+.hero-quote p { margin: 0; font-size: 1.15rem; font-style: italic; line-height: 1.6; }
+.hero-quote footer { margin-top: 0.5rem; font-size: 0.95rem; }
 .hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
 .hero-home .container { padding: 5.25rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
 .hero-home .container { z-index: 2; pointer-events: none; } /* clicks beside the search reach the trip link */

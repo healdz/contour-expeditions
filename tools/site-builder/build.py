@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 151
+VER = 155
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1263,6 +1263,30 @@ def home_photos(root):
       </div>'''
 
 
+def trip_numbers():
+    """Four numbers for the home page and the About page. The last two are typed in: check them when trips change."""
+    n_countries = len({c for t in TRIPS for c in catalog.COUNTRIES[t["slug"]]} - {"Liechtenstein"})
+    return f'''<div class="stats trips-stats">
+          <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
+          <div><strong>{n_countries}</strong><span>Countries</span></div>
+          <div><strong>2 to 23</strong><span>Days per Trip</span></div>
+          <div><strong>6,263 m</strong><span>Highest Summit</span></div>
+        </div>'''
+
+
+# Our values, on the home page and the About page (owner, 2026-12-31: the two must match).
+# The third text is only added on the About page.
+VALUES = [
+    ('Local Experience', 'Certified local guides lead our Guided Expeditions, and we use locally owned lodging.', 'We work with local guides, hut keepers and hosts, and we pay them fairly.'),
+    ('Small Groups', 'Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.', 'We follow Leave No Trace principles.'),
+    ('Personally Planned', 'While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.', 'Every trip also has an emergency plan.'),
+]
+
+
+def values_list(more=False):
+    return "".join(f"<li><h3>{h}</h3><p>{t}{' ' + x if more else ''}</p></li>" for h, t, x in VALUES)
+
+
 def build_home():
     root = ""
     featured = featured_cards(FEATURED, root)
@@ -1271,7 +1295,7 @@ def build_home():
 {home_photos(root)}
       <div class="container">
         <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Contour lines are the fingerprints of the mountains and we believe your experience in them should be just as unique. Work with us to plan a Self-Guided, Guided or Customized Expedition grounded in local experience, small groups, and personally planned to meet your needs.</p>
+        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. Work with us to plan a Self-Guided, Guided or Customized Expedition anywhere in the world, grounded in local experience, small groups, and personally planned to meet your needs.</p>
 {trip_search(root)}
       </div>
     </section>
@@ -1318,12 +1342,7 @@ def build_home():
           <h2 id="trips-h">The Trips We Offer</h2>
           <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb up the tallest peak in Ecuador to a 23-day trek across Switzerland. See a few featured ones below.</p>
         </div>
-        <div class="stats trips-stats">
-          <div><strong>{sum(len(t.get("variants") or [t]) for t in TRIPS)}</strong><span>Trips</span></div>
-          <div><strong>{n_countries}</strong><span>Countries</span></div>
-          <div><strong>2 to 23</strong><span>Days per Trip</span></div>
-          <div><strong>6,263 m</strong><span>Highest Summit</span></div>
-        </div>
+        {trip_numbers()}
         <div class="section-head feat-head">
           <div>
           <h3 id="feat-h">Featured Trips</h3>
@@ -1361,9 +1380,7 @@ def build_home():
         <div class="why-split">
           <img src="assets/img/photos/dolomites-hut-to-hut-summit-break.jpg" alt="Four hikers taking a break together on a grassy summit in the Dolomites" width="1920" height="1280" loading="lazy">
           <ul>
-            <li><h3>Local Experience</h3><p>Certified local guides lead our Guided Expeditions, and we use locally owned lodging.</p></li>
-            <li><h3>Small Groups</h3><p>Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.</p></li>
-            <li><h3>Personally Planned</h3><p>While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.</p></li>
+            {values_list()}
           </ul>
         </div>
       </div>
@@ -1950,16 +1967,22 @@ def build_customize():
     page("customize.html", "Customize Your Adventure", "Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.", "customize", body)
 
 
+# The owner's own words (2026-12-31), under the page title and in the bio.
+FOUNDER_QUOTE = "“Seeing the world firsthand is the best way to understand it and grow passionate about conserving it. Contour Expeditions exists to bring that experience and passion that has shaped me to as many people as possible.”"
+
+
 def build_about():
-    body = f'''    <section class="hero hero-small">
+    body = f'''    <section class="hero hero-small hero-about">
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
         <h1>About Contour Expeditions</h1>
-        <p style="margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.6">It started with planning trips for friends.<br>Then their friends started asking.</p>
+        <blockquote class="hero-quote"><p>{FOUNDER_QUOTE}</p><footer>Zane Heald, Founder</footer></blockquote>
       </div>
     </section>
 
-    <section class="section section-panel">
+    <div class="tl-navrow ab-tabs"><nav class="tl-nav tl-in" aria-label="On this page"><a href="#who">Who We Are</a><a href="#trips">Our Trips</a><a href="#why">Why Travel with Us</a><a href="#values">What Matters to Us</a><a href="#zane">Meet Zane</a></nav></div>
+
+    <section class="section section-panel" id="who">
       <div class="container split">
         <div>
           <span class="label">Our Story</span>
@@ -1972,37 +1995,61 @@ def build_about():
       </div>
     </section>
 
-    <section class="section why">
+    <hr class="route-divider">
+
+    <section class="section" id="trips">
       <div class="container">
-        <div class="section-head"><span class="label">Why Contour</span><h2>Why Travel with Us</h2></div>
-        <ul class="why-list">
+        <div class="section-head center"><span class="label">Our Trips</span><h2><a href="trip-catalog.html">Our Trips at a Glance</a></h2></div>
+        {trip_numbers()}
+        <p class="ab-all"><a class="btn" href="trip-catalog.html">Full Trip Catalog →</a></p>
+      </div>
+    </section>
+
+    <section class="section section-panel" id="why">
+      <div class="container">
+        <div class="section-head center"><span class="label">Why Contour</span><h2>Why Travel with Us</h2></div>
+        <div class="why-split">
+          <img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">
+          <ul>
           <li><h3>A Real Person to Talk To</h3><p>When you contact us, Zane, the founder, answers you. That's true from your first email to the end of your trip.</p></li>
           <li><h3>Bookings Done for You</h3><p>We book your huts and other lodging before you leave home, and send you the reservation codes.</p></li>
           <li><h3>Our Own Trip App</h3><p>Our app has your maps, route notes and bookings, and it works without a phone signal. <a class="text-link" href="self-guided-trips.html#app">See the app →</a></p></li>
           <li><h3>Help at Any Hour</h3><p>On Self-Guided Adventures, you can call our support line 24/7. On Guided Expeditions, you have a certified local partner guide with you.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-panel">
-      <div class="container">
-        <div class="section-head"><span class="label">Our Values</span><h2>What Matters to Us</h2></div>
-        <div class="grid grid-3 numbered">
-          <div class="item"><h3>Safety First</h3><p>Every trip has an emergency plan. On guided trips, certified local guides make cautious decisions and give you time to acclimatize.</p></div>
-          <div class="item"><h3>Local Partners</h3><p>We work with local guides, hut keepers and hosts, and we pay them fairly.</p></div>
-          <div class="item"><h3>Low Impact</h3><p>We keep groups small, follow Leave No Trace principles, and use locally owned lodging where we can.</p></div>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="values">
+      <div class="container">
+        <div class="section-head center"><span class="label">Our Values</span><h2>What Matters to Us</h2></div>
+        <div class="why-split why-flip">
+          <img src="assets/img/photos/peru-huayhuash-pack-train.jpg" alt="A muleteer leading pack animals along a rocky ridge in Peru" loading="lazy">
+          <ul>
+            {values_list(more=True)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-panel" id="zane">
       <div class="container">
         <div class="split founder">
-          <img style="aspect-ratio: 4 / 5" src="assets/img/photos/about-zane.jpg" alt="Zane, founder of Contour Expeditions, with another climber on a rocky summit above the clouds" loading="lazy">
+          <figure>
+            <img style="aspect-ratio: 4 / 5" src="assets/img/photos/about-zane.jpg" alt="Zane Heald, founder of Contour Expeditions, with his mom on a rocky summit above the clouds" loading="lazy">
+            <figcaption>Zane Heald climbing the Grand Teton with his mom</figcaption>
+          </figure>
           <div>
             <span class="label">The Founder</span>
-            <h2>Meet Zane</h2>
-            <p class="lead">As the founder of Contour Expeditions, Zane is looking to share his lifelong passion for exploring the world's mountains with you.</p>
+            <h2>Meet Zane Heald</h2>
+            <!-- The bio and the quote are the owner's own words (2026-12-31). -->
+            <p>Raised in the mountains of Colorado, Zane has spent his life exploring the wilderness and planning adventures around the world.</p>
+            <p>Traveling to Chamonix, France as a teenager to climb and ski kick-started a dream to take the passion for his hometown mountains and apply it to seeing the remote corners of the world.</p>
+            <p>Two decades later, and after many stints spent living in South America, West Africa, and Europe, Zane founded Contour Expeditions to share his love for wild places with as many people as possible.</p>
+            <blockquote class="founder-quote">
+              <p>{FOUNDER_QUOTE}</p>
+              <footer>Zane Heald, Founder, Contour Expeditions</footer>
+            </blockquote>
             {socials()}
           </div>
         </div>
