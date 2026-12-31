@@ -46,7 +46,7 @@ const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
   return { id: 'cs_' + ++n, created: now, currency: 'usd', payment_status: 'paid', payment_intent: 'pi_' + n,
-    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
+    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), amount_subtotal: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
     client_reference_id: `${trip}_${start}_g${group}`, customer_details: { name: 'alex Morgan', email: 'guest@example.com' }, ...o.raw };
 };
 const run = () => env.checkBookings();
@@ -64,6 +64,19 @@ const tests = {
     assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'zane@contour-expeditions.com'); assert.equal(m.replyTo, 'bookings@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>');
     assert.equal(m.subject, 'We\u2019ve received your deposit: Via Alpina, July 12, 2027');
     for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Thank you for booking the 4-Day Via Alpina Trek. We have your deposit', 'Swiss Via Alpina, Best of the Bernese Oberland (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
+  },
+  'discount code: 10% off the deposit and the balance'() {
+    const less = (b, off) => ({ ...b, amount_total: b.amount_subtotal - off, total_details: { amount_discount: off } });
+    sessions = [less(booking(), 4000), less(booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 }), 6000), less(booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 1, kind: 'full' }), 7890)]; run();
+    assert(mails.every(m => m.to === 'guest@example.com'));
+    for (const x of ['$360 paid', '$1,170, charged May 28, 2027', 'remaining $1,170 to', 'Discount: 10% off the trip price, already taken off both amounts above']) assert(mails[0].text.includes(x), x);
+    for (const x of ['$540 paid', '$1,590.30, charged']) assert(mails[1].text.includes(x), x);
+    for (const x of ['Paid in full: $710.10', 'already taken off the amount above']) assert(mails[2].text.includes(x), x);
+  },
+  'a discount that isn\'t a percentage we give goes to Zane'() {
+    const less = off => { const b = booking(); return { ...b, amount_total: b.amount_subtotal - off, total_details: { amount_discount: off } }; };
+    sessions = [less(4100), less(24000), { ...booking(), amount_total: 100 }]; run();
+    assert.equal(mails.length, 3); assert(mails.every(m => m.to === 'zane@contour-expeditions.com' && m.text.includes('NOT been emailed')));
   },
   'Vajolet, 3 people'() {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 })]; run();
@@ -141,7 +154,7 @@ const out = process.argv[2];
 if (out) {
   reset(); fs.mkdirSync(out, { recursive: true });
   const bank = booking({ raw: { payment_status: 'unpaid' } });
-  sessions = [booking(), bank, booking({ trip: 'dolomites-hut-to-hut-vajolet' }), booking({ kind: 'full', start: '2027-02-12' })]; run();
-  ['via-alpina-deposit', 'via-alpina-bank-clearing', 'vajolet-deposit', 'via-alpina-full'].forEach((f, i) => fs.writeFileSync(path.join(out, f + '.html'), mails[i].htmlBody));
+  sessions = [booking(), bank, booking({ trip: 'dolomites-hut-to-hut-vajolet' }), booking({ kind: 'full', start: '2027-02-12' }), { ...booking(), amount_total: 36000, total_details: { amount_discount: 4000 } }]; run();
+  ['via-alpina-deposit', 'via-alpina-bank-clearing', 'vajolet-deposit', 'via-alpina-full', 'via-alpina-discount'].forEach((f, i) => fs.writeFileSync(path.join(out, f + '.html'), mails[i].htmlBody));
 }
 process.exit(bad ? 1 : 0);

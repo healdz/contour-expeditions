@@ -31,6 +31,10 @@ The email offers a different card or paying early. The automatic charge always u
 1. Send the guest a Stripe payment link or invoice for the balance.
 2. Once it's paid, open the guest in Stripe (**Customers**) and under **Metadata** add `balance` with the value `skip`. Without this they're charged a second time.
 
+## Discount codes
+
+When a guest used a code, the email shows the lower amounts and a "Discount" line. The script works out the percentage from the checkout, so the key needs nothing extra. A discount that isn't a whole percentage up to 50% goes to zane@ instead of the guest. See `tools/trip-codes.md`.
+
 ## For Claude
 
 - `node tools/booking-email/test.js [preview folder]` tests it with made-up bookings and checks prices against `payments.py`. Run it after changing `Code.gs`, then update the copy in Google (CLAUDE.md, "Updating the email scripts in Google"): it doesn't update itself.

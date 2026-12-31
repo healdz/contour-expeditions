@@ -5,13 +5,15 @@ For every completed Stripe Checkout deposit (Payment Link metadata kind=deposit)
   - read trip, start date and group from client_reference_id ("<trip>_<YYYY-MM-DD>_g<N>"),
   - once today >= start date - balance_days (45), create an invoice for balance x group,
     charged straight away to the card or bank account saved at checkout.
+A discount code used on the deposit takes the same percentage off the balance (discount_percent). Only percentage codes
+limited to the trip products work; a booking with any other code is reported and not charged.
 Bank payments (ACH) take up to 4 business days: a deposit still clearing is waited for, a failed one is reported.
 Skips a booking when its deposit was fully refunded (cancelled) or a balance invoice already exists.
 Set the customer's metadata "start_date" (YYYY-MM-DD) in the Stripe Dashboard to fix or add a start date,
 or "balance" = "skip" to never charge that customer's balance automatically.
 
-Needs STRIPE_SECRET_KEY (a restricted key: read Checkout Sessions, Customers, PaymentIntents;
-write Invoices). Only the Python standard library is used.
+Needs STRIPE_SECRET_KEY (a restricted key: read Checkout Sessions, Customers, PaymentIntents, Charges,
+Coupons, Promotion Codes; write Invoices). Only the Python standard library is used.
 Usage: python3 tools/stripe_balances.py [--dry-run]
 """
 import base64
@@ -27,6 +29,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sit
 from payments import PAYMENTS  # noqa: E402
 
 API = "https://api.stripe.com/v1/"
+VERSION = "2024-06-20"
+DISCOUNT_VERSION = "2026-09-30.endive"  # older versions leave the discount code out of the checkout
+MAX_DISCOUNT = 50  # percent; the same limit as in both guest email scripts
 KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 DRY = "--dry-run" in sys.argv
 TODAY = datetime.date.fromisoformat(os.environ["TODAY"]) if os.environ.get("TODAY") else datetime.date.today()
@@ -55,14 +60,14 @@ def flat(params, prefix=""):
     return out
 
 
-def call(method, path, params=None, idem=None):
+def call(method, path, params=None, idem=None, version=VERSION):
     data = urllib.parse.urlencode(flat(params or {})).encode()
     url = API + path
     if method == "GET" and params:
         url, data = url + "?" + data.decode(), None
     req = urllib.request.Request(url, data=data if method != "GET" else None, method=method)
     req.add_header("Authorization", "Basic " + base64.b64encode((KEY + ":").encode()).decode())
-    req.add_header("Stripe-Version", "2024-06-20")
+    req.add_header("Stripe-Version", version)
     if idem:
         req.add_header("Idempotency-Key", idem)
     try:
@@ -108,6 +113,31 @@ def still_clearing(inv):
     return bool(pi) and call("GET", f"payment_intents/{pi}").get("status") == "processing"
 
 
+def discount_percent(session):
+    """The percentage a discount code took off the deposit, so the balance gets the same. 0 without a code.
+    Raises ValueError for a code that isn't a trip discount, so nobody is charged a wrong amount."""
+    off = (session.get("total_details") or {}).get("amount_discount") or 0
+    if not off:
+        return 0
+    full = call("GET", f"checkout/sessions/{session['id']}",
+                {"expand": ["discounts.promotion_code"]}, version=DISCOUNT_VERSION)
+    code = ((full.get("discounts") or [{}])[0]).get("promotion_code") or {}
+    coupon_id = (code.get("promotion") or {}).get("coupon")
+    if not coupon_id:
+        raise ValueError("the discount code couldn't be read")
+    coupon = call("GET", f"coupons/{coupon_id}", {"expand": ["applies_to"]}, version=DISCOUNT_VERSION)
+    percent, name = coupon.get("percent_off"), code.get("code") or "unknown"
+    if not percent:
+        raise ValueError(f"the discount code {name} isn't a percentage")
+    if percent != int(percent) or percent > MAX_DISCOUNT:
+        raise ValueError(f"the discount code {name} is {percent:g}%, not a whole percentage up to {MAX_DISCOUNT}%")
+    if not (coupon.get("applies_to") or {}).get("products"):
+        raise ValueError(f"the discount code {name} isn't limited to trips")
+    if off != round(session["amount_subtotal"] * percent / 100):
+        raise ValueError(f"the discount code {name} took off {money(off)}, which isn't {percent:g}%")
+    return int(percent)
+
+
 def main():
     if not KEY:
         sys.exit("STRIPE_SECRET_KEY is not set")
@@ -148,13 +178,19 @@ def main():
             continue
         due = start - datetime.timedelta(days=cfg["balance_days"])
         amount = cfg["balance"] * group * 100
-        label = f"{cfg['name']}, {group} {'person' if group == 1 else 'people'}, starting {start:%d %b %Y}"
-        if TODAY < due:
-            if (due - TODAY).days <= LOOKAHEAD:
-                upcoming.append(f"{due:%d %b}: {money(amount)} from {who} ({label})")
+        if (due - TODAY).days > LOOKAHEAD or start < TODAY:
+            continue  # nothing to charge or report yet, or the trip has started; handle by hand
+        try:
+            percent = discount_percent(s)
+        except (ValueError, StripeError) as err:
+            problems.append(f"{who}: balance NOT charged, {err}. Send a payment link by hand, then add balance = skip to the customer's metadata.")
             continue
-        if start < TODAY:
-            continue  # trip already started; handle by hand
+        amount = amount * (100 - percent) // 100  # whole dollars before the discount, so this is exact
+        less = f", {percent}% discount taken off" if percent else ""
+        label = f"{cfg['name']}, {group} {'person' if group == 1 else 'people'}, starting {start:%d %b %Y}{less}"
+        if TODAY < due:
+            upcoming.append(f"{due:%d %b}: {money(amount)} from {who} ({label})")
+            continue
         inv = existing_balance_invoice(customer_id, s["id"])
         if inv:
             if inv["status"] == "open" and not still_clearing(inv):
@@ -175,7 +211,7 @@ def main():
             }, idem=f"balance-invoice-{s['id']}")
             call("POST", "invoiceitems", {
                 "customer": customer_id, "invoice": inv["id"], "currency": "usd", "amount": amount,
-                "description": f"{cfg['name']} balance: {group} x {money(cfg['balance'] * 100)}, starting {start:%d %B %Y}",
+                "description": f"{cfg['name']} balance: {group} x {money(cfg['balance'] * 100)}, starting {start:%d %B %Y}{less}",
             }, idem=f"balance-item-{s['id']}")
             inv = call("POST", f"invoices/{inv['id']}/finalize", idem=f"balance-final-{s['id']}")
             inv = call("POST", f"invoices/{inv['id']}/pay", {"off_session": True})

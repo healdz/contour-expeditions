@@ -195,7 +195,11 @@
     var when = startDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var ref = tripSel.value + "_" + start + "_g" + group;
     var email = (form.querySelector('[name="email"]') || {}).value || "";
-    var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "");
+    // Stripe checks the discount code and shows the discount before the guest pays
+    var code = ((form.querySelector("#f-code") || {}).value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "") +
+      (code ? "&prefilled_promo_code=" + encodeURIComponent(code) : "");
+    var beforeCode = code ? ", before discount code " + code : "";
     var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
     var options = choice ? {
       deposit: { amount: money(trip.deposit * group), text: "The balance of " + money(trip.balance * group) + " is charged to the same card or bank account on " +
@@ -205,11 +209,12 @@
     if (kind === "deposit") {
       return {
         kind: "deposit",
+        code: code,
         options: options,
         ref: ref,
         url: url,
-        amount: money(trip.deposit * group) + " deposit",
-        button: "Pay " + money(trip.deposit * group) + " Deposit →",
+        amount: money(trip.deposit * group) + " deposit" + beforeCode,
+        button: code ? "Continue to Payment →" : "Pay " + money(trip.deposit * group) + " Deposit →",
         summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
           money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
           " is charged to the same card or bank account on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
@@ -218,11 +223,12 @@
     }
     return {
       kind: "full",
+      code: code,
       options: options,
       ref: ref,
       url: url,
-      amount: money(trip.price * group) + " in full",
-      button: "Pay " + money(trip.price * group) + " →",
+      amount: money(trip.price * group) + " in full" + beforeCode,
+      button: code ? "Continue to Payment →" : "Pay " + money(trip.price * group) + " →",
       summary: trip.name + " for " + who + ", starting " + when + ". " + (early ? "The full " : "Your trip starts within " + trip.balance_days +
         " days, so the full ") + money(trip.price) + " per person (" + money(trip.price * group) + ") is " + (early ? "paid today, with no balance to pay later." : "due now."),
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
@@ -337,6 +343,9 @@
       var choiceBox = bookingForm.querySelector(".pay-choice");
       var options = pay && pay.options;
       choiceBox.hidden = !options;
+      var codeBox = bookingForm.querySelector(".discount-field");
+      codeBox.hidden = !pay; // codes only work on trips paid online
+      codeBox.querySelector("input").disabled = !pay;
       choiceBox.querySelectorAll("input").forEach(function (r) {
         r.disabled = !options; // kept out of the booking email when there is nothing to choose
         if (!options) return;
@@ -375,8 +384,12 @@
       } else {
         row(dl, "Total", money(per * g.n), "total");
         row(dl, pay ? "Due today" : "Deposit to book", money((pay && pay.kind === "full" ? per : depositEach) * g.n), "due");
+        if (pay && pay.code) {
+          row(dl, "Discount code", pay.code);
+          note.textContent = "The amounts above are before your discount. The payment page shows the price with your code.";
+        }
       }
-      if (!t.confirmed) note.textContent = "Sample price. We confirm the final price before you pay.";
+      if (!t.confirmed && !note.textContent) note.textContent = "Sample price. We confirm the final price before you pay.";
 
       // Step 3: how payment works for this booking
       var h = document.createElement("div");
@@ -496,6 +509,8 @@
     // Trips without a calendar: the date and group size picked on the trip page
     if (params.get("trip") && tripField.value.indexOf(params.get("trip")) === 0) {
       syncNoCal();
+      var codeField = document.getElementById("f-code"), given = (params.get("code") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
+      if (given) codeField.value = given; // a personal booking link can carry the guest's discount code
       if (params.get("group")) groupSel.value = parseInt(params.get("group"), 10) >= 7 ? "7+" : params.get("group");
       if (!groupSel.value) groupSel.selectedIndex = 0;
       if (noCal && !noCal.hidden && /^\d{4}-\d{2}-\d{2}$/.test(params.get("start") || "")) noCalInput.value = params.get("start");
@@ -706,7 +721,7 @@
         // Keep only the trip and references in this tab, so the confirmation page can send the "NEW BOOKING" email
         try {
           var saved = [];
-          ["access_key", "from_name", "trip", "stripe reference"].forEach(function (key) {
+          ["access_key", "from_name", "trip", "stripe reference", "discount code"].forEach(function (key) {
             if (fd.get(key)) saved.push([key, String(fd.get(key))]);
           });
           sessionStorage.setItem("ce-booking", JSON.stringify({ url: form.action, amount: pay.amount, ref: ref, fields: saved }));

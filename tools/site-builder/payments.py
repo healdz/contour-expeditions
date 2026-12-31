@@ -10,6 +10,11 @@ How it works (set up 2026-12-18):
 - The reserve page passes trip, start date and group to Stripe as client_reference_id,
   e.g. "swiss-via-alpina_2027-07-12_g2". The balance job reads the start date from it.
 
+Discount codes (built 2026-12-31): each link has allow_promotion_codes on. Codes are Stripe promotion codes on a percentage coupon
+that is limited (applies_to) to these trips' "deposit" and "full" products, so they never work on merchandise. Stripe takes the
+percentage off what is paid today; stripe_balances.py takes the same percentage off the balance. How to make one: tools/trip-codes.md.
+- A new trip's products must be added to the coupon, which means a new coupon: Stripe can't change applies_to later.
+
 MODE:
 - "off":  no payment step on the site.
 - "test": payment step appears only after visiting /reserve?pay=test (sandbox links, test cards).
