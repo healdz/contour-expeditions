@@ -10,7 +10,7 @@ FONTS = os.environ.get("FONTS", "/tmp/fonts")
 C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 NAME = re.search(r"<svg[^>]*>(.*)</svg>", open(os.path.join(HERE, "..", "..", "assets", "img", "logo-name.svg")).read(), re.S)[1]
 W, H = 3750, 2250   # drawn to the larger bleed; the smaller one crops it
-MAPS = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
+MAPS = {"via-alpina": ("Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
         "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "triglav": ("Triglav", "46.33° N   13.83° E"), "picos": ("Anillo de Picos", "43.21° N   4.95° W"),
         "fishermens": ("Fishermen's Trail", "37.14° N   8.79° W")}
 
@@ -24,7 +24,7 @@ if set(WIDE) - set(maps):
     import topo
     maps.update({k: topo.build(k, dict(topo.AREAS[k], wide=2.75, z=10 if k == "fishermens" else 12, step=s, sigma=2.2, **({"route": ROUTES[k]} if k in ROUTES else {}))) for k, s in WIDE.items() if k not in maps})
     json.dump(maps, open(F, "w"))
-AREAS = {**T["areas"], **maps, "plain": T["areas"]["huayhuash"]}
+AREAS = {**T["areas"], **maps, "plain": T["areas"]["huayhuash-card"]}
 
 def words(w, x, y, dark=False):
     """The logo's lettering, w wide, top left at x, y"""

@@ -16,7 +16,7 @@ const env = {
   UrlFetchApp: { fetch: (url, o = {}) => {
     if (url === env.SHOP_LIST) return reply(200, SHOP);
     if (url.startsWith('https://api.stripe.com/')) {
-      if (o.method === 'post') { sent.push(o.payload); return reply(200, { url: 'https://checkout.stripe.com/c/pay/x' }); }
+      if (o.method === 'post') { for (const k in o.payload) assert.equal(typeof o.payload[k], 'string', k + ' must be text: Google sends the number 1 as 1.0, which Stripe refuses'); sent.push(o.payload); return reply(200, { url: 'https://checkout.stripe.com/c/pay/x' }); }
       return reply(200, { data: sessions, has_more: false });
     }
     if (url.includes('api.printful.com/orders/@')) return reply(pfOrders.some(x => x.external_id === url.split('@')[1]) ? 200 : 404, {});
@@ -38,10 +38,10 @@ const paid = (o = {}) => {
 const tests = {
   'cart becomes a payment page with our prices'() {
     assert.deepEqual(post([{ ...hoodie, price: 1 }, hat]), { url: 'https://checkout.stripe.com/c/pay/x' });
-    const f = sent[0]; assert.equal(f['line_items[0][price_data][unit_amount]'], 7800); assert.equal(f['line_items[0][quantity]'], 2); assert.equal(f['line_items[1][price_data][unit_amount]'], 3600);
-    assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], 900); assert.equal(f['metadata[kind]'], 'merch');
+    const f = sent[0]; assert.equal(f['line_items[0][price_data][unit_amount]'], '7800'); assert.equal(f['line_items[0][quantity]'], '2'); assert.equal(f['line_items[1][price_data][unit_amount]'], '3600');
+    assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '900'); assert.equal(f['metadata[kind]'], 'merch');
   },
-  'only stickers: cheaper shipping'() { post([sticker]); assert.equal(sent[0]['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], 500); },
+  'only stickers: cheaper shipping'() { post([sticker]); assert.equal(sent[0]['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '500'); },
   'bad carts never reach Stripe'() {
     for (const c of [[], [{ id: 'nope', qty: 1 }], [{ ...hoodie, trip: 'everest' }], [{ ...hoodie, size: '' }], [{ ...hoodie, fit: 'x' }], [{ ...hat, color: 'Pink' }], [{ ...hat, qty: 0 }], [{ ...hat, qty: -1 }], [{ ...hat, qty: 1.5 }], [{ ...hat, qty: '2' }], [{ ...hat, qty: 21 }], [hat, hat], [{ id: 'giftcard', qty: 1 }], Array(21).fill(hat)])
       assert.ok(post(c).error, JSON.stringify(c));
