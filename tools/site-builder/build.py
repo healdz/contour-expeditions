@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 150
+VER = 151
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1823,22 +1823,22 @@ def build_shop():
       <img style="object-position: 40% 80%" src="assets/img/photos/peru-huayhuash-ridge-hiker.jpg" alt="Two hikers with backpacks on a grassy ridge, with snow-covered peaks behind them" fetchpriority="high">
       <div class="container">
         <h1>Contour Merchandise</h1>
-        <p class="subtitle">Clothing, hats, bottles and stickers, with the map of your trip or with our logo.</p>
+        <p class="subtitle">Clothing, hats, mugs, bottles and stickers, with the map of your trip or with our logo.</p>
       </div>
     </section>
     <div id="sh-thanks" class="container" role="status" hidden><h2 tabindex="-1">Thank You for Your Order</h2><p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact.html">contact us</a>.</p></div>
     <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
       <h2 id="sh-ch">Which Kind Would You Like?</h2>''' + ('' if SHOP_ORDERS else '<p class="sh-soon">Our shop is new. Have a look around and see what you like. You can\'t order online yet, and prices may still change.</p>') + '''
       <div class="sh-two">
-        <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="960" height="1200"><span><b>Trip Merch</b><span>Merch customized with the topography of your trip. Pick from any of the trips we offer and the type of merch you're looking for.</span><span class="btn">Pick a Trip</span></span></a>
-        <a href="#contour-merch"><img src="assets/shop/fivepanel-tan.jpg" alt="Tan five-panel hat with our stitched logo" width="960" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
+        <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="1200" height="1200"><span><b>Trip Merch</b><span>Merch customized with the topography of your trip. Pick from any of the trips we offer and the type of merch you're looking for.</span><span class="btn">Pick a Trip</span></span></a>
+        <a href="#contour-merch"><img src="assets/shop/fivepanel-khaki.jpg" alt="Khaki five-panel hat with our stitched logo" width="1200" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
       </div>
     </div></section>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
       <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>'''
-    page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
+    page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, mugs, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
          head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
          scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=bool(SHOP_ORDERS))
 

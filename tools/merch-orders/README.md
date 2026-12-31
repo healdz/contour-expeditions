@@ -7,6 +7,8 @@ Takes the shop's orders. `Code.gs` runs in Google Apps Script, in Contour's own 
 
 Without a Printful key, the email has everything needed to enter the order by hand. If something doesn't add up, or Printful refuses the order, the email says so and nothing is sent on. The customer's receipt comes from Stripe.
 
+The code here is newer than the copy in Google since 2026-12-31 (sizes per item, and dashes in color codes): paste it in before connecting Printful.
+
 Built 2026-12-30. Installed 2026-12-30 in **test mode** (Stripe sandbox key, no Printful key) as "Merchandise orders", script ID `1Gdv94WbE16VgN7s1oQNLxYmVouvz35uY3wM0KZy0_YdpWbSOQ89Poomv`, web app address:
 
 `https://script.google.com/macros/s/AKfycbwVyh3L6KR_d_l9JeHgOC0CGmaaUvfPUtjq8PSlZKv2GTDXRJCrZ3l79mUx3CXf8X59/exec`
@@ -29,7 +31,7 @@ To update it, push the code and point this same deployment at a new version, so 
 
 - `node tools/merch-orders/test.js` tests it with made-up carts and orders. Run it after changing `Code.gs` or `shop.json`. After updating the copy in Google, a new version of the web app must also be deployed (**Manage deployments**, edit, **New version**), or the old code keeps answering.
 - `SHOP_ORDERS` in `build.py` is the web app address. Empty: the payment button only shows a note. To try it in the preview: `CONTOUR_SHOP_ORDERS=<address>` before `build_preview.py`, opened from a local server. The payment page returns to the live merchandise page.
-- Printful items are found by our own item code as the external ID of the variant: product, trip, cut, size, color, such as `hoodie-hex.vajolet.women.M` or `fivepanel.tan`. Set these when making the products there. Not checked against a real Printful account yet.
+- Printful items are found by our own item code as the external ID of the variant: product, trip, cut, size, color, such as `hoodie-hex.vajolet.women.M` or `fivepanel.khaki` or `hoodie-ridge.L.forest-green`. Set these when making the products there. Not checked against a real Printful account yet.
 - The order's number at Printful is the Stripe payment number, so an order can't be made twice.
 - Shipping ($9, or $5 for stickers only) is a suggestion in `shop.json`, like the prices. Zane still has to confirm both.
 - Sales tax isn't collected. Settle that before opening.

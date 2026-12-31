@@ -68,11 +68,11 @@ function readCart(body, shop) {
     if (!p || p.later || p.amounts) return stale;
     if (p.map && !(t = find(shop.trips, it.trip))) return stale;
     if (p.fits && ['men', 'women'].indexOf(it.fit) < 0) return stale;
-    if (p.sizes && shop.sizes.indexOf(it.size) < 0) return { error: 'Please pick a size for the ' + p.name + '.' };
+    if (p.sizes && (p.sizes[it.fit] || p.sizes).indexOf(it.size) < 0) return { error: 'Please pick a size for the ' + p.name + '.' };
     if (p.colors && p.colors.indexOf(it.color) < 0) return stale;
     if (typeof it.qty !== 'number' || it.qty % 1 || it.qty < 1) return stale;
     if (it.qty > MAX_EACH) return { error: 'For more than ' + MAX_EACH + ' of one item, please contact us.' };
-    var parts = [t && t.id, p.fits && it.fit, p.sizes && it.size, p.colors && it.color.toLowerCase()].filter(Boolean);
+    var parts = [t && t.id, p.fits && it.fit, p.sizes && it.size, p.colors && it.color.toLowerCase().replace(/ /g, '-')].filter(Boolean);
     var sku = [p.id].concat(parts).join('.');
     if (seen[sku]) return stale;
     seen[sku] = true;
