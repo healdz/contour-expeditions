@@ -235,7 +235,7 @@ Optional trip fields:
 
 ## Business cards and letterhead (owner, 2026-12-30)
 - Made by `tools/business-kit/` (see its README). Finished files are in the project folder, `business/cards and letterhead/`; the letterhead Google Docs are in Drive, "Contour Letterhead and Business Cards" inside the shared trip sheets folder.
-- **Card (owner, 2026-12-30):** the centered design with a mixed pack of five backs: the original black one (`C back` in `cards.py`) and the Via Alpina, Vajolet, Triglav and Picos trip maps. The owner is choosing between two white sides: logo only (`C front`) or the name to the right of the logo (`C front - name beside logo`). The red ridgeline back and the name under the logo were tried and are kept in the script. MOO prints up to 50 different backs in one pack at no extra cost (Printfinity, Original, Super, Cotton or Luxe unboxed). Suggested paper: MOO Luxe.
+- **Card (owner, 2026-12-30):** a mixed pack of five backs: the original black one (`C back` in `cards.py`) and the Via Alpina, Vajolet, Triglav and Picos trip maps, which must show the logo or company name (owner). The owner didn't like the centered white sides (`C front`) and is choosing from five new ones with the logo, company name and contact details (`D front`: split, ridgeline, map, big logo, trail). MOO prints up to 50 different backs in one pack at no extra cost (Printfinity, Original, Super, Cotton or Luxe unboxed). Suggested paper: MOO Luxe.
 
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.

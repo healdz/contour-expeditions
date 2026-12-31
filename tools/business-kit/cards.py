@@ -44,8 +44,26 @@ def map_full(area, k=3.75, dy=0, line="#7f888e", thin=1.75, bold=2.9, route=True
             f'<g stroke="{INK}" stroke-width="17">{r}</g><g stroke="#e4694e" stroke-width="6.5">{r}</g>{dots}</g>')
 def back_map(k):
     n, c = MAPS[k]
-    band = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2326" stop-opacity="0"/><stop offset=".62" stop-color="#1f2326"/></linearGradient></defs>' + f'<rect x="{-W/2}" y="330" width="{W}" height="{H/2-330}" fill="url(#g)"/>'
-    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + t(n.upper(), -1500, 795, 10.5, WHITE, 30, 500, "start", "Oswald") + t(c, 1500, 795, 7, "#d5dadd", 12, 400, "end")
+    band = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2326" stop-opacity="0"/><stop offset=".55" stop-color="#1f2326"/></linearGradient></defs>' + f'<rect x="{-W/2}" y="180" width="{W}" height="{H/2-180}" fill="url(#g)"/>'
+    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + lockup(-1490, 745, 400, True) + t(n.upper(), 1490, 735, 10.5, WHITE, 30, 500, "end", "Oswald") + t(c, 1490, 870, 7, "#d5dadd", 12, 400, "end")
+
+def lockup(x, y, h, dark=False):
+    """Logo with the company name to its right: left edge x, middle y, hexagon h tall. 2.89 h wide in all."""
+    return at(x + .463 * h, y, art.logo_print(h)) + words(1.786 * h, x + 1.105 * h, y - .307 * h, dark)
+def stacked(x, y, h, dark=False):
+    """Logo with the company name centered under it, y in the middle of the pair"""
+    w = 1.35 * h; return at(x, y - .28 * h, art.logo_print(h)) + words(w, x - w / 2, y + .37 * h, dark)
+def trail(y0, y1):
+    return f'<path d="M-400 {y0}V{y1}" stroke="{RED}" stroke-width="16" stroke-dasharray="34 24" fill="none"/>' + "".join(f'<circle cx="-400" cy="{y}" r="36" fill="{WHITE}" stroke="{RED}" stroke-width="16"/>' for y in (y0, (y0 + y1) / 2, y1))
+def map_right(area):
+    """A trip map in light grey that fades out to the left, with the route in red on the right"""
+    a = AREAS[area]; p = "".join(f'<path d="{d}" stroke-width="{2.4 if round(l / a["step"]) % 5 == 0 else 1.4}"/>' for l, d in a["lines"])
+    r = "".join(f'<path d="{d}"/>' for d in a["route"])
+    return (f'<g transform="scale(3.75) translate(280 0)" fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="#aab2b7">{p}</g><g stroke="{WHITE}" stroke-width="17">{r}</g><g stroke="{RED}" stroke-width="6.5">{r}</g>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="{WHITE}" stroke="{RED}" stroke-width="4"/>' for x, y in a["ends"]) + '</g>'
+            f'<defs><linearGradient id="f" x1="0" x2="1" y1="0" y2="0"><stop offset=".89" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="{-W/2}" y="{-H/2}" width="2385" height="{H}" fill="url(#f)"/>')
+def ridge(y, amp, w):
+    return f'<path transform="translate({-W/2-60} {y}) scale({(W+120)/34:.4f} {amp/13:.4f})" d="M0 9{art.RIDGE}" fill="none" stroke="{RED}" stroke-width="{w}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
 
 def ridges(y, amp, n, gap, col, red, w, bold):
     return art.ridges(-W / 2 - 60, W / 2 + 60, y, amp, n, gap, col, RED, w=w, bold=bold, every=3, red=red)
@@ -65,6 +83,12 @@ SIDES = {
  "C front": bg(WHITE) + at(0, -430, art.logo_print(620)) + who(0, 180, "middle") + lines(590),
  "C front - name beside logo": bg(WHITE) + at(-552, -420, art.logo_print(560)) + words(1000, -191, -592) + who(0, 180, "middle") + lines(590),
  "C front - name under logo": bg(WHITE) + at(0, -610, art.logo_print(440)) + words(640, -320, -345) + t(C["name"].upper(), 0, 235, 11.5, INK, 14, 500, "middle", "Oswald") + t(C["title"], 0, 390, 8, RED, 4, 500, "middle") + lines(625),
+ # new white sides (2026-12-31), all with the logo, the company name and the owner's details
+ "D front - split": bg(WHITE) + '<clipPath id="p"><rect x="-1875" y="-1125" width="1375" height="2250"/></clipPath><g clip-path="url(#p)">' + bg(INK) + map_full("huayhuash", line="#454d52", route=False) + '</g>' + stacked(-1125, 0, 640, True) + who(-230, -270) + contact(-230, 210),
+ "D front - ridgeline": bg(WHITE) + lockup(-1490, -540, 520) + ridge(-190, 330, 2.4) + who(-1490, 560) + contact(1490, 400, "end"),
+ "D front - map": bg(WHITE) + map_right("via-alpina") + lockup(-1490, -540, 480) + who(-1490, 90) + contact(-1490, 490),
+ "D front - big logo": bg(WHITE) + at(1560, 270, art.logo_print(2500)) + words(1150, -1490, -760) + who(-1490, 90) + contact(-1490, 490),
+ "D front - trail": bg(WHITE) + stacked(-1090, 0, 680) + who(-210, -300) + contact(-210, 180, gap=220) + trail(140, 580),
  "C back": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1700, -850, -380, True) + t(C["tagline"], 0, 470, 8.5, WHITE, 3, 400, "middle"),
  "C back - red ridgeline": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1600, -800, -690, True) + red_line(265, 330, 2.8) + t(C["tagline"], 0, 790, 8.5, WHITE, 3, 400, "middle"),
 }
