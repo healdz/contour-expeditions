@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 162
+VER = 165
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -161,13 +161,13 @@ def nav(root, active):
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul>
-          {link("catalog", "trip-catalog.html", "Full Trip Catalog")}
-          {dd("unguided", "Self-Guided Adventures", "self-guided-trips.html", trip_items(UNGUIDED, "self-guided-trips.html", "About Self-Guided Adventures"))}
-          {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "About Guided Expeditions"))}
+          {link("catalog", "trip-catalog.html", "Trip Catalog")}
+          {dd("unguided", "Self-Guided", "self-guided-trips.html", trip_items(UNGUIDED, "self-guided-trips.html", "About Self-Guided Adventures"))}
+          {dd("guided", "Guided", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "About Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
           <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
-          {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta"')}
+          {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta nav-contact"')}
         </ul>
       </nav>
     </div>

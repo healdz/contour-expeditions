@@ -174,18 +174,25 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics 
   .has-dropdown > :is(.nav-top, .dropdown-toggle) { height: 100%; }
 }
 @media (min-width: 1024px) { .primary-nav > ul > li { white-space: nowrap; } }
-@media (min-width: 1024px) { /* all the names and the Search box fit on one line (Full Trip Catalog added 2026-12-30) */
+@media (min-width: 1024px) { /* one row with short names, more space between them, and two boxes of the same size (owner, 2026-12-31) */
+  .primary-nav { --nav-px: clamp(0.5rem, 1.15vw, 1.05rem); }
   .primary-nav > ul { gap: 0; }
-  .primary-nav a, .primary-nav .dropdown-toggle { letter-spacing: var(--nav-ls); }
-  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: var(--nav-fs); padding-left: var(--nav-px); padding-right: var(--nav-px); }
+  .primary-nav a, .primary-nav .dropdown-toggle { letter-spacing: 0.08em; }
+  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: 0.95rem; padding-left: var(--nav-px); padding-right: var(--nav-px); }
   .primary-nav > ul > li > .nav-top { padding-right: 0; }
-  .primary-nav .dropdown-toggle { padding-left: 0.3rem; }
-  .primary-nav .nav-cta { margin-left: 0.35rem; }
-  .primary-nav .nav-cta a { padding: 0.5rem 0.7rem; }
-  .primary-nav { --nav-ls: 0.09em; --nav-fs: 0.86rem; --nav-px: 0.6rem; }
+  .primary-nav .dropdown-toggle { padding-left: 0.4rem; }
+  .primary-nav .nav-find { margin-left: clamp(0.5rem, 1.2vw, 1.25rem); }
+  .primary-nav .nav-cta a { box-sizing: border-box; width: 7.6rem; height: 42px; justify-content: center; padding: 0; border-color: var(--accent); }
+  .primary-nav .nav-find + .nav-cta { margin-left: 0.5rem; }
+  .primary-nav .nav-contact a { background: var(--accent); color: #fff; }
+  .primary-nav .nav-find a:hover { background: var(--accent); }
+  .primary-nav .nav-contact a:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 }
-@media (min-width: 1024px) and (max-width: 1219px) { .primary-nav { --nav-ls: 0.06em; --nav-fs: 0.84rem; --nav-px: 0.52rem; } }
-@media (min-width: 1024px) and (max-width: 1149px) { .primary-nav { --nav-ls: 0.02em; --nav-fs: 0.8rem; --nav-px: 0.33rem; } .primary-nav .nav-cta a { padding: 0.5rem 0.55rem; } }
+@media (min-width: 1024px) and (max-width: 1199px) { /* smaller letters and boxes, so it all still fits on one line */
+  .primary-nav { --nav-px: 0.5rem; }
+  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: 0.85rem; letter-spacing: 0.05em; }
+  .primary-nav .nav-cta a { width: 6.5rem; }
+}
 .has-dropdown:hover > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
 .dropdown-toggle .chev { transition: transform 0.15s; }
 .dropdown-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }

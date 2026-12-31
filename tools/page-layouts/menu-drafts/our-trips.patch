@@ -1,0 +1,146 @@
+diff --git a/assets/css/styles.css b/assets/css/styles.css
+index a07b6f0..1887b2a 100644
+--- a/assets/css/styles.css
++++ b/assets/css/styles.css
+@@ -188,10 +188,40 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: inherit; } /* no italics
+   .primary-nav .nav-find a:hover { background: var(--accent); }
+   .primary-nav .nav-contact a:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+ }
++/* The wide photo panels under Our Trips and Customize Your Adventure (option 3 of the menu drafts, 2026-12-31) */
++.primary-nav .mega ul { list-style: none; margin: 0; padding: 0; }
++.primary-nav .mg-pic b { font-weight: 500; }
++@media (min-width: 1024px) {
++  .primary-nav { flex: 1; }
++  .primary-nav > ul { justify-content: flex-end; }
++  .primary-nav > ul > li:first-child, .primary-nav .nav-find { margin-left: auto; }
++  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: 1.02rem; }
++  .primary-nav { --nav-px: clamp(0.6rem, 1.5vw, 1.4rem); }
++  .has-dropdown > :is(.nav-top, .dropdown-toggle) { border-block: 3px solid transparent; }
++  .has-dropdown:hover > :is(.nav-top, .dropdown-toggle), .is-current > :is(.nav-top, .dropdown-toggle) { border-bottom-color: var(--accent); }
++  .has-mega { position: static; }
++  .dropdown.mega { left: 0; right: 0; min-width: 0; padding: 1.6rem 0 1.5rem; border-width: 0 0 1px; border-radius: 0; box-shadow: 0 16px 30px rgba(20, 24, 27, 0.18); max-height: calc(100vh - var(--header-h)); overflow-y: auto; }
++  .site-header .mega .container { height: auto; display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; align-items: start; gap: 2rem; }
++  .primary-nav .mega a { padding: 0.38rem 0; letter-spacing: 0.05em; font-size: 0.92rem; }
++  .primary-nav .mega .mg-pic { padding: 0; }
++  .mg-pic img { width: 100%; height: 125px; object-fit: cover; border-radius: var(--radius); margin-bottom: 0.7rem; }
++  .mega .container > div:first-child .mg-pic img { height: 262px; }
++  .site-header #dd-custom .container { grid-template-columns: repeat(3, 1fr); }
++  #dd-custom .container > div .mg-pic img { height: clamp(190px, 17vw, 240px); }
++  .mg-pic img[src*="home-unguided"] { object-position: 50% 96%; }
++  .primary-nav .mg-pic b { font-size: 1.15rem; letter-spacing: 0.03em; line-height: 1.25; }
++  .primary-nav .mg-pic span { font-size: 0.86rem; }
++  .primary-nav .mega ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid var(--rule); }
++}
++@media (max-width: 1023px) { /* phones: the same links as a plain list, without photos */
++  .site-header .mega .container { display: block; width: 100%; height: auto; }
++  .mg-pic img { display: none; }
++  .mega .container > div { padding-bottom: 0.6rem; }
++  .primary-nav .mega ul { padding-left: 0.9rem; border-left: 2px solid var(--rule); }
++  .primary-nav .mega li a { font-size: 0.92rem; }
++}
+ @media (min-width: 1024px) and (max-width: 1199px) { /* smaller letters and boxes, so it all still fits on one line */
+-  .primary-nav { --nav-px: 0.5rem; }
+-  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: 0.85rem; letter-spacing: 0.05em; }
+-  .primary-nav .nav-cta a { width: 6.5rem; }
++  .primary-nav > ul > li > a, .primary-nav .dropdown-toggle { font-size: 0.95rem; }
+ }
+ .has-dropdown:hover > :is(.nav-top, .dropdown-toggle) { color: var(--accent); }
+ .dropdown-toggle .chev { transition: transform 0.15s; }
+diff --git a/assets/js/main.js b/assets/js/main.js
+index 53265a6..3a95efe 100644
+--- a/assets/js/main.js
++++ b/assets/js/main.js
+@@ -52,12 +52,16 @@
+     item.addEventListener("mouseenter", function () {
+       if (!hoverNav.matches) return;
+       clearTimeout(timer);
+-      closeDropdowns(btn);
+-      btn.setAttribute("aria-expanded", "true");
+-      menu.classList.add("open");
++      // With a list already open, wait a moment: the mouse may only be passing this name on its way into the wide panel.
++      timer = setTimeout(function () {
++        closeDropdowns(btn);
++        btn.setAttribute("aria-expanded", "true");
++        menu.classList.add("open");
++      }, document.querySelector(".dropdown.open") && !menu.classList.contains("open") ? 130 : 0);
+     });
+     item.addEventListener("mouseleave", function () {
+       if (!hoverNav.matches) return;
++      clearTimeout(timer);
+       timer = setTimeout(function () {
+         btn.setAttribute("aria-expanded", "false");
+         menu.classList.remove("open");
+@@ -1924,7 +1928,10 @@
+     if (from) {
+       var match = Array.prototype.filter.call(trip.options, function (o) { return o.value === from || o.value.indexOf(from + "-") === 0; })[0];
+       if (match) { trip.value = match.value; pick(0); }
+-    } else if (want) { if (!box.value) box.value = want.slice(0, 80); pick(1); }
++    } else if (want !== null) { if (want) box.value = want.slice(0, 80); pick(1); }
++    else if (window.location.hash === "#existing") pick(0);
++    // The top menu's two choices also work when this page is already open
++    window.addEventListener("hashchange", function () { var h = window.location.hash; if (h === "#existing") pick(0); else if (/^#destination=/.test(h)) pick(1); else return; sync(); window.scrollTo(0, 0); });
+     kinds.forEach(function (k) { k.addEventListener("change", sync); });
+     window.addEventListener("pageshow", sync); // Back brings earlier answers back
+     sync();
+@@ -1935,7 +1942,7 @@
+   /* Trip pages: every link to the Customize page (menu, footer, FAQ) takes the picked trip along. */
+   if (document.querySelector("[data-customize]")) document.addEventListener("click", function (e) {
+     var a = e.target.closest && e.target.closest("a[href]"), now = document.querySelector(".cta-band .variant:not([hidden]) [data-customize]") || document.querySelector("[data-customize]");
+-    if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && !a.hash) a.search = now.search;
++    if (a && !a.hasAttribute("data-customize") && /\/customize(\.html)?$/.test(a.pathname) && !a.search && (!a.hash || a.hash === "#existing")) a.search = now.search;
+   }, true);
+ 
+   /* Pages with a trip list (Contact, Customize, Waitlist): links to another form take the picked trip along. */
+diff --git a/tools/site-builder/build.py b/tools/site-builder/build.py
+index 9bb4cab..3b51af4 100644
+--- a/tools/site-builder/build.py
++++ b/tools/site-builder/build.py
+@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
+ # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
+ # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
+ FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
+-VER = 165
++VER = 164
+ ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
+ SITE_URL = "https://contour-expeditions.com/"
+ DEFAULT_OG = "assets/img/photos/home-hero.jpg"
+@@ -143,8 +143,22 @@ def nav(root, active):
+             {rows}
+           </ul>
+         </li>'''
+-    def trip_items(trips, href, label):
+-        return [(' class="dropdown-all"', href, f"{label} →")] + [("", f'trips/{t["slug"]}.html', f'{e(t["nav"])}<span>{e(t["navsub"])}</span>') for t in trips]
++    # "Our Trips" and "Customize Your Adventure" open a wide panel with photos (option 3 of the owner's menu drafts, 2026-12-31).
++    def pic(photo, href, title, text):
++        return f'<a class="mg-pic" href="{root}{href}"><img src="{root}assets/img/photos/{photo}" alt="" loading="lazy"><b>{title}</b><span>{text}</span></a>'
++    def names(trips, href):
++        return "<ul>" + "".join(f'<li><a href="{root}{href(t)}">{e(t["nav"])}<span>{e(t["navsub"])}</span></a></li>' for t in trips) + "</ul>"
++    def mega(key, keys, title, href, cols):
++        return f'''<li class="has-dropdown has-mega{" is-current" if active in keys else ""}">
++          <a class="nav-top" href="{root}{href}">{title}</a><button class="dropdown-toggle" aria-expanded="false" aria-controls="dd-{key}" aria-label="{title}: show the list">{CHEV}</button>
++          <div class="dropdown mega" id="dd-{key}"><div class="container">{"".join(f"<div>{c}</div>" for c in cols)}</div></div>
++        </li>'''
++    trips_panel = [pic("portugal-fishermens-trail-long-beach-card.jpg", "trip-catalog.html", "Full Trip Catalog", "Search and compare all our trips"),
++                   pic("home-unguided.jpg", "self-guided-trips.html", "Self-Guided Adventures", "Travel at your own pace, with everything planned") + names(UNGUIDED, lambda t: f'trips/{t["slug"]}.html'),
++                   pic("home-guided.jpg", "guided-trips.html", "Guided Expeditions", "Travel with a certified local partner guide") + names(GUIDED, lambda t: f'trips/{t["slug"]}.html')]
++    custom_panel = [pic("customize-planning.jpg", "customize.html", "How It Works", "How we plan a customized trip with you"),
++                    pic("swiss-via-alpina-card.jpg", "customize.html#existing", "Customize One of Our Trips", "Pick a trip, then tell us what to change"),
++                    pic("home-customize-peak.jpg", "customize.html#destination=", "Build a New Trip from Scratch", "Tell us where you'd like to go")]  # three equal sections, no lists (owner, 2026-12-31)
+     def link(key, href, label, extra=""):
+         cur = ' aria-current="page"' if active == key else ""
+         return f'<li{extra}><a href="{root}{href}"{cur}>{label}</a></li>'
+@@ -161,11 +175,9 @@ def nav(root, active):
+       </button>
+       <nav class="primary-nav" id="primary-nav" aria-label="Main">
+         <ul>
+-          {link("catalog", "trip-catalog.html", "Trip Catalog")}
+-          {dd("unguided", "Self-Guided", "self-guided-trips.html", trip_items(UNGUIDED, "self-guided-trips.html", "About Self-Guided Adventures"))}
+-          {dd("guided", "Guided", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "About Guided Expeditions"))}
+-          {link("customize", "customize.html", "Customize Your Adventure")}
+-          {dd("about", "About", "about.html", ABOUT_ITEMS)}
++          {mega("trips", ("catalog", "unguided", "guided"), "Our Trips", "trip-catalog.html", trips_panel)}
++          {mega("custom", ("customize",), "Customize Your Adventure", "customize.html", custom_panel)}
++          {dd("about", "About Contour", "about.html", ABOUT_ITEMS)}
+           <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
+           {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta nav-contact"')}
+         </ul>
