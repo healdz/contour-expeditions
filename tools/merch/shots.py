@@ -11,8 +11,8 @@ men, women, tee, teew = (380, 10780), (1412, 32028), (586, 15115), (360, 10188)
 for t in TRIPS:
     for d in ("hex", "line"):
         J[f"hoodie-{d}-men-{t}"] = (*men, {"front": D("chest-a"), "back": D(f"back-{d}-{t}")}, {f"hoodie-{d}-men-{t}": 19840, f"hoodie-{d}-flat-men-{t}": 19945, f"print-{d}-{t}": 22333})
-        J[f"hoodie-{d}-women-{t}"] = (*women, {"front": D("chest-d"), "back": D(f"back-{d}-{t}")}, {f"hoodie-{d}-women-{t}": 29016, f"hoodie-{d}-flat-women-{t}": 28923})
-    J[f"tee-hex-men-{t}"] = (*tee, {"front": D("chest-b"), "back": D("back-hex-" + t)}, {f"tee-hex-men-{t}": 2304, f"tee-hex-flat-men-{t}": 20524})
+        J[f"hoodie-{d}-women-{t}"] = (*women, {"front": D("chest-d"), "back": D(f"back-{'tee' if d == 'hex' else 'linew'}-{t}")}, {f"hoodie-{d}-women-{t}": 29016, f"hoodie-{d}-flat-women-{t}": 28923})
+    J[f"tee-hex-men-{t}"] = (*tee, {"front": D("chest-b"), "back": D("back-tee-" + t)}, {f"tee-hex-men-{t}": 2304, f"tee-hex-flat-men-{t}": 20524})
     J[f"tee-hex-women-{t}"] = (*teew, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}": 20550, f"tee-hex-flat-women-{t}": 26080})
     J["bottle-" + t] = (382, 16030, {"default": ("uv", "bottle-" + t)}, {"bottle-" + t: 22986, "bottle-hand-" + t: 20019})
     J["mug-" + t] = (407, 11189, {"default": ("sublimation", "mug-" + t)}, {"mug-" + t: 3325, "mug-out-" + t: 3330, "mug-hand-" + t: 3328})
@@ -23,9 +23,9 @@ MEN = {"grey": 11483, "dark-green": 16164, "navy": 11493}; TEE = {"grey": 17699,
 for t in TRIPS:
     for d in ("hex", "line"):
         for c, v in MEN.items(): J[f"hoodie-{d}-men-{t}-{c}"] = (380, v, {"front": D("chest-a"), "back": D(f"back-{'linec' if d == 'line' else d}-{t}")}, {f"hoodie-{d}-men-{t}-{c}": 19840, f"hoodie-{d}-flat-men-{t}-{c}": 19945, f"print-{d}-{t}-{c}": 22333})
-        J[f"hoodie-{d}-women-{t}-light-grey"] = (1412, 32027, {"front": D("chest-d-ink"), "back": D(f"back-{d}ink-{t}")}, {f"hoodie-{d}-women-{t}-light-grey": 29016, f"hoodie-{d}-flat-women-{t}-light-grey": 28923})
+        J[f"hoodie-{d}-women-{t}-light-grey"] = (1412, 32027, {"front": D("chest-d-ink"), "back": D(f"back-{d}inkw-{t}")}, {f"hoodie-{d}-women-{t}-light-grey": 29016, f"hoodie-{d}-flat-women-{t}-light-grey": 28923})
         J[f"print-{d}-{t}-light-grey"] = (380, 10786, {"back": D(f"back-{d}ink-{t}")}, {f"print-{d}-{t}-light-grey": 22333})
-    for c, v in TEE.items(): J[f"tee-hex-men-{t}-{c}"] = (586, v, {"front": D("chest-b"), "back": D("back-hex-" + t)}, {f"tee-hex-men-{t}-{c}": 2304, f"tee-hex-flat-men-{t}-{c}": 20524})
+    for c, v in TEE.items(): J[f"tee-hex-men-{t}-{c}"] = (586, v, {"front": D("chest-b"), "back": D("back-tee-" + t)}, {f"tee-hex-men-{t}-{c}": 2304, f"tee-hex-flat-men-{t}-{c}": 20524})
     for c, v in TEEW.items(): J[f"tee-hex-women-{t}-{c}"] = (360, v, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}-{c}": 20550, f"tee-hex-flat-women-{t}-{c}": 26080})
 J["fronts-women-light-grey"] = (1412, 32027, {"front": D("chest-d-ink")}, {"hoodie-front-women-light-grey": 29021})
 for c, v in MEN.items(): J["fronts-" + c] = (380, v, {"front": D("chest-a")}, {f"hoodie-front-men-{c}": 19837, f"hoodie-logo-{c}": 27309, f"hoodie-logo-women-{c}": 27310, f"hoodie-logo-folded-{c}": 19934, f"hoodie-logo-back-{c}": 19982})
@@ -36,6 +36,10 @@ for c, v in (("black", 11256), ("grey", 11261), ("navy", 13254)): J["crew-" + c]
 for c, v in (("black", 16717), ("light-grey", 16737)): J["quarterzip-" + c] = (674, v, {"embroidery_chest_left": E("stitch-chest")}, {f"quarterzip-{c}": 6480, f"quarterzip-men-{c}": 6473, f"quarterzip-women-{c}": 6478, f"quarterzip-back-{c}": 6479})
 for s in ("logo", "words", "ridges", "round", "topo"): J["st-" + s] = (957, 24966, {"front": ("digital", "st-" + s)}, {f"st-{s}": 28014, f"st-{s}-lid": 28024, f"st-{s}-book": 28019})
 J["fronts"] = (*men, {"front": D("chest-a")}, {"hoodie-front-men": 19837, "hoodie-logo": 27309, "hoodie-logo-women": 27310, "hoodie-logo-folded": 19934, "hoodie-logo-back": 19982})
+# Trip quarter zip: Printful can't stitch the logo and print the back on the same one, so both are printed (DTF).
+for c, v in (("", 16717), ("-navy", 16742), ("-light-grey", 16737)):
+    for t in TRIPS: J[f"quarterzip-trip-{t}{c}"] = (674, v, {"chest_left_dtf": ("dtfilm", "stitch-chest"), "back_dtf": ("dtfilm", f"back-line{'inkw' if 'light' in c else 'w'}-{t}")},
+        {f"quarterzip-trip-{t}{c}": 6467} | ({f"quarterzip-trip-front{c}": 6466, f"quarterzip-trip-side{c}": 6488} if t == TRIPS[0] else {}))
 J["fronts-women"] = (*women, {"front": D("chest-d")}, {"hoodie-front-women": 29021})
 J["tee-fronts"] = (*tee, {"front": D("chest-b")}, {"tee-front-men": 2305, "tee-logo": 2280, "tee-logo-women": 25998, "tee-logo-folded": 25726, "tee-logo-back": 2259})
 J["tee-front-women"] = (*teew, {"front": D("chest-d")}, {"tee-front-women": 20552})

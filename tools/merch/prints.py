@@ -21,7 +21,10 @@ for k in CAP:
     A["back-linec-" + k] = (12, 16, 120, put(trip(k, "none", WHITE, WHITE, SOFT, border=WHITE), 0, -60, 1.12))   # grey, green and navy: a lighter red, so the route stands out
     A["back-hexink-" + k] = (12, 16, 120, put(trip(k, "#fff", INK, INK, border=INK), 0, -60, 1.12)); A["back-lineink-" + k] = (12, 16, 120, put(trip(k, "none", INK, INK, RED, border=INK), 0, -60, 1.12))   # dark ink for light grey fabric
     two = lambda W, H, col, s, f, line, acc: put(trip(k, f, line, col, acc, 3.4, 7.5, 15, line), -W * 25, 0, s) + put(lockup(col), W * 25, 0, s * 1.9)
-    A["back-hexw-" + k] = (10, 12, 120, put(trip(k, "#fff", INK, WHITE), 0, -20, .92))
+    A["back-hexw-" + k] = (10, 12, 120, put(trip(k, "#fff", INK, WHITE), 0, 125, .8))   # women's T-shirt
+    # Lower on the back: T-shirts (owner, 2026-12-31: too high), the women's hoodies (the hood covered the top) and the quarter zip
+    for n, a in (("tee", ("#fff", INK, WHITE)), ("linew", ("none", WHITE, WHITE, SOFT)), ("hexinkw", ("#fff", INK, INK)), ("lineinkw", ("none", INK, INK, RED))):
+        A[f"back-{n}-{k}"] = (12, 16, 120, put(trip(k, *a, border=None if n == "tee" else a[1]), 0, 130, 1.05))
     A["bottle-" + k] = (8.523, 5.273, 220, two(8.523, 5.273, WHITE, .335, "none", WHITE, SOFT))
     A["mug-" + k] = (8, 2.4, 300, two(8, 2.4, INK, .186, "#fff", INK, RED))
 A["chest-d-ink"] = (10, 12, 100, put(lockup(INK), min(10 * 50 - 175, 350), -12 * 50 + 235 + 175, .84))
