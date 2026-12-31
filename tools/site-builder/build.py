@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 153
+VER = 154
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1967,12 +1967,16 @@ def build_customize():
     page("customize.html", "Customize Your Adventure", "Build your trip from scratch, or customize one of our existing trips. We help with the route, the permits, the travel, and a guide if you want one.", "customize", body)
 
 
+# The owner's own words (2026-12-31), under the page title and in the bio.
+FOUNDER_QUOTE = "“Seeing the world firsthand is the best way to understand it and grow passionate about conserving it. Contour Expeditions exists to bring that experience and passion that has shaped me to as many people as possible.”"
+
+
 def build_about():
     body = f'''    <section class="hero hero-small hero-about">
       <img style="object-position: 50% 50%" src="assets/img/photos/about-hero-flags.jpg" alt="Colourful prayer flags strung across a sunlit rock face" fetchpriority="high">
       <div class="container">
         <h1>About Contour Expeditions</h1>
-        <p style="margin: 0.9rem 0 0; font-size: 1.15rem; line-height: 1.6">It started with planning trips for friends.<br>Then their friends started asking.</p>
+        <blockquote class="hero-quote"><p>{FOUNDER_QUOTE}</p><footer>Zane Heald, Founder</footer></blockquote>
       </div>
     </section>
 
@@ -1995,8 +1999,9 @@ def build_about():
 
     <section class="section" id="trips">
       <div class="container">
-        <div class="section-head center"><span class="label">Our Trips</span><h2>Our Trips at a Glance</h2></div>
+        <div class="section-head center"><span class="label">Our Trips</span><h2><a href="trip-catalog.html">Our Trips at a Glance</a></h2></div>
         {trip_numbers()}
+        <p class="ab-all"><a class="btn" href="trip-catalog.html">Full Trip Catalog →</a></p>
       </div>
     </section>
 
@@ -2042,7 +2047,7 @@ def build_about():
             <p>Traveling to Chamonix, France as a teenager to climb and ski kick-started a dream to take the passion for his hometown mountains and apply it to seeing the remote corners of the world.</p>
             <p>Two decades later, and after many stints spent living in South America, West Africa, and Europe, Zane founded Contour Expeditions to share his love for wild places with as many people as possible.</p>
             <blockquote class="founder-quote">
-              <p>“Seeing the world firsthand is the best way to understand it and grow passionate about preserving it. Contour Expeditions exists to bring that experience and passion that has shaped me to as many people as possible.”</p>
+              <p>{FOUNDER_QUOTE}</p>
               <footer>Zane Heald, Founder, Contour Expeditions</footer>
             </blockquote>
             {socials()}
