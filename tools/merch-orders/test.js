@@ -27,7 +27,7 @@ const env = {
 vm.createContext(env); vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 const reset = (o = {}) => { store = { STRIPE_KEY: 'rk_live_x', PRINTFUL_KEY: 'pf', START: '1', ...o }; mails = []; sent = []; sessions = []; pfOrders = []; pfReply = null; mailDown = false; };
 const post = items => env.doPost({ postData: { contents: JSON.stringify({ items }) } });
-const hoodie = { id: 'hoodie-hex', trip: 'vajolet', fit: 'women', size: 'M', qty: 2 }, hat = { id: 'fivepanel', color: 'Khaki', qty: 1 }, sticker = { id: 'sticker', trip: 'triglav', qty: 3 };
+const hoodie = { id: 'hoodie-hex', trip: 'vajolet', fit: 'women', size: 'M', color: 'Black', qty: 2 }, hat = { id: 'fivepanel', color: 'Khaki', qty: 1 }, sticker = { id: 'sticker', trip: 'triglav', qty: 3 };
 /** What Stripe hands back once the cart that was just sent is paid. */
 const paid = (o = {}) => {
   const f = sent.at(-1), metadata = {}; let sub = 0;
@@ -55,15 +55,20 @@ const tests = {
     sessions = [paid()]; env.checkOrders(); assert.ok(mails[0].subject.includes(num)); assert.ok(mails[0].text.includes('Order number: ' + num)); assert.equal(pfOrders[0].external_id, sessions[0].payment_intent);
     post([hat]); assert.notEqual(sent[1]['metadata[order]'], num);
   },
+  'colors: the email says what Printful calls them'() {
+    post([{ ...hoodie, fit: 'men', color: 'Dark Green', size: '3XL' }, { id: 'tee-logo', size: 'M', color: 'Grey', qty: 1 }, hat]); sessions = [paid()]; env.checkOrders();
+    assert.match(mails[0].text, /Dark Green.*Color at Printful: Forest Green/); assert.match(mails[0].text, /Grey.*Color at Printful: Pepper/); assert.equal(mails[0].text.match(/Color at Printful/g).length, 2);
+  },
   'bad carts never reach Stripe'() {
-    for (const c of [[], [{ id: 'nope', qty: 1 }], [{ ...hoodie, trip: 'everest' }], [{ ...hoodie, size: '' }], [{ ...hoodie, size: '3XL' }], [{ ...hoodie, fit: 'x' }], [{ ...hat, color: 'Pink' }], [{ ...hat, qty: 0 }], [{ ...hat, qty: -1 }], [{ ...hat, qty: 1.5 }], [{ ...hat, qty: '2' }], [{ ...hat, qty: 21 }], [hat, hat], [{ id: 'giftcard', qty: 1 }], Array(21).fill(hat)])
+    for (const c of [[], [{ id: 'nope', qty: 1 }], [{ ...hoodie, trip: 'everest' }], [{ ...hoodie, size: '' }], [{ ...hoodie, size: '3XL' }], [{ ...hoodie, fit: 'x' }], [{ ...hoodie, color: 'Navy' }], [{ ...hoodie, color: '' }], [{ ...hoodie, fit: 'men', color: 'Dark Green', size: '4XL' }], [{ ...hat, color: 'Pink' }], [{ ...hat, qty: 0 }], [{ ...hat, qty: -1 }], [{ ...hat, qty: 1.5 }], [{ ...hat, qty: '2' }], [{ ...hat, qty: 21 }], [hat, hat], [{ id: 'giftcard', qty: 1 }], Array(21).fill(hat)])
       assert.ok(post(c).error, JSON.stringify(c));
     assert.deepEqual(env.doPost({ postData: { contents: 'junk' } }), { error: '' }); assert.equal(sent.length, 0);
   },
   'every item in the shop can be ordered, within Stripe\'s and Printful\'s limits'() {
     const s = JSON.parse(SHOP); let count = 0;
-    for (const p of s.products.filter(p => !p.later)) for (const trip of p.map ? s.trips.map(t => t.id) : ['']) for (const fit of p.fits ? ['men', 'women'] : ['']) for (const color of p.colors || ['']) {
+    for (const p of s.products.filter(p => !p.later)) for (const trip of p.map ? s.trips.map(t => t.id) : ['']) for (const fit of p.fits ? ['men', 'women'] : ['']) for (const color of (p.colors || {})[fit] || p.colors || ['']) {
       assert.ok(post([{ id: p.id, trip, fit, size: p.sizes ? '2XL' : '', color, qty: 20 }]).url, p.id); count++;
+      if (p.fabric) assert.ok(JSON.parse(sent.at(-1)['metadata[item_1]'])[4], p.id + ' ' + color); if (color) assert.ok(s.swatches[color], color);
       assert.ok(sent.at(-1)['metadata[item_1]'].length <= 500);
     }
     assert.ok(count > 100);
@@ -71,8 +76,8 @@ const tests = {
   'paid order: one draft, one email, never twice'() {
     post([hoodie, hat]); sessions = [paid()]; env.checkOrders(); env.checkOrders();
     assert.equal(pfOrders.length, 1); assert.equal(pfOrders[0].confirm, false); assert.equal(mails.length, 1);
-    assert.deepEqual(pfOrders[0].items, [{ external_variant_id: 'hoodie-hex.vajolet.women.M', quantity: 2, retail_price: '78.00' }, { external_variant_id: 'fivepanel.khaki', quantity: 1, retail_price: '36.00' }]);
-    assert.equal(pfOrders[0].recipient.zip, '80202'); assert.match(mails[0].text, /press Confirm/); assert.match(mails[0].text, /2 x Trip Map Hoodie \(Vajolet Towers, Women's, M\)/); assert.equal(mails[0].to, env.OWNER);
+    assert.deepEqual(pfOrders[0].items, [{ external_variant_id: 'hoodie-hex.vajolet.women.M.black', quantity: 2, retail_price: '78.00' }, { external_variant_id: 'fivepanel.khaki', quantity: 1, retail_price: '36.00' }]);
+    assert.equal(pfOrders[0].recipient.zip, '80202'); assert.match(mails[0].text, /press Confirm/); assert.match(mails[0].text, /2 x Trip Map Hoodie \(Vajolet Towers, Women's, M, Black\)/); assert.equal(mails[0].to, env.OWNER);
   },
   'unpaid orders and trip bookings are left alone'() { post([hat]); sessions = [paid({ payment_status: 'unpaid' }), paid({ metadata: { kind: 'deposit' } })]; env.checkOrders(); assert.equal(pfOrders.length + mails.length, 0); },
   'test key: draft only, even with AUTO_CONFIRM'() { store.STRIPE_KEY = 'rk_test_x'; store.AUTO_CONFIRM = 'yes'; post([hat]); sessions = [paid()]; env.checkOrders(); assert.equal(pfOrders[0].confirm, false); assert.match(mails[0].subject, /^\[TEST\]/); },

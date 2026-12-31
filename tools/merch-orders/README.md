@@ -41,3 +41,4 @@ To update it, push the code and point this same deployment at a new version, so 
 - Orders of `shipping.freeFrom` dollars of items or more ship free. The limit is in `shop.json` on `main`, so changing it needs no Google update. The script stops if the limit is missing, so it must stay in the file.
 - Stripe emails receipts in live mode only, after "Successful payments" is turned on at https://dashboard.stripe.com/settings/emails. Test payments never send one.
 - Tracking: nothing is sent automatically yet. Open the order in Printful, copy the tracking link and email it to the customer.
+- Colors: the order email gives Printful's own name for each clothing color (`fabric` in `shop.json`), such as Pepper for a grey T-shirt. Pick that one when entering an order by hand: Printful also has a color called "Grey" that isn't ours.
