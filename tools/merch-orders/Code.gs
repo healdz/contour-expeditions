@@ -105,6 +105,7 @@ function startPayment(cart, key) {
     if (l.note) f[at + '[price_data][product_data][description]'] = l.note;
     f['metadata[item_' + (i + 1) + ']'] = JSON.stringify([l.sku, l.qty, l.price, l.name + (l.note ? ' (' + l.note + ')' : '')]);
   });
+  Object.keys(f).forEach(function (k) { f[k] = String(f[k]); }); // Google sends the number 1 as "1.0", and Stripe refuses that
   var s = stripe('https://api.stripe.com/v1/checkout/sessions', key, { method: 'post', payload: f });
   return s.url;
 }

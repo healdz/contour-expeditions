@@ -7,7 +7,7 @@ Takes the shop's orders. `Code.gs` runs in Google Apps Script, in Contour's own 
 
 Without a Printful key, the email has everything needed to enter the order by hand. If something doesn't add up, or Printful refuses the order, the email says so and nothing is sent on. The customer's receipt comes from Stripe.
 
-Built 2026-12-30. Not installed yet. Gift cards can't be bought until the script can issue and redeem codes.
+Built 2026-12-30. Installed in Zane's Contour Google account the same day, with a test Stripe key (project "Merchandise orders"). The website doesn't use it yet. Gift cards can't be bought until the script can issue and redeem codes.
 
 ## Set it up in test mode (Zane, about 10 minutes, on a computer)
 

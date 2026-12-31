@@ -16,7 +16,7 @@ const env = {
   UrlFetchApp: { fetch: (url, o = {}) => {
     if (url === env.SHOP_LIST) return reply(200, SHOP);
     if (url.startsWith('https://api.stripe.com/')) {
-      if (o.method === 'post') { sent.push(o.payload); return reply(200, { url: 'https://checkout.stripe.com/c/pay/x' }); }
+      if (o.method === 'post') { for (const k in o.payload) assert.equal(typeof o.payload[k], 'string', k + ' must be text: Google sends the number 1 as 1.0 and Stripe refuses it'); sent.push(o.payload); return reply(200, { url: 'https://checkout.stripe.com/c/pay/x' }); }
       return reply(200, { data: sessions, has_more: false });
     }
     if (url.includes('api.printful.com/orders/@')) return reply(pfOrders.some(x => x.external_id === url.split('@')[1]) ? 200 : 404, {});
