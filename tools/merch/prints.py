@@ -27,7 +27,7 @@ A["back-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, S
 A["front-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=4.5, bold=11, every=3, red=3), 0, -330, 1))
 A["front-profile"] = (12, 16, 120, put(ART["profile"][2], 0, -350, 1.08))
 for n, (w, h, s) in ART.items():   # stickers, on a square the size Printful sells
-    if n.startswith(("st-", "sticker")): A[n] = (4, 4, 300, put(s, 0, 0, 392 / max(w, h)))
+    if n.startswith(("st-", "sticker")): d = 5.5 if n.startswith(("sticker-", "stickerdark-")) else 4; A[n] = (d, d, 300, put(s, 0, 0, d * 98 / max(w, h)))   # the map stickers are 5.5 in high, so the words can be read
 def st(h):   # a white edge around the black outline, so the hexagon shows on black fabric too
     return put(f'<polygon points="{art.HEX}" fill="#FFFFFF"/>', 0, 0, h / 1000) + logo_stitch(h * .88, "#000000", "#CC3333", "#FFFFFF")   # Printful's own thread colours
 A["stitch-trucker"] = (5.5, 2, 300, st(185)); A["stitch-fivepanel"] = (4, 1.75, 300, st(160)); A["stitch-beanie"] = (5, 1.75, 300, st(155)); A["stitch-chest"] = (4, 4, 300, st(260))
