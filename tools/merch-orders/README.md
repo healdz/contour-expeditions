@@ -33,5 +33,5 @@ To update it, push the code and point this same deployment at a new version, so 
 - `SHOP_ORDERS` in `build.py` is the web app address. Empty: the payment button only shows a note. To try it in the preview: `CONTOUR_SHOP_ORDERS=<address>` before `build_preview.py`, opened from a local server. The payment page returns to the live merchandise page.
 - Printful items are found by our own item code as the external ID of the variant: product, trip, cut, size, color, such as `hoodie-hex.vajolet.women.M` or `fivepanel.khaki` or `hoodie-ridge.L.forest-green`. Set these when making the products there. Not checked against a real Printful account yet.
 - The order's number at Printful is the Stripe payment number, so an order can't be made twice.
-- Shipping ($9, or $5 for stickers only) is a suggestion in `shop.json`, like the prices. Zane still has to confirm both.
+- Shipping ($9, or $5 for stickers only) and the prices are in `shop.json`. Zane agreed to all of them on 2026-12-31.
 - Sales tax isn't collected. Settle that before opening.
