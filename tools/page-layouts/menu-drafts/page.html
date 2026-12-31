@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top menu drafts</title>
+<meta name="claude:search" content="Three drafts of a travel website's top menu to compare: shorter names in one row, two rows with a search bar, and one trips menu that opens a wide panel with photos. Each draft is shown on a page with a mountain photo, and its menus open on hover or click.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
+<style>
+:root { --ink: #1f2326; --red: #c8553d; --rule: #d9dde0; --slate: #4d565d; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); color-scheme: light; font: 17px/1.6 Inter, system-ui, sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 2rem 20px 4rem; }
+h1, h2 { font-family: Oswald, "Arial Narrow", sans-serif; text-transform: uppercase; line-height: 1.15; font-weight: 500; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+p { max-width: 70ch; margin: .5rem 0 1rem; color: var(--slate); }
+section { margin-top: 3rem; }
+.fit { overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; }
+.stage { width: 1280px; height: 470px; position: relative; transform-origin: 0 0; background: #fff; }
+.stage.tall { height: 640px; }
+.stage a { text-decoration: none; color: inherit; }
+.stage ul { list-style: none; margin: 0; padding: 0; }
+.hero { position: absolute; inset: 72px 0 0; background: linear-gradient(rgba(20,24,27,.25), rgba(20,24,27,.45)), url(hero.jpg) 60% 45% / cover; display: grid; place-items: center; text-align: center; color: #fff; }
+#two .hero { top: 120px; }
+.hero strong { font: 500 56px/1.15 Oswald, sans-serif; text-transform: uppercase; }
+.bar { position: relative; z-index: 2; height: 72px; padding: 0 32px; display: flex; align-items: center; background: #fff; border-bottom: 1px solid var(--rule); }
+.brand { display: flex; align-items: center; gap: 14px; flex: none; }
+.brand img { height: 48px; display: block; } .brand .nm { height: 38px; }
+.nav { display: flex; align-items: stretch; height: 100%; }
+.nav > li { position: relative; display: flex; }
+.nav > li > a, .nav > li > button { font: 400 18px/1 Oswald, sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); background: none; border: 0; padding: 0 20px; display: flex; align-items: center; gap: 9px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; border-top: 3px solid transparent; }
+.nav > li > :is(a, button):hover, .nav > li.open > button { color: var(--red); border-bottom-color: var(--red); }
+.nav :focus-visible, .end :focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.chev { width: 11px; height: 8px; } .chev path, .ic * { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ic { width: 20px; height: 20px; flex: none; }
+.end { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+.end a { font: 400 17px/1 Oswald, sans-serif; letter-spacing: .07em; text-transform: uppercase; height: 46px; border-radius: 4px; padding: 0 22px; display: flex; align-items: center; gap: 9px; }
+.end .red { background: var(--red); color: #fff; } .end .ghost { border: 1.5px solid var(--ink); }
+.end .round { width: 46px; padding: 0; justify-content: center; border-radius: 50%; border: 1.5px solid var(--ink); }
+.b1 .nav, .b3 .nav { margin: 0 auto; }
+.b1 .nav > li > a, .b1 .nav > li > button { font-size: 19px; padding-inline: 22px; }
+.b3 .nav > li > a, .b3 .nav > li > button { font-size: 19px; padding-inline: 28px; }
+.drop { display: none; position: absolute; top: 100%; left: 0; width: 320px; background: #fff; border: 1px solid var(--rule); box-shadow: 0 12px 30px rgba(20,24,27,.16); padding: 8px 0 !important; z-index: 5; }
+.last .drop { left: auto; right: 0; }
+.dd.open .drop { display: block; }
+.drop a, .panel li a { display: block; font: 400 17px/1.3 Oswald, sans-serif; letter-spacing: .04em; padding: 9px 20px; }
+.drop small, .panel small { display: block; font: 400 13px/1.4 Inter, sans-serif; letter-spacing: 0; color: var(--slate); }
+.drop a:hover, .panel a:hover { color: var(--red); }
+.top { height: 72px; border: 0; } .b2 { position: relative; z-index: 2; background: #fff; }
+.find { flex: 1; max-width: 560px; margin: 0 auto; height: 46px; border: 1.5px solid #b9c0c6; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 20px; color: var(--slate); }
+.row { height: 48px !important; border-block: 1px solid var(--rule); background: #fff; }
+.row > li { flex: 1 1 auto; justify-content: center; } .row > li > :is(a, button) { width: 100%; justify-content: center; font-size: 17px !important; }
+.mega { position: static !important; }
+.panel { display: none; position: absolute; top: 100%; left: 0; width: 1280px; background: #fff; border-bottom: 1px solid var(--rule); box-shadow: 0 16px 30px rgba(20,24,27,.18); padding: 26px 32px 24px; grid-template-columns: 1fr 1.35fr 1.35fr; gap: 32px; z-index: 5; }
+.mega.open .panel { display: grid; }
+.pic { display: block; } .pic img { width: 100%; height: 130px; object-fit: cover; border-radius: 4px; display: block; }
+.panel > .pic img { height: 270px; }
+.pic b { display: block; font: 500 21px/1.2 Oswald, sans-serif; text-transform: uppercase; margin-top: 12px; }
+.pic span { color: var(--slate); font-size: 15px; }
+.panel ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-top: 8px; }
+.panel li a { padding: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Three Ways to Do the Top Menu</h1>
+<p>Point at or click the names with an arrow to open their lists. These drafts are for computers. On phones, the menu button stays as it is now. Nothing here has changed on the website.</p>
+<!--OPTIONS-->
+</main>
+<script>
+{
+  const fit = () => document.querySelectorAll('.fit').forEach(f => { const s = f.firstElementChild, k = Math.min(1, f.clientWidth / 1280); s.style.transform = `scale(${k})`; f.style.height = s.offsetHeight * k + 2 + 'px'; if (k === 1) s.style.marginInline = 'auto'; });
+  const sizes = new ResizeObserver(fit); sizes.observe(document.querySelector('main')); fit();
+  document.querySelectorAll('.dd').forEach(d => {
+    const b = d.querySelector('button'), all = d.closest('.stage').querySelectorAll('.dd');
+    const set = on => { all.forEach(x => { const o = on && x === d; x.classList.toggle('open', o); x.querySelector('button').setAttribute('aria-expanded', o); }); };
+    d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+    d.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+    b.addEventListener('click', e => { if (e.pointerType !== 'mouse') set(!d.classList.contains('open')); });
+  });
+  document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+}
+</script>
+</body>
+</html>

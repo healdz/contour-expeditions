@@ -1340,7 +1340,8 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .hp-toggle svg { width: 16px; height: 16px; fill: #fff; }
 .hp-play, .is-paused .hp-pause { display: none; }
 .is-paused .hp-play { display: inline; }
-.home-lead { max-width: 800px; margin: 0 0 1.75rem; color: #fff; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; text-shadow: 0 1px 6px rgba(20, 24, 27, 0.6); text-wrap: pretty; }
+.home-lead { max-width: 930px; margin: 0 0 1.75rem; color: #fff; font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.5; text-shadow: 0 1px 6px rgba(20, 24, 27, 0.6); text-wrap: pretty; }
+.home-lead span { display: block; margin-top: .6rem; } /* the second sentence on its own line (owner, 2026-12-31) */
 .hero-home h1 { max-width: 19em; margin: 0 0 0.45em; font-size: clamp(min(2.1rem, 8vw), 4.6vw, 3.7rem); line-height: 1.2; }
 .hero-home h1 span { display: block; }
 .trip-search { position: relative; max-width: 800px; }
