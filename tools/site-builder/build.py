@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 161
+VER = 162
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1396,6 +1396,7 @@ def build_home():
       <div class="container">
         <!-- Guest quotes go near here once real guests give them (with permission). Never a placeholder. -->
         {why_contour()}
+        <p class="why-more">Want to learn more about Contour? <a class="text-link" href="about.html">Read about us →</a></p>
       </div>
     </section>
 
