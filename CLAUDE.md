@@ -242,7 +242,7 @@ Optional trip fields:
 
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.
-- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single "Meet Zane" founder block; bio and portrait are still placeholders.
+- **About page:** Zane is the only team member (2026-12-16). The team grid was replaced by a single founder block, "Meet Zane Heald" (owner, 2026-12-31), with the owner's caption under the photo. Since 2026-12-31 (owner) the page matches the home page: the same spacing, centered titles and photo-beside-text layout. The four trip numbers (`trip_numbers()`) come after Who We Are, and What Matters to Us uses the home page's three values (`VALUES` in `build.py`, with one extra line each on this page), so change them there for both pages.
 - **Email:** the owner's main inbox is `zane@contour-expeditions.com`, with aliases `info@`, `hello@`, `help@` and `bookings@` (2026-12-23, for the guest booking email). The site uses `info@` in the footer, contact page and JSON-LD (`EMAIL` in `build.py`). `support@` (`SUPPORT_EMAIL`, now a real alias) is shown after a form is sent.
 - **Trip sheets** use `support@contour-expeditions.com`. The owner was told on 2026-11-25 that this must be added as an alias; it wasn't one of the aliases listed.
 - **No response-time promise:** the owner asked (2026-12-14) to remove all "within two business days" messaging. Don't add a reply-time claim back without asking. (The "welcome pack within 48 hours" promise was removed from every trip on 2026-12-23, owner.)
