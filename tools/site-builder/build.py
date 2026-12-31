@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 160
+VER = 161
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1317,7 +1317,7 @@ def build_home():
 {home_photos(root)}
       <div class="container">
         <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. Work with us to plan a Self-Guided, Guided or Customized Expedition anywhere in the world, grounded in local experience, small groups, and personally planned to meet your needs.</p>
+        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. <span>Work with us to plan a Self-Guided, Guided or Customized Expedition anywhere in the world, grounded in local experience, small groups, and personally planned to meet your needs.</span></p>
 {trip_search(root)}
       </div>
     </section>
