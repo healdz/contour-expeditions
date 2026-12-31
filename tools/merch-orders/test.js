@@ -2,7 +2,7 @@
 // Run: node tools/merch-orders/test.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const SHOP = fs.readFileSync(path.join(__dirname, '../site-builder/shop/shop.json'), 'utf8');
-let store, mails, sent, sessions, pfOrders, pfReply, mailDown, n = 0;
+let store, mails, sent, sessions, pfOrders, pfReply, mailDown, tabs, n = 0;
 const reply = (code, body) => ({ getResponseCode: () => code, getContentText: () => typeof body === 'string' ? body : JSON.stringify(body) });
 const env = {
   console: { log() {}, error() {} }, Date, JSON,
@@ -10,7 +10,8 @@ const env = {
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ setMimeType: () => JSON.parse(t) }) },
-  Utilities: { Charset: { UTF_8: 'utf8' }, base64Encode: s => Buffer.from(s).toString('base64'), base64EncodeWebSafe: s => Buffer.from(s).toString('base64url') },
+  SpreadsheetApp: { openById: () => ({ getSpreadsheetTimeZone: () => 'America/Denver', getSheetByName: t => ({ getDataRange: () => ({ getValues: () => tabs[t] }), getRange: (r, c) => ({ setValue: v => { tabs[t][r - 1][c - 1] = v; } }) }) }) },
+  Utilities: { formatDate: d => d.toISOString().slice(0, 10), Charset: { UTF_8: 'utf8' }, base64Encode: s => Buffer.from(s).toString('base64'), base64EncodeWebSafe: s => Buffer.from(s).toString('base64url') },
   Gmail: { Users: { Messages: { send: m => { if (mailDown) throw new Error('mail down'); const [h, b] = Buffer.from(m.raw, 'base64url').toString().split('\r\n\r\n');
     mails.push({ subject: Buffer.from(/Subject: =\?UTF-8\?B\?(.*?)\?=/.exec(h)[1], 'base64').toString(), text: Buffer.from(b, 'base64').toString(), to: /To: (.*)/.exec(h)[1].trim() }); } } } },
   UrlFetchApp: { fetch: (url, o = {}) => {
@@ -25,7 +26,25 @@ const env = {
   } },
 };
 vm.createContext(env); vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
-const reset = (o = {}) => { store = { STRIPE_KEY: 'rk_live_x', PRINTFUL_KEY: 'pf', START: '1', ...o }; mails = []; sent = []; sessions = []; pfOrders = []; pfReply = null; mailDown = false; };
+// Made-up costs: the real ones are only in the private Sheet.
+const KIND = p => p.sticker ? 'Sticker' : /^tee/.test(p.id) ? 'T-shirt' : /hoodie|crew|quarterzip/.test(p.id) ? 'Hoodie' : /fivepanel|trucker/.test(p.id) ? 'Hat' : /beanie/.test(p.id) ? 'Beanie' : /mug/.test(p.id) ? 'Mug' : p.id === 'bottle-wide' ? 'Straw bottle' : 'Bottle';
+const makeTabs = () => ({
+  Codes: [['Code'], ['ZANE-TEST', 'At cost', 'On', '', '', 'owner@example.com', '', ''], ['FRIENDS20', 0.2, 'On', 2, '', '', '', ''], ['HALF', '50%', 'On', '', '', '', '', 0], ['OFF10', 0.1, 'Off', '', '', '', '', ''], ['OLD10', 0.1, 'On', '', '2020-01-01', '', '', ''], ['ALL', 100, 'On', '', '', '', '', ''], ['BAD', 'lots', 'On', '', '', '', '', ''], ['MINUS', -0.5, 'On', '', '', '', '', '']],
+  Costs: [['Item ID'], ...JSON.parse(SHOP).products.filter(p => !p.later).flatMap(p => (p.fits ? ['men', 'women'] : ['']).flatMap(f => (p.sizes ? p.sizes[f] || p.sizes : ['']).map(z => [p.id, f, z, p.name, Math.round(p.price * 55 + (z === '4XL' ? 600 : 0)) / 100, KIND(p)])))],
+  Shipping: [['Kind'], ['Hoodie', 'Clothing', 9, 2.5], ['T-shirt', 'Clothing', 5, 2], ['Beanie', 'Clothing', 4.5, 2], ['Sticker', 'Clothing', 4.4, 0.05], ['Hat', 'Hats', 4.5, 2], ['Mug', 'Mugs', 4.5, 2], ['Bottle', 'Bottles', 11, 4.5], ['Straw bottle', 'Straw bottles', 10, 1]],
+  Settings: [['Setting'], ['Sales tax Printful charges us', 0.12], ['Card fee, share', 0.029], ['Card fee, fixed', 0.3], ['Printful fee per order', 0.4]],
+});
+const withCode = (items, code, more) => env.doPost({ postData: { contents: JSON.stringify({ items, code, ...more }) } });
+/** What the customer pays for the last payment page, in cents. */
+const total = () => { const f = sent.at(-1); let t = +f['shipping_options[0][shipping_rate_data][fixed_amount][amount]']; for (const k in f) { const q = /^line_items\[(\d+)\]\[quantity\]$/.exec(k); if (q) t += f[k] * f[`line_items[${q[1]}][price_data][unit_amount]`]; } return t; };
+/** What an order costs us, worked out here separately from the script. */
+const costs = items => { let make = 0, ship = 0.4, clothes = [], hats = [], alone = 0; const add = (l, first, extra) => l.length && (ship += Math.max(...l.map(x => first(x) - extra(x))) + l.reduce((n, x) => n + extra(x) * x.qty, 0));
+  const s = JSON.parse(SHOP), rows = tabs.Costs, rate = Object.fromEntries(tabs.Shipping.slice(1).map(r => [r[0], r])), groups = {};
+  for (const i of items) { const p = s.products.find(p => p.id === i.id), c = rows.find(r => r[0] === p.id && r[1] === (p.fits ? i.fit : '') && r[2] === (p.sizes ? i.size : '')); make += c[4] * i.qty; (groups[c[5]] ??= []).push({ ...i, k: c[5] }); }
+  const F = x => rate[x.k][2], E = x => rate[x.k][3], G = (...k) => k.flatMap(k => groups[k] || []), st = G('Sticker'), wear = G('Hoodie', 'T-shirt', 'Beanie');
+  add(wear, F, E); add(G('Hat'), F, E); add(G('Mug'), F, E); add(G('Bottle'), F, E); add(G('Straw bottle'), F, E); if (wear.length || G('Hat').length) st.forEach(x => ship += 0.05 * x.qty); else add(st, F, E);
+  return ((make + ship) * 1.12); };
+const reset = (o = {}) => { tabs = makeTabs(); store = { OPEN: 'yes', STRIPE_KEY: 'rk_live_x', PRINTFUL_KEY: 'pf', START: '1', ...o }; mails = []; sent = []; sessions = []; pfOrders = []; pfReply = null; mailDown = false; };
 const post = items => env.doPost({ postData: { contents: JSON.stringify({ items }) } });
 const hoodie = { id: 'hoodie-hex', trip: 'vajolet', fit: 'women', size: 'M', color: 'Black', qty: 2 }, hat = { id: 'fivepanel', color: 'Khaki', qty: 1 }, sticker = { id: 'sticker', trip: 'triglav', qty: 3 };
 /** What Stripe hands back once the cart that was just sent is paid. */
@@ -88,5 +107,36 @@ const tests = {
   'email is down: tried again without a second draft'() { mailDown = true; post([hat]); sessions = [paid()]; assert.throws(() => env.checkOrders()); mailDown = false; env.checkOrders(); assert.equal(pfOrders.length, 1); assert.equal(mails.length, 1); },
   'wrong amount or no address: not sent to Printful'() { post([hat]); sessions = [paid({ amount_subtotal: 100 }), paid({ collected_information: null })]; env.checkOrders(); assert.equal(pfOrders.length, 0); assert.equal(mails.length, 2); mails.forEach(m => assert.match(m.subject, /^Check this/)); },
   'one bad order doesn\'t stop the next'() { post([hat]); sessions = [paid({ metadata: { kind: 'merch', item_1: '{' } }), paid()]; assert.throws(() => env.checkOrders()); assert.equal(pfOrders.length, 1); },
+  'a code: lower prices, shipping as before, shown in the email and counted once'() {
+    assert.ok(withCode([hoodie, hat], ' friends20 ').url); const f = sent[0]; assert.equal(f['line_items[0][price_data][unit_amount]'], '6240'); assert.match(f['line_items[0][price_data][product_data][description]'], /Regular price \$78/);
+    assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '0'); assert.equal(f.customer_email, undefined); assert.equal(f.allow_promotion_codes, undefined);
+    sessions = [paid()]; env.checkOrders(); env.checkOrders(); assert.equal(pfOrders.length, 1); assert.match(mails[0].text, /Discount code: FRIENDS20 \(20%\)/); assert.equal(tabs.Codes[2][7], 1);
+    withCode([hat], 'FRIENDS20'); sessions.push(paid()); env.checkOrders(); assert.equal(tabs.Codes[2][7], 2); assert.match(withCode([hat], 'FRIENDS20').error, /already been used/);
+  },
+  'free shipping is decided on the full prices'() { const mugs = [{ id: 'mug-logo', qty: 5 }]; assert.equal(withCode(mugs, 'FRIENDS20', { check: true }).price.shipping, 0); assert.equal(withCode([{ id: 'mug-logo', qty: 4 }], 'FRIENDS20', { check: true }).price.shipping, 9); },
+  'codes that are off, expired, wrong or badly written do nothing'() {
+    for (const c of ['OFF10', 'OLD10', 'BAD', 'MINUS', 'TRIP10', 'CODE', '<b>']) assert.ok(withCode([hat], c).error, c); assert.equal(sent.length, 0);
+  },
+  'checking a code opens no payment page'() { const a = withCode([hoodie], 'FRIENDS20', { check: true }).price; assert.deepEqual(a, { code: 'FRIENDS20', off: '20%', capped: false, items: 124.8, shipping: 0, total: 124.8 }); assert.equal(sent.length, 0); },
+  'Zane\'s code: exactly our cost, locked to one email'() {
+    const cart = [hoodie, hat, { id: 'bottle-logo', qty: 1 }, sticker]; assert.ok(withCode(cart, 'zane-test').url); const c = costs(cart), t = total() / 100; assert.equal(sent[0].customer_email, 'owner@example.com');
+    const left = t - t * 0.029 - 0.3 - c; assert.ok(left >= 0 && left < 0.02, 'left over: ' + left); sessions = [paid()]; env.checkOrders(); assert.match(mails[0].text, /ZANE-TEST \(at cost\)/); assert.equal(pfOrders.length, 1);
+  },
+  'no code ever goes below cost, on 3,000 random carts'() {
+    const s = JSON.parse(SHOP), ps = s.products.filter(p => !p.later); let seed = 7, capped = 0, free = 0; const pick = a => a[(seed = seed * 48271 % 2147483647) % a.length];
+    for (let i = 0; i < 3000; i++) {
+      const cart = [], ids = new Set();
+      for (let k = pick([1, 1, 2, 3, 5]); k--;) { const p = pick(ps); if (ids.has(p.id)) continue; ids.add(p.id); const fit = p.fits ? pick(['men', 'women']) : '', color = p.colors ? pick(p.colors[fit] || p.colors) : '', few = p.colorSizes && (p.colorSizes[fit] || p.colorSizes)[color];
+        cart.push({ id: p.id, trip: p.map ? pick(s.trips).id : '', fit, color, size: p.sizes ? pick(few || p.sizes[fit] || p.sizes) : '', qty: pick([1, 1, 2, 4, 9]) }); }
+      const code = pick(['HALF', 'ALL', 'ZANE-TEST']); const before = sent.length, r = withCode(cart, code); assert.ok(r.url || /close to what it costs/.test(r.error), JSON.stringify(r)); if (sent.length === before) continue;
+      const t = total() / 100, c = costs(cart), list = cart.reduce((n, l) => n + ps.find(p => p.id === l.id).price * l.qty, 0); if (/limited/.test(sent.at(-1)['metadata[discount]'])) capped++; if (list >= 100) free++;
+      const regular = list + (list >= 100 ? 0 : cart.every(l => ps.find(p => p.id === l.id).sticker) ? 5 : 9); assert.ok(t <= regular + 0.001);
+      assert.ok(t - t * 0.029 - 0.3 - c >= -0.0001 || Math.abs(t - regular) < 0.001, JSON.stringify([cart, code, t, c]));
+    }
+    assert.ok(capped > 500 && free > 500);
+  },
+  'an item without a cost can\'t be discounted'() { tabs.Costs = tabs.Costs.filter(r => r[0] !== 'fivepanel'); assert.deepEqual(withCode([hat], 'HALF'), { error: '' }); assert.ok(post([hat]).url); },
+  'live but not open yet: only with a code'() { delete store.OPEN; assert.match(post([hat]).error, /can't order online yet/); assert.ok(withCode([hat], 'ZANE-TEST').url); store.STRIPE_KEY = 'rk_test_x'; assert.ok(post([hat]).url); },
+  'Sheet is down after a paid order: tried again, nothing lost'() { withCode([hat], 'HALF'); sessions = [paid()]; const keep = tabs; tabs = {}; assert.throws(() => env.checkOrders()); assert.equal(mails.length, 0); tabs = keep; env.checkOrders(); assert.equal(mails.length, 1); assert.equal(pfOrders.length, 1); assert.equal(tabs.Codes[3][7], 1); },
 };
 for (const [name, t] of Object.entries(tests)) { reset(); t(); console.log('ok  ' + name); }
