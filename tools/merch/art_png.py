@@ -43,6 +43,8 @@ A["st-round"] = (1040, 1040, sun + f'<path id="ca" d="M-392 0A392 392 0 0 1 392 
 A["st-topo"] = (960, 1090, cut(H5) + f'<g transform="scale(.93)">{topo("chimborazo", 1000, route=False, fill="#33483d", line=BONE, thin=3.4, bold=8)}</g>' + f'<g transform="translate(0 0)">{logo_print(300)}</g>')
 A["ridges"] = (1200, 667, ridges(-590, 590, -190, 300, 7, 40, BONE, RED, w=3, bold=8, every=3, red=3))
 p, _ = profile(1000, 330, INK, RED)
+pl, _ = profile(1000, 330, WHITE, "#e4694e")
+A["profile-light"] = (1060, 480, f'<g transform="translate(0 -210)">{pl}</g>' + art.text("SWISS VIA ALPINA", 0, 185, 44, WHITE, 11) + art.text("LAUTERBRUNNEN TO KANDERSTEG", 0, 225, 21, "#d5d9dc", 5, 400))   # for dark shirts
 A["profile"] = (1060, 480, f'<g transform="translate(0 -210)">{p}</g>' + art.text("SWISS VIA ALPINA", 0, 185, 44, INK, 11) + art.text("LAUTERBRUNNEN TO KANDERSTEG", 0, 225, 21, "#4a535b", 5, 400))
 via = topo("via-alpina", 1500, line="#8a9196", thin=1.5, bold=3, route_w=6).replace("<clipPath", "<clipPath")
 A["giftcard"] = (1200, 780, f'<rect x="-600" y="-390" width="1200" height="780" fill="#fff"/><g transform="translate(400 -60)">{via}</g><defs><linearGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="-600" y="-390" width="560" height="780" fill="url(#fd)"/><g transform="translate(-430 -205)">{logo_print(190)}</g>'

@@ -117,10 +117,11 @@
     drawBasket(); $("#sh-basket").showModal();
   });
   document.addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-line], #sh-open, #sh-close, #sh-pay"); if (!b) { if (ev.target.id === "sh-basket") ev.target.close(); return; }
+    var b = ev.target.closest("[data-line], #sh-open, #sh-close, #sh-pay, #sh-rl"); if (!b) { if (ev.target.id === "sh-basket") ev.target.close(); return; }
     if (b.id === "sh-open") { drawBasket(); $("#sh-basket").showModal(); }
     else if (b.id === "sh-close") $("#sh-basket").close();
     else if (b.id === "sh-pay") pay();
+    else if (b.id === "sh-rl") { ev.preventDefault(); $("#sh-basket").close(); $("#returns").scrollIntoView(); }
     else { var i = +b.getAttribute("data-line"), d = +b.getAttribute("data-d"); basket[i].qty += d; if (!basket[i].qty) basket.splice(i, 1); drawBasket(); }
   });
   window.addEventListener("popstate", function () { var v = history.state && history.state.v; if (!v && !st.view) return; st.view = v || null; draw(true); if (!v && last !== null) window.scrollTo(0, last); });
