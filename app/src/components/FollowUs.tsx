@@ -6,6 +6,7 @@ import { colors, fonts } from "../lib/theme";
 const ACCOUNTS = [
   { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/contourexpeditions/" },
   { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/profile.php?id=61598448144455" },
+  { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/contourexpeditions/" },
 ] as const;
 
 export function FollowUs() {
