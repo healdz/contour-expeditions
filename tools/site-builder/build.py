@@ -364,7 +364,7 @@ CLOSING_BARS = {
     "guided-trips": ("Have Questions?", "Ask us how a guided trip works, what's included, or which one would suit you.", _ASK),
     "trip-catalog": ("Still Have Questions?", "Want to customize a trip to your needs? Reach out and we'll work with you to build your dream trip.", _CUSTOM),
     "photo-gallery": ("Found a Place You Like?", "Search all our trips by country, length, dates and difficulty.", _CATALOG, _DREAM, _CUSTOM),
-    "merchandise": ("Planning Your Next Trip?", _BUILD, _CUSTOM),
+    "merchandise": ("Planning Your Next Trip?", "Search all our trips by country, length, dates and difficulty.", _CATALOG),  # the catalog, not Customize (owner, 2026-12-31)
     "about": ("Still Have Questions?", "Still have questions about our trips or how we work?", _ASK, _DREAM, _CUSTOM),
     "customize": ("Not Sure Where to Start?", "You don't need a plan yet. Call, email or message us, and we'll talk it through with you.", ("contact.html", "Get in Touch")),
     "contact": ("Have a Trip in Mind?", _BUILD, _CUSTOM),
