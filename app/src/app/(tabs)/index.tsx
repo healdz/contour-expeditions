@@ -3,6 +3,7 @@ import { useState } from "react";
 import Feather from "@expo/vector-icons/Feather";
 import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, Card, H2, H3, P, Rows, Tag } from "../../components/ui";
+import { FollowUs } from "../../components/FollowUs";
 import { dateRange, formatDate, tripStatus } from "../../lib/bookings";
 import { tripPhoto, useCatalog, useTripContent } from "../../lib/content";
 import { areaFor, downloadMap, hasMap, mapMB, useMapState } from "../../lib/offlineMap";
@@ -102,6 +103,7 @@ export default function MyTrips() {
       {past.map(card)}
 
       <Button title="Need help? Please reach out" variant="outline" onPress={emailSupport} style={{ marginTop: 20 }} />
+      <FollowUs />
     </ScrollView>
   );
 }
