@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 156
+VER = 157
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -161,10 +161,10 @@ def nav(root, active):
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul>
+          {link("catalog", "trip-catalog.html", "Full Trip Catalog")}
           {dd("unguided", "Self-Guided Adventures", "self-guided-trips.html", trip_items(UNGUIDED, "self-guided-trips.html", "About Self-Guided Adventures"))}
           {dd("guided", "Guided Expeditions", "guided-trips.html", trip_items(GUIDED, "guided-trips.html", "About Guided Expeditions"))}
           {link("customize", "customize.html", "Customize Your Adventure")}
-          {link("catalog", "trip-catalog.html", "Full Trip Catalog")}
           {dd("about", "About", "about.html", ABOUT_ITEMS)}
           <li class="nav-cta nav-find"><a class="nav-search" href="{root}trip-catalog.html" aria-label="Search our trips">{MAGNIFIER}<span>Search</span></a></li>
           {link("contact", "contact.html", ENVELOPE + "Contact", ' class="nav-cta"')}
@@ -1643,7 +1643,7 @@ def build_listing(kind):
       <div class="container">
         <span class="label">{"Expeditions" if guided else "Adventures"}</span>
         <h1>{title}</h1>
-        <p class="subtitle">{"Small group trips with certified local guides." if guided else "Travel at your own pace. We do the planning and booking."}</p>
+        <p class="subtitle">{"Small group trips with certified local guides." if guided else "From reservations and park passes to the route you'll take, we plan everything for you. You travel at your own pace with our live route and trip support in your pocket."}</p>
         <p class="ov-all-link"><a class="btn" href="trip-catalog.html#style={kind}">View All {title} →</a></p>
       </div>
     </section>
@@ -1657,7 +1657,7 @@ def build_listing(kind):
             <p class="lead">{intro}</p></div>
           {photo_html}
         </div>
-        <div class="grid grid-3 numbered">{pts}</div>{lists}
+        <div class="ov-points">{pts}</div>{lists}
       </div>
     </section>
 
