@@ -18,6 +18,22 @@ for t in TRIPS:
     J["mug-" + t] = (407, 11189, {"default": ("sublimation", "mug-" + t)}, {"mug-" + t: 3325, "mug-out-" + t: 3330, "mug-hand-" + t: 3328})
     for s in ("sticker", "stickerdark"): J[f"{s}-{t}"] = (358, 10165, {"default": ("digital", f"{s}-{t}")}, {f"{s}-{t}": 19014, f"{s}-flat-{t}": 19002, f"{s}-book-{t}": 19050, f"{s}-car-{t}": 19066})   # 5.5 in kiss-cut
     for s in ("stickername",): J[f"{s}-{t}"] = (957, 24966, {"front": ("digital", f"{s}-{t}")}, {f"{s}-{t}": 28014, f"{s}-lid-{t}": 28024, f"{s}-book-{t}": 28019})
+# The other colors (owner, 2026-12-31): {our name: Printful's variant}. Printful's own color names are in shop.json ("fabric").
+MEN = {"grey": 11483, "dark-green": 16164, "navy": 11493}; TEE = {"grey": 17699, "dark-green": 17692, "navy": 17499}; TEEW = {"grey": 10195, "dark-green": 46522, "navy": 10237}
+for t in TRIPS:
+    for d in ("hex", "line"):
+        for c, v in MEN.items(): J[f"hoodie-{d}-men-{t}-{c}"] = (380, v, {"front": D("chest-a"), "back": D(f"back-{'linec' if d == 'line' else d}-{t}")}, {f"hoodie-{d}-men-{t}-{c}": 19840, f"hoodie-{d}-flat-men-{t}-{c}": 19945, f"print-{d}-{t}-{c}": 22333})
+        J[f"hoodie-{d}-women-{t}-light-grey"] = (1412, 32027, {"front": D("chest-d-ink"), "back": D(f"back-{d}ink-{t}")}, {f"hoodie-{d}-women-{t}-light-grey": 29016, f"hoodie-{d}-flat-women-{t}-light-grey": 28923})
+        J[f"print-{d}-{t}-light-grey"] = (380, 10786, {"back": D(f"back-{d}ink-{t}")}, {f"print-{d}-{t}-light-grey": 22333})
+    for c, v in TEE.items(): J[f"tee-hex-men-{t}-{c}"] = (586, v, {"front": D("chest-b"), "back": D("back-hex-" + t)}, {f"tee-hex-men-{t}-{c}": 2304, f"tee-hex-flat-men-{t}-{c}": 20524})
+    for c, v in TEEW.items(): J[f"tee-hex-women-{t}-{c}"] = (360, v, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}-{c}": 20550, f"tee-hex-flat-women-{t}-{c}": 26080})
+J["fronts-women-light-grey"] = (1412, 32027, {"front": D("chest-d-ink")}, {"hoodie-front-women-light-grey": 29021})
+for c, v in MEN.items(): J["fronts-" + c] = (380, v, {"front": D("chest-a")}, {f"hoodie-front-men-{c}": 19837, f"hoodie-logo-{c}": 27309, f"hoodie-logo-women-{c}": 27310, f"hoodie-logo-folded-{c}": 19934, f"hoodie-logo-back-{c}": 19982})
+for c, v in TEE.items(): J["tee-fronts-" + c] = (586, v, {"front": D("chest-b")}, {f"tee-front-men-{c}": 2305, f"tee-logo-{c}": 2280, f"tee-logo-women-{c}": 25998, f"tee-logo-folded-{c}": 25726, f"tee-logo-back-{c}": 2259})
+for c, v in TEEW.items(): J["tee-front-women-" + c] = (360, v, {"front": D("chest-d")}, {"tee-front-women-" + c: 20552})
+for c, v in {"black": 15115, **TEE}.items(): J["tee-profile-" + c] = (586, v, {"front": D("front-profile-light")}, {f"tee-profile-{c}": 2258, f"tee-profile-women-{c}": 25998, f"tee-profile-flat-{c}": 2311})
+for c, v in (("black", 11256), ("grey", 11261), ("navy", 13254)): J["crew-" + c] = (411, v, {"front": D("front-ridges")}, {f"crew-ridge-{c}": 20456, f"crew-women-{c}": 3440, f"crew-folded-{c}": 3457, f"crew-back-{c}": 3341})
+for c, v in (("black", 16717), ("light-grey", 16737)): J["quarterzip-" + c] = (674, v, {"embroidery_chest_left": E("stitch-chest")}, {f"quarterzip-{c}": 6480, f"quarterzip-men-{c}": 6473, f"quarterzip-women-{c}": 6478, f"quarterzip-back-{c}": 6479})
 for s in ("logo", "words", "ridges", "round", "topo"): J["st-" + s] = (957, 24966, {"front": ("digital", "st-" + s)}, {f"st-{s}": 28014, f"st-{s}-lid": 28024, f"st-{s}-book": 28019})
 J["fronts"] = (*men, {"front": D("chest-a")}, {"hoodie-front-men": 19837, "hoodie-logo": 27309, "hoodie-logo-women": 27310, "hoodie-logo-folded": 19934, "hoodie-logo-back": 19982})
 J["fronts-women"] = (*women, {"front": D("chest-d")}, {"hoodie-front-women": 29021})
@@ -26,7 +42,7 @@ J["tee-front-women"] = (*teew, {"front": D("chest-d")}, {"tee-front-women": 2055
 J["tee-profile"] = (586, 16524, {"front": D("front-profile")}, {"tee-profile": 2258, "tee-profile-women": 25998, "tee-profile-flat": 2311, "tee-profile-print": 22469})
 J["crew"] = (411, 16157, {"front": D("front-ridges")}, {"crew-ridge": 20456, "crew-women": 3440, "crew-folded": 3457, "crew-back": 3341})
 J["quarterzip"] = (674, 16742, {"embroidery_chest_left": E("stitch-chest")}, {"quarterzip": 6480, "quarterzip-men": 6473, "quarterzip-women": 6478, "quarterzip-back": 6479})
-for c, v in (("forest-green", 20571), ("dark-heather", 10807), ("navy", 5595)):
+for c, v in (("dark-green", 20571), ("grey", 10807), ("navy", 5595), ("black", 5531)):
     J["ridge-" + c] = (146, v, {"front": D("chest-c"), "back": D("back-ridges")}, {f"ridge-{c}": 1416, f"ridge-front-{c}": 1415, f"ridge-women-{c}": 1421, f"ridge-flat-{c}": 1646})
 for c, v in (("khaki", 4625), ("black", 4622)):
     J["fivepanel-" + c] = (92, v, {"embroidery_front": E("stitch-fivepanel")}, {f"fivepanel-{c}": 12896, f"fivepanel-men-{c}": 12903, f"fivepanel-women-{c}": 12904, f"fivepanel-side-{c}": 12899, f"fivepanel-back-{c}": 12897})

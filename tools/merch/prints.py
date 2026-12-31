@@ -18,15 +18,19 @@ for w, h, n in ((12, 12, "a"), (12, 16, "b"), (14, 14, "c"), (10, 12, "d")):   #
     A["chest-" + n] = (w, h, 100, put(lockup(WHITE), min(w * 50 - 175, 350), -h * 50 + 235 + CHEST_DOWN.get(n, 175), .84))
 for k in CAP:
     A["back-hex-" + k] = (12, 16, 120, put(trip(k, "#fff", INK, WHITE), 0, -60, 1.12)); A["back-line-" + k] = (12, 16, 120, put(trip(k, "none", WHITE, WHITE, RED, border=WHITE), 0, -60, 1.12))
+    A["back-linec-" + k] = (12, 16, 120, put(trip(k, "none", WHITE, WHITE, SOFT, border=WHITE), 0, -60, 1.12))   # grey, green and navy: a lighter red, so the route stands out
+    A["back-hexink-" + k] = (12, 16, 120, put(trip(k, "#fff", INK, INK, border=INK), 0, -60, 1.12)); A["back-lineink-" + k] = (12, 16, 120, put(trip(k, "none", INK, INK, RED, border=INK), 0, -60, 1.12))   # dark ink for light grey fabric
     two = lambda W, H, col, s, f, line, acc: put(trip(k, f, line, col, acc, 3.4, 7.5, 15, line), -W * 25, 0, s) + put(lockup(col), W * 25, 0, s * 1.9)
     A["back-hexw-" + k] = (10, 12, 120, put(trip(k, "#fff", INK, WHITE), 0, -20, .92))
     A["bottle-" + k] = (8.523, 5.273, 220, two(8.523, 5.273, WHITE, .335, "none", WHITE, SOFT))
     A["mug-" + k] = (8, 2.4, 300, two(8, 2.4, INK, .186, "#fff", INK, RED))
+A["chest-d-ink"] = (10, 12, 100, put(lockup(INK), min(10 * 50 - 175, 350), -12 * 50 + 235 + 175, .84))
 A["bottle-logo"] = (8.523, 5.273, 220, put(lockup(WHITE), 0, 0, .72)); A["mug-logo"] = (8, 2.4, 300, put(lockup(INK), -200, 0, .4) + put(lockup(INK), 200, 0, .4))
 A["straw-logo"] = (11.34, 6.97, 200, put(lockup(INK), 0, 0, .95))
 A["back-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=4.5, bold=11, every=3, red=3), 0, -170, 1))
 A["front-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=4.5, bold=11, every=3, red=3), 0, -330, 1))
 A["front-profile"] = (12, 16, 120, put(ART["profile"][2], 0, -350, 1.08))
+A["front-profile-light"] = (12, 16, 120, put(ART["profile-light"][2], 0, -350, 1.08))
 for n, (w, h, s) in ART.items():   # stickers, on a square the size Printful sells
     if n.startswith(("st-", "sticker")): d = 5.5 if n.startswith(("sticker-", "stickerdark-")) else 4; A[n] = (d, d, 300, put(s, 0, 0, d * 98 / max(w, h)))   # the map stickers are 5.5 in high, so the words can be read
 def st(h):   # a white edge around the black outline, so the hexagon shows on black fabric too
