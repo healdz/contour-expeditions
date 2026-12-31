@@ -13,8 +13,9 @@ def trip(k, fill, line, col, accent=RED, thin=2.6, bold=6, route_w=12, border=No
     n, c = CAP[k]; return f'<g transform="translate(0 -110)">{topo(k, 980, fill=fill, line=line, accent=accent, border=border, thin=thin, bold=bold, route_w=route_w)}</g>' + tx(n.upper(), 497, 66, col, 7, 500) + tx(c, 560, 38, col, 5, 400)
 def lockup(col): return f'<g transform="translate(0 -95)">{logo_print(330)}</g>' + words(330, col, 0, 100)   # 520 high, 330 wide
 SOFT = "#e4694e"
+CHEST_DOWN = {"a": 150, "c": 150}   # how far down the chest logo sits, in 1/100 in, 175 on T-shirts and the women's hoodie (owner, 2026-12-31: it sat too high)
 for w, h, n in ((12, 12, "a"), (12, 16, "b"), (14, 14, "c"), (10, 12, "d")):   # left chest, on each front print area
-    A["chest-" + n] = (w, h, 100, put(lockup(WHITE), min(w * 50 - 175, 350), -h * 50 + 235, .84))
+    A["chest-" + n] = (w, h, 100, put(lockup(WHITE), min(w * 50 - 175, 350), -h * 50 + 235 + CHEST_DOWN.get(n, 175), .84))
 for k in CAP:
     A["back-hex-" + k] = (12, 16, 120, put(trip(k, "#fff", INK, WHITE), 0, -60, 1.12)); A["back-line-" + k] = (12, 16, 120, put(trip(k, "none", WHITE, WHITE, RED, border=WHITE), 0, -60, 1.12))
     two = lambda W, H, col, s, f, line, acc: put(trip(k, f, line, col, acc, 3.4, 7.5, 15, line), -W * 25, 0, s) + put(lockup(col), W * 25, 0, s * 1.9)
