@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 159
+VER = 160
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1732,7 +1732,6 @@ def build_catalog():
         return f'<details class="cat-group"{" open" if is_open else ""}><summary>{title}</summary><div role="group" aria-label="{title}">{boxes}</div></details>'
     countries = sorted({c for t in TRIPS for c in catalog.COUNTRIES[t["slug"]]})
     levels = sorted({o["level"] for d in data for o in d["options"]})
-    n_opts = sum(len(d["options"]) for d in data)
     sizes = "".join(f'<option value="{n}">{n} {"person" if n == 1 else "people"}</option>' for n in range(1, 7)) + '<option value="7">7 or more</option>'
     # Order (owner, 2026-12-29): price, length, trip type, country, then the rest
     filters = (checks("price", "Price Per Person", [(k, a) for k, a, _, _ in catalog.PRICES])
@@ -1772,8 +1771,9 @@ def build_catalog():
         </form>
         <div class="cat-main" id="cat-results">
           <div class="cat-none" hidden></div>
-          <div class="cat-head"><p class="cat-count" role="status">{len(TRIPS)} trips, {n_opts} options</p>
-            <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="level">Easiest first</option></select></label></div>
+          <div class="cat-head"><p class="cat-count" role="status">All Our Trips</p>
+            <div class="cat-pick"><label>Price <select class="cat-price"><option value="">Any price</option>{"".join(f'<option value="{k}">{e(a)}</option>' for k, a, _, _ in catalog.PRICES)}<option value="many" hidden>More than one</option></select></label>
+            <label>Sort by <select class="cat-sort"><option value="">Our order</option><option value="days">Shortest first</option><option value="price">Lowest price first</option><option value="price-high">Highest price first</option><option value="level">Easiest first</option></select></label></div></div>
           <p class="cat-note cat-help" role="status" hidden></p>
           <p class="cat-note" role="status" hidden></p>
           <div class="cat-chips" hidden></div>
@@ -1789,7 +1789,7 @@ def build_catalog():
       </div>
       <script type="application/json" id="catalog-data">{json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")}</script>
       {search_places()}
-      <noscript><style>.cat {{ display: block }} .cat-side, .cat-head label {{ display: none }}</style></noscript>
+      <noscript><style>.cat {{ display: block }} .cat-side, .cat-pick {{ display: none }}</style></noscript>
     </section>
 '''
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Contour Expeditions trips",
