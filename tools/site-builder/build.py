@@ -1621,7 +1621,7 @@ def build_listing(kind):
         title, intro = "Self-Guided Adventures", "On a self-guided adventure, you travel without a guide and at your own pace. We plan the route, book your accommodation, and give you GPX tracks and route notes to follow. You can call us 24/7 while you're away."
         points = [("A Route to Follow", "You get GPX tracks for your phone or GPS watch, and notes for each day. You can read through the whole route before you leave."),
                   ("Bookings Made for You", "We book your huts or guesthouses before you leave home, along with any rentals and transfers your trip includes."),
-                  ("24/7 Support", "If your plans change or something goes wrong, you can call us at any time and speak to a person.")]
+                  ("Live Support", "We're here to support you the entire way. Whether you have questions on the trail, need help getting to the trailhead, or want to ask about something else, we're here to work with you.")]
         other = ("guided-trips.html", "Would you rather go with a guide? See our Guided Expeditions →")
         photo_html = '<img src="assets/img/photos/dolomites-hut-to-hut-meadow-rest-sm.jpg" alt="Two hikers resting on an alpine meadow facing Dolomite peaks" loading="lazy">'
         tabs = [("#expect", "What to Expect"), ("#app", "The Contour App"), ("#trips", "Featured Trips"), ("#customize", "Customize Your Trip")]
