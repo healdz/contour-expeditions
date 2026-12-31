@@ -235,7 +235,7 @@ Optional trip fields:
 
 ## Business cards and letterhead (owner, 2026-12-30)
 - Made by `tools/business-kit/` (see its README). Finished files are in the project folder, `business/cards and letterhead/`; the letterhead Google Docs are in Drive, "Contour Letterhead and Business Cards" inside the shared trip sheets folder.
-- Three card designs are waiting for the owner's pick. Suggested printer: MOO, Luxe paper, because one pack can have a different trip map on each back.
+- **Card (owner, 2026-12-30):** the centered design, with Contour Expeditions under the hexagon on the white side and a red ridgeline across the black side (`C front`, `C back` in `cards.py`). The owner also likes trip maps on the backs; MOO prints up to 50 different backs in one pack at no extra cost (Printfinity, Original, Super, Cotton or Luxe unboxed). Suggested paper: MOO Luxe.
 
 ## Contact details (set 2026-11-25)
 - **Base:** Golden, Colorado (`BASE_CITY` in `build.py`; footer, contact page, JSON-LD address). Changed from Carbondale 2026-12-18 (owner) to match the LLC's IRS address. Only the city is shown; never put the street address on the site.

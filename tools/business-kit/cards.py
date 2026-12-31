@@ -50,13 +50,18 @@ def back_map(k):
 def ridges(y, amp, n, gap, col, red, w, bold):
     return art.ridges(-W / 2 - 60, W / 2 + 60, y, amp, n, gap, col, RED, w=w, bold=bold, every=3, red=red)
 
+def red_line(y, amp, w):
+    """One ridgeline from the logo, edge to edge, with a dark edge so the map lines don't touch it"""
+    d = f'<path transform="translate({-W/2-60} {y}) scale({(W+120)/34:.4f} {amp/13:.4f})" d="M0 9{art.RIDGE}" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke" '
+    return d + f'stroke="{INK}" stroke-width="{w * 3}"/>' + d + f'stroke="{RED}" stroke-width="{w}"/>'
 SIDES = {
  "A front": bg(WHITE) + at(-1160, -330, art.logo_print(760)) + words(1130, -640, -555) + who(-1490, 480) + contact(1490, 480, "end"),
  **{f"A back - {MAPS[k][0]}": back_map(k) for k in MAPS},
  "B front": bg(WHITE) + ridges(330, 560, 9, 105, "#a3abb0", 3, .55, 1.3) + words(900, -1490, -810) + who(-1490, -100) + contact(1490, -735, "end"),
  "B back": bg(INK) + at(0, -190, art.logo_print(900)) + words(900, -450, 380, True),
- "C front": bg(WHITE) + at(0, -430, art.logo_print(620)) + who(0, 180, "middle") + t(f'{C["phone"]}   |   {C["email"]}', 0, 590, 8, INK, 1, 400, "middle") + t(C["web"], 0, 760, 8, INK, 1, 400, "middle"),
- "C back": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1700, -850, -380, True) + t(C["tagline"], 0, 470, 8.5, WHITE, 3, 400, "middle"),
+ # the owner's pick (2026-12-30), with the name on the white side and a red line across the black side
+ "C front": bg(WHITE) + at(0, -610, art.logo_print(440)) + words(640, -320, -345) + t(C["name"].upper(), 0, 235, 11.5, INK, 14, 500, "middle", "Oswald") + t(C["title"], 0, 390, 8, RED, 4, 500, "middle") + t(f'{C["phone"]}   |   {C["email"]}', 0, 625, 8, INK, 1, 400, "middle") + t(C["web"], 0, 785, 8, INK, 1, 400, "middle"),
+ "C back": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1600, -800, -690, True) + red_line(265, 330, 2.8) + t(C["tagline"], 0, 790, 8.5, WHITE, 3, 400, "middle"),
 }
 jobs = [dict(n=n, svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="VB" width="100%" height="100%">{s}</svg>') for n, s in SIDES.items()]
 json.dump(jobs, open("/tmp/cards.json", "w"))
