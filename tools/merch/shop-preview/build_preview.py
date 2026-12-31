@@ -1,7 +1,11 @@
 """Builds the private preview of the shop: the real merchandise page, made by the real site generator with the shop switched on.
 
-    python3 tools/merch/shop-preview/build_preview.py OUT_DIR"""
-import os, re, shutil, subprocess, sys, tempfile
+    python3 tools/merch/shop-preview/build_preview.py OUT_DIR
+
+The product pictures are packed into one file per trip (packs.js loads them), slightly smaller than on the website,
+because an artifact takes at most 256 files in one go."""
+import base64, io, json, os, re, shutil, subprocess, sys, tempfile
+from PIL import Image
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); OUT = os.path.abspath(sys.argv[1])
 shutil.rmtree(OUT, ignore_errors=True); tmp = tempfile.mkdtemp(); site = tmp + "/site"
 shutil.copytree(REPO, site, ignore=shutil.ignore_patterns(".git", "app", "node_modules", "build", "app-video"))
@@ -17,4 +21,12 @@ j = OUT + "/assets/shop/shop.js"; t = open(j).read(); assert 'href="trips/' in t
 open(j, "w").write(t.replace('href="trips/', 'target="_blank" rel="noopener" href="https://contour-expeditions.com/trips/'))
 for u in set(re.findall(r"(assets/[\w./-]+\.\w+)", s)) | {"assets/img/contours.svg"}:
     if not os.path.exists(f"{OUT}/{u}"): os.makedirs(os.path.dirname(f"{OUT}/{u}"), exist_ok=True); shutil.copy(f"{site}/{u}", f"{OUT}/{u}")
+SHOP = OUT + "/assets/shop/"; trips = sorted(f[5:-5] for f in os.listdir(SHOP) if f.startswith("pick-")); packs = {}
+for f in sorted(os.listdir(SHOP)):
+    if not f.endswith((".jpg", ".webp")): continue
+    im = Image.open(SHOP + f); im.thumbnail((1000, 1000)); b = io.BytesIO(); im.save(b, "WEBP", quality=80); os.remove(SHOP + f)
+    packs.setdefault(next((t for t in trips if f.rsplit(".", 1)[0].endswith("-" + t)), "other"), {})[f] = base64.b64encode(b.getvalue()).decode()
+for k, v in packs.items(): open(f"{SHOP}pack-{k}.js", "w").write("shopPack(" + json.dumps(k) + "," + json.dumps(v) + ");")
+open(SHOP + "packs.js", "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/packs.js").read().replace("__TRIPS__", json.dumps(trips)))
+s = open(OUT + "/index.html", encoding="utf-8").read(); open(OUT + "/index.html", "w", encoding="utf-8").write(s.replace("</title>", '</title>\n<script src="assets/shop/packs.js"></script>', 1))
 shutil.rmtree(tmp); n = [os.path.join(d, f) for d, _, fs in os.walk(OUT) for f in fs]; print(len(n), "files", round(sum(map(os.path.getsize, n)) / 1e6, 1), "MB")
