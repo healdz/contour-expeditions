@@ -4,7 +4,7 @@ import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import art
 from art import INK, RED, WHITE, BONE, topo, logo_print, logo_stitch, ridges
-from art_png import CAP, NAME, words
+from art_png import A as ART, CAP, words
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "prints"); os.makedirs(OUT, exist_ok=True)
 A = {}   # name: (width in, height in, pixels per inch, drawing in units of 1/100 in, from the middle)
 def put(s, x, y, k): return f'<g transform="translate({x} {y}) scale({k:.4f})">{s}</g>'
@@ -23,8 +23,11 @@ for k in CAP:
     A["mug-" + k] = (8, 2.4, 300, two(8, 2.4, INK, .186, "#fff", INK, RED))
 A["bottle-logo"] = (8.523, 5.273, 220, put(lockup(WHITE), 0, 0, .72)); A["mug-logo"] = (8, 2.4, 300, put(lockup(INK), -200, 0, .4) + put(lockup(INK), 200, 0, .4))
 A["straw-logo"] = (11.34, 6.97, 200, put(lockup(INK), 0, 0, .95))
-A["back-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=3, bold=8, every=3, red=3), 0, -420, 1))
-A["front-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=3, bold=8, every=3, red=3), 0, -330, .92))
+A["back-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=4.5, bold=11, every=3, red=3), 0, -170, 1))
+A["front-ridges"] = (12, 16, 120, put(ridges(-590, 590, -190, 300, 7, 40, BONE, SOFT, w=4.5, bold=11, every=3, red=3), 0, -330, 1))
+A["front-profile"] = (12, 16, 120, put(ART["profile"][2], 0, -350, 1.08))
+for n, (w, h, s) in ART.items():   # stickers, on a square the size Printful sells
+    if n.startswith(("st-", "sticker")): A[n] = (4, 4, 300, put(s, 0, 0, 392 / max(w, h)))
 def st(h):   # a white edge around the black outline, so the hexagon shows on black fabric too
     return put(f'<polygon points="{art.HEX}" fill="#FFFFFF"/>', 0, 0, h / 1000) + logo_stitch(h * .88, "#000000", "#CC3333", "#FFFFFF")   # Printful's own thread colours
 A["stitch-trucker"] = (5.5, 2, 300, st(185)); A["stitch-fivepanel"] = (4, 1.75, 300, st(160)); A["stitch-beanie"] = (5, 1.75, 300, st(155)); A["stitch-chest"] = (4, 4, 300, st(260))
