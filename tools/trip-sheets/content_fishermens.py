@@ -225,7 +225,7 @@ def build(key):
             ("Nature park", "The whole coast is a nature park. Keep to the trail to protect the dunes and nesting birds, take your rubbish with you, and don't disturb the storks."),
         ],
         CONTACT=[
-            ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL), ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trail only."), ("Website", "contour-expeditions.com"),
+            ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL), ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trail only."), ("Website", "contour-expeditions.com"), ("Instagram", "@contourexpeditions"),
         ],
         DISCLAIMER="Distances, heights and walking times are approximate. Paths along the cliffs can move as the coast erodes; always follow the current waymarks and local signs.",
         EMERGENCY={"rescue": "112", "rescueName": "Emergency (Portugal)", "europe": "112"},

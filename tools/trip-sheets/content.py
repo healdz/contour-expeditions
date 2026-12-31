@@ -204,6 +204,6 @@ SAFETY = [
 CONTACT = [
     ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL),
     ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trek only."),
-    ("Website", "contour-expeditions.com"),
+    ("Website", "contour-expeditions.com"), ("Instagram", "@contourexpeditions"),
 ]
 DISCLAIMER = "Distances, heights and walking times are approximate and assume fit hikers without long breaks. Conditions in the mountains change; always check the weather and trail conditions and follow local signage."

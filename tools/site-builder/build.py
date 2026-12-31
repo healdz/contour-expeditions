@@ -28,6 +28,8 @@ EMAIL = "info@contour-expeditions.com"
 SUPPORT_EMAIL = "support@contour-expeditions.com"  # shown to visitors after a form is sent
 PHONE = "+1 (970) 279-3439"  # Google Voice (calls and texts), set 2026-12-17
 PHONE_TEL = "+19702793439"
+# Our own accounts. Fill in a link and its icon shows on every page (footer, contact, About) and in the search data.
+SOCIAL_LINKS = {"Instagram": "https://www.instagram.com/contourexpeditions/", "Facebook": "", "LinkedIn": ""}
 WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (owner, 2026-12-17)
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
@@ -120,7 +122,8 @@ LOGO_OLD = '''<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke=
 CHEV = '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 ICON_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>'
 ICON_FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></svg>'
-ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4l2-4 2 4h4L10 2zm5 12-2 4-2-4H9l4 8 4-8h-2z" fill="currentColor"/></svg>'
+ICON_LI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.6v11H4zM5.8 3.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.5c.6-1 1.8-1.8 3.5-1.8 3 0 4.1 1.9 4.1 5V20h-3.6v-5.6c0-1.6-.5-2.5-1.8-2.5-1.4 0-2 1-2 2.5V20H10z" fill="currentColor"/></svg>'
+SOCIAL_ICONS = {"Instagram": ICON_IG, "Facebook": ICON_FB, "LinkedIn": ICON_LI}
 
 # The About menu (owner, 2026-12-29): (row attributes, page, label)
 ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
@@ -177,11 +180,10 @@ BASE_CITY = "Golden, Colorado"
 
 
 def socials():
-    # Placeholder links until the accounts exist (data-todo="social-link").
-    return f'''<div class="socials">
-            <a href="#" data-todo="social-link" aria-label="Instagram">{ICON_IG}</a>
-            <a href="#" data-todo="social-link" aria-label="Facebook">{ICON_FB}</a>
-            <a href="#" data-todo="social-link" aria-label="Strava">{ICON_STRAVA}</a>
+    """Round icons for the accounts in SOCIAL_LINKS. An account without a link yet doesn't show."""
+    icons = "".join(f'\n            <a href="{url}" target="_blank" rel="noopener" aria-label="Contour Expeditions on {name}">{SOCIAL_ICONS[name]}</a>'
+                    for name, url in SOCIAL_LINKS.items() if url)
+    return f'''<div class="socials">{icons}
           </div>'''
 
 
@@ -1428,6 +1430,7 @@ def build_home():
         "image": SITE_URL + DEFAULT_OG,
         "email": EMAIL,
         "telephone": PHONE_TEL,
+        "sameAs": [url for url in SOCIAL_LINKS.values() if url],
         "address": {"@type": "PostalAddress", "addressLocality": "Golden", "addressRegion": "CO", "addressCountry": "US"},
         "description": "Guided expeditions, self-guided adventures, and custom trips in Peru, Ecuador, the Alps, Morocco, and the Balkans.",
         "areaServed": ["Peru", "Ecuador", "Italy", "Switzerland", "Morocco", "Bosnia and Herzegovina", "Montenegro"],

@@ -278,7 +278,7 @@ def build(loop):
             ("In the national park", "Camping, fires, drones and swimming in the lakes are not allowed. Keep away from cattle with calves and from the large sheepdogs that guard the flocks."),
         ],
         CONTACT=[
-            ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL), ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trek only."), ("Website", "contour-expeditions.com"),
+            ("General support", SUPPORT_PHONE + "  ·  " + SUPPORT_EMAIL), ("Emergency line, 24/7", EMERGENCY_PHONE + " (call or WhatsApp). Urgent problems on the trek only."), ("Website", "contour-expeditions.com"), ("Instagram", "@contourexpeditions"),
         ],
         DISCLAIMER="Distances, heights and walking times are approximate and assume fit hikers without long breaks. Conditions in the mountains change; always check the weather and trail conditions and follow local signage.",
         EMERGENCY={"rescue": "112", "rescueName": "Emergency and mountain rescue (Spain)", "europe": "112"},

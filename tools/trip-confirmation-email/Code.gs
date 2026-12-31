@@ -21,6 +21,7 @@ var SENDER = 'bookings@contour-expeditions.com'; // guests see and reply to this
 var OWNER = 'zane@contour-expeditions.com';
 var PHONE = '+1 (970) 279-3439';
 var SITE = 'https://contour-expeditions.com';
+var INSTAGRAM = 'https://www.instagram.com/contourexpeditions/';
 var LOOK_BACK_DAYS = 21; // how far back to look for paid website bookings; long enough for a slow bank payment to clear
 var BALANCE_DAYS = 45;
 
@@ -469,7 +470,7 @@ function layout(m) {
 
   var text = [m.hello ? 'Hi ' + m.hello + ',' : 'Hi there,'].concat(m.intro, ['RESERVATION DETAILS\n' + m.rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')],
     m.sections.map(function (x) { return x.text; }), m.after,
-    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SENDER + '\n' + SITE, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
+    ['Zane Heald | Founder, Contour Expeditions\n' + PHONE + '\n' + SENDER + '\n' + SITE + '\nInstagram: ' + INSTAGRAM, 'Booking terms: ' + SITE + '/terms\nCancellation policy: ' + SITE + '/cancellation-policy']).join('\n\n');
   return { subject: m.subject, html: html, text: text };
 }
 
@@ -483,7 +484,8 @@ function signature() {
     '<a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" ' + plain + '>' + PHONE + '</a><br>' +
     '<a href="mailto:' + SENDER + '" ' + plain + '>' + SENDER + '</a><br>' +
     '<a href="' + SITE + '" style="color:#c8553d;text-decoration:none;font-weight:bold;">contour-expeditions.com</a>' + dot +
-    '<span style="color:#5c656b;">Golden, Colorado</span></div></div>';
+    '<span style="color:#5c656b;">Golden, Colorado</span><br>' +
+    '<a href="' + INSTAGRAM + '" ' + plain + '>Instagram: @contourexpeditions</a></div></div>';
 }
 
 /* ---------- The bookings sheet ---------- */

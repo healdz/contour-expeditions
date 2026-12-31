@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button, Card, H2, H3, P, Tag } from "../../components/ui";
+import { FollowUs } from "../../components/FollowUs";
 import { useCatalog } from "../../lib/content";
 import { colors, fonts } from "../../lib/theme";
 import type { CatalogTrip } from "../../lib/types";
@@ -22,6 +23,7 @@ export default function Explore() {
         <P style={{ color: "#fff" }}>Work with us to create your own customized adventure.</P>
         <Button title="Customize your adventure" variant="danger" onPress={() => Linking.openURL("https://contour-expeditions.com/customize")} />
       </Card>
+      <FollowUs />
     </ScrollView>
   );
 }
