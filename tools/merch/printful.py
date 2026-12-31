@@ -19,7 +19,7 @@ def run(ref, out, jobs, wait=True):
         st = [s for s in st if not os.path.exists(f"{out}/raw/{n}.{s}.jpg")]
         if not st: continue
         thread = [{"name": "thread_colors", "value": ["#FFFFFF", "#000000", "#CC3333"]}]
-        d = call("mockup-tasks", {"format": "jpg", "products": [{"source": "catalog", "mockup_style_ids": st, "catalog_product_id": p, "catalog_variant_ids": [v],
+        d = call("mockup-tasks", {"format": "jpg", "mockup_width_px": 1400, "products": [{"source": "catalog", "mockup_style_ids": st, "catalog_product_id": p, "catalog_variant_ids": [v],
             "placements": [{"placement": k, "technique": t, "layers": [dict(type="file", url=RAW % (ref, f), **({"layer_options": thread} if t == "embroidery" else {}))]} for k, (t, f) in pl.items()]}]})
         for x in d["data"]: open_[x["id"]] = n
         print("asked for", n, len(st), flush=True)
