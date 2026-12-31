@@ -124,7 +124,7 @@ ICON_STRAVA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2 4 14h4
 
 # The About menu (owner, 2026-12-29): (row attributes, page, label)
 ABOUT_ITEMS = [("", "about.html", "About Contour Expeditions<span>Who we are and how we work</span>"),
-               ("", "merchandise.html", "Contour Merchandise" if SHOP_OPEN else "Contour Merchandise<span>Coming soon</span>"),
+               ("", "merchandise.html", "Contour Merchandise<span>Clothing, hats, mugs and stickers</span>" if SHOP_OPEN else "Contour Merchandise<span>Coming soon</span>"),
                ("", "photo-gallery.html", "Photo Gallery<span>Photos from all our trips</span>")]
 
 
