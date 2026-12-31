@@ -1509,7 +1509,7 @@
 
   /* ---------- Browse box (owner, 2026-12-29) ----------
      Guided and Unguided pages: the optional filters go to the catalog after "#", where its own filters read them.
-     On small screens the bar at the bottom opens the same box. Also marks the section link for the part being read. */
+     On small screens the bar at the bottom opens the same box. */
   (function () {
     var box = document.querySelector(".ov-box");
     if (!box) return;
@@ -1527,7 +1527,11 @@
     dlg.querySelector(".tl-x").addEventListener("click", function () { dlg.close(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", function () { side.appendChild(box); });
+  })();
 
+  /* ---------- Section links on the Guided, Self-Guided and About pages: marks the part being read ---------- */
+  (function () {
+    if (!document.querySelector(".ov-box, .hero-about")) return;
     var links = [].slice.call(document.querySelectorAll(".tl-nav a")), here = null;
     function spy() {
       var cur = links[0];

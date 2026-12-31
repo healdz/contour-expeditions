@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 152
+VER = 153
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1976,7 +1976,9 @@ def build_about():
       </div>
     </section>
 
-    <section class="section section-panel">
+    <div class="tl-navrow ab-tabs"><nav class="tl-nav tl-in" aria-label="On this page"><a href="#who">Who We Are</a><a href="#trips">Our Trips</a><a href="#why">Why Travel with Us</a><a href="#values">What Matters to Us</a><a href="#zane">Meet Zane</a></nav></div>
+
+    <section class="section section-panel" id="who">
       <div class="container split">
         <div>
           <span class="label">Our Story</span>
@@ -1989,14 +1991,16 @@ def build_about():
       </div>
     </section>
 
-    <section class="section">
+    <hr class="route-divider">
+
+    <section class="section" id="trips">
       <div class="container">
         <div class="section-head center"><span class="label">Our Trips</span><h2>Our Trips at a Glance</h2></div>
         {trip_numbers()}
       </div>
     </section>
 
-    <section class="section section-panel">
+    <section class="section section-panel" id="why">
       <div class="container">
         <div class="section-head center"><span class="label">Why Contour</span><h2>Why Travel with Us</h2></div>
         <div class="why-split">
@@ -2011,7 +2015,7 @@ def build_about():
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="values">
       <div class="container">
         <div class="section-head center"><span class="label">Our Values</span><h2>What Matters to Us</h2></div>
         <div class="why-split why-flip">
@@ -2023,7 +2027,7 @@ def build_about():
       </div>
     </section>
 
-    <section class="section section-panel">
+    <section class="section section-panel" id="zane">
       <div class="container">
         <div class="split founder">
           <figure>

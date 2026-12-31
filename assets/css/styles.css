@@ -796,6 +796,7 @@ a.addon-callout-link .text-link { display: inline-block; }
 
 /* About: founder block, footer base line */
 .founder { align-items: center; }
+@media (min-width: 861px) { .split.founder { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 3.5rem; } } /* no empty strip beside the photo */
 .founder img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); max-width: 420px; width: 100%; }
 .founder figure { margin: 0; max-width: 420px; }
 .founder figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 0.85rem; }
@@ -1315,7 +1316,11 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 /* ---------- Home trip search (owner, 2026-12-29) ---------- */
 /* Home page (owner, 2026-12-30): gaps between sections 30% smaller than .section; the photo keeps the normal .hero height */
 .hero-home { align-items: center; overflow: visible; z-index: 2; }
-.hero-home ~ .section:not(.cta-band), .hero-about ~ .section:not(.cta-band) { padding-block: clamp(2.45rem, 5.6vw, 4.55rem); }
+.hero-home ~ .section:not(.cta-band) { padding-block: clamp(2.45rem, 5.6vw, 4.55rem); }
+/* About page (owner, 2026-12-31): less space between sections than the home page, like the Guided and Self-Guided pages */
+.hero-about ~ .section:not(.cta-band) { padding-block: clamp(1.6rem, 3vw, 2.4rem); scroll-margin-top: 16px; }
+.hero-about ~ .section .section-head { margin-bottom: 1.25rem; }
+.hero-about ~ .section .trips-stats { margin-bottom: 0; padding: 1.25rem 0; }
 .hero-home::after { background: linear-gradient(90deg, rgba(20, 24, 27, 0.68) 0%, rgba(20, 24, 27, 0.42) 60%, rgba(20, 24, 27, 0.12) 100%); }
 .hero-home .container { padding: 5.25rem 0 3rem; } /* a little below the middle (owner, 2026-12-29) */
 .hero-home .container { z-index: 2; pointer-events: none; } /* clicks beside the search reach the trip link */
