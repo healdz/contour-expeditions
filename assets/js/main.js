@@ -2237,8 +2237,8 @@
         [(show.length === 1 ? "We have a trip that matches" : "We have a few trips that match") + " your search for “" + asked + "”. Have a look and ", reach(), " if you have any questions."],
         ["Don't see exactly what you're looking for? We help clients plan customized trips all over the world. Please ", reach(), " and we can help build your dream expedition."]]);
       else message(top, "Sorry, That Trip's Not On Our Map Yet", [
-        ["Your search for “" + asked + "” didn't match any of our existing trips. We have some trips listed below that we think you might love."],
-        ["If you have a specific adventure in mind, please ", reach(), " and we'd love to help you build your dream trip."]], asked);
+        ["Your search for “" + asked + "” didn't match any of our existing trips, however we'd love to help you plan a customized adventure catered to your goals. Please ", reach(), " and we can begin building this together."],
+        ["Alternatively, we think you might love the trips listed below based on your search for “" + asked + "”."]], asked);
       if (result.kind === "guess" && !top.hidden) {
         var yes = document.createElement("button"), title = top.querySelector("h2");
         yes.type = "button"; yes.textContent = result.guess;
