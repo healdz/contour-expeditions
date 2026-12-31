@@ -996,10 +996,10 @@ a.addon-callout-link .text-link { display: inline-block; }
 /* Home page: every title is centered. Featured Trips has the red catalog button at the right of the centered text */
 .home-app .container > .section-head { margin-bottom: 2rem; }
 .home-app-grid { margin-inline: auto; }
-.feat-head { width: 100%; max-width: none; display: grid; grid-template-columns: 1fr minmax(0, 640px) 1fr; align-items: center; gap: 1.5rem; text-align: center; }
-.feat-head > div { grid-column: 2; }
+.feat-head { width: 100%; max-width: 640px; margin-inline: auto; text-align: center; }
 .feat-head .lead { margin: 0; }
-.feat-head .btn { justify-self: end; white-space: nowrap; }
+/* The catalog button: right under The Trips We Offer, as wide as the numbers below it (owner, 2026-12-31) */
+.trips-all { display: block; max-width: 900px; margin: 0 auto 1.75rem; text-align: center; }
 .feat-head h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: 0.6rem; }
 /* Why Travel with Contour: a photo beside the three points, no boxes */
 .why-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: stretch; }
@@ -1017,7 +1017,6 @@ a.addon-callout-link .text-link { display: inline-block; }
 .trips-stats div + div { border-left: 1px solid var(--rule); }
 @media (max-width: 760px) { .trips-stats { grid-template-columns: 1fr 1fr; gap: 1.5rem 0; margin-bottom: 2.5rem; } .trips-stats div:nth-child(3) { border-left: 0; } .trips-stats strong { font-size: 2rem; } }
 @media (min-width: 861px) { .steps-3 { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .steps-3::before { left: 16%; right: 16%; } }
-@media (max-width: 1140px) { .feat-head { display: block; } .feat-head > div { max-width: 640px; margin-inline: auto; } .feat-head .btn { margin-top: 1.25rem; } }
 @media (max-width: 760px) { .home-app-grid { grid-template-columns: 1fr; gap: 2rem; } .home-app .phone { max-width: 200px; margin: 0 auto; } }
 .footer-app-h { margin: 1.4rem 0 0.6rem; font-size: 0.9rem; font-weight: 600; }
 .footer-app-h span { font-weight: 400; color: var(--slate); }

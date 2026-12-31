@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 158
+VER = 159
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1364,13 +1364,13 @@ def build_home():
           <h2 id="trips-h">The Trips We Offer</h2>
           <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb up the tallest peak in Ecuador to a 23-day trek across Switzerland. See a few featured ones below.</p>
         </div>
+        <a class="btn trips-all" href="trip-catalog.html">Full Trip Catalog →</a>
         {trip_numbers()}
         <div class="section-head feat-head">
           <div>
           <h3 id="feat-h">Featured Trips</h3>
-          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our full trip catalog.</p>
+          <p class="lead">We've highlighted the following trips, which we think you'll love. If you don't see what you're looking for, take a look at our <a href="trip-catalog.html">full trip catalog</a>.</p>
           </div>
-          <a class="btn" href="trip-catalog.html">Full Trip Catalog →</a>
         </div>
         <div class="grid grid-3">
           {featured}
