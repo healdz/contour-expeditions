@@ -27,6 +27,17 @@ To update it, push the code and point this same deployment at a new version, so 
 
 **Going live:** put a live Stripe key (`rk_live_`) in `STRIPE_KEY`, run `turnOn` again, and turn on receipts for successful payments in Stripe (**Settings**, **Customer emails**). **Fully automatic orders**, once the first ones have gone well: add the Script Property `AUTO_CONFIRM` with the value `yes`. **To stop:** run `turnOff`, and take the shop off the website.
 
+## Discount codes (2026-12-31)
+
+Codes are rows in the private Google Sheet "Contour shop: discount codes and costs (private)", tab **Codes**: the code, `10%` or `At cost`, On or Off, how many orders may use it, the last day, one email it's locked to, and a note. A change counts at once, with nothing to install. **Times used** fills in after each paid order.
+
+- The script never lets a code take an order below our cost: making it, shipping it, Printful's sales tax (12% to be safe; set it to 0 in **Settings** once Printful has the resale certificate) and the card fee. Then the cart says it's the lowest price we can offer.
+- Costs come from the **Costs** and **Shipping** tabs. Refresh them when Printful changes its prices, and add a row for each new item or size. On 2026-12-31 the shipping sum matched Printful's own estimate for a mixed cart to the cent.
+- Not in the costs: the one-time $6.50 to set up each stitched logo.
+- Trip codes are Stripe promotion codes and don't work here. These codes don't exist at Stripe, so they don't work on trips.
+- `OPEN` (Script Property): `yes` lets anyone order. Without it, a live shop only takes orders with a code. A test key doesn't need it.
+- `node tools/merch-orders/test.js` checks 3,000 made-up carts against made-up costs.
+
 ## For Claude
 
 - `node tools/merch-orders/test.js` tests it with made-up carts and orders. Run it after changing `Code.gs` or `shop.json`. After updating the copy in Google, a new version of the web app must also be deployed (**Manage deployments**, edit, **New version**), or the old code keeps answering.

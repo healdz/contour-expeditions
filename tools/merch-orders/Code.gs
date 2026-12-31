@@ -11,6 +11,8 @@
  *   STRIPE_KEY    needs "Checkout Sessions: Write" and nothing else
  *   PRINTFUL_KEY  optional. Without it, Zane gets the whole order by email and enters it at Printful by hand
  *   AUTO_CONFIRM  optional. "yes" sends paid live orders straight to production, once the first ones have gone well
+ *   OPEN          "yes" once anyone may order. Until then a live shop only takes orders with a discount code, such as Zane's own
+ * Discount codes and what each item costs us are in a private Google Sheet (CODES_SHEET), never in this file.
  * Setup steps: README.md in this folder.
  */
 
@@ -20,6 +22,8 @@ var SHOP_PAGE = 'https://contour-expeditions.com/merchandise';
 var THANKS_PAGE = 'https://contour-expeditions.com/trip-catalog'; // shows the thank-you message and the order number (owner, 2026-12-31)
 // Items, prices and shipping: the same file the shop page is built from.
 var SHOP_LIST = 'https://raw.githubusercontent.com/healdz/contour-expeditions/main/tools/site-builder/shop/shop.json';
+// Discount codes for merchandise. Trips have their own codes, at Stripe; those don't work here, and these don't work on trips.
+var CODES_SHEET = '167teojWHHn9226wNic7Ftt41tJUjtFp4FAooSs9fMTI';
 var STRIPE_VERSION = '2026-09-30.endive'; // fixed, so a change at Stripe doesn't break the shop
 var COUNTRIES = ['US'];
 var MAX_LINES = 20, MAX_EACH = 20;
@@ -33,6 +37,7 @@ function turnOn() {
   if (!key) throw new Error('Add STRIPE_KEY in Project Settings > Script Properties first.');
   paidOrders(key, nowSeconds() - 3600); // stops here with Stripe's message if the key doesn't work
   loadShop();
+  loadCodes(); // asks for access to the Sheet the first time, and stops here if something in it is wrong
   if (!props.getProperty('START')) props.setProperty('START', String(nowSeconds()));
   turnOff();
   ScriptApp.newTrigger('checkOrders').timeBased().everyMinutes(5).create();
@@ -49,8 +54,10 @@ function turnOff() {
 function doPost(e) {
   var out;
   try {
-    var cart = readCart(JSON.parse(e.postData.contents), loadShop());
-    out = cart.error ? { error: cart.error } : { url: startPayment(cart, PropertiesService.getScriptProperties().getProperty('STRIPE_KEY')) };
+    var body = JSON.parse(e.postData.contents), props = PropertiesService.getScriptProperties(), key = props.getProperty('STRIPE_KEY'), cart = readCart(body, loadShop());
+    if (!cart.error && body.code) cart = useCode(cart, String(body.code), loadCodes());
+    if (!cart.error && !cart.code && !isTestKey(key) && props.getProperty('OPEN') !== 'yes') cart = { error: 'You can\'t order online yet. Please contact us and we\'ll help you.' };
+    out = cart.error ? { error: cart.error } : body.check ? { price: summary(cart) } : { url: startPayment(cart, key) };
   } catch (err) {
     console.error(err); // the visitor sees the page's own "please try again" message
     out = { error: '' };
@@ -79,12 +86,103 @@ function readCart(body, shop) {
     if (seen[sku]) return stale;
     seen[sku] = true;
     lines.push({
-      sku: sku, qty: it.qty, price: p.price, sticker: !!p.sticker, fabric: p.fabric ? (p.fabric[it.fit] || p.fabric)[it.color] : '',
+      sku: sku, id: p.id, fit: p.fits ? it.fit : '', size: p.sizes ? it.size : '', qty: it.qty, price: p.price, sticker: !!p.sticker, fabric: p.fabric ? (p.fabric[it.fit] || p.fabric)[it.color] : '',
       name: p.name, note: [t && t.name, p.fits && (it.fit === 'men' ? 'Men\'s' : 'Women\'s'), p.sizes && it.size, p.colors && it.color].filter(Boolean).join(', ')
     });
   }
   var total = lines.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
   return { lines: lines, shipping: total >= shop.shipping.freeFrom ? 0 : lines.every(function (l) { return l.sticker; }) ? shop.shipping.stickersOnly : shop.shipping.items };
+}
+
+/* ---------- Discount codes ---------- */
+
+/**
+ * Takes a code off the cart. The total never goes below what the order costs us: making it, shipping it, Printful's sales tax and
+ * the card fee (owner, 2026-12-31). Shipping is decided on the full prices first, so a code never takes free shipping away.
+ */
+function useCode(cart, typed, book) {
+  var name = typed.trim().toUpperCase(), c = book.codes.filter(function (x) { return x.code === name; })[0];
+  if (!c || !c.on) return { error: 'We don\'t know this code. Codes for trips don\'t work in the shop.' };
+  if (c.last && c.last < book.today) return { error: 'This code has expired.' };
+  if (c.uses !== null && c.used >= c.uses) return { error: 'This code has already been used.' };
+  var cents = function (l) { return Math.round(l.price * 100); }, sum = function (f) { return cart.lines.reduce(function (n, l) { return n + f(l) * l.qty; }, 0); };
+  var floor = lowestTotal(cart, book), ship = Math.round(cart.shipping * 100), full = sum(cents), unit, line = '';
+  if (c.atCost) {
+    unit = function (l) { return Math.ceil(costOf(l, book) * 100); };
+    if (floor < full + ship) { ship = floor - sum(unit); line = 'Shipping, tax and card fee, at cost'; }
+    else { unit = cents; cart.capped = true; } // the regular price is already at or below our cost
+  } else {
+    unit = function (l) { return Math.ceil(cents(l) * (1 - c.percent / 100) - 1e-6); };
+    if (sum(unit) + ship < floor) {
+      var part = (floor - ship) / full; cart.capped = true;
+      if (part >= 1) return { error: 'We can\'t take anything more off this order, because it\'s already close to what it costs us.' };
+      unit = function (l) { return Math.min(cents(l), Math.ceil(cents(l) * part - 1e-6)); };
+    }
+    if (sum(unit) + ship < floor) throw new Error('A discount went below cost.'); // can't happen; stops the order if it ever does
+  }
+  return {
+    code: c.code, email: c.email, off: c.atCost ? 'at cost' : c.percent + '%', capped: !!cart.capped, full: full / 100, shipping: ship / 100, shippingName: line,
+    lines: cart.lines.map(function (l) { var x = {}; Object.keys(l).forEach(function (k) { x[k] = l[k]; }); x.was = l.price; x.price = unit(l) / 100; return x; })
+  };
+}
+
+/** The least this order can cost the customer, in cents, before we'd lose money on it. */
+function lowestTotal(cart, book) {
+  var s = book.settings, make = cart.lines.reduce(function (n, l) { return n + costOf(l, book) * l.qty; }, 0);
+  return Math.ceil(((make + shippingCost(cart, book)) * (1 + s.tax) + s.cardFixed) / (1 - s.cardShare) * 100);
+}
+
+function costOf(l, book) {
+  var c = book.costs[[l.id, l.fit, l.size].join('|')];
+  if (!c) throw new Error('The Costs tab has no row for ' + [l.id, l.fit, l.size].join(' ') + '.'); // no cost, no discount
+  return c.make;
+}
+
+/** What Printful charges us to ship: the dearest first item in each parcel, then a little for each extra one. Stickers go in with clothes or hats. */
+function shippingCost(cart, book) {
+  var parcels = {}, total = book.settings.orderFee;
+  cart.lines.forEach(function (l) {
+    var kind = book.costs[[l.id, l.fit, l.size].join('|')].ships, k = book.shipping[kind];
+    if (!k) throw new Error('The Shipping tab has no row for ' + kind + '.');
+    (parcels[k.parcel] = parcels[k.parcel] || []).push({ first: k.first, extra: k.extra, qty: l.qty, sticker: !!l.sticker });
+  });
+  var home = Object.keys(parcels).filter(function (n) { return (n === 'Clothing' || n === 'Hats') && !parcels[n].every(function (x) { return x.sticker; }); });
+  Object.keys(parcels).forEach(function (n) {
+    var all = parcels[n], top = all.reduce(function (a, b) { return b.first - b.extra > a.first - a.extra ? b : a; });
+    if (!(home.length && all.every(function (x) { return x.sticker; }))) total += top.first - top.extra;
+    all.forEach(function (x) { total += x.extra * x.qty; });
+  });
+  return total;
+}
+
+/** Reads the private Sheet. Tabs: Codes, Costs, Shipping, Settings. */
+function loadCodes() {
+  var file = SpreadsheetApp.openById(CODES_SHEET), rows = function (tab) { return file.getSheetByName(tab).getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }); };
+  var num = function (x, what) { if (typeof x !== 'number' || !(x >= 0)) throw new Error('A number is missing in the Sheet: ' + what); return x; }, text = function (x) { return String(x).trim(); };
+  var book = { codes: [], costs: {}, shipping: {}, settings: {}, today: Utilities.formatDate(new Date(), 'America/Denver', 'yyyy-MM-dd') };
+  rows('Codes').forEach(function (r) {
+    var atCost = /^at cost$/i.test(text(r[1])), n = typeof r[1] === 'number' ? (r[1] <= 1 ? r[1] * 100 : r[1]) : parseFloat(r[1]);
+    n = Math.round(n * 100) / 100;
+    var day = r[4] instanceof Date ? Utilities.formatDate(r[4], file.getSpreadsheetTimeZone(), 'yyyy-MM-dd') : text(r[4]), good = (atCost || (n > 0 && n <= 100)) && (r[3] === '' || typeof r[3] === 'number') && (!day || /^\d{4}-\d\d-\d\d$/.test(day));
+    book.codes.push({ code: text(r[0]).toUpperCase(), atCost: atCost, percent: n, on: good && /^on$/i.test(text(r[2])), uses: r[3] === '' ? null : r[3], last: day, email: text(r[5]), used: Number(r[7]) || 0 });
+  });
+  rows('Costs').forEach(function (r) { book.costs[[r[0], r[1], r[2]].map(text).join('|')] = { make: num(r[4], 'cost of ' + r[0]), ships: text(r[5]) }; });
+  rows('Shipping').forEach(function (r) { book.shipping[text(r[0])] = { parcel: text(r[1]), first: num(r[2], r[0]), extra: num(r[3], r[0]) }; });
+  var all = {}; rows('Settings').forEach(function (r) { all[text(r[0])] = r[1]; });
+  book.settings = { tax: num(all['Sales tax Printful charges us'], 'sales tax'), cardShare: num(all['Card fee, share'], 'card fee'), cardFixed: num(all['Card fee, fixed'], 'card fee'), orderFee: num(all['Printful fee per order'], 'fee per order') };
+  return book;
+}
+
+/** Counts a paid order in the Sheet's "Times used" column. */
+function countCode(code) {
+  var tab = SpreadsheetApp.openById(CODES_SHEET).getSheetByName('Codes'), rows = tab.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) if (String(rows[i][0]).trim().toUpperCase() === code) return tab.getRange(i + 1, 8).setValue((Number(rows[i][7]) || 0) + 1);
+}
+
+/** What the cart shows after a code: the new prices, in the order the items were sent. */
+function summary(cart) {
+  var items = cart.lines.reduce(function (n, l) { return n + Math.round(l.price * 100) * l.qty; }, 0);
+  return { code: cart.code || '', off: cart.off || '', capped: !!cart.capped, items: items / 100, shipping: cart.shipping, total: Math.round(items + cart.shipping * 100) / 100 };
 }
 
 /** Opens a Stripe payment page and returns its address. The order is kept in its metadata, one line per item. */
@@ -94,10 +192,12 @@ function startPayment(cart, key) {
     'allowed_payment_method_types[0]': 'card', 'allowed_payment_method_types[1]': 'us_bank_account',
     'metadata[kind]': 'merch', 'metadata[order]': number, 'payment_intent_data[description]': 'Contour Expeditions order ' + number,
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
-    'shipping_options[0][shipping_rate_data][display_name]': cart.shipping ? 'Standard shipping' : 'Free shipping',
+    'shipping_options[0][shipping_rate_data][display_name]': cart.shippingName ? cart.shippingName : cart.shipping ? 'Standard shipping' : 'Free shipping',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': Math.round(cart.shipping * 100),
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd'
   };
+  if (cart.code) { f['metadata[code]'] = cart.code; f['metadata[discount]'] = cart.off + (cart.capped ? ', limited so the order isn\'t sold below cost' : ''); }
+  if (cart.email) f.customer_email = cart.email; // Stripe locks it, so nobody else can check out with this code under their own email
   COUNTRIES.forEach(function (c, i) { f['shipping_address_collection[allowed_countries][' + i + ']'] = c; });
   cart.lines.forEach(function (l, i) {
     var at = 'line_items[' + i + ']';
@@ -105,7 +205,8 @@ function startPayment(cart, key) {
     f[at + '[price_data][currency]'] = 'usd';
     f[at + '[price_data][unit_amount]'] = Math.round(l.price * 100);
     f[at + '[price_data][product_data][name]'] = l.name;
-    if (l.note) f[at + '[price_data][product_data][description]'] = l.note;
+    var note = [l.note, l.was > l.price && 'Regular price $' + l.was].filter(Boolean).join('. ');
+    if (note) f[at + '[price_data][product_data][description]'] = note;
     f['metadata[item_' + (i + 1) + ']'] = JSON.stringify([l.sku, l.qty, l.price, l.name + (l.note ? ' (' + l.note + ')' : '')].concat(l.fabric || []));
   });
   // Google sends the number 1 as "1.0", which Stripe refuses, so everything goes as text.
@@ -157,6 +258,7 @@ function handleOrder(s, props, test) {
       next = auto ? 'It has been sent to Printful and will be made and shipped.' : 'It\'s saved as a draft at Printful. Check it, then press Confirm there to have it made: https://www.printful.com/dashboard/default/orders';
     }
   }
+  if (s.metadata.code && !props.getProperty('counted_' + s.id)) { countCode(s.metadata.code); props.setProperty('counted_' + s.id, 'yes'); }
   props.setProperty(id, 'done');
   try {
     send(OWNER, (test ? '[TEST] ' : '') + title + (s.metadata.order ? ' ' + s.metadata.order : '') + ': ' + (o.name || 'no name'), next + '\n\n' + describe(s, o));
@@ -208,7 +310,7 @@ function sendToPrintful(o, key, confirm) {
 function describe(s, o) {
   var a = o.address;
   return ['Order number: ' + (s.metadata.order || 'none'), '', 'ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']' + (i.fabric ? '   Color at Printful: ' + i.fabric : ''); }), [
-    '', 'SHIP TO', o.name, a.line1, a.line2, [a.city, a.state, a.postal_code].filter(Boolean).join(', '), a.country, '',
+    s.metadata.code ? 'Discount code: ' + s.metadata.code + ' (' + s.metadata.discount + ')' : null, '', 'SHIP TO', o.name, a.line1, a.line2, [a.city, a.state, a.postal_code].filter(Boolean).join(', '), a.country, '',
     'Email: ' + o.email, 'Paid: $' + (s.amount_total / 100).toFixed(2) + ((s.shipping_cost || {}).amount_total === 0 ? ', with free shipping' : ' including shipping'), 'Stripe: ' + (s.payment_intent || s.id)
   ].filter(function (x) { return x !== undefined && x !== null; })).join('\n');
 }
