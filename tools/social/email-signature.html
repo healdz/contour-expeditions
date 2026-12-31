@@ -85,7 +85,7 @@ function sig(src){
   if(contact.length)lines.push(contact.join(' <span style="color:#c8553d">&middot;</span> '));
   const ig=v("insta").replace(/^@/,"");
   const social=[];
-  const icon=(n,name,url)=>social.push('<a href="'+esc(url)+'" style="text-decoration:none"><img src="'+(src===LOGO_URL?ICON_URL+n+".png":ICON_DATA[n])+'" width="24" height="24" alt="'+name+'" style="border:0;width:24px;height:24px;vertical-align:middle"></a>');
+  const icon=(n,name,url)=>social.push('<a href="'+esc(url)+'" style="text-decoration:none"><img src="'+(src===LOGO_URL?ICON_URL+n+".png?v=2":ICON_DATA[n])+'" width="24" height="24" alt="'+name+'" style="border:0;width:24px;height:24px;vertical-align:middle"></a>');
   if(ig)icon("instagram","Instagram","https://www.instagram.com/"+ig+"/");
   if(v("fb"))icon("facebook","Facebook",v("fb"));
   if(v("li"))icon("linkedin","LinkedIn",v("li"));
