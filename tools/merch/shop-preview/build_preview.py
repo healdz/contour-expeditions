@@ -25,7 +25,7 @@ SHOP = OUT + "/assets/shop/"; trips = sorted(f[5:-5] for f in os.listdir(SHOP) i
 for f in sorted(os.listdir(SHOP)):
     if not f.endswith((".jpg", ".webp")): continue
     im = Image.open(SHOP + f); im.thumbnail((1000, 1000)); b = io.BytesIO(); im.save(b, "WEBP", quality=80); os.remove(SHOP + f)
-    packs.setdefault(next((t for t in trips if f.rsplit(".", 1)[0].endswith("-" + t)), "other"), {})[f] = base64.b64encode(b.getvalue()).decode()
+    packs.setdefault(next((t for t in trips if re.search("-" + t + r"(-(black|grey|light-grey|dark-green|navy))?$", f.rsplit(".", 1)[0])), "other"), {})[f] = base64.b64encode(b.getvalue()).decode()
 for k, v in packs.items(): open(f"{SHOP}pack-{k}.js", "w").write("shopPack(" + json.dumps(k) + "," + json.dumps(v) + ");")
 open(SHOP + "packs.js", "w").write(open(os.path.dirname(os.path.abspath(__file__)) + "/packs.js").read().replace("__TRIPS__", json.dumps(trips)))
 s = open(OUT + "/index.html", encoding="utf-8").read(); open(OUT + "/index.html", "w", encoding="utf-8").write(s.replace("</title>", '</title>\n<script src="assets/shop/packs.js"></script>', 1))

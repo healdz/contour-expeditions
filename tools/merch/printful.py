@@ -20,13 +20,7 @@ def run(ref, out, jobs):
         st = [s for s in st if not os.path.exists(f"{out}/raw/{n}.{s}.jpg")]
         if st: todo.append((n, {"source": "catalog", "mockup_style_ids": st, "catalog_product_id": p, "catalog_variant_ids": [v],
             "placements": [{"placement": k, "technique": t, "layers": [dict(type="file", url=RAW % (ref, f), **({"layer_options": thread} if t == "embroidery" else {}))]} for k, (t, f) in pl.items()]}))
-    for i in range(0, len(todo), 10):   # one request a minute for a new store, so ten items in each
-        d = call("mockup-tasks", {"format": "jpg", "products": [p for _, p in todo[i:i + 10]]})["data"]
-        if len(d) != len(todo[i:i + 10]): raise SystemExit(f"{len(d)} answers for {len(todo[i:i + 10])} items")
-        for x, (n, _) in zip(d, todo[i:i + 10]): open_[x["id"]] = n
-        print("asked for", ", ".join(n for n, _ in todo[i:i + 10]), flush=True)
-    while open_:
-        time.sleep(8)
+    def collect():   # save what's ready, so a run that is stopped can carry on later
         for x in call("mockup-tasks?limit=100&id=" + ",".join(map(str, list(open_)[:20])))["data"]:
             if x["status"] == "pending": continue
             n = open_.pop(x["id"])
@@ -34,3 +28,10 @@ def run(ref, out, jobs):
             for c in x["catalog_variant_mockups"]:
                 for m in c["mockups"]: urllib.request.urlretrieve(m["mockup_url"], f"{out}/raw/{n}.{m.get('style_id') or m.get('mockup_style_id')}.jpg")
             print("done", n, flush=True)
+    for i in range(0, len(todo), 10):   # one request a minute for a new store, so ten items in each
+        d = call("mockup-tasks", {"format": "jpg", "products": [p for _, p in todo[i:i + 10]]})["data"]
+        if len(d) != len(todo[i:i + 10]): raise SystemExit(f"{len(d)} answers for {len(todo[i:i + 10])} items")
+        for x, (n, _) in zip(d, todo[i:i + 10]): open_[x["id"]] = n
+        print("asked for", ", ".join(n for n, _ in todo[i:i + 10]), flush=True)
+        time.sleep(45); collect()
+    while open_: time.sleep(8); collect()

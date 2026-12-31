@@ -69,8 +69,9 @@ function readCart(body, shop) {
     if (!p || p.later || p.amounts) return stale;
     if (p.map && !(t = find(shop.trips, it.trip))) return stale;
     if (p.fits && ['men', 'women'].indexOf(it.fit) < 0) return stale;
-    if (p.sizes && (p.sizes[it.fit] || p.sizes).indexOf(it.size) < 0) return { error: 'Please pick a size for the ' + p.name + '.' };
-    if (p.colors && p.colors.indexOf(it.color) < 0) return stale;
+    if (p.colors && (p.colors[it.fit] || p.colors).indexOf(it.color) < 0) return stale;
+    var few = p.colorSizes && (p.colorSizes[it.fit] || p.colorSizes)[it.color]; // some colors come in fewer sizes
+    if (p.sizes && (few || p.sizes[it.fit] || p.sizes).indexOf(it.size) < 0) return { error: 'Please pick a size for the ' + p.name + '.' };
     if (typeof it.qty !== 'number' || it.qty % 1 || it.qty < 1) return stale;
     if (it.qty > MAX_EACH) return { error: 'For more than ' + MAX_EACH + ' of one item, please contact us.' };
     var parts = [t && t.id, p.fits && it.fit, p.sizes && it.size, p.colors && it.color.toLowerCase().replace(/ /g, '-')].filter(Boolean);
@@ -78,7 +79,7 @@ function readCart(body, shop) {
     if (seen[sku]) return stale;
     seen[sku] = true;
     lines.push({
-      sku: sku, qty: it.qty, price: p.price, sticker: !!p.sticker,
+      sku: sku, qty: it.qty, price: p.price, sticker: !!p.sticker, fabric: p.fabric ? (p.fabric[it.fit] || p.fabric)[it.color] : '',
       name: p.name, note: [t && t.name, p.fits && (it.fit === 'men' ? 'Men\'s' : 'Women\'s'), p.sizes && it.size, p.colors && it.color].filter(Boolean).join(', ')
     });
   }
@@ -105,7 +106,7 @@ function startPayment(cart, key) {
     f[at + '[price_data][unit_amount]'] = Math.round(l.price * 100);
     f[at + '[price_data][product_data][name]'] = l.name;
     if (l.note) f[at + '[price_data][product_data][description]'] = l.note;
-    f['metadata[item_' + (i + 1) + ']'] = JSON.stringify([l.sku, l.qty, l.price, l.name + (l.note ? ' (' + l.note + ')' : '')]);
+    f['metadata[item_' + (i + 1) + ']'] = JSON.stringify([l.sku, l.qty, l.price, l.name + (l.note ? ' (' + l.note + ')' : '')].concat(l.fabric || []));
   });
   // Google sends the number 1 as "1.0", which Stripe refuses, so everything goes as text.
   Object.keys(f).forEach(function (k) { f[k] = String(f[k]); });
@@ -171,7 +172,7 @@ function readOrder(s) {
   var ship = (s.collected_information || {}).shipping_details || s.shipping_details || {}, a = ship.address || {}, who = s.customer_details || {};
   for (i = 1; m['item_' + i]; i++) {
     l = JSON.parse(m['item_' + i]);
-    items.push({ sku: l[0], qty: l[1], price: l[2], text: l[3] });
+    items.push({ sku: l[0], qty: l[1], price: l[2], text: l[3], fabric: l[4] });
     total += Math.round(l[1] * l[2] * 100);
   }
   var o = { number: String(s.payment_intent || '').replace(/[^\w-]/g, ''), items: items, name: ship.name || who.name || '', email: who.email || '', phone: who.phone || '', address: a };
@@ -206,7 +207,7 @@ function sendToPrintful(o, key, confirm) {
 
 function describe(s, o) {
   var a = o.address;
-  return ['Order number: ' + (s.metadata.order || 'none'), '', 'ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']'; }), [
+  return ['Order number: ' + (s.metadata.order || 'none'), '', 'ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']' + (i.fabric ? '   Color at Printful: ' + i.fabric : ''); }), [
     '', 'SHIP TO', o.name, a.line1, a.line2, [a.city, a.state, a.postal_code].filter(Boolean).join(', '), a.country, '',
     'Email: ' + o.email, 'Paid: $' + (s.amount_total / 100).toFixed(2) + ((s.shipping_cost || {}).amount_total === 0 ? ', with free shipping' : ' including shipping'), 'Stripe: ' + (s.payment_intent || s.id)
   ].filter(function (x) { return x !== undefined && x !== null; })).join('\n');

@@ -7,18 +7,21 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var trip = function (id) { return S.trips.filter(function (t) { return t.id === id; })[0]; };
   var prod = function (id) { return S.products.filter(function (p) { return p.id === id; })[0]; };
+  // The colors the item comes in: one list, or one for each cut.
+  var colors = function (p, fit) { return p.colors ? p.colors[fit || st.fit] || p.colors : []; };
   var pick = function (s, p, o) {
-    return s.replace("{trip}", o.trip).replace("{fit}", o.fit).replace("{color}", ((p.colors || [])[o.color] || "").toLowerCase().replace(/ /g, "-"));
+    var c = colors(p, o.fit)[o.color] || "", slug = c.toLowerCase().replace(/ /g, "-");   // {c}: nothing for an item's first color, "-navy" and so on for the others
+    return s.replace("{trip}", o.trip).replace("{fit}", o.fit).replace("{color}", slug).replace("{c}", o.color ? "-" + slug : "");
   };
   var src = function (p, i, o) { return IMG + pick(p.imgs[i], p, o) + ".jpg"; };
-  var alt = function (p, o) { return p.alt.replace("{trip}", trip(o.trip).name).replace("{color}", (p.colors || [])[o.color] || ""); };
+  var alt = function (p, o) { return p.alt.replace("{trip}", trip(o.trip).name).replace("{color}", (colors(p, o.fit)[o.color] || "").replace(/.+/, function (c) { return p.alt[0] === "{" ? c : c.toLowerCase(); })); };
   // The sizes the item really comes in: one list, or one for each cut.
-  var sizes = function (p) { return p.sizes[st.fit] || p.sizes; };
+  var sizes = function (p) { var few = p.colorSizes && (p.colorSizes[st.fit] || p.colorSizes)[colors(p)[st.color]]; return few || p.sizes[st.fit] || p.sizes; };
   var price = function (p) { return (p.from ? "From " : "") + "$" + p.price + (p.unit ? " " + p.unit : ""); };
   var hex = function (t, cls) { return '<img class="' + (cls || "hx") + '" src="' + IMG + 'pick-' + t.id + '.webp" width="420" height="476" alt="" loading="lazy">'; };
 
   function card(p) {
-    var tag = p.map || p.only ? trip(st.trip).name : (p.colors ? p.colors.join(", ").replace(/, ([^,]*)$/, " or $1") : "");
+    var cs = colors(p), tag = p.map || p.only ? trip(st.trip).name + (cs.length ? ", " + cs.length + " colors" : "") : cs.join(", ").replace(/, ([^,]*)$/, " or $1");
     return '<a class="sh-card" href="#' + p.id + '" data-go="' + p.id + '"><span class="sh-pic"><img src="' + src(p, 0, { trip: st.trip, fit: st.fit, color: 0 }) + '" alt="' + esc(alt(p, { trip: st.trip, color: 0 })) + '" width="1200" height="1200" loading="lazy"></span>' +
       '<span class="sh-t"><b>' + p.name + "</b><span>" + price(p) + "</span></span>" + (tag ? '<span class="sh-tag">' + esc(tag) + "</span>" : "") + "</a>";
   }
@@ -57,7 +60,7 @@
     h += '</div><form class="sh-buy" novalidate><h2 tabindex="-1">' + p.name + '</h2><p class="sh-price">$' + (p.amounts ? st.amount : p.price) + (p.unit ? " " + p.unit : "") + (p.amounts ? "" : S.orders ? "" : ' <span class="sh-sample">Sample price</span>') + "</p><p>" + p.text + "</p>";
     if (p.map) h += '<div class="sh-f"><div class="sh-lab">Trip map: <b>' + esc(t.name) + "</b></div>" + hexes() + "</div>";
     if (p.fits) h += '<div class="sh-f"><div class="sh-lab">Fit</div>' + fitBar() + "</div>";
-    if (p.colors) h += '<div class="sh-f"><div class="sh-lab">Color: <b>' + p.colors[st.color] + '</b></div><div class="sh-seg" role="group" aria-label="Color">' + p.colors.map(function (c, i) { return '<button type="button" data-color="' + i + '" aria-pressed="' + (i === st.color) + '">' + c + "</button>"; }).join("") + "</div></div>";
+    if (p.colors) h += '<div class="sh-f"><div class="sh-lab">Color: <b>' + colors(p)[st.color] + '</b></div><div class="sh-colors" role="group" aria-label="Color">' + colors(p).map(function (c, i) { return '<button type="button" data-color="' + i + '" aria-pressed="' + (i === st.color) + '"><i style="background:' + S.swatches[c] + '"></i>' + c + "</button>"; }).join("") + "</div></div>";
     if (p.sizes) h += '<div class="sh-f"><div class="sh-lab">Size</div><div class="sh-sizes" role="group" aria-label="Size">' + sizes(p).map(function (z) { return '<button type="button" data-size="' + z + '" aria-pressed="' + (z === st.size) + '">' + z + "</button>"; }).join("") + '</div><p class="sh-err" role="alert" hidden>Pick a size first.</p></div>';
     if (p.amounts) h += '<div class="sh-f"><div class="sh-lab">Amount</div><div class="sh-sizes" role="group" aria-label="Amount">' + p.amounts.map(function (a) { return '<button type="button" data-amount="' + a + '" aria-pressed="' + (a === st.amount) + '">$' + a + "</button>"; }).join("") + "</div></div>";
     h += '<div class="sh-add"><div class="sh-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><output aria-label="Quantity">' + st.qty + '</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" type="submit">Add to Cart</button></div>';
@@ -96,24 +99,24 @@
   }
 
   // After a change of trip or fit, go back to the first photo if the one showing doesn't show that choice.
-  function keep(what) { var p = st.view && prod(st.view); if (p && p.imgs[st.img].indexOf(what) < 0) st.img = 0; }
+  function keep(what) { var p = st.view && prod(st.view); if (p && !what.test(p.imgs[st.img])) st.img = 0; if (p && p.sizes && sizes(p).indexOf(st.size) < 0) st.size = ""; }
   root.addEventListener("click", function (ev) {
     var b = ev.target.closest("button, a"); if (!b) return; var g = function (k) { return b.getAttribute("data-" + k); };
     if (b.hasAttribute("data-go")) { ev.preventDefault(); last = window.pageYOffset; var p = prod(g("go")); st.view = p.id; st.img = 0; st.size = ""; st.color = 0; st.qty = 1; st.fromShop = true; history.pushState({ v: p.id }, "", "#" + p.id); return draw(true); }
     if (b.hasAttribute("data-back")) { ev.preventDefault(); if (st.fromShop) return history.back(); st.view = null; history.replaceState(null, "", location.pathname); return draw(true); }
-    if (g("trip")) { st.trip = g("trip"); keep("{trip}"); return draw(); }
-    if (g("fit")) { st.fit = g("fit"); keep("{fit}"); if (st.view && prod(st.view).sizes && sizes(prod(st.view)).indexOf(st.size) < 0) st.size = ""; return draw(); }
+    if (g("trip")) { st.trip = g("trip"); keep(/\{trip\}/); return draw(); }
+    if (g("fit")) { var v = st.view && prod(st.view), was = v && colors(v)[st.color]; st.fit = g("fit"); if (v) st.color = Math.max(0, colors(v).indexOf(was)); keep(/\{fit\}/); return draw(); }
     if (g("img")) { st.img = +g("img"); return draw(); }
     if (g("size")) { st.size = g("size"); return draw(); }
-    if (g("color")) { st.color = +g("color"); keep("{color}"); return draw(); }
+    if (g("color")) { st.color = +g("color"); keep(/\{c(olor)?\}/); return draw(); }
     if (g("amount")) { st.amount = +g("amount"); return draw(); }
     if (g("q")) { st.qty = Math.min(20, Math.max(1, st.qty + +g("q"))); return draw(); }
   });
   root.addEventListener("submit", function (ev) {
     ev.preventDefault(); var p = prod(st.view); if (p.sizes && !st.size) { $(".sh-err").hidden = false; return; }
-    var note = [p.map && trip(st.trip).name, p.fits && (st.fit === "men" ? "Men's" : "Women's"), p.sizes && st.size, p.colors && p.colors[st.color]].filter(Boolean).join(", "), pr = p.amounts ? st.amount : p.price;
+    var note = [p.map && trip(st.trip).name, p.fits && (st.fit === "men" ? "Men's" : "Women's"), p.sizes && st.size, p.colors && colors(p)[st.color]].filter(Boolean).join(", "), pr = p.amounts ? st.amount : p.price;
     var same = basket.filter(function (l) { return l.name === p.name && l.note === note && l.price === pr; })[0];
-    if (same) same.qty += st.qty; else basket.push({ id: p.id, trip: p.map ? st.trip : "", fit: p.fits ? st.fit : "", size: p.sizes ? st.size : "", color: p.colors ? p.colors[st.color] : "", name: p.name, note: note, price: pr, qty: st.qty, img: src(p, 0, st) });
+    if (same) same.qty += st.qty; else basket.push({ id: p.id, trip: p.map ? st.trip : "", fit: p.fits ? st.fit : "", size: p.sizes ? st.size : "", color: p.colors ? colors(p)[st.color] : "", name: p.name, note: note, price: pr, qty: st.qty, img: src(p, 0, st) });
     drawBasket(); $("#sh-basket").showModal();
   });
   document.addEventListener("click", function (ev) {
