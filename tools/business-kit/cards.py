@@ -11,16 +11,20 @@ C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=T
 NAME = re.search(r"<svg[^>]*>(.*)</svg>", open(os.path.join(HERE, "..", "..", "assets", "img", "logo-name.svg")).read(), re.S)[1]
 W, H = 3750, 2250   # drawn to the larger bleed; the smaller one crops it
 MAPS = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
-        "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "triglav": ("Triglav", "46.33° N   13.83° E"), "picos": ("Anillo de Picos", "43.21° N   4.95° W")}
+        "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "triglav": ("Triglav", "46.33° N   13.83° E"), "picos": ("Anillo de Picos", "43.21° N   4.95° W"),
+        "fishermens": ("Fishermen's Trail", "37.14° N   8.79° W")}
 
-COUNTRY = {"via-alpina": "Switzerland", "vajolet": "Italy", "huayhuash": "Peru", "chimborazo": "Ecuador", "triglav": "Slovenia", "picos": "Spain"}
+COUNTRY = {"via-alpina": "Switzerland", "vajolet": "Italy", "huayhuash": "Peru", "chimborazo": "Ecuador", "triglav": "Slovenia", "picos": "Spain", "fishermens": "Portugal"}
 # the four traced routes need more country around them than the merchandise maps have
-WIDE = {"via-alpina": 160, "vajolet": 100, "triglav": 150, "picos": 180}
+WIDE = {"via-alpina": 160, "vajolet": 100, "triglav": 150, "picos": 180, "huayhuash": 160, "fishermens": 40}
+ROUTES = {"huayhuash": "../business-kit/route-huayhuash-5-day.json", "fishermens": "fishermens/route-algarve.json"}   # the 5-day Highlights Trek and the 8-day Algarve Coast
 F = os.path.join(HERE, "maps.json")
-if not os.path.exists(F):
+maps = json.load(open(F)) if os.path.exists(F) else {}
+if set(WIDE) - set(maps):
     import topo
-    json.dump({k: topo.build(k, dict(topo.AREAS[k], wide=2.75, z=12, step=s, sigma=2.2)) for k, s in WIDE.items()}, open(F, "w"))
-AREAS = {**T["areas"], **json.load(open(F))}
+    maps.update({k: topo.build(k, dict(topo.AREAS[k], wide=2.75, z=10 if k == "fishermens" else 12, step=s, sigma=2.2, **({"route": ROUTES[k]} if k in ROUTES else {}))) for k, s in WIDE.items() if k not in maps})
+    json.dump(maps, open(F, "w"))
+AREAS = {**T["areas"], **maps, "plain": T["areas"]["huayhuash"]}
 
 def words(w, x, y, dark=False):
     """The logo's lettering, w wide, top left at x, y"""
@@ -41,12 +45,12 @@ def map_full(area, k=3.75, dy=0, line="#7f888e", thin=1.75, bold=2.9, route=True
     p = "".join(f'<path d="{d}" stroke-width="{bold if round(l / a["step"]) % 5 == 0 else thin}"/>' for l, d in a["lines"])
     r = "".join(f'<path d="{d}"/>' for d in a["route"] if route)
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="{INK}" stroke="#e4694e" stroke-width="4"/>' for x, y in a["ends"] if route)
-    return (f'<g transform="scale({k}) translate({dx} {dy})" fill="none" stroke-linejoin="round" stroke-linecap="round"><g stroke="{line}">{p}</g>'
+    return (f'<g transform="scale({k}) translate({dx} {dy})" fill="none" stroke-linejoin="round" stroke-linecap="round">{f'<path d="{a["sea"]}" fill="#2d3a42" fill-rule="evenodd"/>' if a.get("sea") else ""}<g stroke="{line}">{p}</g>'
             f'<g stroke="{INK}" stroke-width="17">{r}</g><g stroke="#e4694e" stroke-width="6.5">{r}</g>{dots}</g>')
 def back_map(k):
     n, c = MAPS[k]
     band = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2326" stop-opacity="0"/><stop offset=".3" stop-color="#1f2326"/></linearGradient></defs>' + f'<rect x="{-W/2}" y="280" width="{W}" height="{H/2-280}" fill="url(#g)"/>'
-    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + lockup(-1490, 745, 400, True) + t(n.upper(), 1490, 625, 10.5, WHITE, 30, 500, "end", "Oswald") + t(COUNTRY[k], 1490, 762, 8, "#ee7a60", 6, 500, "end") + t(c, 1490, 885, 7, "#d5dadd", 12, 400, "end")
+    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + lockup(-1490, 745, 400, True) + t(n.upper().replace("'", "’"), 1490, 625, 10.5, WHITE, 30, 500, "end", "Oswald") + t(COUNTRY[k], 1490, 762, 8, "#ee7a60", 6, 500, "end") + t(c, 1490, 885, 7, "#d5dadd", 12, 400, "end")
 
 def lockup(x, y, h, dark=False):
     """Logo with the company name to its right: left edge x, middle y, hexagon h tall. 2.89 h wide in all."""
@@ -85,13 +89,13 @@ SIDES = {
  "C front - name beside logo": bg(WHITE) + at(-552, -420, art.logo_print(560)) + words(1000, -191, -592) + who(0, 180, "middle") + lines(590),
  "C front - name under logo": bg(WHITE) + at(0, -610, art.logo_print(440)) + words(640, -320, -345) + t(C["name"].upper(), 0, 235, 11.5, INK, 14, 500, "middle", "Oswald") + t(C["title"], 0, 390, 8, RED, 4, 500, "middle") + lines(625),
  # new white sides (2026-12-31), all with the logo, the company name and the owner's details
- "D front - split": bg(WHITE) + '<clipPath id="p"><rect x="-1875" y="-1125" width="1375" height="2250"/></clipPath><g clip-path="url(#p)">' + bg(INK) + map_full("huayhuash", line="#454d52", route=False) + '</g>' + stacked(-1125, 0, 640, True) + who(-230, -270) + contact(-230, 210),
+ "D front - split": bg(WHITE) + '<clipPath id="p"><rect x="-1875" y="-1125" width="1375" height="2250"/></clipPath><g clip-path="url(#p)">' + bg(INK) + map_full("plain", line="#454d52", route=False) + '</g>' + stacked(-1125, 0, 640, True) + who(-230, -270) + contact(-230, 210),
  "D front - ridgeline": bg(WHITE) + lockup(-1490, -540, 520) + ridge(-190, 330, 2.4) + who(-1490, 560) + contact(1490, 400, "end"),
  "D front - map": bg(WHITE) + map_right("via-alpina") + lockup(-1490, -540, 480) + who(-1490, 90) + contact(-1490, 490),
  "D front - big logo": bg(WHITE) + at(1560, 270, art.logo_print(2500)) + words(1150, -1490, -760) + who(-1490, 90) + contact(-1490, 490),
  "D front - trail": bg(WHITE) + stacked(-1090, 0, 680) + who(-210, -300) + contact(-210, 180, gap=220) + trail(140, 580),
- "C back": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1700, -850, -380, True) + t(C["tagline"], 0, 470, 8.5, WHITE, 3, 400, "middle"),
- "C back - red ridgeline": bg(INK) + map_full("huayhuash", line="#4d555a", route=False) + words(1600, -800, -690, True) + red_line(265, 330, 2.8) + t(C["tagline"], 0, 790, 8.5, WHITE, 3, 400, "middle"),
+ "C back": bg(INK) + map_full("plain", line="#4d555a", route=False) + words(1700, -850, -380, True) + t(C["tagline"], 0, 470, 8.5, WHITE, 3, 400, "middle"),
+ "C back - red ridgeline": bg(INK) + map_full("plain", line="#4d555a", route=False) + words(1600, -800, -690, True) + red_line(265, 330, 2.8) + t(C["tagline"], 0, 790, 8.5, WHITE, 3, 400, "middle"),
 }
 jobs = [dict(n=n, svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="VB" width="100%" height="100%">{s}</svg>') for n, s in SIDES.items()]
 json.dump(jobs, open("/tmp/cards.json", "w"))
