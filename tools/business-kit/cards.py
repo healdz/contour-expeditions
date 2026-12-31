@@ -13,6 +13,7 @@ W, H = 3750, 2250   # drawn to the larger bleed; the smaller one crops it
 MAPS = {"via-alpina": ("Swiss Via Alpina", "46.55° N   7.79° E"), "vajolet": ("Vajolet Towers", "46.45° N   11.66° E"), "huayhuash": ("Huayhuash", "10.27° S   76.91° W"),
         "chimborazo": ("Chimborazo", "1.47° S   78.82° W"), "triglav": ("Triglav", "46.33° N   13.83° E"), "picos": ("Anillo de Picos", "43.21° N   4.95° W")}
 
+COUNTRY = {"via-alpina": "Switzerland", "vajolet": "Italy", "huayhuash": "Peru", "chimborazo": "Ecuador", "triglav": "Slovenia", "picos": "Spain"}
 # the four traced routes need more country around them than the merchandise maps have
 WIDE = {"via-alpina": 160, "vajolet": 100, "triglav": 150, "picos": 180}
 F = os.path.join(HERE, "maps.json")
@@ -44,8 +45,8 @@ def map_full(area, k=3.75, dy=0, line="#7f888e", thin=1.75, bold=2.9, route=True
             f'<g stroke="{INK}" stroke-width="17">{r}</g><g stroke="#e4694e" stroke-width="6.5">{r}</g>{dots}</g>')
 def back_map(k):
     n, c = MAPS[k]
-    band = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2326" stop-opacity="0"/><stop offset=".55" stop-color="#1f2326"/></linearGradient></defs>' + f'<rect x="{-W/2}" y="180" width="{W}" height="{H/2-180}" fill="url(#g)"/>'
-    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + lockup(-1490, 745, 400, True) + t(n.upper(), 1490, 735, 10.5, WHITE, 30, 500, "end", "Oswald") + t(c, 1490, 870, 7, "#d5dadd", 12, 400, "end")
+    band = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f2326" stop-opacity="0"/><stop offset=".3" stop-color="#1f2326"/></linearGradient></defs>' + f'<rect x="{-W/2}" y="280" width="{W}" height="{H/2-280}" fill="url(#g)"/>'
+    return bg(INK) + map_full(k, dy=-62 if k in WIDE else -20) + band + lockup(-1490, 745, 400, True) + t(n.upper(), 1490, 625, 10.5, WHITE, 30, 500, "end", "Oswald") + t(COUNTRY[k], 1490, 762, 8, "#ee7a60", 6, 500, "end") + t(c, 1490, 885, 7, "#d5dadd", 12, 400, "end")
 
 def lockup(x, y, h, dark=False):
     """Logo with the company name to its right: left edge x, middle y, hexagon h tall. 2.89 h wide in all."""
