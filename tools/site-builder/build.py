@@ -29,7 +29,7 @@ SUPPORT_EMAIL = "support@contour-expeditions.com"  # shown to visitors after a f
 PHONE = "+1 (970) 279-3439"  # Google Voice (calls and texts), set 2026-12-17
 PHONE_TEL = "+19702793439"
 # Our own accounts. Fill in a link and its icon shows on every page (footer, contact, About) and in the search data.
-SOCIAL_LINKS = {"Instagram": "https://www.instagram.com/contourexpeditions/", "Facebook": "https://www.facebook.com/profile.php?id=61598448144455", "LinkedIn": ""}
+SOCIAL_LINKS = {"Instagram": "https://www.instagram.com/contourexpeditions/", "Facebook": "https://www.facebook.com/profile.php?id=61598448144455", "LinkedIn": "https://www.linkedin.com/company/contourexpeditions/"}
 WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (owner, 2026-12-17)
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
