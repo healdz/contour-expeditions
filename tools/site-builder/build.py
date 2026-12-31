@@ -1280,7 +1280,7 @@ def trip_numbers():
 WHY = [
     ('Local Experience', 'Certified local guides lead our Guided Expeditions, and we use locally owned lodging.'),
     ('Small Groups', 'Our guided groups are small. On a Self-Guided Adventure, you travel only with the people you came with.'),
-    ('Personally Planned', 'While we have some standardized trips, every trip has a life of its own, and we make sure you have everything you need for success.'),
+    ('Personally Planned', 'While we have some standardized trips, every trip has a life of its own. About 8 weeks before you leave, we call you to go through your route, packing list and questions, so you have everything you need for success.'),
 ]
 
 # "What Matters to Us" on the About page: the owner's own words (2026-12-31).
@@ -1313,11 +1313,12 @@ def build_home():
     root = ""
     featured = featured_cards(FEATURED, root)
     n_countries = len({c for t in TRIPS for c in catalog.COUNTRIES[t["slug"]]} - {"Liechtenstein"})
+    n_trips = sum(len(t.get("variants") or [t]) for t in TRIPS)  # the same count as trip_numbers()
     body = f'''    <section class="hero hero-home">
 {home_photos(root)}
       <div class="container">
         <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. <span>Work with us to plan a Self-Guided, Guided or Customized Expedition anywhere in the world, grounded in local experience, small groups, and personally planned to meet your needs.</span></p>
+        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. <span>Choose a self-guided or guided trip in {n_countries} countries, from a two-day climb in Ecuador to a 23-day trek across Switzerland, or work with us to build your own anywhere in the world.</span></p>
 {trip_search(root)}
       </div>
     </section>
@@ -1327,7 +1328,7 @@ def build_home():
         <div class="section-head center">
           <span class="label">How It Works</span>
           <h2 id="ways-h">Three Ways to Travel</h2>
-          <p class="lead">Explore at your own pace with one of our self-guided adventures, travel with a local certified guide, or work with us to build a personalized expedition from scratch anywhere in the world. Whatever the dream, we're here to enable your adventures.</p>
+          <p class="lead">Explore at your own pace with one of our self-guided adventures, travel with a local certified guide, or work with us to build a personalized expedition from scratch anywhere in the world. Not sure which fits? <a href="customize.html">Tell us your idea</a> and we'll set up a free 30-minute call.</p>
         </div>
         <div class="grid grid-3">
           <a class="path-card" href="self-guided-trips.html">
@@ -1348,7 +1349,7 @@ def build_home():
             <img style="object-position: 45% 40%" src="assets/img/photos/home-customize-peak.jpg" alt="Fluted ice face of a glaciated Andean summit under breaking cloud" loading="lazy">
             <span class="num">03 · CUSTOM</span>
             <h3>Customize Your Own Adventure</h3>
-            <p>Want to build your own expedition or customize one of our existing trips? With an extensive set of partner organizations around the globe and years of experience planning global expeditions, we'll work with you to plan your next expedition.</p>
+            <p>Start from one of our {n_trips} trips or from a blank map. After a free 30-minute call, we write a draft itinerary and connect you with our certified partner guides from around the globe.</p>
             <span class="text-link">Plan a Custom Trip →</span>
           </a>
         </div>
@@ -1362,7 +1363,7 @@ def build_home():
         <div class="section-head center trips-head">
           <span class="label">Our Trips</span>
           <h2 id="trips-h">The Trips We Offer</h2>
-          <p class="lead">We offer adventures in {n_countries} countries around the globe, from a two-day climb up the tallest peak in Ecuador to a 23-day trek across Switzerland. See a few featured ones below.</p>
+          <p class="lead">Most of our trips come in more than one length, so you can match the trip to the time you have.</p>
         </div>
         <a class="btn trips-all" href="trip-catalog.html">Full Trip Catalog →</a>
         {trip_numbers()}
