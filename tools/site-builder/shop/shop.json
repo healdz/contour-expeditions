@@ -1,5 +1,5 @@
 {
-  "about": "Everything the shop sells. The page and the order script both read this file, so a price is changed only here. Shipping is a suggestion until Zane confirms it; mug, bottle and Ridgeline Hoodie prices confirmed 2026-12-31. sizes: what the real garment comes in, one list or one per cut. later: hidden once ordering is on.",
+  "about": "Everything the shop sells. The page and the order script both read this file, so a price is changed only here. Zane agreed to all prices and shipping on 2026-12-31. sizes: what the real garment comes in, one list or one per cut. later: hidden once ordering is on.",
   "shipping": {"items": 9, "stickersOnly": 5},
   "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"],
   "trips": [
