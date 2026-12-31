@@ -35,3 +35,9 @@ To update it, push the code and point this same deployment at a new version, so 
 - The order's number at Printful is the Stripe payment number, so an order can't be made twice.
 - Shipping ($9, or $5 for stickers only) and the prices are in `shop.json`. Zane agreed to all of them on 2026-12-31.
 - Sales tax isn't collected. Settle that before opening.
+
+## Order numbers, free shipping, receipts and tracking (2026-12-31)
+- Each payment gets an order number such as `CE-7KQ4XM`. It is in the payment's `order` metadata, its description, the order email and the thank-you message on `/trip-catalog?order=<number>`. Printful keeps the Stripe payment number as its own reference, which is what stops a second copy of an order.
+- Orders of `shipping.freeFrom` dollars of items or more ship free. The limit is in `shop.json` on `main`, so changing it needs no Google update. The script stops if the limit is missing, so it must stay in the file.
+- Stripe emails receipts in live mode only, after "Successful payments" is turned on at https://dashboard.stripe.com/settings/emails. Test payments never send one.
+- Tracking: nothing is sent automatically yet. Open the order in Printful, copy the tracking link and email it to the customer.

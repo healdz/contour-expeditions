@@ -17,6 +17,7 @@
 var OWNER = 'zane@contour-expeditions.com';
 var SENDER = 'info@contour-expeditions.com';
 var SHOP_PAGE = 'https://contour-expeditions.com/merchandise';
+var THANKS_PAGE = 'https://contour-expeditions.com/trip-catalog'; // shows the thank-you message and the order number (owner, 2026-12-31)
 // Items, prices and shipping: the same file the shop page is built from.
 var SHOP_LIST = 'https://raw.githubusercontent.com/healdz/contour-expeditions/main/tools/site-builder/shop/shop.json';
 var STRIPE_VERSION = '2026-09-30.endive'; // fixed, so a change at Stripe doesn't break the shop
@@ -81,17 +82,18 @@ function readCart(body, shop) {
       name: p.name, note: [t && t.name, p.fits && (it.fit === 'men' ? 'Men\'s' : 'Women\'s'), p.sizes && it.size, p.colors && it.color].filter(Boolean).join(', ')
     });
   }
-  return { lines: lines, shipping: lines.every(function (l) { return l.sticker; }) ? shop.shipping.stickersOnly : shop.shipping.items };
+  var total = lines.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
+  return { lines: lines, shipping: total >= shop.shipping.freeFrom ? 0 : lines.every(function (l) { return l.sticker; }) ? shop.shipping.stickersOnly : shop.shipping.items };
 }
 
 /** Opens a Stripe payment page and returns its address. The order is kept in its metadata, one line per item. */
 function startPayment(cart, key) {
-  var f = {
-    mode: 'payment', success_url: SHOP_PAGE + '?order=done', cancel_url: SHOP_PAGE,
+  var number = orderNumber(), f = {
+    mode: 'payment', success_url: THANKS_PAGE + '?order=' + number, cancel_url: SHOP_PAGE,
     'allowed_payment_method_types[0]': 'card', 'allowed_payment_method_types[1]': 'us_bank_account',
-    'metadata[kind]': 'merch',
+    'metadata[kind]': 'merch', 'metadata[order]': number, 'payment_intent_data[description]': 'Contour Expeditions order ' + number,
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
-    'shipping_options[0][shipping_rate_data][display_name]': 'Standard shipping',
+    'shipping_options[0][shipping_rate_data][display_name]': cart.shipping ? 'Standard shipping' : 'Free shipping',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': Math.round(cart.shipping * 100),
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd'
   };
@@ -109,6 +111,12 @@ function startPayment(cart, key) {
   Object.keys(f).forEach(function (k) { f[k] = String(f[k]); });
   var s = stripe('https://api.stripe.com/v1/checkout/sessions', key, { method: 'post', payload: f });
   return s.url;
+}
+
+/** The number the customer sees, such as CE-7KQ4XM. No 0, O, 1, I or L, so it's easy to read out. */
+function orderNumber() {
+  for (var s = 'CE-', abc = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; s.length < 9;) s += abc.charAt(Math.floor(Math.random() * abc.length));
+  return s;
 }
 
 /* ---------- 2. From a paid order to a Printful draft ---------- */
@@ -150,7 +158,7 @@ function handleOrder(s, props, test) {
   }
   props.setProperty(id, 'done');
   try {
-    send(OWNER, (test ? '[TEST] ' : '') + title + ': ' + (o.name || 'no name'), next + '\n\n' + describe(s, o));
+    send(OWNER, (test ? '[TEST] ' : '') + title + (s.metadata.order ? ' ' + s.metadata.order : '') + ': ' + (o.name || 'no name'), next + '\n\n' + describe(s, o));
   } catch (e) {
     props.deleteProperty(id); // tried again at the next check; the Printful draft isn't made twice, because its number is the same
     throw e;
@@ -198,9 +206,9 @@ function sendToPrintful(o, key, confirm) {
 
 function describe(s, o) {
   var a = o.address;
-  return ['ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']'; }), [
+  return ['Order number: ' + (s.metadata.order || 'none'), '', 'ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']'; }), [
     '', 'SHIP TO', o.name, a.line1, a.line2, [a.city, a.state, a.postal_code].filter(Boolean).join(', '), a.country, '',
-    'Email: ' + o.email, 'Paid: $' + (s.amount_total / 100).toFixed(2) + ' including shipping', 'Stripe: ' + (s.payment_intent || s.id)
+    'Email: ' + o.email, 'Paid: $' + (s.amount_total / 100).toFixed(2) + ((s.shipping_cost || {}).amount_total === 0 ? ', with free shipping' : ' including shipping'), 'Stripe: ' + (s.payment_intent || s.id)
   ].filter(function (x) { return x !== undefined && x !== null; })).join('\n');
 }
 
@@ -210,7 +218,7 @@ function loadShop() {
   var res = UrlFetchApp.fetch(SHOP_LIST, { muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) throw new Error('The shop\'s item list couldn\'t be read (error ' + res.getResponseCode() + ').');
   var shop = JSON.parse(res.getContentText()), ok = function (n) { return typeof n === 'number' && n > 0; };
-  if (!shop.products.length || !shop.products.every(function (p) { return p.id && p.name && ok(p.price); }) || !ok(shop.shipping.items) || !ok(shop.shipping.stickersOnly)) throw new Error('The shop\'s item list has a mistake in it.');
+  if (!shop.products.length || !shop.products.every(function (p) { return p.id && p.name && ok(p.price); }) || !ok(shop.shipping.items) || !ok(shop.shipping.stickersOnly) || !ok(shop.shipping.freeFrom)) throw new Error('The shop\'s item list has a mistake in it.');
   return shop;
 }
 

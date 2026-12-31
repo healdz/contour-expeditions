@@ -1617,3 +1617,12 @@ img[data-photo] { cursor: zoom-in; }
 .ov-gphone figcaption { margin-top: 0.75rem; color: var(--slate); font-size: 0.85rem; text-align: center; }
 @media (max-width: 760px) { .ov-gapp { grid-template-columns: 1fr; gap: 1.5rem; } }
 @media (max-width: 560px) { .ov-d .ov-gapp .app-list { grid-template-columns: 1fr; } }
+
+/* Thank-you message after a merchandise order, at the top of the trip catalog (owner, 2026-12-31) */
+.order-thanks:not([hidden]) { padding: 2.5rem 1.25rem 0; }
+.order-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem; max-width: 72rem; min-height: 58vh; margin: 0 auto; padding: clamp(2rem, 5vw, 4.5rem) clamp(1.2rem, 5vw, 4rem); border: 3px solid var(--accent); border-radius: 8px; background: #fff; text-align: center; }
+.order-box h2 { margin: 0; font-size: clamp(2.3rem, 6vw, 4.6rem); line-height: 1.1; outline: 0; }
+.order-box p { margin: 0; max-width: 46rem; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.6; }
+.order-line b { display: block; margin-top: .2rem; font-family: Oswald, sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.2; letter-spacing: .05em; color: var(--accent); user-select: all; }
+.order-next { padding: 3rem 0 0; text-align: center; } .order-next h2 { margin: 0 0 .4rem; } .order-next p { margin: 0; }
+.order-thanks:not([hidden]) ~ .cat-hero { display: none; } .order-thanks:not([hidden]) ~ .cat-section { padding-top: 2rem; }
