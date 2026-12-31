@@ -1271,7 +1271,7 @@ def build_home():
 {home_photos(root)}
       <div class="container">
         <h1><span>We Plan the Route,</span> <span>You Make the Memories.</span></h1>
-        <p class="home-lead">Contour lines are the fingerprints of the mountains and we believe your experience in them should be just as unique. Work with us to plan a Self-Guided, Guided or Customized Expedition grounded in local experience, small groups, and personally planned to meet your needs.</p>
+        <p class="home-lead">Contour lines are the fingerprints of the mountains – we believe your experience in them should be just as unique. Work with us to plan a Self-Guided, Guided or Customized Expedition grounded in local experience, small groups, and personally planned to meet your needs.</p>
 {trip_search(root)}
       </div>
     </section>
