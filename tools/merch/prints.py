@@ -36,6 +36,9 @@ for n, (w, h, s) in ART.items():   # stickers, on a square the size Printful sel
 def st(h):   # a white edge around the black outline, so the hexagon shows on black fabric too
     return put(f'<polygon points="{art.HEX}" fill="#FFFFFF"/>', 0, 0, h / 1000) + logo_stitch(h * .88, "#000000", "#CC3333", "#FFFFFF")   # Printful's own thread colours
 A["stitch-trucker"] = (5.5, 2, 300, st(185)); A["stitch-fivepanel"] = (4, 1.75, 300, st(160)); A["stitch-beanie"] = (5, 1.75, 300, st(155)); A["stitch-chest"] = (4, 4, 300, st(260))
+for n, dy, f, k in (("a1", 90, "hex", 1.12), ("a2", 140, "hex", 1.12), ("a3", 190, "hex", 1.05)): A["test-back-" + n] = (12, 16, 120, put(trip("via-alpina", "#fff", INK, WHITE), 0, -60 + dy, k))
+for n, y, k in (("w1", 60, .85), ("w2", 125, .8)): A["test-back-" + n] = (10, 12, 120, put(trip("via-alpina", "#fff", INK, WHITE), 0, y, k))
+A["test-ink"] = (12, 16, 120, put(trip("via-alpina", "#fff", INK, INK, border=INK), 0, 60, 1.05))
 if __name__ == "__main__":
     jobs = [dict(n=n, W=round(w * d), H=round(h * d), w=w * 100, h=h * 100, svg=s) for n, (w, h, d, s) in A.items() if len(sys.argv) < 2 or n.startswith(tuple(sys.argv[1:]))]
     json.dump(jobs, open("/tmp/prints.json", "w"))
