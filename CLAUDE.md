@@ -279,7 +279,7 @@ Optional trip fields:
 - People who send a site form must not be added to a newsletter: the forms say their details are only used to reply and plan the trip. A newsletter needs its own sign-up box.
 
 ## Guides and trip leaders
-- **Contour has no guides or trip leaders of its own.** All guiding is done by partner organizations. Never write "Contour trip leader", "our guides" or "founded by guides"; say "experienced local partner guides". The owner confirmed on 2026-12-30 that every guided trip is led by a certified guide, so "certified" is allowed. Don't claim specific certifications (IFMGA etc.) unless the owner confirms them.
+- **Contour has no guides or trip leaders of its own.** All guiding is done by partner organizations. Never write "Contour trip leader", "our guides" or "founded by guides"; say "certified local partner guides" on every page, not "experienced" (owner, 2026-12-30: every guided trip is led by a certified guide). This includes the Booking Terms and the optional guide on the Triglav Summit trek. Don't claim specific certifications (IFMGA etc.) unless the owner confirms them.
 
 ## Website wording (owner, 2026-12-29)
 - Friends told the owner the site sounded AI-written, which hurt trust. All Claude-written website copy was rewritten in plain language, following the principles of ISO 24495-1 (relevant, easy to find, easy to understand, easy to use). Write all new website copy the same way:

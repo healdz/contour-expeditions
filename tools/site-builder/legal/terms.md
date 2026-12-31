@@ -2,7 +2,7 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 
 ## 1. Who we are and what we sell
 
-- **Guided trips** (for example Peru Huayhuash, Ecuador Mountaineering and Dolomites Multisport) are planned and sold by Contour and led on the ground by experienced local partner guides from independent companies we work with.
+- **Guided trips** (for example Peru Huayhuash, Ecuador Mountaineering and Dolomites Multisport) are planned and sold by Contour and led on the ground by certified local partner guides from independent companies we work with.
 - **Self-guided trips** (for example Swiss Via Alpina, Dolomites Hut to Hut and Anillo de Picos) are planned and sold by Contour. You walk without a guide. We book your huts, refuges and other services named on the trip page, and give you a trip sheet, route files and a support line.
 - We act as the organizer of your trip. Guides, huts, refuges, hotels, transport and other services are provided by independent businesses ("suppliers") under their own terms. We choose suppliers with care, but we do not own or control them.
 
