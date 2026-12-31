@@ -1288,7 +1288,7 @@ VALUES = [
     ("Curiosity", "Curiosity is our guiding principle at Contour Expeditions: curiosity to see the world and grow through experience."),
     ("Local Partnerships", "Working at the local level is the best way to understand a culture and its natural environment. We always work with local partners to create the best experience."),
     ("One of a Kind", "Contour lines are the fingerprints of the mountains, and your journey in them is just as unique. We believe in personalizing every trip to give you the best experience."),
-    ("Conservation", "The wild places of our world are slowly disappearing, and it is our responsibility to operate with sustainable practices to help keep our planet wild."),
+    ("Conservation", "The wild places of our world are slowly disappearing, and it is our responsibility to operate with sustainable practices, both as a business and in the trips we send you on, to help keep our planet wild."),
 ]
 
 
@@ -2074,8 +2074,7 @@ def build_about():
             <figcaption>Zane Heald climbing the Grand Teton with his mom</figcaption>
           </figure>
           <div>
-            <span class="label">The Founder</span>
-            <h2>Meet Zane Heald</h2>
+            <h2>Meet Our Founder: Zane Heald</h2>
             <!-- The bio and the quote are the owner's own words (2026-12-31). -->
             <p>Raised in the mountains of Colorado, Zane has spent his life exploring the wilderness and planning adventures around the world.</p>
             <p>Traveling to Chamonix, France as a teenager to climb and ski kick-started a dream to take the passion for his hometown mountains and apply it to seeing the remote corners of the world.</p>
