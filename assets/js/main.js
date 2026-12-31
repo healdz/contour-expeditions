@@ -2057,6 +2057,16 @@
     form.addEventListener("focusout", function (e) { if (e.relatedTarget && !form.contains(e.relatedTarget)) close(); });
   })();
 
+  /* ---------- Shop orders (owner, 2026-12-31) ----------
+     Stripe sends a paid merchandise order back to the trip catalog with ?order=CE-......: show the thank-you message and empty the cart. */
+  (function () {
+    var box = document.querySelector(".order-thanks"), got = /[?&]order=(CE-[2-9A-Z]{6})(?:&|$)/.exec(window.location.search);
+    if (!box || !got) return;
+    try { sessionStorage.removeItem("cart"); } catch (e) { /* no cart kept */ }
+    box.querySelector("b").textContent = got[1]; box.querySelector(".order-line").hidden = false; box.hidden = false;
+    window.scrollTo(0, 0); box.querySelector("h2").focus({ preventScroll: true });
+  })();
+
   /* ---------- Trip catalog (owner, 2026-12-29) ----------
      Search and filters. Each trip is a card with one row per option (version); only the options that fit are shown.
      The choices are kept in the address after "#", so Back works and a filtered list can be shared. */

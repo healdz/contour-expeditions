@@ -34,7 +34,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 167
+VER = 168
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1753,7 +1753,17 @@ def build_catalog():
                + checks("sleep", "Where You Sleep", catalog.SLEEP, False))
     payload = {"trips": data, "lengths": {k: [a, b] for k, _, a, b in catalog.LENGTHS}, "prices": {k: [a, b] for k, _, a, b in catalog.PRICES}}
     final = [f'{t["name"]}, {option_names(t, v)[0]}' for t in UNGUIDED + GUIDED for v in t.get("variants", []) if v.get("price_confirmed")]
-    body = f'''    <section class="hero hero-small cat-hero">
+    # After a merchandise order, Stripe sends the customer here with ?order=CE-...... (owner, 2026-12-31). "Shop orders" in main.js shows this instead of the photo.
+    thanks = '''    <section class="order-thanks" role="status" hidden>
+      <div class="order-box">
+        <h2 tabindex="-1">Thank You for Your Order</h2>
+        <p class="order-line" hidden>Your order number is <b></b></p>
+        <p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact.html">contact us</a> and give us your order number.</p>
+      </div>
+      <div class="order-next"><h2>Ready to Plan Your Next Adventure?</h2><p>Browse our trips below.</p></div>
+    </section>
+'''
+    body = thanks + f'''    <section class="hero hero-small cat-hero">
       <img style="object-position: 60% 50%" src="assets/img/photos/peru-huayhuash-tents-peaks.jpg" alt="Red and yellow tents at camp with a jagged skyline of snowy peaks behind" fetchpriority="high">
       <div class="container">
         <span class="label">Self-Guided and Guided</span>
@@ -1891,7 +1901,6 @@ def build_shop():
         <p class="subtitle">Clothing, hats, mugs, bottles and stickers, with the map of your trip or with our logo.</p>
       </div>
     </section>
-    <div id="sh-thanks" class="container" role="status" hidden><h2 tabindex="-1">Thank You for Your Order</h2><p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact.html">contact us</a>.</p></div>
     <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
       <h2 id="sh-ch">Which Kind Would You Like?</h2>''' + ('' if SHOP_ORDERS else '<p class="sh-soon">Our shop is new. Have a look around and see what you like. You can\'t order online yet, and prices may still change.</p>') + '''
       <div class="sh-two">
@@ -1899,10 +1908,11 @@ def build_shop():
         <a href="#contour-merch"><img src="assets/shop/fivepanel-khaki.jpg" alt="Khaki five-panel hat with our stitched logo" width="1200" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
       </div>
     </div></section>
+    <p class="container sh-shipping">Shipping in the US is $''' + str(items["shipping"]["items"]) + ''' per order, or $''' + str(items["shipping"]["stickersOnly"]) + ''' if you only order stickers. Orders of $''' + str(items["shipping"]["freeFrom"]) + ''' or more ship free.</p>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
-      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>'''
+      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub"><span>Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>'''
     page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, mugs, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
          head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
          scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=bool(SHOP_ORDERS))

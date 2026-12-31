@@ -77,7 +77,10 @@
     $("#sh-count").textContent = count(); $("#sh-open").hidden = !basket.length;
     $("#sh-lines").innerHTML = basket.length ? basket.map(function (l, i) {
       return '<li><img src="' + l.img + '" alt=""><div><b>' + l.name + "</b><span>" + esc(l.note) + '</span><span class="sh-qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="One fewer ' + l.name + '">−</button><output>' + l.qty + '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="One more ' + l.name + '">+</button></span></div><strong>$' + l.price * l.qty + "</strong></li>"; }).join("") : '<li class="sh-none">Your cart is empty.</li>';
-    $("#sh-total").textContent = "$" + basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
+    var sum = basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0), free = S.shipping.freeFrom;
+    var ship = !sum || sum >= free ? 0 : basket.every(function (l) { return (prod(l.id) || {}).sticker; }) ? S.shipping.stickersOnly : S.shipping.items;
+    $("#sh-items").textContent = "$" + sum; $("#sh-ship").textContent = ship ? "$" + ship : sum ? "Free" : "$0"; $("#sh-total").textContent = "$" + (sum + ship);
+    $("#sh-free").hidden = !ship; $("#sh-free").textContent = "Add $" + (free - sum) + " more to get free shipping.";
     $("#sh-pay").disabled = !basket.length; $("#sh-pay").hidden = !S.orders; $("#sh-note").hidden = !!S.orders;
     if (!S.orders) $("#sh-note").textContent = "You can't order online yet. We're setting up payments now, and your cart won't be saved when you close this tab.";
     try { sessionStorage.setItem("cart", JSON.stringify(basket)); } catch (e) { /* the cart just isn't kept after a reload */ }
@@ -122,7 +125,6 @@
   });
   window.addEventListener("popstate", function () { var v = history.state && history.state.v; if (!v && !st.view) return; st.view = v || null; draw(true); if (!v && last !== null) window.scrollTo(0, last); });
   var first = location.hash.slice(1); if (prod(first)) { st.view = first; history.replaceState({ v: first }, "", "#" + first); } else if (trip(first.replace("trip-", ""))) st.trip = first.replace("trip-", "");   // links such as /merchandise#hoodie-hex or #trip-vajolet
-  if (/[?&]order=done/.test(location.search)) { basket = []; $("#sh-thanks").hidden = false; history.replaceState(null, "", location.pathname); }
   window.addEventListener("pageshow", function (e) { if (e.persisted) drawBasket(); });   // back from the payment page
   draw(); drawBasket(); if (/^(trip|contour)-merch$/.test(first)) document.getElementById(first).scrollIntoView();
 })();

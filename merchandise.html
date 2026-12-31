@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/shop/shop.css?v=167">
-  <link rel="stylesheet" href="assets/css/styles.css?v=167">
+  <link rel="stylesheet" href="assets/shop/shop.css?v=168">
+  <link rel="stylesheet" href="assets/css/styles.css?v=168">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +76,6 @@
         <p class="subtitle">Clothing, hats, mugs, bottles and stickers, with the map of your trip or with our logo.</p>
       </div>
     </section>
-    <div id="sh-thanks" class="container" role="status" hidden><h2 tabindex="-1">Thank You for Your Order</h2><p>We make your items after you order them, then ship them to you. Your receipt comes by email from Stripe. If anything is wrong with your order, <a href="contact">contact us</a>.</p></div>
     <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
       <h2 id="sh-ch">Which Kind Would You Like?</h2><p class="sh-soon">Our shop is new. Have a look around and see what you like. You can't order online yet, and prices may still change.</p>
       <div class="sh-two">
@@ -84,10 +83,11 @@
         <a href="#contour-merch"><img src="assets/shop/fivepanel-khaki.jpg" alt="Khaki five-panel hat with our stitched logo" width="1200" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
       </div>
     </div></section>
+    <p class="container sh-shipping">Shipping in the US is $9 per order, or $5 if you only order stickers. Orders of $100 or more ship free.</p>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
-      <div class="sh-tot"><span>Total before shipping</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>
+      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub"><span>Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p id="sh-note" role="status" hidden></p></div></dialog>
     <section class="section cta-band" aria-label="What to do next">
       <div class="container">
         <h2>Planning Your Next Trip?</h2>
@@ -142,8 +142,8 @@
       </div>
     </div>
   </footer>
-  <script src="assets/shop/data.js?v=167"></script>
-  <script src="assets/shop/shop.js?v=167"></script>
-  <script src="assets/js/main.js?v=167"></script>
+  <script src="assets/shop/data.js?v=168"></script>
+  <script src="assets/shop/shop.js?v=168"></script>
+  <script src="assets/js/main.js?v=168"></script>
 </body>
 </html>

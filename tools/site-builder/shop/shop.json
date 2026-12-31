@@ -1,6 +1,6 @@
 {
   "about": "Everything the shop sells. The page and the order script both read this file, so a price is changed only here. Zane agreed to all prices and shipping on 2026-12-31. sizes: what the real garment comes in, one list or one per cut. later: hidden once ordering is on.",
-  "shipping": {"items": 9, "stickersOnly": 5},
+  "shipping": {"items": 9, "stickersOnly": 5, "freeFrom": 100},
   "sizes": ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"],
   "trips": [
     {"id": "via-alpina", "name": "Swiss Via Alpina", "place": "Switzerland", "page": "swiss-via-alpina", "map": "Our four-day trek from Lauterbrunnen to Kandersteg, with the route in red.", "photo": "swiss-via-alpina"},

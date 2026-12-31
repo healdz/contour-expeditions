@@ -39,9 +39,22 @@ const tests = {
   'cart becomes a payment page with our prices'() {
     assert.deepEqual(post([{ ...hoodie, price: 1 }, hat]), { url: 'https://checkout.stripe.com/c/pay/x' });
     const f = sent[0]; assert.equal(f['line_items[0][price_data][unit_amount]'], '7800'); assert.equal(f['line_items[0][quantity]'], '2'); assert.equal(f['line_items[1][price_data][unit_amount]'], '3600');
-    assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '900'); assert.equal(f['metadata[kind]'], 'merch');
+    assert.equal(f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '0'); assert.equal(f['metadata[kind]'], 'merch');
   },
   'only stickers: cheaper shipping'() { post([sticker]); assert.equal(sent[0]['shipping_options[0][shipping_rate_data][fixed_amount][amount]'], '500'); },
+  'free shipping from $100, on the items alone'() {
+    const ship = c => { post(c); const f = sent.at(-1); return f['shipping_options[0][shipping_rate_data][fixed_amount][amount]'] + ' ' + f['shipping_options[0][shipping_rate_data][display_name]']; };
+    const mug = { id: 'mug-logo', qty: 5 };
+    assert.equal(ship([{ ...mug, qty: 4 }]), '900 Standard shipping'); assert.equal(ship([{ ...sticker, qty: 19 }]), '500 Standard shipping');
+    assert.equal(ship([{ ...mug, qty: 4 }, { ...sticker, qty: 3 }]), '900 Standard shipping'); // $95 of items
+    assert.equal(ship([mug]), '0 Free shipping'); assert.equal(ship([{ ...sticker, qty: 20 }]), '0 Free shipping'); assert.equal(ship([hoodie]), '0 Free shipping');
+  },
+  'order number: on the thank-you page, in Stripe and in the email'() {
+    post([hat]); const f = sent[0], num = f['metadata[order]']; assert.match(num, /^CE-[2-9A-Z]{6}$/);
+    assert.equal(f.success_url, 'https://contour-expeditions.com/trip-catalog?order=' + num); assert.equal(f.cancel_url, env.SHOP_PAGE); assert.ok(f['payment_intent_data[description]'].endsWith(num));
+    sessions = [paid()]; env.checkOrders(); assert.ok(mails[0].subject.includes(num)); assert.ok(mails[0].text.includes('Order number: ' + num)); assert.equal(pfOrders[0].external_id, sessions[0].payment_intent);
+    post([hat]); assert.notEqual(sent[1]['metadata[order]'], num);
+  },
   'bad carts never reach Stripe'() {
     for (const c of [[], [{ id: 'nope', qty: 1 }], [{ ...hoodie, trip: 'everest' }], [{ ...hoodie, size: '' }], [{ ...hoodie, size: '3XL' }], [{ ...hoodie, fit: 'x' }], [{ ...hat, color: 'Pink' }], [{ ...hat, qty: 0 }], [{ ...hat, qty: -1 }], [{ ...hat, qty: 1.5 }], [{ ...hat, qty: '2' }], [{ ...hat, qty: 21 }], [hat, hat], [{ id: 'giftcard', qty: 1 }], Array(21).fill(hat)])
       assert.ok(post(c).error, JSON.stringify(c));
