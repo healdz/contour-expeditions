@@ -1009,6 +1009,8 @@ a.addon-callout-link .text-link { display: inline-block; }
 .why-split li + li { margin-top: 1.25rem; }
 .why-split h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
 .why-split p { margin: 0; color: var(--slate); }
+.why-more { margin: 2rem auto 0; width: fit-content; max-width: 100%; text-align: center; font-size: 1.15rem; } /* home page (owner, 2026-12-31) */
+.why-more a { white-space: nowrap; font-size: 1rem; margin-left: 0.4rem; }
 @media (min-width: 861px) { .why-flip { grid-template-columns: 1fr 1.1fr; } .why-flip img { order: 2; } } /* About: photo on the right */
 @media (max-width: 860px) { .why-split { grid-template-columns: 1fr; gap: 2rem; } .why-split img { height: auto; min-height: 0; aspect-ratio: 3 / 2; } }
 /* The Trips We Offer: four numbers in a row across the middle of the page */
