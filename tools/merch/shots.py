@@ -11,8 +11,8 @@ men, women, tee, teew = (380, 10780), (1412, 32028), (586, 15115), (360, 10188)
 for t in TRIPS:
     for d in ("hex", "line"):
         J[f"hoodie-{d}-men-{t}"] = (*men, {"front": D("chest-a"), "back": D(f"back-{d}-{t}")}, {f"hoodie-{d}-men-{t}": 19840, f"hoodie-{d}-flat-men-{t}": 19945, f"print-{d}-{t}": 22333})
-        J[f"hoodie-{d}-women-{t}"] = (*women, {"front": D("chest-d"), "back": D(f"back-{d}-{t}")}, {f"hoodie-{d}-women-{t}": 29016, f"hoodie-{d}-flat-women-{t}": 28923})
-    J[f"tee-hex-men-{t}"] = (*tee, {"front": D("chest-b"), "back": D("back-hex-" + t)}, {f"tee-hex-men-{t}": 2304, f"tee-hex-flat-men-{t}": 20524})
+        J[f"hoodie-{d}-women-{t}"] = (*women, {"front": D("chest-d"), "back": D(f"back-{'tee' if d == 'hex' else 'linew'}-{t}")}, {f"hoodie-{d}-women-{t}": 29016, f"hoodie-{d}-flat-women-{t}": 28923})
+    J[f"tee-hex-men-{t}"] = (*tee, {"front": D("chest-b"), "back": D("back-tee-" + t)}, {f"tee-hex-men-{t}": 2304, f"tee-hex-flat-men-{t}": 20524})
     J[f"tee-hex-women-{t}"] = (*teew, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}": 20550, f"tee-hex-flat-women-{t}": 26080})
     J["bottle-" + t] = (382, 16030, {"default": ("uv", "bottle-" + t)}, {"bottle-" + t: 22986, "bottle-hand-" + t: 20019})
     J["mug-" + t] = (407, 11189, {"default": ("sublimation", "mug-" + t)}, {"mug-" + t: 3325, "mug-out-" + t: 3330, "mug-hand-" + t: 3328})
@@ -23,9 +23,9 @@ MEN = {"grey": 11483, "dark-green": 16164, "navy": 11493}; TEE = {"grey": 17699,
 for t in TRIPS:
     for d in ("hex", "line"):
         for c, v in MEN.items(): J[f"hoodie-{d}-men-{t}-{c}"] = (380, v, {"front": D("chest-a"), "back": D(f"back-{'linec' if d == 'line' else d}-{t}")}, {f"hoodie-{d}-men-{t}-{c}": 19840, f"hoodie-{d}-flat-men-{t}-{c}": 19945, f"print-{d}-{t}-{c}": 22333})
-        J[f"hoodie-{d}-women-{t}-light-grey"] = (1412, 32027, {"front": D("chest-d-ink"), "back": D(f"back-{d}ink-{t}")}, {f"hoodie-{d}-women-{t}-light-grey": 29016, f"hoodie-{d}-flat-women-{t}-light-grey": 28923})
+        J[f"hoodie-{d}-women-{t}-light-grey"] = (1412, 32027, {"front": D("chest-d-ink"), "back": D(f"back-{d}inkw-{t}")}, {f"hoodie-{d}-women-{t}-light-grey": 29016, f"hoodie-{d}-flat-women-{t}-light-grey": 28923})
         J[f"print-{d}-{t}-light-grey"] = (380, 10786, {"back": D(f"back-{d}ink-{t}")}, {f"print-{d}-{t}-light-grey": 22333})
-    for c, v in TEE.items(): J[f"tee-hex-men-{t}-{c}"] = (586, v, {"front": D("chest-b"), "back": D("back-hex-" + t)}, {f"tee-hex-men-{t}-{c}": 2304, f"tee-hex-flat-men-{t}-{c}": 20524})
+    for c, v in TEE.items(): J[f"tee-hex-men-{t}-{c}"] = (586, v, {"front": D("chest-b"), "back": D("back-tee-" + t)}, {f"tee-hex-men-{t}-{c}": 2304, f"tee-hex-flat-men-{t}-{c}": 20524})
     for c, v in TEEW.items(): J[f"tee-hex-women-{t}-{c}"] = (360, v, {"front": D("chest-d"), "back": D("back-hexw-" + t)}, {f"tee-hex-women-{t}-{c}": 20550, f"tee-hex-flat-women-{t}-{c}": 26080})
 J["fronts-women-light-grey"] = (1412, 32027, {"front": D("chest-d-ink")}, {"hoodie-front-women-light-grey": 29021})
 for c, v in MEN.items(): J["fronts-" + c] = (380, v, {"front": D("chest-a")}, {f"hoodie-front-men-{c}": 19837, f"hoodie-logo-{c}": 27309, f"hoodie-logo-women-{c}": 27310, f"hoodie-logo-folded-{c}": 19934, f"hoodie-logo-back-{c}": 19982})
