@@ -222,12 +222,12 @@ def sew(im, M, line, accent, cx, cy, h, rot=0, R=99., phi=0., sag=0., soft=.55, 
 INKT, WHT, REDT = (40, 44, 48), (243, 241, 234), (203, 80, 54)
 
 HX, LN = 900 / 1240, 900 / 1240   # backs: map, trip name and coordinates
-LB = 900 / 1040
+LB = 900 / 1240
 def hoodie_men(a, r): return lambda im, M: put(im, M, a, quad(1345, 2035, 985, r, rot=0.6, yaw=.06), warp=4)
 def hoodie_women(a, r): return lambda im, M: put(im, M, a, quad(915, 2005, 950, r, rot=-.6, yaw=-.05), warp=4)
 def tee_men(a, r): return lambda im, M: put(im, M, a, quad(1090, 1735, 950, r, rot=.4), warp=5, fold=1.1)
 def tee_women(a, r): return lambda im, M: put(im, M, a, quad(1115, 1835, 950, r, rot=.8), warp=5, fold=1.1)
-def bottle(a, r): return lambda im, M: put(im, M, a, quad(1200, 2180, 780, r), warp=0, fold=.15, cyl=.86, alpha=.95)
+def bottle(a, r, h=780, y=2180): return lambda im, M: put(im, M, a, quad(1200, y, h, r), warp=0, fold=.15, cyl=.86, alpha=.95)
 def laptop(a, r, h=640):
     def f(im, M):
         im = put(im, M, a, quad(1245, 905, h, r, rot=-15.5), warp=0, fold=.1, shadow=4, gloss=.05)
@@ -240,7 +240,7 @@ def jobs():
         J[f"hoodie-hex-men-{t}"] = ("hoodie-men", hoodie_men("hex-" + t, HX)); J[f"hoodie-hex-women-{t}"] = ("hoodie-women", hoodie_women("hex-" + t, HX))
         J[f"hoodie-line-men-{t}"] = ("hoodie-men", hoodie_men("line-" + t, LN)); J[f"hoodie-line-women-{t}"] = ("hoodie-women", hoodie_women("line-" + t, LN))
         J[f"tee-hex-men-{t}"] = ("tee-men", tee_men("hex-" + t, HX)); J[f"tee-hex-women-{t}"] = ("tee-women", tee_women("hex-" + t, HX))
-        J[f"bottle-{t}"] = ("bottle", bottle("bottle-" + t, LB)); J[f"stickerdark-{t}"] = ("laptop", laptop("stickerdark-" + t, 960 / 1090)); J[f"stickername-{t}"] = ("laptop", laptop("stickername-" + t, 2, 430)); J[f"sticker-{t}"] = ("laptop", laptop("sticker-" + t, 960 / 1090))
+        J[f"bottle-{t}"] = ("bottle", bottle("bottle-" + t, LB, 960, 2200)); J[f"stickerdark-{t}"] = ("laptop", laptop("stickerdark-" + t, 960 / 1090)); J[f"stickername-{t}"] = ("laptop", laptop("stickername-" + t, 2, 430)); J[f"sticker-{t}"] = ("laptop", laptop("sticker-" + t, 960 / 1090))
     def trio(t):
         def f(im, M):
             for n, a, h, x, y, r in (("sticker-", 960 / 1090, 440, 1010, 720, -19), ("stickerdark-", 960 / 1090, 440, 1560, 600, -11), ("stickername-", 2, 330, 1390, 1110, -15.5)): im = put(im, M, n + t, quad(x, y, h, a, rot=r), warp=0, fold=.1, shadow=3, gloss=.05)
@@ -279,7 +279,7 @@ def jobs():
     for t in trips:
         J["close-hex-" + t] = ("cloth-black", lambda im, M, t=t: put(im, M, "hex-" + t, quad(480, 600, 1110, HX), warp=0, fold=.8))
         J["close-line-" + t] = ("cloth-black", lambda im, M, t=t: put(im, M, "line-" + t, quad(480, 600, 1110, LN), warp=0, fold=.8))
-        J["close-bottle-" + t] = ("bottle-close", bottle("bottle-" + t, LB))
+        J["close-bottle-" + t] = ("bottle-close", bottle("bottle-" + t, LB, 960, 2200))
         for n, r, w in (("sticker", 960 / 1090, 830), ("stickerdark", 960 / 1090, 830), ("stickername", 2, 880)): J[f"close-{n}-{t}"] = ("paper", flat(f"{n}-{t}", r, w))
     J["bottle-logo"] = ("bottle", bottle("bottle-logo", 400 / 560))
     for n, a, h in (("logo", 960 / 1090, 640), ("words", 1240 / 520, 370), ("ridges", 1240 / 520, 370), ("round", 1, 620), ("topo", 960 / 1090, 640)): J["st-" + n] = ("laptop", laptop("st-" + n, a, h))
