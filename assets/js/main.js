@@ -785,9 +785,12 @@
 
   /* ---------- Photo gallery lightbox ----------
      Gallery tiles, the side photos and the hero's "View Photos" button all open
-     one viewer with every photo on the page (gallery first, then any others). */
+     one viewer with every photo on the page (gallery first, then any others).
+     On the home, About, Guided and Self-Guided pages, a photo opens the same viewer with every photo from the
+     photo gallery (assets/data/gallery.json), each with its trip's name, linked, and its place (owner, 2026-12-31). */
   var photoTriggers = Array.prototype.slice.call(document.querySelectorAll(".gallery-item, .photo-open"));
-  if (photoTriggers.length) {
+  var zoomPhotos = Array.prototype.slice.call(document.querySelectorAll("img[data-photo]"));
+  if (photoTriggers.length || zoomPhotos.length) {
     var photos = [];
     var photoIndex = function (src) {
       for (var j = 0; j < photos.length; j++) if (photos[j].src === src) return j;
@@ -797,7 +800,7 @@
       var src = el.getAttribute("data-full");
       var thumb = el.querySelector("img");
       var alt = el.getAttribute("data-alt") || (thumb ? thumb.alt : "");
-      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt, link: el.parentNode.querySelector("figcaption a") });
+      if (src && photoIndex(src) === -1) photos.push({ src: src, alt: alt, link: el.parentNode.querySelector("figcaption a"), place: el.getAttribute("data-place") });
     };
     document.querySelectorAll(".gallery-item").forEach(addPhoto);
     document.querySelectorAll(".photo-open").forEach(addPhoto);
@@ -816,19 +819,22 @@
     var boxCount = box.querySelector(".lb-count");
     var boxCaption = box.querySelector("figcaption"); // the trip's name and link, on the photo gallery page
     var current = 0, opener = null;
-    if (photos.length < 2) {
-      box.querySelector(".lb-prev").hidden = true;
-      box.querySelector(".lb-next").hidden = true;
-    }
-
     var showPhoto = function (i) {
+      box.querySelector(".lb-prev").hidden = box.querySelector(".lb-next").hidden = photos.length < 2;
       current = (i + photos.length) % photos.length;
       boxImg.src = photos[current].src;
       boxImg.alt = photos[current].alt;
-      boxCaption.hidden = !photos[current].link;
-      boxCaption.textContent = "";
+      boxCaption.hidden = !photos[current].link && !photos[current].caption;
+      boxCaption.textContent = photos[current].caption || "";
       if (photos[current].link) boxCaption.appendChild(photos[current].link.cloneNode(true));
-      boxCount.textContent = (current + 1) + " / " + photos.length;
+      if (photos[current].place) {
+        var place = document.createElement("span");
+        place.className = "lb-place";
+        place.textContent = photos[current].place;
+        boxCaption.appendChild(place);
+      }
+      boxCount.textContent = photos.length > 1 ? (current + 1) + " / " + photos.length : "";
+      boxCount.hidden = photos.length < 2;
     };
 
     photoTriggers.forEach(function (item) {
@@ -838,6 +844,55 @@
         box.showModal();
       });
     });
+
+    if (zoomPhotos.length) {
+      var rootPath = document.body.getAttribute("data-root") || "";
+      var gallery = null; // the list loads when someone first points at or opens a photo
+      var loadGallery = function () {
+        if (!gallery) gallery = fetch(rootPath + "assets/data/gallery.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) {
+          return list.map(function (p) {
+            var a = document.createElement("a");
+            a.className = "text-link";
+            a.href = rootPath + p.href;
+            a.textContent = p.name;
+            return { src: rootPath + p.src, alt: p.alt, link: a, place: p.place };
+          });
+        }).catch(function () { gallery = null; return []; });
+        return gallery;
+      };
+      zoomPhotos.forEach(function (img) {
+        var own = { src: img.getAttribute("data-photo"), alt: img.alt, caption: img.getAttribute("data-caption") || img.alt };
+        var open = function () {
+          opener = img;
+          loadGallery().then(function (list) {
+            photos = list;
+            var at = photoIndex(own.src);
+            if (at === -1) { photos = [own].concat(list); at = 0; } // not a trip photo: it comes first, then the gallery
+            showPhoto(at);
+            if (!box.open) box.showModal();
+          });
+        };
+        img.setAttribute("role", "button");
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("aria-label", "View larger: " + img.alt);
+        img.addEventListener("pointerenter", loadGallery);
+        img.addEventListener("click", open);
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+    }
+
+    // swipe left or right on a touch screen
+    var touchX = null, touchY = null;
+    box.addEventListener("touchstart", function (e) {
+      touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (touchX === null || photos.length < 2) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
     box.querySelector(".lb-prev").addEventListener("click", function () { showPhoto(current - 1); });
     box.querySelector(".lb-next").addEventListener("click", function () { showPhoto(current + 1); });
     box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });

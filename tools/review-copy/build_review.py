@@ -57,7 +57,7 @@ for page, name in PAGES:
     s = re.sub(r'(src|href)="/(assets/)', rf'\1="{root}\2', s)
     s = re.sub(r"(assets/(?:css|js)/[\w.-]+)\?v=\d+", r"\1", s)
     # Fewer files to publish: enlarged photos use the medium size, and the maps leave out the 16 extra-sharp zoom pieces.
-    s = re.sub(r'(data-full="(?:\.\./)*)(assets/[^"]+?)\.jpg"', lambda m: f'{m.group(1)}{m.group(2)}-sm.jpg"' if os.path.isfile(f"{REPO}/{m.group(2)}-sm.jpg") else m.group(0), s)
+    s = re.sub(r'(data-(?:full|photo)="(?:\.\./)*)(assets/[^"]+?)\.jpg"', lambda m: f'{m.group(1)}{m.group(2)}-sm.jpg"' if os.path.isfile(f"{REPO}/{m.group(2)}-sm.jpg") else m.group(0), s)
     s = s.replace("<html ", f'<html data-review-root="{root}" ', 1)
     s = re.sub(r"(</title>)", rf'\1\n<meta name="claude:search" content="Review copy of a travel company\'s website for leaving comments: the {html.escape(name)} page. A bar at the top switches between all the pages. The forms on it do not send anything.">\n' + BAR_CSS.replace("\\", "\\\\") + f'\n<script src="{root}review.js"></script>', s, count=1)
     s = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bar(page, root), s, count=1)
@@ -69,6 +69,13 @@ for page, name in PAGES:
     for pre in re.findall(r'data-img="(?:\.\./)*(assets/[^"]+)"', s):  # map pictures: <prefix><version>.jpg and its zoom pieces
         used |= {f[len(REPO) + 1:] for f in glob.glob(f"{REPO}/{pre}*") if not re.search(r"-\d\d\.jpg$", f)}
 used.discard("assets/js/main.js")
+shots = json.load(open(REPO + "/assets/data/gallery.json", encoding="utf-8"))  # the photo viewer, with the medium-size photos
+for x in shots:
+    small = x["src"][:-4] + "-sm.jpg"
+    x["src"] = small if os.path.isfile(f"{REPO}/{small}") else x["src"]
+    used.add(x["src"])
+os.makedirs(OUT + "/assets/data", exist_ok=True)
+json.dump(shots, open(OUT + "/assets/data/gallery.json", "w", encoding="utf-8"), ensure_ascii=False)
 missing = [u for u in used if not os.path.isfile(f"{REPO}/{u}")]
 if missing:
     sys.exit(f"Missing files: {missing}")

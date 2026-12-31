@@ -32,7 +32,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 157
+VER = 158
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -233,6 +233,8 @@ def footer(root):
   </footer>'''
 
 def page(path, title, desc, active, body, head_extra="", scripts_extra="", root=None, og_image=DEFAULT_OG, ld=None, index=True):
+    if path in ZOOM_PAGES:
+        body = zoom_photos(body)
     # Titles are never in italics, not even one word (owner, 2026-12-29).
     if _re.search(r"<h([1-6])\b[^>]*>(?:(?!</h\1>).)*<(?:em|i)\b", body, _re.S):
         raise SystemExit(f"{path}: a title has italics (<em> or <i>). Take them out.")
@@ -1795,10 +1797,37 @@ def build_catalog():
     page("trip-catalog.html", "Full Trip Catalog", "Every Contour Expeditions trip on one page. Search and filter by country, length, dates, difficulty and trip type.", "catalog", body, ld=ld)
 
 
+# Where each trip is, under its name in the photo viewer (owner, 2026-12-31). A new trip needs a line here, or the build stops.
+PHOTO_PLACE = {
+    "peru-huayhuash": "Cordillera Huayhuash, Peru", "ecuador-mountaineering": "Ecuador", "dolomites-multisport": "Dolomites, Italy",
+    "dolomites-hut-to-hut": "Dolomites, Italy", "morocco-surf-safari": "Taghazout, Morocco", "balkans-bikepacking": "Bosnia and Montenegro",
+    "picos-de-europa": "Picos de Europa, Spain", "portugal-fishermens-trail": "Atlantic Coast, Portugal",
+    "slovenia-julian-alps": "Julian Alps, Slovenia", "swiss-via-alpina": "Switzerland",
+}
+# Photos on the home, About, Guided and Self-Guided pages that open large, followed by the whole gallery (owner, 2026-12-31).
+# Not the trip cards, which open the trip's page. A caption is only needed for a photo that isn't in the gallery; without one, its description shows.
+ZOOM_PAGES = ("index.html", "about.html", "guided-trips.html", "self-guided-trips.html")
+ZOOM_PHOTOS = {
+    "dolomites-hut-to-hut-summit-break": "", "about-story-ridge": "", "peru-huayhuash-pack-train": "", "peru-huayhuash-high-trail": "",
+    "dolomites-hut-to-hut-meadow-rest": "", "customize-hero": "", "about-zane": "Zane Heald climbing the Grand Teton with his mom",
+}
+
+
+def zoom_photos(body):
+    def one(m):
+        name = _re.sub(r"-sm$", "", m.group(2))
+        if name not in ZOOM_PHOTOS:
+            return m.group(0)
+        full = name if os.path.exists(os.path.join(SITE, "assets/img/photos", name + ".jpg")) else name + "-sm"
+        cap = f' data-caption="{e(ZOOM_PHOTOS[name])}"' if ZOOM_PHOTOS[name] else ""
+        return f'<img data-photo="assets/img/photos/{full}.jpg"{cap}{m.group(1)}src="assets/img/photos/{m.group(2)}.jpg"'
+    return _re.sub(r'<img((?: [^>]*?)? )src="assets/img/photos/([\w-]+)\.jpg"', one, body)
+
+
 def build_gallery():
     """Every photo on the trip pages, each with its trip's name linked to the trip page, where guests book (owner, 2026-12-29).
     New trips and photos are picked up from trips.py."""
-    items, credits = "", ""
+    items, credits, viewer = "", "", []
     for t in UNGUIDED + GUIDED:
         shots = {"": t.get("alt") or t["name"] + " landscape"} if t.get("image") else {}
         for k, alt in t.get("gallery", []):
@@ -1807,10 +1836,13 @@ def build_gallery():
             for k, alt, *_ in group.values():
                 shots.setdefault(k, alt)
         for k, alt in shots.items():
+            viewer.append({"src": photo(t, "", k, "full"), "alt": alt, "name": t["name"], "place": PHOTO_PLACE[t["slug"]], "href": f'trips/{t["slug"]}'})
             items += f'''
-          <figure><button class="gallery-item" type="button" data-full="{photo(t, "", k, "full")}" aria-label="View larger: {e(alt)}"><img src="{photo(t, "", k) if k else img(t, "", "thumb")}" alt="{e(alt)}" loading="lazy"></button>
+          <figure><button class="gallery-item" type="button" data-place="{e(PHOTO_PLACE[t["slug"]])}" data-full="{photo(t, "", k, "full")}" aria-label="View larger: {e(alt)}"><img src="{photo(t, "", k) if k else img(t, "", "thumb")}" alt="{e(alt)}" loading="lazy"></button>
             <figcaption><a class="text-link" href="trips/{t["slug"]}.html">{e(t["name"])}</a></figcaption></figure>'''
         credits += photo_credits(t)
+    with open(os.path.join(SITE, "assets/data/gallery.json"), "w", encoding="utf-8") as f:  # the photo viewer on ZOOM_PAGES
+        json.dump(viewer, f, ensure_ascii=False, indent=0)
     body = f'''    <section class="page-intro cat-intro">
       <div class="container">
         <span class="label">All Our Trips</span>

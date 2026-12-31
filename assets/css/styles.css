@@ -1489,6 +1489,9 @@ body:has(.tl-d) .site-header .container, .tl-d .hero .container { width: min(100
 .pg-grid figcaption a { background: #fff; box-shadow: 0 0 8px 6px #fff; font-size: 0.86rem; letter-spacing: 0.06em; }
 .lightbox figcaption[hidden] { display: none; }
 .lightbox figcaption a { color: #fff; }
+.lightbox .lb-place { display: block; margin-top: .15rem; font-size: .84rem; }
+.lightbox .lb-count[hidden] { display: none; }
+img[data-photo] { cursor: zoom-in; }
 @media (max-width: 560px) { .pg-grid { grid-template-columns: 1fr 1fr; gap: 1rem 0.75rem; } .pg-grid figcaption a { font-size: 0.78rem; } }
 
 /* ---------- Guided and Unguided overview pages (owner, 2026-12-30) ---------- */
