@@ -42,7 +42,7 @@ SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
     "terms": "January 1, 2027",
-    "cancellation-policy": "December 30, 2026",
+    "cancellation-policy": "January 1, 2027",
     "privacy": "January 1, 2027",
 }
 
