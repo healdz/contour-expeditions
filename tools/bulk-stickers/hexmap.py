@@ -24,11 +24,12 @@ ALPS = [(0, "#a9c08a"), (.3, "#c6d3a0"), (.52, "#e6dfb9"), (.72, "#e3cdb0"), (.8
 
 NAME = open(os.path.join(HERE, "name-block.svg")).read().split(">", 1)[1].rsplit("</svg>", 1)[0]   # CONTOUR, a bar, EXPEDITIONS: Oswald Bold, outlined, 1000 x 441
 
-def hexagon(route=True, h=1087, name_w=.84):
+def hexagon(route=True, color=True, h=1087, name_w=.84):
     """h: height of the map in 1/300 in; the black edge and the white cut edge are outside it."""
     k = h / 1000; n = 866 * name_w / 1000; hx = "0,-500 433,-250 433,250 0,500 -433,250 -433,-250"
-    m = topo("vajolet", 1000, fill="none", line="#6d6250", thin=1.5, bold=3.2, route=route, route_w=10, accent=RED).replace("#17181a", "#f6f1e4")   # a light edge beside the route
+    m = topo("vajolet", 1000, fill="none", line="#6d6250" if color else "#8a9196", thin=1.5, bold=3.2, route=route, route_w=10, accent=RED).replace("#17181a", "#f6f1e4" if color else "#fff")   # a light edge beside the route
+    back = f'<image href="{land(stops=ALPS)}" x="-520" y="-520" width="1040" height="1040" preserveAspectRatio="none"/>' if color else ""   # without color: grey lines on white
     return round(966 * k), round(1104 * k), (f'<g transform="scale({k:.4f})"><polygon points="{hx}" fill="#fff" stroke="#fff" stroke-width="86" stroke-linejoin="round"/>'
-        f'<clipPath id="hx"><polygon points="{hx}"/></clipPath><g clip-path="url(#hx)"><image href="{land(stops=ALPS)}" x="-520" y="-520" width="1040" height="1040" preserveAspectRatio="none"/>{m}</g>'
+        f'<clipPath id="hx"><polygon points="{hx}"/></clipPath><g clip-path="url(#hx)">{back}{m}</g>'
         f'<polygon points="{hx}" fill="none" stroke="{INK}" stroke-width="30" stroke-linejoin="round"/>'
         f'<g fill="{INK}" transform="translate({-500 * n:.1f} {-220.5 * n:.1f}) scale({n:.4f})">{NAME}</g></g>')
