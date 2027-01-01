@@ -1,9 +1,8 @@
 /**
  * The two emails a shop customer gets: one after paying, one with the tracking link when the order ships.
- * DRAFT (2026-12-31): waiting for Zane's OK. Nothing calls these yet. Test and preview: node tools/merch-orders/preview_emails.js OUT_DIR
+ * Zane agreed to both on 2026-12-31. Code.gs sends them. Pictures of them: node tools/merch-orders/preview_emails.js OUT_DIR
  */
 var SITE = 'https://contour-expeditions.com';
-var PHONE = '+1 (970) 279-3439';
 var INSTAGRAM = 'https://www.instagram.com/contourexpeditions/';
 var FACEBOOK = 'https://www.facebook.com/profile.php?id=61598448144455';
 var LINKEDIN = 'https://www.linkedin.com/company/contourexpeditions/';
@@ -31,12 +30,12 @@ function orderEmail(number, o, pay, shop) {
   });
 }
 
-/** Sent once for each package. parcel: {carrier, tracking, url, items}. */
+/** Sent once for each package. parcel: from parcelsOf; kind is all, part, rest or again (a replacement). */
 function shippedEmail(number, o, parcel, shop) {
-  var all = parcel.items.length === o.items.length;
   return shopLayout({
     subject: 'Your Contour order ' + number + ' has shipped', heading: 'Your Order Is on Its Way', hello: o.name,
-    intro: [(all ? 'Your order ' + number + ' has shipped.' : 'Part of your order ' + number + ' has shipped. The rest comes in a separate package, and we\'ll email you its tracking link too.') + ' It can take a day before the tracking page shows where your package is.'],
+    intro: [{ all: 'Your order ' + number + ' has shipped.', rest: 'The rest of your order ' + number + ' has shipped.', again: 'We\'ve sent you a new package for your order ' + number + '.',
+      part: 'Part of your order ' + number + ' has shipped. The rest comes in a separate package, and we\'ll email you its tracking link too.' }[parcel.kind] + ' It can take a day before the tracking page shows where your package is.'],
     button: ['Track Your Package', parcel.url], under: [parcel.carrier, 'Tracking number ' + parcel.tracking],
     itemsTitle: 'In This Package', items: itemRows(parcel.items, shop), totals: [], steps: [], address: o
   });
@@ -51,7 +50,7 @@ function itemRows(items, shop) {
     if (p) {
       var trip = p.map ? k.shift() : '', fit = p.fits ? k.shift() : ''; if (p.sizes) k.shift();
       var list = p.colors ? p.colors[fit] || p.colors : [], first = list.length ? list[0].toLowerCase().replace(/ /g, '-') : '', color = k.shift() || '';
-      img = SITE + '/assets/shop/' + p.imgs[0].replace('{trip}', trip).replace('{fit}', fit).replace('{c}', color && color !== first ? '-' + color : '') + '.jpg';
+      img = SITE + '/assets/shop/' + p.imgs[0].replace('{trip}', trip).replace('{fit}', fit).replace('{color}', color || first).replace('{c}', color && color !== first ? '-' + color : '') + '.jpg';
     }
     return { img: img, name: at < 0 ? i.text : i.text.slice(0, at), note: at < 0 ? '' : i.text.slice(at + 2, -1), qty: i.qty, price: dollars(Math.round(i.qty * i.price * 100) / 100) };
   });
@@ -78,13 +77,13 @@ function shopLayout(m) {
     (m.steps.length ? title('What Happens Next', 'h2', 16) + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + m.steps.map(function (s, i) {
       return '<tr><td valign="top" style="' + font + 'font-size:17px;line-height:1.35;font-weight:700;color:#c8553d;width:34px;padding:0 0 14px;">' + (i + 1) + '</td><td valign="top" style="' + font + 'font-size:15px;line-height:1.5;color:#1f2326;padding:0 0 14px;"><strong>' + esc(s[0]) + '.</strong> ' + esc(s[1]) + '</td></tr>';
     }).join('') + '</table>' : '') +
-    '<p style="margin:16px 0 20px;">If you have a question about your order, reply to this email or call us at <a href="tel:' + PHONE.replace(/[^+\d]/g, '') + '" style="color:#1f2326;">' + PHONE.replace(/ /g, '&nbsp;') + '</a>.</p>' +
+    '<p style="margin:16px 0 20px;">If you have a question about your order, reply to this email or use the <a href="' + SITE + '/contact" style="color:#c8553d;">contact page</a> on our website.</p>' + // no phone number (owner, 2026-12-31)
     '</td></tr><tr><td style="' + font + 'font-size:13px;line-height:1.7;' + grey + 'padding:16px 28px 24px;border-top:1px solid #d5d9dc;">' +
     [['Returns', SITE + '/merchandise#returns'], ['Instagram', INSTAGRAM], ['Facebook', FACEBOOK], ['LinkedIn', LINKEDIN]].map(function (l) { return '<a href="' + l[1] + '" style="color:#3e5c4d;">' + l[0] + '</a>'; }).join(' &nbsp;·&nbsp; ') +
     '<br>You\'re getting this email because you ordered from contour-expeditions.com.</td></tr></table></td></tr></table></body></html>';
   var text = [first ? 'Hi ' + first + ',' : 'Hi there,'].concat(m.intro, [m.button[0] + ': ' + m.button[1] + (m.under ? '\n' + m.under.join('\n') : ''),
     m.itemsTitle.toUpperCase() + '\n' + m.items.map(function (i) { return i.qty + ' x ' + i.name + (i.note ? ' (' + i.note + ')' : '') + (m.totals.length ? ', ' + i.price : ''); }).concat(m.totals.map(function (r) { return r.join(': '); })).join('\n'), 'SHIPPING TO\n' + where.join('\n')],
-    m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], ['If you have a question about your order, reply to this email or call us at ' + PHONE + '.', 'Contour Expeditions\n' + SITE]).join('\n\n');
+    m.steps.length ? ['WHAT HAPPENS NEXT\n' + m.steps.map(function (s, i) { return (i + 1) + '. ' + s[0] + '. ' + s[1]; }).join('\n')] : [], ['If you have a question about your order, reply to this email or use the contact page on our website: ' + SITE + '/contact', 'Contour Expeditions\n' + SITE]).join('\n\n');
   return { subject: m.subject, html: html, text: text };
 }
 

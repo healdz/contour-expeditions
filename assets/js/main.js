@@ -2084,6 +2084,56 @@
     window.scrollTo(0, 0); box.querySelector("h2").focus({ preventScroll: true });
   })();
 
+  /* ---------- Order page (owner, 2026-12-31) ----------
+     "Track Your Order" in the shop's emails opens /order#CE-...... The order script says how far the order is. */
+  (function () {
+    var page = document.querySelector(".od"); if (!page) return;
+    var box = page.querySelector(".od-box"), note = page.querySelector(".od-note"), form = page.querySelector(".od-find"), field = form.querySelector("input"), asked = 0;
+    var el = function (tag, text, cls) { var x = document.createElement(tag); if (text) x.textContent = text; if (cls) x.className = cls; return x; };
+    var say = function (text) { note.hidden = !text; note.textContent = text; };
+    var SAYS = {
+      making: "We have your order and we're getting it made. We'll email you a tracking link when it ships.",
+      part: "Part of your order has shipped. We'll email you again when the rest does.",
+      shipped: "Your order has shipped. It can take a day before the tracking page shows where your package is.",
+      stopped: "This order isn't being made at the moment. Please contact us with your order number, and we'll help you."
+    };
+    function show(o) {
+      var at = o.state === "shipped" ? 3 : 2, steps = el("ol", "", "od-steps");
+      box.textContent = ""; box.appendChild(el("h2", o.number)); box.appendChild(el("p", "Ordered on " + o.date, "od-date"));
+      if (o.state !== "stopped") { ["Order Received", "Being Made", "Shipped"].forEach(function (t, i) { var li = el("li", t, i < at ? "on" : ""); if (i === at - 1) li.setAttribute("aria-current", "step"); steps.appendChild(li); }); box.appendChild(steps); }
+      box.appendChild(el("p", SAYS[o.state] || SAYS.making, "od-says"));
+      o.parcels.forEach(function (p, i) {
+        if (!/^https?:\/\//.test(p.url)) return;
+        var d = el("div", "", "od-parcel"), a = el("a", "Track Your Package", "btn"), t = el("div");
+        t.appendChild(el("b", o.parcels.length > 1 ? "Package " + (i + 1) : "Your package")); t.appendChild(el("p", p.items.join(", "))); t.appendChild(el("p", (p.carrier ? p.carrier + ", tracking" : "Tracking") + " number " + p.tracking));
+        a.href = p.url; a.target = "_blank"; a.rel = "noopener"; d.appendChild(t); d.appendChild(a); box.appendChild(d);
+      });
+      var ul = el("ul", "", "od-items"); box.appendChild(el("h3", "What You Ordered"));
+      o.items.forEach(function (i) {
+        var li = el("li"), t = el("div"), img = el("img");
+        if (i.img) { img.src = i.img.replace("https://contour-expeditions.com", ""); img.alt = ""; img.width = img.height = 84; li.appendChild(img); }
+        t.appendChild(el("b", i.name)); if (i.note) t.appendChild(el("p", i.note)); t.appendChild(el("p", "Quantity: " + i.qty)); li.appendChild(t); ul.appendChild(li);
+      });
+      box.appendChild(ul); box.hidden = false; form.hidden = true; say("");
+    }
+    function look() {
+      var number = decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase(), n = ++asked;
+      if (/^[2-9A-Z]{6}$/.test(number)) number = "CE-" + number;
+      box.hidden = true; form.hidden = false; if (!number) return;
+      field.value = number;
+      if (!/^CE-[2-9A-Z]{6}$/.test(number)) return say("An order number looks like CE-7KQ4XM. Please check yours and try again.");
+      say("Looking for your order…");
+      fetch(page.getAttribute("data-status"), { method: "POST", body: JSON.stringify({ track: number }) }).then(function (r) { return r.json(); }).then(function (r) {
+        if (n !== asked) return;
+        if (r.order) return show(r.order);
+        if (r.error !== "unknown") throw new Error("no answer");
+        say("We can't find this order number. Please check it against your email. If you only just paid, try again in 10 minutes. A payment from a bank account can take up to 4 business days to clear.");
+      }).catch(function () { if (n === asked) say("We couldn't look up your order just now. Please try again in a few minutes, or contact us with your order number."); });
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); var v = "#" + field.value.trim(); if (window.location.hash === v) look(); else window.location.hash = v; });
+    window.addEventListener("hashchange", look); look();
+  })();
+
   /* ---------- Trip catalog (owner, 2026-12-29) ----------
      Search and filters. Each trip is a card with one row per option (version); only the options that fit are shown.
      The choices are kept in the address after "#", so Back works and a filtered list can be shared. */
