@@ -2,30 +2,32 @@
 // Run: node tools/merch-orders/test.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
 const SHOP = fs.readFileSync(path.join(__dirname, '../site-builder/shop/shop.json'), 'utf8');
-let store, mails, sent, sessions, pfOrders, pfReply, mailDown, tabs, n = 0;
+let store, mails, customer, ships, sent, sessions, pfOrders, pfReply, mailDown, tabs, n = 0;
 const reply = (code, body) => ({ getResponseCode: () => code, getContentText: () => typeof body === 'string' ? body : JSON.stringify(body) });
 const env = {
   console: { log() {}, error() {} }, Date, JSON,
-  PropertiesService: { getScriptProperties: () => ({ getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; } }) },
+  PropertiesService: { getScriptProperties: () => ({ getProperty: k => store[k] ?? null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: k => { delete store[k]; }, getProperties: () => ({ ...store }) }) },
   LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
   ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyMinutes: () => ({ create() {} }) }) }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ setMimeType: () => JSON.parse(t) }) },
   SpreadsheetApp: { openById: () => ({ getSpreadsheetTimeZone: () => 'America/Denver', getSheetByName: t => ({ getDataRange: () => ({ getValues: () => tabs[t] }), getRange: (r, c) => ({ setValue: v => { tabs[t][r - 1][c - 1] = v; } }) }) }) },
   Utilities: { formatDate: d => d.toISOString().slice(0, 10), Charset: { UTF_8: 'utf8' }, base64Encode: s => Buffer.from(s).toString('base64'), base64EncodeWebSafe: s => Buffer.from(s).toString('base64url') },
-  Gmail: { Users: { Messages: { send: m => { if (mailDown) throw new Error('mail down'); const [h, b] = Buffer.from(m.raw, 'base64url').toString().split('\r\n\r\n');
+  Gmail: { Users: { Messages: { send: m => { if (mailDown) throw new Error('mail down'); const all = Buffer.from(m.raw, 'base64url').toString(), [h, b] = all.split('\r\n\r\n');
+    if (/multipart/.test(h)) { const body = t => Buffer.from(all.split('Content-Type: ' + t)[1].split('\r\n\r\n')[1].split('\r\n--')[0], 'base64').toString(); return customer.push({ subject: Buffer.from(/Subject: =\?UTF-8\?B\?(.*?)\?=/.exec(h)[1], 'base64').toString(), text: body('text/plain'), html: body('text/html'), to: /To: (.*)/.exec(h)[1].trim() }); }
     mails.push({ subject: Buffer.from(/Subject: =\?UTF-8\?B\?(.*?)\?=/.exec(h)[1], 'base64').toString(), text: Buffer.from(b, 'base64').toString(), to: /To: (.*)/.exec(h)[1].trim() }); } } } },
   UrlFetchApp: { fetch: (url, o = {}) => {
     if (url === env.SHOP_LIST) return reply(200, SHOP);
     if (url.startsWith('https://api.stripe.com/')) {
       if (o.method === 'post') { for (const k in o.payload) assert.equal(typeof o.payload[k], 'string', k + ' must be text: Google sends the number 1 as 1.0, which Stripe refuses'); sent.push(o.payload); return reply(200, { url: 'https://checkout.stripe.com/c/pay/x' }); }
+      const one = /sessions\/(.+)$/.exec(url); if (one) return reply(200, sessions.find(s => s.id === one[1]));
       return reply(200, { data: sessions, has_more: false });
     }
-    if (url.includes('api.printful.com/orders/@')) return reply(pfOrders.some(x => x.external_id === url.split('@')[1]) ? 200 : 404, {});
+    if (url.includes('api.printful.com/orders/@')) { const x = pfOrders.find(x => x.external_id === url.split('@')[1]); return x ? reply(200, { result: { status: 'inprocess', items: x.items.map((i, n) => ({ id: n + 1, ...i })), shipments: ships } }) : reply(404, {}); }
     if (url.includes('api.printful.com/orders')) { if (pfReply) return pfReply; pfOrders.push({ ...JSON.parse(o.payload), confirm: url.includes('confirm=true') }); return reply(200, {}); }
     throw new Error('unexpected address ' + url);
   } },
 };
-vm.createContext(env); vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
+vm.createContext(env); for (const f of ['Code.gs', 'Emails.gs']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), env);
 // Made-up costs: the real ones are only in the private Sheet.
 const KIND = p => p.sticker ? 'Sticker' : /^tee/.test(p.id) ? 'T-shirt' : /hoodie|crew|quarterzip/.test(p.id) ? 'Hoodie' : /fivepanel|trucker/.test(p.id) ? 'Hat' : /beanie/.test(p.id) ? 'Beanie' : /mug/.test(p.id) ? 'Mug' : p.id === 'bottle-wide' ? 'Straw bottle' : 'Bottle';
 const makeTabs = () => ({
@@ -44,14 +46,14 @@ const costs = items => { let make = 0, ship = 0.4, clothes = [], hats = [], alon
   const F = x => rate[x.k][2], E = x => rate[x.k][3], G = (...k) => k.flatMap(k => groups[k] || []), st = G('Sticker'), wear = G('Hoodie', 'T-shirt', 'Beanie');
   add(wear, F, E); add(G('Hat'), F, E); add(G('Mug'), F, E); add(G('Bottle'), F, E); add(G('Straw bottle'), F, E); if (wear.length || G('Hat').length) st.forEach(x => ship += 0.05 * x.qty); else add(st, F, E);
   return ((make + ship) * 1.12); };
-const reset = (o = {}) => { tabs = makeTabs(); store = { OPEN: 'yes', STRIPE_KEY: 'rk_live_x', PRINTFUL_KEY: 'pf', START: '1', ...o }; mails = []; sent = []; sessions = []; pfOrders = []; pfReply = null; mailDown = false; };
+const reset = (o = {}) => { tabs = makeTabs(); store = { OPEN: 'yes', STRIPE_KEY: 'rk_live_x', PRINTFUL_KEY: 'pf', START: '1', ...o }; mails = []; customer = []; ships = []; sent = []; sessions = []; pfOrders = []; pfReply = null; mailDown = false; };
 const post = items => env.doPost({ postData: { contents: JSON.stringify({ items }) } });
 const hoodie = { id: 'hoodie-hex', trip: 'vajolet', fit: 'women', size: 'M', color: 'Black', qty: 2 }, hat = { id: 'fivepanel', color: 'Khaki', qty: 1 }, sticker = { id: 'sticker', trip: 'triglav', qty: 3 };
 /** What Stripe hands back once the cart that was just sent is paid. */
 const paid = (o = {}) => {
   const f = sent.at(-1), metadata = {}; let sub = 0;
   for (const k in f) { const m = /^metadata\[(.*)\]$/.exec(k); if (m) metadata[m[1]] = f[k]; const q = /^line_items\[(\d+)\]\[quantity\]$/.exec(k); if (q) sub += f[k] * f[`line_items[${q[1]}][price_data][unit_amount]`]; }
-  return { id: 'cs_' + ++n, payment_intent: 'pi_3Abc' + n, currency: 'usd', payment_status: 'paid', amount_subtotal: sub, amount_total: sub + 900, metadata,
+  return { id: 'cs_' + ++n, created: 1798700000, shipping_cost: { amount_total: 900 }, payment_intent: 'pi_3Abc' + n, currency: 'usd', payment_status: 'paid', amount_subtotal: sub, amount_total: sub + 900, metadata,
     customer_details: { name: 'Alex Morgan', email: 'guest@example.com' }, collected_information: { shipping_details: { name: 'Alex Morgan', address: { line1: '1 Main St', line2: null, city: 'Denver', state: 'CO', postal_code: '80202', country: 'US' } } }, ...o };
 };
 const tests = {
@@ -142,5 +144,38 @@ const tests = {
   'an item without a cost can\'t be discounted'() { tabs.Costs = tabs.Costs.filter(r => r[0] !== 'fivepanel'); assert.deepEqual(withCode([hat], 'HALF'), { error: '' }); assert.ok(post([hat]).url); },
   'live but not open yet: only with a code'() { delete store.OPEN; assert.match(post([hat]).error, /can't order online yet/); assert.ok(withCode([hat], 'ZANE-TEST').url); store.STRIPE_KEY = 'rk_test_x'; assert.ok(post([hat]).url); },
   'Sheet is down after a paid order: tried again, nothing lost'() { withCode([hat], 'HALF'); sessions = [paid()]; const keep = tabs; tabs = {}; assert.throws(() => env.checkOrders()); assert.equal(mails.length, 0); tabs = keep; env.checkOrders(); assert.equal(mails.length, 1); assert.equal(pfOrders.length, 1); assert.equal(tabs.Codes[3][7], 1); },
+  'customer: one confirmation, with items, total and the order page'() {
+    post([hoodie, hat]); sessions = [paid()]; env.checkOrders(); env.checkOrders(); const c = customer[0], num = sent[0]['metadata[order]'];
+    assert.equal(customer.length, 1); assert.equal(c.to, 'guest@example.com'); assert.equal(c.subject, 'Your Contour order ' + num); assert.ok(c.html.includes('/order#' + num)); assert.match(c.text, /Shipping: \$9\nTotal paid: \$201/); assert.ok(!/279|tel:/.test(c.html + c.text)); assert.ok(c.html.includes('/contact"'));
+    for (const m of c.html.matchAll(/https:\/\/contour-expeditions\.com(\/assets\/[^"]+)/g)) assert.ok(fs.existsSync(path.join(__dirname, '../..', m[1])), m[1]);
+  },
+  'every item in every color has a picture for the email'() {
+    const shop = JSON.parse(SHOP); let seen = 0;
+    for (const p of shop.products.filter(p => !p.later)) for (const t of p.map ? shop.trips : [{}]) for (const fit of p.fits ? ['men', 'women'] : ['']) for (const color of p.colors ? p.colors[fit] || p.colors : ['']) {
+      const few = p.colorSizes && (p.colorSizes[fit] || p.colorSizes)[color], size = p.sizes ? (few || p.sizes[fit] || p.sizes)[0] : '', cart = env.readCart({ items: [{ id: p.id, trip: t.id, fit, color, size, qty: 1 }] }, shop); assert.ok(cart.lines, p.id);
+      const l = cart.lines[0], [r] = env.itemRows([{ sku: l.sku, qty: 1, price: l.price, text: l.name + (l.note ? ' (' + l.note + ')' : '') }], shop); assert.ok(fs.existsSync(path.join(__dirname, '../..', new URL(r.img).pathname)), r.img); assert.equal(r.name, p.name); seen++;
+    }
+    assert.ok(seen > 200);
+  },
+  'customer: with a test key everything goes to Zane'() { store.STRIPE_KEY = 'rk_test_x'; post([hat]); sessions = [paid()]; env.checkOrders(); assert.equal(customer[0].to, 'zane@contour-expeditions.com'); assert.match(customer[0].subject, /^\[TEST\]/); },
+  'customer: nothing when the order has a problem'() { post([hat]); sessions = [paid({ amount_subtotal: 100 })]; env.checkOrders(); assert.equal(customer.length, 0); assert.match(mails[0].text, /hasn't had a confirmation/); },
+  'customer: email down, tried again, Zane told once'() { post([hat]); sessions = [paid()]; const real = env.toCustomer; env.toCustomer = () => { throw new Error('down'); }; assert.throws(() => env.checkOrders()); env.toCustomer = real; env.checkOrders(); env.checkOrders(); assert.equal(customer.length, 1); assert.equal(mails.length, 1); },
+  'tracking: one email per package, never twice'() {
+    post([hoodie, hat]); sessions = [paid()]; env.checkOrders(); const num = sent[0]['metadata[order]'], hour = () => { delete store.SHIP_CHECK; env.checkOrders(); }, track = () => env.doPost({ postData: { contents: JSON.stringify({ track: num }) } }).order;
+    hour(); assert.equal(customer.length, 1); assert.equal(track().state, 'making');
+    ships = [{ id: 7, carrier: 'USPS', tracking_number: 111, tracking_url: 'https://t.example/111', created: 1, items: [{ item_id: 2, quantity: 1 }] }, { id: 8, carrier: 'UPS', tracking_number: '', tracking_url: '', created: 2, items: [{ item_id: 1, quantity: 2 }] }];
+    env.checkOrders(); assert.equal(customer.length, 1, 'asked Printful too soon'); hour(); hour(); assert.equal(customer.length, 2); assert.match(customer[1].text, /Part of your order[^]*t\.example\/111[^]*Five-Panel/i); assert.ok(!customer[1].text.includes('Hoodie')); assert.equal(track().state, 'part');
+    ships[1].tracking_url = 'https://t.example/222'; hour(); hour(); assert.equal(customer.length, 3); assert.match(customer[2].text, /The rest of your order/); const t = track(); assert.equal(t.state, 'shipped'); assert.equal(t.parcels.length, 2);
+    assert.ok(!/Alex|Main St|guest@|\$/.test(JSON.stringify(t)), 'the order page must not show who ordered');
+    ships.push({ id: 9, carrier: 'USPS', tracking_number: 3, tracking_url: 'https://t.example/333', created: 3, reshipment: true, items: [{ item_id: 2, quantity: 1 }] }); hour(); assert.match(customer[3].text, /a new package/); assert.equal(mails.length, 1);
+  },
+  'tracking: whole order in one package, and old orders are left alone'() {
+    post([hat]); sessions = [paid()]; env.checkOrders(); ships = [{ id: 1, carrier: 'USPS', tracking_number: 1, tracking_url: 'https://t.example/1', items: [{ item_id: 1, quantity: 1 }] }]; const k = Object.keys(store).find(x => x.startsWith('o_')), v = JSON.parse(store[k]);
+    store[k] = JSON.stringify({ ...v, t: 1 }); delete store.SHIP_CHECK; env.checkOrders(); assert.equal(customer.length, 1); store[k] = JSON.stringify(v); delete store.SHIP_CHECK; env.checkOrders(); assert.match(customer[1].text, /Your order CE-\w+ has shipped/);
+  },
+  'order page: unknown numbers, and no Printful yet'() {
+    const track = t => env.doPost({ postData: { contents: JSON.stringify({ track: t }) } }); assert.deepEqual(track('CE-AAAAAA'), { error: 'unknown' }); assert.deepEqual(track('START'), { error: 'unknown' });
+    delete store.PRINTFUL_KEY; post([hat]); sessions = [paid()]; env.checkOrders(); assert.equal(track(sent[0]['metadata[order]'].toLowerCase()).order.state, 'making');
+  },
 };
 for (const [name, t] of Object.entries(tests)) { reset(); t(); console.log('ok  ' + name); }

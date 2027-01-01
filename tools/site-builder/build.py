@@ -34,7 +34,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 178
+VER = 179
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -373,6 +373,7 @@ CLOSING_BARS = {
     "waitlist": ("Hoping to Travel Sooner?", "Tell us when you'd like to go. We can customize one of our other trips, or build a new one from scratch.", _CUSTOM),
     "reserve": ("Questions Before You Book?", "If anything about the trip, the dates or the payment isn't clear, ask us first.", _ASK),
     "booking-confirmed": ("Questions About Your Booking?", "Tell us your name and your trip, so we can find your booking.", _ASK),
+    "order": ("Questions About Your Order?", "Tell us your order number, and we'll help you.", _ASK),
     "terms": ("Questions About These Terms?", "If anything on this page isn't clear, ask us before you book.", _ASK),
     "cancellation-policy": ("Need to Change or Cancel a Trip?", "Contact us, or ask us if anything on this page isn't clear.", _ASK),
     "privacy": ("Questions About Your Details?", "Ask us what we keep and how we use it.", _ASK),
@@ -2557,6 +2558,24 @@ def build_checkout():
     page("reserve.html", "Book Your Adventure", "Book a guided or self-guided trip with Contour Expeditions. Confirm your trip, add traveller details, and pay online.", "reserve", body, scripts_extra=extra)
 
 
+# The order page only looks up an order that exists, so it has the script's address even while SHOP_ORDERS is empty. Not secret.
+ORDER_STATUS = "https://script.google.com/macros/s/AKfycbwVyh3L6KR_d_l9JeHgOC0CGmaaUvfPUtjq8PSlZKv2GTDXRJCrZ3l79mUx3CXf8X59/exec"
+
+
+def build_order():
+    """Where "Track Your Order" in the shop's emails goes (owner, 2026-12-31): /order#CE-7KQ4XM. Not in the sitemap. Behaviour: "Order page" in main.js."""
+    body = f'''    <section class="page-intro od" data-status="{ORDER_STATUS}">
+      <div class="container narrow">
+        <h1>Your Order</h1>
+        <form class="od-find" novalidate><label for="od-n">Order number</label><div><input id="od-n" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="CE-7KQ4XM"><button class="btn" type="submit">Find My Order</button></div></form>
+        <p class="od-note" role="status">Your order number is in the email we sent you after you paid.</p>
+        <div class="od-box" hidden></div>
+        <noscript><p>This page needs JavaScript. Please turn it on, or <a class="text-link" href="/contact.html">contact us</a> with your order number.</p></noscript>
+      </div>
+    </section>'''
+    page("order.html", "Your Order", "See where your Contour Expeditions merchandise order is.", "", body, root="/", index=False)
+
+
 def build_booking_confirmed():
     """Where Stripe sends guests after paying (Payment Link redirect). Not in the sitemap."""
     body = f'''    <section class="page-intro">
@@ -2719,6 +2738,7 @@ if __name__ == "__main__":
     build_waitlist()
     build_404()
     build_booking_confirmed()
+    build_order()
     build_legal()
     import datetime
     today = datetime.date.today().isoformat()

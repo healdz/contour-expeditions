@@ -1626,3 +1626,19 @@ img[data-photo] { cursor: zoom-in; }
 .order-line b { display: block; margin-top: .2rem; font-family: Oswald, sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.2; letter-spacing: .05em; color: var(--accent); user-select: all; }
 .order-next { padding: 3rem 0 0; text-align: center; } .order-next h2 { margin: 0 0 .4rem; } .order-next p { margin: 0; }
 .order-thanks:not([hidden]) ~ .cat-hero { display: none; } .order-thanks:not([hidden]) ~ .cat-section { padding-top: 2rem; }
+
+/* ---------- Order page (/order, owner 2026-12-31) ---------- */
+.od [hidden] { display: none; }
+.od-find label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.od-find div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.od-find input { flex: 1 1 12rem; min-width: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--slate-light); border-radius: var(--radius); font: inherit; background: #fff; color: var(--ink); }
+.od-note { margin-top: 1rem; }
+.od-box { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.6rem; margin-top: 1.4rem; }
+.od-box h2 { margin: 0; } .od-box h3 { margin: 1.8rem 0 0.6rem; } .od-date { margin: 0.2rem 0 1.4rem; }
+.od-steps { list-style: none; display: flex; margin: 0 0 1.2rem; padding: 0; }
+.od-steps li { flex: 1; border-top: 4px solid var(--rule); padding: 0.6rem 0.4rem 0 0; color: var(--slate); font-size: 0.95rem; }
+.od-steps li.on { border-color: var(--accent); color: var(--ink); } .od-steps [aria-current] { font-weight: 700; }
+.od-parcel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--rule); padding: 1.1rem 0; }
+.od-parcel > div { flex: 1 1 16rem; } .od-parcel p, .od-items p { margin: 0.1rem 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.od-items { list-style: none; margin: 0; padding: 0; } .od-items li { display: flex; gap: 1rem; align-items: center; border-top: 1px solid var(--rule); padding: 0.8rem 0; }
+.od-items img { width: 84px; height: 84px; border-radius: var(--radius); }

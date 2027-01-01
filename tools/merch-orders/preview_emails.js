@@ -6,7 +6,7 @@ const shop = JSON.parse(fs.readFileSync(path.join(root, 'tools/site-builder/shop
 const cart = env.readCart({ items: [{ id: 'hoodie-hex', trip: 'via-alpina', fit: 'men', size: 'L', color: 'Navy', qty: 1 }, { id: 'mug-logo', qty: 1 }, { id: 'sticker', trip: 'vajolet', qty: 2 }] }, shop);
 const o = { name: 'Alex Morgan', address: { line1: '123 Sample Street', city: 'Denver', state: 'CO', postal_code: '80202', country: 'US' }, items: cart.lines.map(l => ({ sku: l.sku, qty: l.qty, price: l.price, text: l.name + (l.note ? ` (${l.note})` : '') })) };
 const total = cart.lines.reduce((n, l) => n + l.price * l.qty, 0) + cart.shipping;
-const mails = { 'order-confirmation': env.orderEmail(number, o, { shipping: cart.shipping, total }, shop), 'on-its-way': env.shippedEmail(number, o, { carrier: 'USPS', tracking: '9400 0000 0000 0000 0000 00', url: 'https://example.com/track', items: o.items.slice(0, 1).concat(o.items.slice(2)) }, shop) };
+const mails = { 'order-confirmation': env.orderEmail(number, o, { shipping: cart.shipping, total }, shop), 'on-its-way': env.shippedEmail(number, o, { carrier: 'USPS', tracking: '9400 0000 0000 0000 0000 00', url: 'https://example.com/track', kind: 'part', items: o.items.slice(0, 1).concat(o.items.slice(2)) }, shop) };
 (async () => {
   fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch();
   for (const [name, m] of Object.entries(mails)) {

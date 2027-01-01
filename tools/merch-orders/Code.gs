@@ -1,11 +1,13 @@
 /**
  * Contour Expeditions: merchandise orders.
  *
- * Runs in Zane's Contour Google account (script.google.com). Two jobs:
+ * Runs in Zane's Contour Google account (script.google.com). Three jobs:
  *   1. The shop's payment button sends the cart here (doPost). Prices are looked up here, never taken from the visitor's browser,
  *      and the answer is the address of a Stripe payment page.
  *   2. Every 5 minutes (checkOrders) it looks for paid orders, puts each one into Printful as a DRAFT and emails Zane.
- *      Nothing is made or charged at Printful until Zane presses Confirm there.
+ *      Nothing is made or charged at Printful until Zane presses Confirm there. The customer gets an order confirmation.
+ *   3. Once an hour it asks Printful about shipments and emails the customer a tracking link for each package. The order page on the
+ *      website (/order#<number>) asks doPost for the same details. The emails are in Emails.gs. With a test key they all go to Zane.
  *
  * Keys live in Project Settings > Script Properties, never in this file, because this file is in a public repo:
  *   STRIPE_KEY    needs "Checkout Sessions: Write" and nothing else
@@ -28,6 +30,7 @@ var STRIPE_VERSION = '2026-09-30.endive'; // fixed, so a change at Stripe doesn'
 var COUNTRIES = ['US'];
 var MAX_LINES = 20, MAX_EACH = 20;
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
+var SHIP_DAYS = 60;         // stop asking Printful about an order after this many days
 
 /* ---------- Run these from the editor ---------- */
 
@@ -54,7 +57,9 @@ function turnOff() {
 function doPost(e) {
   var out;
   try {
-    var body = JSON.parse(e.postData.contents), props = PropertiesService.getScriptProperties(), key = props.getProperty('STRIPE_KEY'), cart = readCart(body, loadShop());
+    var body = JSON.parse(e.postData.contents), props = PropertiesService.getScriptProperties(), key = props.getProperty('STRIPE_KEY');
+    if (body.track) return answer(orderStatus(String(body.track), props, key));
+    var cart = readCart(body, loadShop());
     if (!cart.error && body.code) cart = useCode(cart, String(body.code), loadCodes());
     if (!cart.error && !cart.code && !isTestKey(key) && props.getProperty('OPEN') !== 'yes') cart = { error: 'You can\'t order online yet. Please contact us and we\'ll help you.' };
     out = cart.error ? { error: cart.error } : body.check ? { price: summary(cart) } : { url: startPayment(cart, key) };
@@ -62,8 +67,10 @@ function doPost(e) {
     console.error(err); // the visitor sees the page's own "please try again" message
     out = { error: '' };
   }
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+  return answer(out);
 }
+
+function answer(out) { return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON); }
 
 /** Checks every line against the shop's own list. Returns {lines, shipping}, or {error} with a message for the visitor. */
 function readCart(body, shop) {
@@ -230,8 +237,9 @@ function checkOrders() {
   try {
     var props = PropertiesService.getScriptProperties(), key = props.getProperty('STRIPE_KEY'), failed = null;
     paidOrders(key, Math.max(Number(props.getProperty('START')), nowSeconds() - LOOK_BACK_DAYS * 86400)).forEach(function (s) {
-      try { handleOrder(s, props, isTestKey(key)); } catch (e) { failed = e; } // carry on with the other orders; Google emails Zane about the error
+      try { handleOrder(s, props, isTestKey(key)); confirmOrder(s, props, isTestKey(key)); } catch (e) { failed = e; } // carry on with the other orders; Google emails Zane about the error
     });
+    try { checkShipments(props, key); } catch (e) { failed = e; }
     if (failed) throw failed;
   } finally {
     lock.releaseLock();
@@ -245,7 +253,7 @@ function handleOrder(s, props, test) {
   var o = readOrder(s), pf = props.getProperty('PRINTFUL_KEY'), next, title = 'New shop order';
   if (o.problem) {
     title = 'Check this shop order';
-    next = o.problem + ' It has NOT been sent to Printful, so please sort it out by hand.';
+    next = o.problem + ' It has NOT been sent to Printful, and the customer hasn\'t had a confirmation email, so please sort it out by hand.';
   } else if (!pf) {
     next = 'Printful isn\'t connected yet, so please enter this order there by hand.';
   } else {
@@ -308,6 +316,81 @@ function sendToPrintful(o, key, confirm) {
   return { problem: (body.error || {}).message || 'error ' + code };
 }
 
+/* ---------- 3. What the customer hears ---------- */
+
+/** The order confirmation, once per order. Also remembers the order number, for the tracking emails and the order page. */
+function confirmOrder(s, props, test) {
+  var number = s.metadata.order, o;
+  if (!number || props.getProperty('o_' + number)) return;
+  o = readOrder(s);
+  if (!o.problem && o.email) toCustomer(o, orderEmail(number, o, { shipping: ((s.shipping_cost || {}).amount_total || 0) / 100, total: s.amount_total / 100 }, loadShop()), test);
+  props.setProperty('o_' + number, JSON.stringify({ s: s.id, p: o.number, t: nowSeconds(), sent: [] }));
+}
+
+/** Once an hour: a tracking email for every package that hasn't had one. Orders older than SHIP_DAYS are left alone. */
+function checkShipments(props, key) {
+  var pf = props.getProperty('PRINTFUL_KEY'), all, failed = null;
+  if (!pf || nowSeconds() - Number(props.getProperty('SHIP_CHECK')) < 3500) return;
+  props.setProperty('SHIP_CHECK', String(nowSeconds()));
+  all = props.getProperties();
+  Object.keys(all).filter(function (k) { return k.indexOf('o_CE-') === 0; }).forEach(function (k) {
+    var kept = JSON.parse(all[k]), order, o, shop;
+    if (nowSeconds() - kept.t > SHIP_DAYS * 86400) return;
+    try {
+      order = printfulOrder(kept.p, pf);
+      if (!order || !(order.shipments || []).some(function (x) { return kept.sent.indexOf(String(x.id)) < 0; })) return;
+      o = readOrder(session(kept.s, key));
+      parcelsOf(order, o).forEach(function (x) {
+        if (kept.sent.indexOf(x.id) >= 0) return;
+        toCustomer(o, shippedEmail(k.slice(2), o, x, shop = shop || loadShop()), isTestKey(key));
+        kept.sent.push(x.id);
+        props.setProperty(k, JSON.stringify(kept)); // saved after each email, so none is sent twice
+      });
+    } catch (e) { failed = e; } // the other orders still get their emails
+  });
+  if (failed) throw failed;
+}
+
+/** What the order page shows. No name, address or prices, because anyone with the order number can open it. */
+function orderStatus(number, props, key) {
+  number = number.trim().toUpperCase();
+  var kept = /^CE-[2-9A-Z]{6}$/.test(number) && props.getProperty('o_' + number);
+  if (!kept) return { error: 'unknown' };
+  kept = JSON.parse(kept);
+  var s = session(kept.s, key), o = readOrder(s), pf = props.getProperty('PRINTFUL_KEY'), order = pf ? printfulOrder(kept.p, pf) : null, parcels = order ? parcelsOf(order, o) : [];
+  var last = parcels[parcels.length - 1], row = function (i) { return { img: i.img, name: i.name, note: i.note, qty: i.qty }; }, shop = loadShop();
+  return { order: {
+    number: number, date: Utilities.formatDate(new Date(s.created * 1000), 'America/Denver', 'MMMM d, yyyy'),
+    state: order && order.status === 'canceled' ? 'stopped' : !last ? 'making' : parcels.some(function (x) { return x.kind === 'all' || x.kind === 'rest'; }) ? 'shipped' : 'part',
+    items: itemRows(o.items, shop).map(row), parcels: parcels.map(function (x) { return { carrier: x.carrier, tracking: x.tracking, url: x.url, items: x.items.map(function (i) { return i.qty + ' x ' + i.text; }) }; })
+  } };
+}
+
+/** Printful's packages that have a tracking link, oldest first, with our own item names. */
+function parcelsOf(order, o) {
+  var count = function (list) { return list.reduce(function (n, i) { return n + i.qty; }, 0); }, left = count(o.items), full = left;
+  return (order.shipments || []).filter(function (x) { return /^https?:\/\//.test(x.tracking_url || ''); }).sort(function (a, b) { return (a.created || 0) - (b.created || 0); }).map(function (x) {
+    var items = (x.items || []).map(function (i) {
+      var p = find(order.items || [], i.item_id) || {}, ours = o.items.filter(function (y) { return y.sku === p.external_variant_id; })[0];
+      return { sku: ours ? ours.sku : '', text: ours ? ours.text : p.name || 'Item', qty: i.quantity, price: 0 };
+    }), n = count(items);
+    if (!x.reshipment) left -= n;
+    return { id: String(x.id), carrier: String(x.carrier || ''), tracking: String(x.tracking_number || ''), url: x.tracking_url, items: items, kind: x.reshipment ? 'again' : n >= full ? 'all' : left <= 0 ? 'rest' : 'part' };
+  });
+}
+
+/** The order at Printful, or null if it isn't there (for example, entered by hand). */
+function printfulOrder(number, key) {
+  var res = UrlFetchApp.fetch('https://api.printful.com/orders/@' + number, { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true }), code = res.getResponseCode();
+  if (code === 404) return null;
+  if (code !== 200) throw new Error('Printful answered with error ' + code + '. The next check tries again.');
+  return JSON.parse(res.getContentText()).result;
+}
+
+function session(id, key) { return stripe('https://api.stripe.com/v1/checkout/sessions/' + id, key, {}); }
+
+function toCustomer(o, mail, test) { send(test ? OWNER : o.email, (test ? '[TEST] ' : '') + mail.subject, mail.text, mail.html); }
+
 function describe(s, o) {
   var a = o.address;
   return ['Order number: ' + (s.metadata.order || 'none'), '', 'ITEMS'].concat(o.items.map(function (i) { return i.qty + ' x ' + i.text + ', $' + i.price + ' each   [' + i.sku + ']' + (i.fabric ? '   Color at Printful: ' + i.fabric : ''); }), [
@@ -345,10 +428,12 @@ function stripe(url, key, options) {
   return body;
 }
 
-function send(to, subject, text) {
-  var b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8); };
-  var raw = ['From: Contour shop <' + SENDER + '>', 'To: ' + to, 'Subject: =?UTF-8?B?' + b64(subject) + '?=', 'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text).replace(/.{76}/g, '$&\r\n')].join('\r\n');
+/** Plain text to Zane, or text and HTML to a customer. */
+function send(to, subject, text, html) {
+  var b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8); }, edge = 'contour-shop-' + nowSeconds();
+  var part = function (type, body) { return ['Content-Type: ' + type + '; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(body).replace(/.{76}/g, '$&\r\n')].join('\r\n'); };
+  var raw = ['From: ' + (html ? 'Contour Expeditions' : 'Contour shop') + ' <' + SENDER + '>', 'To: ' + to, 'Reply-To: ' + SENDER, 'Subject: =?UTF-8?B?' + b64(subject) + '?=', 'MIME-Version: 1.0'].join('\r\n') + '\r\n' +
+    (html ? 'Content-Type: multipart/alternative; boundary="' + edge + '"\r\n\r\n--' + edge + '\r\n' + part('text/plain', text) + '\r\n--' + edge + '\r\n' + part('text/html', html) + '\r\n--' + edge + '--' : part('text/plain', text));
   Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(raw, Utilities.Charset.UTF_8) }, 'me');
 }
 
