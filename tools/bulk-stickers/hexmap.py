@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 import topo as T
 from art import INK, RED, T as MAPS, text, topo
-from art_png import CAP, COUNTRY
+from art_png import CAP, COUNTRY, NAME as LOGO_NAME
 
 # maps only these stickers use. Via Alpina: zoomed out and moved north, so the route sits below our name (owner, 2026-12-31). lakes: their heights in m
 T.AREAS["via-alpina-wide"] = dict(route="route.json", c=(46.682, 7.771), half=27.4, z=12, step=200, sigma=2.2)
@@ -65,12 +65,14 @@ def hexagon(area="vajolet", route=True, color=True, bar=None, h=1087, name_w=.84
         f'<polygon points="{hx}" fill="none" stroke="{ink}" stroke-width="30" stroke-linejoin="round"/>'
         f'<g fill="{ink}" transform="translate({-500 * n:.1f} {-220.5 * n:.1f}) scale({n:.4f})">{NAME.replace('<rect ', f'<rect fill="{bar or ink}" ')}</g></g>')
 
-def badge(area, inches=5):
-    """White on black, with the trek's route: our name above the hexagon; the trip's name, country and coordinates below it (owner, 2026-12-31)."""
-    heights(area); trip = area.removesuffix("-real"); n, c = CAP[trip]; W, H = 980, 1560; k = inches * 300 / H; hx = "0,-500 433,-250 433,250 0,500 -433,250 -433,-250"
-    t = lambda *a: text(*a).replace("<text", '<text xml:space="preserve"')
-    m = re.sub(r'(<path clip-path="url\(#\w+\)" d="M-500 [^"]*" stroke=")[^"]*', r"\1#7d878c", topo(area, 1000, fill="none", line="#dfe3e5", thin=1.7, bold=3.8, route=True, route_w=12, accent="#e4694e")).replace("#17181a", INK)   # the ocean lines are greyer than the land
-    return round(W * k), round(H * k), (f'<g transform="scale({k:.4f})"><rect x="{-W / 2}" y="{-H / 2}" width="{W}" height="{H}" rx="70" fill="{INK}"/><g transform="translate(0 -60)">'
-        + t("CONTOUR EXPEDITIONS", 0, -565, 78, "#fff", 6, 600) + m
-        + f'<polygon points="{hx}" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>'
-        + t(n.upper().replace("'", "’"), 0, 640, min(112, round(112 * 15.5 / len(n))), "#fff", 5, 500) + t(COUNTRY[trip].upper(), 0, 712, 54, "#fff", 8, 400) + t(c, 0, 778, 50, "#fff", 5, 400) + "</g></g>")
+def badge(area, black=True, stacked=False):
+    """With the trek's route, 3.1 in wide: our name above the hexagon; the trip's name, country and coordinates below it (owner, 2026-12-31).
+    black: white on black, or black on white. stacked: CONTOUR over EXPEDITIONS, lettered as in our logo, instead of one line."""
+    heights(area); trip = area.removesuffix("-real"); n, c = CAP[trip]; W = 980; top = -850 if stacked else -720; bottom = 840; H = bottom - top; k = 1500 / 1560; hx = "0,-500 433,-250 433,250 0,500 -433,250 -433,-250"
+    paper, ink = (INK, "#fff") if black else ("#fff", INK); t = lambda *a: text(*a).replace("<text", '<text xml:space="preserve"')
+    m = topo(area, 1000, fill="none", line="#dfe3e5" if black else "#5b6166", thin=1.7, bold=3.8, route=True, route_w=12, accent="#e4694e" if black else RED)
+    m = re.sub(r'(<path clip-path="url\(#\w+\)" d="M-500 [^"]*" stroke=")[^"]*', r"\1" + ("#7d878c" if black else "#a3abaf"), m).replace("#17181a", paper)   # the ocean lines are greyer than the land
+    name = f'<g transform="translate(-290 -770) scale({580 / 366:.4f}) translate(-255 -52)">{re.sub('fill="[^"]*"', 'fill="#fff"', LOGO_NAME) if black else LOGO_NAME}</g>' if stacked else t("CONTOUR EXPEDITIONS", 0, -565, 78, ink, 6, 600)
+    return round(W * k), round(H * k), (f'<g transform="scale({k:.4f}) translate(0 {-(top + bottom) / 2})"><rect x="{-W / 2}" y="{top}" width="{W}" height="{H}" rx="70" fill="{paper}"/>{name}{m}'
+        + f'<polygon points="{hx}" fill="none" stroke="{ink}" stroke-width="18" stroke-linejoin="round"/>'
+        + t(n.upper().replace("'", "’"), 0, 640, min(112, round(112 * 15.5 / len(n))), ink, 5, 500) + t(COUNTRY[trip].upper(), 0, 712, 54, ink, 8, 400) + t(c, 0, 778, 50, ink, 5, 400) + "</g>")
