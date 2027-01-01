@@ -49,7 +49,7 @@ Codes are rows in the private Google Sheet "Contour shop: discount codes and cos
 
 ## Order numbers, free shipping, receipts and tracking (2026-12-31)
 - Each payment gets an order number such as `CE-7KQ4XM`. It is in the payment's `order` metadata, its description, the order email and the thank-you message on `/trip-catalog?order=<number>`. Printful keeps the Stripe payment number as its own reference, which is what stops a second copy of an order.
-- Orders of `shipping.freeFrom` dollars of items or more ship free. The limit is in `shop.json` on `main`, so changing it needs no Google update. The script stops if the limit is missing, so it must stay in the file.
+- Orders of `shipping.freeFrom` dollars of items or more ship free. Items with `notForFree` (the two 17 oz steel bottles) don't count toward that amount (since 2026-12-31; needs the script version after 6). The limit is in `shop.json` on `main`, so changing it needs no Google update. The script stops if the limit is missing, so it must stay in the file.
 - Stripe emails receipts in live mode only, after "Successful payments" is turned on at https://dashboard.stripe.com/settings/emails. Test payments never send one.
 - Tracking: nothing is sent automatically yet. Open the order in Printful, copy the tracking link and email it to the customer.
 - Colors: the order email gives Printful's own name for each clothing color (`fabric` in `shop.json`), such as Pepper for a grey T-shirt. Pick that one when entering an order by hand: Printful also has a color called "Grey" that isn't ours.

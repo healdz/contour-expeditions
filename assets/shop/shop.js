@@ -86,9 +86,10 @@
     $("#sh-lines").innerHTML = basket.length ? basket.map(function (l, i) {
       return '<li><img src="' + l.img + '" alt=""><div><b>' + l.name + "</b><span>" + esc(l.note) + '</span><span class="sh-qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="One fewer ' + l.name + '">−</button><output>' + l.qty + '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="One more ' + l.name + '">+</button></span></div><strong>$' + l.price * l.qty + "</strong></li>"; }).join("") : '<li class="sh-none">Your cart is empty.</li>';
     var sum = basket.reduce(function (n, l) { return n + l.price * l.qty; }, 0), free = S.shipping.freeFrom;
-    var ship = !sum || sum >= free ? 0 : basket.every(function (l) { return (prod(l.id) || {}).sticker; }) ? S.shipping.stickersOnly : S.shipping.items;
+    var left = basket.filter(function (l) { return (prod(l.id) || {}).notForFree; }), counts = left.reduce(function (n, l) { return n - l.price * l.qty; }, sum);
+    var ship = !sum || counts >= free ? 0 : basket.every(function (l) { return (prod(l.id) || {}).sticker; }) ? S.shipping.stickersOnly : S.shipping.items;
     $("#sh-items").textContent = "$" + sum; $("#sh-ship").textContent = ship ? "$" + ship : sum ? "Free" : "$0"; $("#sh-total").textContent = "$" + (sum + ship);
-    $("#sh-free").hidden = !ship; $("#sh-free").textContent = "Add $" + (free - sum) + " more to get free shipping.";
+    $("#sh-free").hidden = !ship; $("#sh-free").textContent = "Add $" + (free - counts) + " more to get free shipping." + (left.length ? " The " + left.map(function (l) { return l.name; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).join(" and the ") + (left.length > 1 && left.some(function (l) { return l.name !== left[0].name; }) ? " don't" : " doesn't") + " count toward it." : "");
     $("#sh-code").hidden = !S.orders || !basket.length; $("#sh-offrow").hidden = true; $("#sh-sl").textContent = "Shipping in the US";
     if (S.orders && code && basket.length) useCode();
     $("#sh-pay").disabled = !basket.length; $("#sh-pay").hidden = !S.orders; $("#sh-note").hidden = !!S.orders;

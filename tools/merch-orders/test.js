@@ -68,6 +68,10 @@ const tests = {
     assert.equal(ship([{ ...mug, qty: 4 }, { ...sticker, qty: 3 }]), '900 Standard shipping'); // $95 of items
     assert.equal(ship([mug]), '0 Free shipping'); assert.equal(ship([{ ...sticker, qty: 20 }]), '0 Free shipping'); assert.equal(ship([hoodie]), '0 Free shipping');
   },
+  'steel bottles don\'t count toward free shipping'() {
+    const ship = c => { post(c); return sent.at(-1)['shipping_options[0][shipping_rate_data][fixed_amount][amount]']; }, b = { id: 'bottle-logo', qty: 4 }, t = { id: 'bottle', trip: 'vajolet', qty: 4 }, mug = { id: 'mug-logo', qty: 5 };
+    assert.equal(ship([b]), '900'); assert.equal(ship([t, b]), '900'); assert.equal(ship([b, { ...mug, qty: 4 }]), '900'); assert.equal(ship([b, mug]), '0'); assert.equal(ship([{ id: 'bottle-wide', qty: 4 }]), '0');
+  },
   'order number: on the thank-you page, in Stripe and in the email'() {
     post([hat]); const f = sent[0], num = f['metadata[order]']; assert.match(num, /^CE-[2-9A-Z]{6}$/);
     assert.equal(f.success_url, 'https://contour-expeditions.com/trip-catalog?order=' + num); assert.equal(f.cancel_url, env.SHOP_PAGE); assert.ok(f['payment_intent_data[description]'].endsWith(num));
