@@ -6,13 +6,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import numpy as np
 from PIL import Image
 import topo as T
-from art import INK, RED, T as MAPS, topo
+from art import INK, RED, T as MAPS, text, topo
+from art_png import CAP, COUNTRY
 
 # maps only these stickers use. Via Alpina: zoomed out and moved north, so the route sits below our name (owner, 2026-12-31). lakes: their heights in m
 T.AREAS["via-alpina-wide"] = dict(route="route.json", c=(46.682, 7.771), half=27.4, z=12, step=200, sigma=2.2)
 T.AREAS["chimborazo-real"] = T.AREAS["chimborazo"]
 T.AREAS["vajolet-real"] = T.AREAS["vajolet"]
-REAL = {"chimborazo-real", "vajolet-real"}   # lines straight from the elevation data, not smoothed (owner, 2026-12-31). The other maps blur the data by approx. 75 m so the lines flow
+T.AREAS["via-alpina-real"] = T.AREAS["via-alpina"]
+T.AREAS["fishermens-real"] = T.AREAS["fishermens"] | dict(step=50)   # a line every 50 m: with 20 m the hills fill in when printed
+REAL = {"chimborazo-real", "vajolet-real", "via-alpina-real", "fishermens-real"}   # lines straight from the elevation data, not smoothed (owner, 2026-12-31). The other maps blur the data by approx. 75 m so the lines flow
 LAKES = {"via-alpina-wide": (557, 560)}   # Lake Thun, Lake Brienz
 
 def heights(name, done={}):
@@ -22,7 +25,7 @@ def heights(name, done={}):
     def keep(g, s): out = real(g, s); grab.setdefault("g", out); grab.setdefault("raw", g); return out
     T.gaussian_filter = keep; area = T.build(name, T.AREAS[name]); T.gaussian_filter = real
     if name in REAL:
-        g = grab["g"] = grab["raw"]; ax = np.linspace(-520, 520, g.shape[0]); st = area["step"]; cs = T.plt.contour(ax, ax, g, np.arange(g.min() // st * st, g.max() + st, st))
+        g = grab["raw"]; g = grab["g"] = np.where(grab["g"] < 6, np.minimum(g, 5), g) if area.get("sea") else g; ax = np.linspace(-520, 520, g.shape[0]); st = area["step"]; cs = T.plt.contour(ax, ax, g, np.arange(g.min() // st * st, g.max() + st, st))
         area["lines"] = [[int(l), d] for l, segs in zip(cs.levels, cs.allsegs) if (d := "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in q) for q in segs if np.hypot(*np.diff(q, axis=0).T).sum() > 14))]; T.plt.close()
     if name in LAKES:   # lakes are perfectly flat in the elevation data
         flat = np.any([np.abs(grab["raw"] - h) < .2 for h in LAKES[name]], 0); lab, _ = T.label(flat); n = np.bincount(lab.ravel()); n[0] = 0
@@ -61,3 +64,13 @@ def hexagon(area="vajolet", route=True, color=True, bar=None, h=1087, name_w=.84
         f'<clipPath id="hx"><polygon points="{hx}"/></clipPath><g clip-path="url(#hx)">{back}{m}</g>'
         f'<polygon points="{hx}" fill="none" stroke="{ink}" stroke-width="30" stroke-linejoin="round"/>'
         f'<g fill="{ink}" transform="translate({-500 * n:.1f} {-220.5 * n:.1f}) scale({n:.4f})">{NAME.replace('<rect ', f'<rect fill="{bar or ink}" ')}</g></g>')
+
+def badge(area, inches=5):
+    """White on black, with the trek's route: our name above the hexagon; the trip's name, country and coordinates below it (owner, 2026-12-31)."""
+    heights(area); trip = area.removesuffix("-real"); n, c = CAP[trip]; W, H = 980, 1560; k = inches * 300 / H; hx = "0,-500 433,-250 433,250 0,500 -433,250 -433,-250"
+    t = lambda *a: text(*a).replace("<text", '<text xml:space="preserve"')
+    m = re.sub(r'(<path clip-path="url\(#\w+\)" d="M-500 [^"]*" stroke=")[^"]*', r"\1#7d878c", topo(area, 1000, fill="none", line="#dfe3e5", thin=1.7, bold=3.8, route=True, route_w=12, accent="#e4694e")).replace("#17181a", INK)   # the ocean lines are greyer than the land
+    return round(W * k), round(H * k), (f'<g transform="scale({k:.4f})"><rect x="{-W / 2}" y="{-H / 2}" width="{W}" height="{H}" rx="70" fill="{INK}"/><g transform="translate(0 -60)">'
+        + t("CONTOUR EXPEDITIONS", 0, -565, 78, "#fff", 6, 600) + m
+        + f'<polygon points="{hx}" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="round"/>'
+        + t(n.upper().replace("'", "’"), 0, 640, min(112, round(112 * 15.5 / len(n))), "#fff", 5, 500) + t(COUNTRY[trip].upper(), 0, 712, 54, "#fff", 8, 400) + t(c, 0, 778, 50, "#fff", 5, 400) + "</g></g>")
