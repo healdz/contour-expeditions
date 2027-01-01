@@ -11,6 +11,7 @@ Tell us by email at info@contour-expeditions.com. Your cancellation counts from 
 | 45 to 15 days before the start | 50% of the trip price |
 | 14 days or fewer before the start, or if you don't arrive | No refund |
 
+- If you booked with a discount code, "trip price" means the price after your discount. For example, if your trip costs $1,530 after the discount, a 50% refund is $765.
 - Optional add-ons follow the same schedule.
 - If only some people on a booking cancel, the schedule applies to their places. The price for the others stays the same.
 - Refunds go back to the card or account you paid with, within 14 days of your cancellation.
