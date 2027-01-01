@@ -86,11 +86,12 @@ function readCart(body, shop) {
     if (seen[sku]) return stale;
     seen[sku] = true;
     lines.push({
-      sku: sku, id: p.id, fit: p.fits ? it.fit : '', size: p.sizes ? it.size : '', qty: it.qty, price: p.price, sticker: !!p.sticker, fabric: p.fabric ? (p.fabric[it.fit] || p.fabric)[it.color] : '',
+      sku: sku, id: p.id, fit: p.fits ? it.fit : '', size: p.sizes ? it.size : '', qty: it.qty, price: p.price, sticker: !!p.sticker, notForFree: !!p.notForFree, fabric: p.fabric ? (p.fabric[it.fit] || p.fabric)[it.color] : '',
       name: p.name, note: [t && t.name, p.fits && (it.fit === 'men' ? 'Men\'s' : 'Women\'s'), p.sizes && it.size, p.colors && it.color].filter(Boolean).join(', ')
     });
   }
-  var total = lines.reduce(function (n, l) { return n + l.price * l.qty; }, 0);
+  // steel bottles cost a lot to ship, so they don't count toward free shipping (owner, 2026-12-31)
+  var total = lines.reduce(function (n, l) { return n + (l.notForFree ? 0 : l.price * l.qty); }, 0);
   return { lines: lines, shipping: total >= shop.shipping.freeFrom ? 0 : lines.every(function (l) { return l.sticker; }) ? shop.shipping.stickersOnly : shop.shipping.items };
 }
 
