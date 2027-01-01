@@ -5,8 +5,8 @@ For every completed Stripe Checkout deposit (Payment Link metadata kind=deposit)
   - read trip, start date and group from client_reference_id ("<trip>_<YYYY-MM-DD>_g<N>"),
   - once today >= start date - balance_days (45), create an invoice for balance x group,
     charged straight away to the card or bank account saved at checkout.
-A discount code entered with the deposit takes its percentage off the balance, not the deposit (discount_percent). Only percentage
-codes for trip balances work; a booking with any other code is reported and not charged.
+A discount code entered with the deposit takes its percentage of the whole trip price off the balance, not the deposit
+(discount_percent). Only percentage codes work; a booking with any other code is reported and not charged.
 Bank payments (ACH) take up to 4 business days: a deposit still clearing is waited for, a failed one is reported.
 Skips a booking when its deposit was fully refunded (cancelled) or a balance invoice already exists.
 Set the customer's metadata "start_date" (YYYY-MM-DD) in the Stripe Dashboard to fix or add a start date,
@@ -114,9 +114,9 @@ def still_clearing(inv):
 
 
 def discount_percent(session):
-    """The percentage this booking's discount code takes off the balance. 0 without a code.
-    The code never changes the deposit: its coupon only covers a $0 "Trip balance" line on the payment page.
-    Raises ValueError for a code that isn't a percentage for trip balances, so nobody is charged a wrong amount."""
+    """The percentage this booking's discount code takes off the trip price, all from the balance. 0 without a code.
+    The code never changes the deposit: on a deposit link its coupon only covers a $0 "Trip balance" line on the payment page.
+    Raises ValueError for a code that isn't a whole percentage, so nobody is charged a wrong amount."""
     full = call("GET", f"checkout/sessions/{session['id']}", version=DISCOUNT_VERSION)
     if not full.get("discounts"):
         return 0
@@ -182,7 +182,7 @@ def main():
         except (ValueError, StripeError) as err:
             problems.append(f"{who}: balance NOT charged, {err}. Send a payment link by hand, then add balance = skip to the customer's metadata.")
             continue
-        amount = amount * (100 - percent) // 100  # whole dollars before the discount, so this is exact
+        amount -= cfg["price"] * group * percent  # percent of the whole price, in cents: dollars x percent, so this is exact
         less = f", {percent}% discount taken off" if percent else ""
         label = f"{cfg['name']}, {group} {'person' if group == 1 else 'people'}, starting {start:%d %b %Y}{less}"
         if TODAY < due:

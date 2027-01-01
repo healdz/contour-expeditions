@@ -151,18 +151,20 @@ function readBooking(s, today) {
   if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
   if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
   var before = group * (meta.kind === 'full' ? trip.price : trip.deposit), paid = before * 100;
-  if (s.currency !== 'usd' || s.amount_subtotal !== paid || s.amount_total !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
+  if (s.currency !== 'usd' || s.amount_subtotal !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
   var off = readDiscount(s);
-  if (off == null) return { problem: 'The discount code on this booking couldn\'t be read, or isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the balance can\'t be worked out.' };
+  if (off == null) return { problem: 'The discount code on this booking couldn\'t be read, or isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the price can\'t be worked out.' };
+  if (meta.kind === 'full') paid -= Math.round(paid * off / 100);
+  if (s.amount_total !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + paid / 100 + ').' };
   return {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
-    amount: before, discount: off, first: firstName(guest.name), email: guest.email
+    amount: paid / 100, discount: off, first: firstName(guest.name), email: guest.email
   };
 }
 
 /**
- * The percentage this booking's discount code takes off the balance: 0 without a code, null when it isn't a whole percentage we give, or can't be read.
- * A code never changes the deposit. tools/stripe_balances.py takes the same percentage off the balance. The same in both email scripts.
+ * The percentage this booking's discount code takes off the trip price: 0 without a code, null when it isn't a whole percentage we give, or can't be read.
+ * With a deposit, all of it comes off the balance (balanceOf, and tools/stripe_balances.py). Paying in full, Stripe takes it off the payment. The same in both email scripts.
  * With a code, the Stripe key also needs to read Coupons and Promotion Codes.
  */
 function readDiscount(s) {
@@ -177,7 +179,7 @@ function readDiscount(s) {
 }
 
 /** What is still to pay after the deposit, in dollars, with any discount taken off. */
-function balanceOf(b) { return Math.round(b.group * (b.trip.price - b.trip.deposit) * (100 - b.discount)) / 100; }
+function balanceOf(b) { return Math.round(b.group * (b.trip.price * (100 - b.discount) - b.trip.deposit * 100)) / 100; }
 
 /* ---------- The trip list from the website ---------- */
 
@@ -249,7 +251,7 @@ function buildEmail(b, today) {
     [full ? 'Paid in full' : 'Deposit', money(b.amount) + (b.cleared ? (full ? '' : ' paid') : ', clearing from your bank')]
   ];
   if (!full) rows.push(['Balance', money(balance) + ', charged ' + longDate(chargeDay)]);
-  if (b.discount) rows.push(['Discount', b.discount + '% off your balance, already taken off the amount above']);
+  if (b.discount) rows.push(['Discount', b.discount + '% off the trip price, already taken off ' + (full ? 'the amount' : 'the balance') + ' above']);
 
   if (!b.cleared) {
     return layout({

@@ -33,7 +33,7 @@ The email offers a different card or paying early. The automatic charge always u
 
 ## Discount codes
 
-A code comes off the balance, not the deposit. The email shows the lower balance and a "Discount" line. To read the code, the Stripe key needs **Coupons** and **Promotion Codes** set to **Read**, as well as Checkout Sessions. Without that, or if the discount isn't a whole percentage up to 50%, zane@ is told and the guest isn't emailed. See `tools/trip-codes.md`.
+A code takes a percentage off the whole trip price, all from the balance, not the deposit. The email shows the lower balance (or the lower amount when paid in full) and a "Discount" line. To read the code, the Stripe key needs **Coupons** and **Promotion Codes** set to **Read**, as well as Checkout Sessions. Without that, or if the discount isn't a whole percentage up to 50%, zane@ is told and the guest isn't emailed. See `tools/trip-codes.md`.
 
 ## For Claude
 

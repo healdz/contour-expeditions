@@ -47,12 +47,12 @@ def run(day, trip="swiss-via-alpina", group=2, coupon=None, off=0, broken=False)
 DUE = START - datetime.timedelta(days=45)
 assert run(DUE)[:2] == (130000, 0)
 amount, code, text = run(DUE, coupon=COUPON)
-assert (amount, code) == (117000, 0) and "10% discount taken off" in text, text
-assert run(DUE, "dolomites-hut-to-hut-vajolet", 3, COUPON)[:2] == (159030, 0)  # $1,590.30
+assert (amount, code) == (113000, 0) and "10% discount taken off" in text, text
+assert run(DUE, "dolomites-hut-to-hut-vajolet", 3, COUPON)[:2] == (153030, 0)  # $1,530.30
 assert run(DUE - datetime.timedelta(days=5), coupon=COUPON)[0] is None
-assert "$1,170 from" in run(DUE - datetime.timedelta(days=5), coupon=COUPON)[2]
+assert "$1,130 from" in run(DUE - datetime.timedelta(days=5), coupon=COUPON)[2]
 assert run(DUE - datetime.timedelta(days=30), broken=True)[:2] == (None, 0)  # not due: nothing to report yet
-# Anything but a percentage for the balance: charge nothing, and tell Zane
+# Anything but a whole percentage: charge nothing, and tell Zane
 for bad, off, why in [({"percent_off": None, "amount_off": 4000}, 0, "isn't a percentage"), (COUPON, 4000, "off the deposit"),
                       ({"percent_off": 80}, 0, "not a whole percentage"), ({"percent_off": 7.5}, 0, "not a whole percentage")]:
     amount, code, text = run(DUE, coupon=bad, off=off)
