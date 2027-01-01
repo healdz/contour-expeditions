@@ -13,7 +13,7 @@ It works even if the guest closes the page after paying. It can send email but c
 Start with Stripe's **test** key. With a test key, every email goes to zane@ and never to a guest.
 
 1. **Sender address.** In Gmail (signed in as zane@contour-expeditions.com), click the gear, **See all settings**, **Accounts**. Next to **Send mail as**, check that bookings@contour-expeditions.com is listed. If it isn't, click **Add another email address** and add it. Without this, emails show zane@ as the sender.
-2. **Stripe key.** In the Stripe sandbox, open https://dashboard.stripe.com/test/apikeys, click **Create secret key**, choose **custom permissions**, name it `Booking emails`, set **Checkout Sessions** to **Read** and leave everything else at **None**. Click **Create key** and copy it (it is shown once and starts with `rk_test_`).
+2. **Stripe key.** In the Stripe sandbox, open https://dashboard.stripe.com/test/apikeys, click **Create secret key**, choose **custom permissions**, name it `Booking emails`, set **Checkout Sessions**, **Coupons** and **Promotion Codes** to **Read** and leave everything else at **None**. Click **Create key** and copy it (it is shown once and starts with `rk_test_`).
 3. **Script.** In the same Google account, open https://script.google.com and click **New project**. Name it `Booking emails`. Delete what's in the editor, paste all of `Code.gs`, and save.
 4. **Permissions file and key.** Click the gear on the left (**Project Settings**).
    - Tick **Show "appsscript.json" manifest file in editor**.
@@ -30,6 +30,10 @@ The email offers a different card or paying early. The automatic charge always u
 
 1. Send the guest a Stripe payment link or invoice for the balance.
 2. Once it's paid, open the guest in Stripe (**Customers**) and under **Metadata** add `balance` with the value `skip`. Without this they're charged a second time.
+
+## Discount codes
+
+A code comes off the balance, not the deposit. The email shows the lower balance and a "Discount" line. To read the code, the Stripe key needs **Coupons** and **Promotion Codes** set to **Read**, as well as Checkout Sessions. Without that, or if the discount isn't a whole percentage up to 50%, zane@ is told and the guest isn't emailed. See `tools/trip-codes.md`.
 
 ## For Claude
 

@@ -26,6 +26,8 @@ var FACEBOOK = 'https://www.facebook.com/profile.php?id=61598448144455';
 var LINKEDIN = 'https://www.linkedin.com/company/contourexpeditions/';
 var LOOK_BACK_DAYS = 21; // how far back to look for paid website bookings; long enough for a slow bank payment to clear
 var BALANCE_DAYS = 45;
+var STRIPE_VERSION = '2026-09-30.endive'; // older versions leave the discount code out of the checkout
+var MAX_DISCOUNT = 50; // percent; the same as in the booking email
 
 // Every trip's name, price, huts and trip sheet, by its fixed ID. Comes from the website (loadTrips), which makes the list from its own
 // trip data: tools/site-builder/trip_emails.py. Never type trips in here.
@@ -44,7 +46,7 @@ var FORMS_DUE_DAYS = 60; // forms are due this many days before the start, or a 
 var MAX_TRAVELERS = 6;   // how many people one traveler form can hold; bigger groups send it twice
 
 var COLUMNS = ['Email', 'Guest name', 'Guest email', 'Trip', 'Start date', 'Travelers', 'Paid', 'Night 1 booking code', 'Night 2 booking code',
-  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans', 'Trip ID'];
+  'Night 3 booking code', 'App code', 'What happened', 'Traveler forms', 'Insurance', 'Travel plans', 'Trip ID', 'Discount'];
 var FORMS = ['TRAVELER', 'INSURANCE', 'PLANS'];
 var WAITING = 'Not sent yet', SEND_TEST = 'Send test to Zane', SEND_GUEST = 'Send to guest', MAKE_DRAFT = 'Make a Gmail draft', DRAFT = 'Draft ready', SENDING = 'Sending', TESTED = 'Test sent', SENT = 'Sent';
 // Row colors in the sheet, by Email: not sent, in progress or testing, sent. Each new status needs a color and a place in the Email list (makeSheet).
@@ -191,8 +193,12 @@ function readRow(row) {
   var code = String(row['App code']).trim();
   if (code && !/^[A-Z]{2}-[A-Z2-9]{6}$/.test(code)) throw new Error('Empty the App code cell and a new code will be made.');
   if (row.Paid !== 'Deposit' && row.Paid !== 'In full') throw new Error('Set Paid to Deposit or In full.');
+  // Typed as 10 or 10%; Google Sheets keeps 10% as 0.1.
+  var off = Number(String(row.Discount == null ? '' : row.Discount).replace('%', '')) || 0;
+  if (off > 0 && off < 1) off = Math.round(off * 10000) / 100;
+  if (String(row.Discount || '').trim() && !(off >= 1 && off <= MAX_DISCOUNT && off % 1 === 0)) throw new Error('Discount must be a whole percentage up to ' + MAX_DISCOUNT + '%, or empty.');
   return {
-    trip: trip, start: start, group: group, full: row.Paid === 'In full', email: email, first: firstName(row['Guest name']),
+    trip: trip, start: start, group: group, discount: off, full: row.Paid === 'In full', email: email, first: firstName(row['Guest name']),
     code: code, refs: trip.nights.map(function (_, i) { var ref = row[nightColumn(i + 1)]; return ref == null ? '' : String(ref).trim(); })
   };
 }
@@ -210,7 +216,7 @@ function addWebsiteBookings(sheet, props) {
     props.setProperty(id, 'yes');
     try {
       appendBooking(sheet, {
-        'Guest name': s.customer_details.name, 'Guest email': b.email, Trip: b.trip.name, 'Trip ID': s.metadata.trip, 'Start date': b.start, Travelers: b.group, Paid: kind === 'full' ? 'In full' : 'Deposit',
+        'Guest name': s.customer_details.name, 'Guest email': b.email, Trip: b.trip.name, 'Trip ID': s.metadata.trip, 'Start date': b.start, Travelers: b.group, Paid: kind === 'full' ? 'In full' : 'Deposit', Discount: b.discount ? b.discount + '%' : '',
         'App code': newCode(b.trip.code), 'What happened': (isTestKey(key) ? 'From a TEST payment. ' : '') + 'Paid. Waiting for the huts.'
       });
     } catch (e) {
@@ -353,7 +359,8 @@ function buildConfirmation(b, today, links) {
     return ['Night ' + (i + 1), hut + ', ' + longDate(addDays(b.start, i)).replace(/, \d+$/, '') + (b.refs[i] ? ' (booking code ' + b.refs[i] + ')' : '')];
   }), [['Meals', t.meals]], t.facts);
   if (b.full) rows.push(['Payment', 'Paid in full']);
-  else if (chargeDay > today) rows.push(['Balance', money(b.group * (t.price - t.deposit)) + ', charged ' + longDate(chargeDay)]);
+  else if (chargeDay > today) rows.push(['Balance', money(balanceOf(b)) + ', charged ' + longDate(chargeDay)]);
+  if (b.discount && !b.full) rows.push(['Discount', b.discount + '% off your balance' + (chargeDay > today ? ', already taken off the amount above' : '')]);
 
   var app = APP_LINKS.iphone || APP_LINKS.android;
   var sections = [
@@ -615,13 +622,34 @@ function readBooking(s, today) {
   var group = Number(meta.group);
   if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
   if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
-  var amount = group * (meta.kind === 'full' ? trip.price : trip.deposit);
-  if (s.currency !== 'usd' || s.amount_total !== amount * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + amount + ').' };
+  var before = group * (meta.kind === 'full' ? trip.price : trip.deposit), paid = before * 100;
+  if (s.currency !== 'usd' || s.amount_subtotal !== paid || s.amount_total !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
+  var off = readDiscount(s);
+  if (off == null) return { problem: 'The discount code on this booking couldn\'t be read, or isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the balance can\'t be worked out.' };
   return {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
-    amount: amount, first: firstName(guest.name), email: guest.email
+    amount: before, discount: off, first: firstName(guest.name), email: guest.email
   };
 }
+
+/**
+ * The percentage this booking's discount code takes off the balance: 0 without a code, null when it isn't a whole percentage we give, or can't be read.
+ * A code never changes the deposit. tools/stripe_balances.py takes the same percentage off the balance. The same in both email scripts.
+ * With a code, the Stripe key also needs to read Coupons and Promotion Codes.
+ */
+function readDiscount(s) {
+  if (!(s.discounts || []).length) return 0;
+  var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions/' + s.id + '?expand%5B%5D=discounts.promotion_code.promotion.coupon',
+    { headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'), 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
+  var status = res.getResponseCode();
+  if (status === 429 || status >= 500) throw new Error('Stripe: ' + status); // tried again at the next check
+  if (status !== 200) return null;
+  var code = JSON.parse(res.getContentText()).discounts[0].promotion_code, coupon = ((code || {}).promotion || {}).coupon || {}, percent = coupon.percent_off;
+  return percent >= 1 && percent <= MAX_DISCOUNT && percent % 1 === 0 ? percent : null;
+}
+
+/** What is still to pay after the deposit, in dollars, with any discount taken off. */
+function balanceOf(b) { return Math.round(b.group * (b.trip.price - b.trip.deposit) * (100 - b.discount)) / 100; }
 
 /* ---------- The three forms ---------- */
 
@@ -870,7 +898,7 @@ function stripeSessions(key, since) {
   var out = [], after = '', page;
   do {
     var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions?status=complete&limit=100&created%5Bgte%5D=' + Math.floor(since) + after,
-      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+      { headers: { Authorization: 'Bearer ' + key, 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
     page = JSON.parse(res.getContentText());
     if (res.getResponseCode() !== 200) throw new Error('Stripe: ' + ((page.error || {}).message || res.getResponseCode()));
     out = out.concat(page.data);
@@ -882,7 +910,7 @@ function stripeSessions(key, since) {
 function isTestKey(key) { return !/^(rk|sk)_live_/.test(key); }
 function nowSeconds() { return Math.floor(Date.now() / 1000); }
 function todayIso() { return Utilities.formatDate(new Date(), 'America/Denver', 'yyyy-MM-dd'); }
-function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(\.|$))/g, ','); } // cents only when there are any
 function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 /** First word of the name; empty (so "Hi there") when it isn't a plain name. */

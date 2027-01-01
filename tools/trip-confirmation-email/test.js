@@ -70,6 +70,8 @@ const env = {
       if (listDown === 'offline') throw new Error('DNS error');
       return { getResponseCode: () => listDown || 200, getContentText: () => typeof list === 'string' ? list : JSON.stringify({ trips: list }) };
     }
+    const one = /\/checkout\/sessions\/(cs_\d+)\?/.exec(url);
+    if (one) return { getResponseCode: () => codeStatus, getContentText: () => JSON.stringify({ discounts: [{ promotion_code: { promotion: { coupon: { percent_off: sessions.find(s => s.id === one[1]).percent } } } }] }) };
     const q = new URL(url).searchParams, since = +q.get('created[gte]'), after = q.get('starting_after');
     let found = sessions.filter(s => s.created >= since);
     if (after) found = found.slice(found.findIndex(s => s.id === after) + 1);
@@ -81,12 +83,14 @@ vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 const realSheet = env.BOOKINGS_SHEET; env.BOOKINGS_SHEET = ''; // most tests start from a fresh sheet
 
+let codeStatus = 200; // Stripe's answer when a discount code is looked up
+const withCode = (b, percent) => ({ ...b, percent, discounts: [{ promotion_code: 'promo_1' }] });
 const reset = (key = 'rk_live_x') => { mails = []; drafts = {}; forms = {}; sheet = null; sheetFile = true; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; list = JSON.parse(JSON.stringify(SITE_LIST)); listDown = 0; env.TRIPS = list; };
 const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
   return { id: 'cs_' + ++n, created: now, currency: 'usd', payment_status: 'paid', payment_intent: 'pi_' + n,
-    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
+    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), amount_subtotal: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
     client_reference_id: `${trip}_${start}_g${group}`, customer_details: { name: 'alex Morgan', email: 'guest@example.com' }, ...o.raw };
 };
 const run = () => env.checkConfirmations();
@@ -214,6 +218,16 @@ const tests = {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', kind: 'full', group: 3 }), ...sessions]; run();
     assert.equal(sheet.cells.length, 4); assert.equal(cell('Paid', undefined, 3), 'In full'); assert.equal(cell('Travelers', undefined, 3), '3'); assert.match(cell('App code', undefined, 3), /^VT-/);
   },
+  'discount code: noted in the sheet, and the confirmation has the lower balance'() {
+    env.setUpConfirmations(); sessions = [withCode(booking(), 10), withCode(booking(), 80)]; run();
+    assert.equal(cell('Discount', undefined, 2), '10%'); assert.equal(sheet.cells.length, 3);
+    for (const v of ['10%', '10', 10, 0.1]) {
+      reset(); confirmReady({ Discount: v }); cell('Email', 'Send to guest'); run();
+      for (const x of ['$1,170, charged May 28, 2027', '10% off your balance, already taken off the amount above']) assert(mails[0].text.includes(x), x + ' for ' + v);
+    }
+    reset(); confirmReady({ Discount: 0.1, Paid: 'In full' }); cell('Email', 'Send to guest'); run(); assert(!mails[0].text.includes('Discount'));
+    for (const v of ['ten', '80%', '$100', 1.5]) { reset(); confirmReady({ Discount: v }); cell('Email', 'Send to guest'); run(); assert.equal(mails.length, 0); assert(cell('What happened').includes('Discount must be'), v); }
+  },
   'website bookings that are odd, old or not trips are left out; test payments are marked'() {
     env.setUpConfirmations(); store.STRIPE_KEY = 'rk_test_x';
     sessions = [booking({ raw: { client_reference_id: null } }), booking({ raw: { amount_total: 100 } }), booking({ trip: 'other' }), booking({ raw: { metadata: {} } }), booking({ raw: { created: now - 2 * DAY } }), booking()]; run();
@@ -226,7 +240,7 @@ const tests = {
   },
   'setting up twice changes nothing; remaking the forms keeps the sheet'() {
     env.setUpConfirmations(); const s = sheet, before = { ...store }; env.setUpConfirmations(); assert.equal(sheet, s); assert.deepEqual(store, before); env.remakeForms(); assert.equal(sheet, s);
-    sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Trip ID');
+    sheet.cells.forEach(row => row.pop()); env.setUpConfirmations(); assert.equal(sheet.cells[0].at(-1), 'Discount');
   },
   'every title in the email has its image'() {
     confirmReady(); cell('Email', 'Send to guest'); run(); const h = mails[0].htmlBody, titles = h.match(/<h[12][^>]*>.*?<\/h[12]>/g); assert.equal(titles.length, 5);

@@ -26,6 +26,8 @@ var LINKEDIN = 'https://www.linkedin.com/company/contourexpeditions/';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
 var SLOW_BANK_DAYS = 8;     // tell OWNER when a bank payment is still not paid after this many days
 var BALANCE_DAYS = 45;
+var STRIPE_VERSION = '2026-09-30.endive'; // older versions leave the discount code out of the checkout
+var MAX_DISCOUNT = 50;      // percent; a bigger discount on a trip is a mistake, so OWNER is told
 var FULL_REFUND_DAYS = 90;
 
 // Every trip's name, price, huts and trip sheet, by its fixed ID. Comes from the website (loadTrips), which makes the list from its own
@@ -64,7 +66,7 @@ function sendSamples() {
       var t = TRIPS[slug];
       var mail = buildEmail({
         trip: t, kind: c[0], cleared: c[1] === 'paid', bank: false, group: 2, start: start,
-        amount: 2 * (c[0] === 'full' ? t.price : t.deposit), first: 'Alex', email: OWNER
+        amount: 2 * (c[0] === 'full' ? t.price : t.deposit), discount: 0, first: 'Alex', email: OWNER
       }, todayIso());
       send(OWNER, '[SAMPLE] ' + mail.subject, mail, false);
     });
@@ -148,13 +150,34 @@ function readBooking(s, today) {
   var group = Number(meta.group);
   if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
   if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
-  var amount = group * (meta.kind === 'full' ? trip.price : trip.deposit);
-  if (s.currency !== 'usd' || s.amount_total !== amount * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + amount + ').' };
+  var before = group * (meta.kind === 'full' ? trip.price : trip.deposit), paid = before * 100;
+  if (s.currency !== 'usd' || s.amount_subtotal !== paid || s.amount_total !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
+  var off = readDiscount(s);
+  if (off == null) return { problem: 'The discount code on this booking couldn\'t be read, or isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the balance can\'t be worked out.' };
   return {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
-    amount: amount, first: firstName(guest.name), email: guest.email
+    amount: before, discount: off, first: firstName(guest.name), email: guest.email
   };
 }
+
+/**
+ * The percentage this booking's discount code takes off the balance: 0 without a code, null when it isn't a whole percentage we give, or can't be read.
+ * A code never changes the deposit. tools/stripe_balances.py takes the same percentage off the balance. The same in both email scripts.
+ * With a code, the Stripe key also needs to read Coupons and Promotion Codes.
+ */
+function readDiscount(s) {
+  if (!(s.discounts || []).length) return 0;
+  var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions/' + s.id + '?expand%5B%5D=discounts.promotion_code.promotion.coupon',
+    { headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'), 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
+  var status = res.getResponseCode();
+  if (status === 429 || status >= 500) throw new Error('Stripe: ' + status); // tried again at the next check
+  if (status !== 200) return null;
+  var code = JSON.parse(res.getContentText()).discounts[0].promotion_code, coupon = ((code || {}).promotion || {}).coupon || {}, percent = coupon.percent_off;
+  return percent >= 1 && percent <= MAX_DISCOUNT && percent % 1 === 0 ? percent : null;
+}
+
+/** What is still to pay after the deposit, in dollars, with any discount taken off. */
+function balanceOf(b) { return Math.round(b.group * (b.trip.price - b.trip.deposit) * (100 - b.discount)) / 100; }
 
 /* ---------- The trip list from the website ---------- */
 
@@ -216,7 +239,7 @@ function buildEmail(b, today) {
   var trek = 'the ' + t.days + '-Day ' + t.short + ' Trek';
   var what = full ? 'payment' : 'deposit';
   var dates = longDate(b.start) + ' to ' + longDate(addDays(b.start, t.days - 1));
-  var balance = b.group * (t.price - t.deposit);
+  var balance = balanceOf(b);
   var chargeDay = addDays(b.start, -BALANCE_DAYS), refundDay = addDays(b.start, -FULL_REFUND_DAYS);
 
   var rows = [
@@ -226,6 +249,7 @@ function buildEmail(b, today) {
     [full ? 'Paid in full' : 'Deposit', money(b.amount) + (b.cleared ? (full ? '' : ' paid') : ', clearing from your bank')]
   ];
   if (!full) rows.push(['Balance', money(balance) + ', charged ' + longDate(chargeDay)]);
+  if (b.discount) rows.push(['Discount', b.discount + '% off your balance, already taken off the amount above']);
 
   if (!b.cleared) {
     return layout({
@@ -369,7 +393,7 @@ function stripeSessions(key, since) {
   var out = [], after = '', page;
   do {
     var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions?status=complete&limit=100&created%5Bgte%5D=' + Math.floor(since) + after,
-      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+      { headers: { Authorization: 'Bearer ' + key, 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
     page = JSON.parse(res.getContentText());
     if (res.getResponseCode() !== 200) throw new Error('Stripe: ' + ((page.error || {}).message || res.getResponseCode()));
     out = out.concat(page.data);
@@ -381,7 +405,7 @@ function stripeSessions(key, since) {
 function isTestKey(key) { return !/^(rk|sk)_live_/.test(key); }
 function nowSeconds() { return Math.floor(Date.now() / 1000); }
 function todayIso() { return Utilities.formatDate(new Date(), 'America/Denver', 'yyyy-MM-dd'); }
-function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
+function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(\.|$))/g, ','); } // cents only when there are any
 function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 /** First word of the name; empty (so "Hi there") when it isn't a plain name. */

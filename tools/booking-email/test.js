@@ -31,6 +31,8 @@ const env = {
       if (listDown === 'offline') throw new Error('DNS error');
       return { getResponseCode: () => listDown || 200, getContentText: () => typeof list === 'string' ? list : JSON.stringify({ trips: list }) };
     }
+    const one = /\/checkout\/sessions\/(cs_\d+)\?/.exec(url);
+    if (one) return { getResponseCode: () => codeStatus, getContentText: () => JSON.stringify({ discounts: [{ promotion_code: { promotion: { coupon: { percent_off: sessions.find(s => s.id === one[1]).percent } } } }] }) };
     const q = new URL(url).searchParams, since = +q.get('created[gte]'), after = q.get('starting_after');
     let found = sessions.filter(s => s.created >= since);
     if (after) found = found.slice(found.findIndex(s => s.id === after) + 1);
@@ -41,12 +43,14 @@ const env = {
 vm.createContext(env);
 vm.runInContext(fs.readFileSync(path.join(__dirname, 'Code.gs'), 'utf8'), env);
 
+let codeStatus = 200; // Stripe's answer when a discount code is looked up
+const withCode = (b, percent) => ({ ...b, percent, discounts: [{ promotion_code: 'promo_1' }] });
 const reset = (key = 'rk_live_x') => { mails = []; sessions = []; failSend = false; stripeCode = 200; now = Date.parse('2027-01-10T18:00:00Z') / 1000; store = { STRIPE_KEY: key, START: String(now - 3600) }; list = JSON.parse(JSON.stringify(SITE_LIST)); listDown = 0; env.TRIPS = list; };
 const booking = (o = {}) => {
   const trip = o.trip || 'swiss-via-alpina', kind = o.kind || 'deposit', group = o.group || 2, start = o.start || '2027-07-12';
   const t = env.TRIPS[trip] || { price: 1, deposit: 1 };
   return { id: 'cs_' + ++n, created: now, currency: 'usd', payment_status: 'paid', payment_intent: 'pi_' + n,
-    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
+    amount_total: 100 * group * (kind === 'full' ? t.price : t.deposit), amount_subtotal: 100 * group * (kind === 'full' ? t.price : t.deposit), metadata: { trip, kind, group: String(group) },
     client_reference_id: `${trip}_${start}_g${group}`, customer_details: { name: 'alex Morgan', email: 'guest@example.com' }, ...o.raw };
 };
 const run = () => env.checkBookings();
@@ -64,6 +68,21 @@ const tests = {
     assert.equal(m.to, 'guest@example.com'); assert.equal(m.bcc, 'zane@contour-expeditions.com'); assert.equal(m.replyTo, 'bookings@contour-expeditions.com'); assert.equal(m.from_, 'Zane at Contour Expeditions <bookings@contour-expeditions.com>');
     assert.equal(m.subject, 'We\u2019ve received your deposit: Via Alpina, July 12, 2027');
     for (const body of [m.text, m.htmlBody]) for (const x of ['Hi Alex,', 'Thank you for booking the 4-Day Via Alpina Trek. We have your deposit', 'Swiss Via Alpina, Best of the Bernese Oberland (4 days / 3 nights)', 'July 12, 2027 to July 15, 2027', '$400 paid', '$1,300, charged May 28, 2027', 'April 13, 2027', '3 business days', 'charged to your card. 45 days before', 'remaining $1,300 to the same method of payment used today']) assert(body.includes(x), x);
+  },
+  'discount code: off the balance, never the deposit'() {
+    sessions = [withCode(booking(), 10), withCode(booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 }), 10)]; run();
+    assert(mails.every(m => m.to === 'guest@example.com'));
+    for (const x of ['$400 paid', '$1,170, charged May 28, 2027', 'remaining $1,170 to', 'Discount: 10% off your balance, already taken off the amount above']) assert(mails[0].text.includes(x), x);
+    for (const x of ['$600 paid', '$1,590.30, charged']) assert(mails[1].text.includes(x), x);
+  },
+  'a discount that isn\'t a percentage we give, or that changed the deposit, goes to Zane'() {
+    sessions = [withCode(booking(), 80), withCode(booking(), 7.5), withCode(booking(), null), { ...booking(), amount_total: 36000, total_details: { amount_discount: 4000 } }]; run();
+    assert.equal(mails.length, 4); assert(mails.every(m => m.to === 'zane@contour-expeditions.com' && m.text.includes('NOT been emailed')));
+  },
+  'a code the key may not read goes to Zane; Stripe being down is tried again'() {
+    sessions = [withCode(booking(), 10)]; codeStatus = 500; try { run(); } catch (e) {} assert.equal(mails.filter(m => m.to === 'guest@example.com').length, 0);
+    codeStatus = 200; run(); assert.equal(mails.filter(m => m.to === 'guest@example.com').length, 1);
+    reset(); sessions = [withCode(booking(), 10)]; codeStatus = 403; run(); codeStatus = 200; assert.equal(mails.length, 1); assert.equal(mails[0].to, 'zane@contour-expeditions.com');
   },
   'Vajolet, 3 people'() {
     sessions = [booking({ trip: 'dolomites-hut-to-hut-vajolet', group: 3 })]; run();
@@ -141,7 +160,7 @@ const out = process.argv[2];
 if (out) {
   reset(); fs.mkdirSync(out, { recursive: true });
   const bank = booking({ raw: { payment_status: 'unpaid' } });
-  sessions = [booking(), bank, booking({ trip: 'dolomites-hut-to-hut-vajolet' }), booking({ kind: 'full', start: '2027-02-12' })]; run();
-  ['via-alpina-deposit', 'via-alpina-bank-clearing', 'vajolet-deposit', 'via-alpina-full'].forEach((f, i) => fs.writeFileSync(path.join(out, f + '.html'), mails[i].htmlBody));
+  sessions = [booking(), bank, booking({ trip: 'dolomites-hut-to-hut-vajolet' }), booking({ kind: 'full', start: '2027-02-12' }), withCode(booking(), 10)]; run();
+  ['via-alpina-deposit', 'via-alpina-bank-clearing', 'vajolet-deposit', 'via-alpina-full', 'via-alpina-discount'].forEach((f, i) => fs.writeFileSync(path.join(out, f + '.html'), mails[i].htmlBody));
 }
 process.exit(bad ? 1 : 0);

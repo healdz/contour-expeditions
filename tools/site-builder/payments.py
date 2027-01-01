@@ -10,6 +10,12 @@ How it works (set up 2026-12-18):
 - The reserve page passes trip, start date and group to Stripe as client_reference_id,
   e.g. "swiss-via-alpina_2027-07-12_g2". The balance job reads the start date from it.
 
+Discount codes (built 2026-12-31): a code comes off the balance, never the deposit (owner). Each "deposit" link has a second line,
+"Trip balance (not due today)", at $0, and allow_promotion_codes on. Codes are Stripe promotion codes on a percentage coupon limited (applies_to)
+to that one product, so Stripe checks and counts the code, the deposit stays whole, and the code never works on merchandise or "full" links.
+stripe_balances.py takes the percentage off the balance. How to make one: tools/trip-codes.md.
+- A new trip's "deposit" links need the same $0 line (sandbox product prod_VujQRdqI62TFBh, price_1UstxeFGdtFHYF74Poc85nZh). The coupon stays the same.
+
 MODE:
 - "off":  no payment step on the site.
 - "test": payment step appears only after visiting /reserve?pay=test (sandbox links, test cards).
@@ -29,14 +35,12 @@ PAYMENTS = {
         "links": {
             "test": {
                 "deposit": {
-                    1: "https://book.stripe.com/test_dRm8wP0vz5cl11o29rds402",
-                    2: "https://book.stripe.com/test_dRmaEX1zD20911og0hds403",
-                    3: "https://book.stripe.com/test_8x228ra69209eSe3dvds404",
-                    4: "https://book.stripe.com/test_4gM14n6TX48hbG229rds405",
-                    5: "https://book.stripe.com/test_fZufZh0vz8oxaBY3dvds406",
-                    6: "https://book.stripe.com/test_3cI7sLfqt7kt4dAbK1ds407",
-                    7: "https://book.stripe.com/test_14A00j925dIRaBYdS9ds408",
-                    8: "https://book.stripe.com/test_dRmdR9fqt2094dAcO5ds409",
+                    1: "https://book.stripe.com/test_3cIcN5badeMV4dAcO5ds40B",
+                    2: "https://book.stripe.com/test_dRm5kDdil5cl39wcO5ds40A",
+                    3: "https://book.stripe.com/test_fZu4gz3HLgV39xU3dvds40C",
+                    4: "https://book.stripe.com/test_4gM14na69dIR11og0hds40D",
+                    5: "https://book.stripe.com/test_28EbJ1a699sB8tQ29rds40E",
+                    6: "https://book.stripe.com/test_bJe9AT5PTgV37pMcO5ds40F",
                 },
                 "full": {
                     1: "https://book.stripe.com/test_00w9AT2DHawF6lIcO5ds40a",
@@ -45,8 +49,6 @@ PAYMENTS = {
                     4: "https://book.stripe.com/test_eVq9AT7Y1bAJ5hE29rds40d",
                     5: "https://book.stripe.com/test_aFa28r7Y148h11o4hzds40e",
                     6: "https://book.stripe.com/test_7sY7sL7Y1dIRh0m5lDds40f",
-                    7: "https://book.stripe.com/test_00wcN5guxfQZ25seWdds40g",
-                    8: "https://book.stripe.com/test_9B6bJ1emp9sBbG26pHds40h",
                 },
             },
             "live": {"deposit": {}, "full": {}},
@@ -62,12 +64,12 @@ PAYMENTS = {
         "links": {
             "test": {
                 "deposit": {
-                    1: "https://book.stripe.com/test_9B6eVd9255cl7pM8xPds40i",
-                    2: "https://book.stripe.com/test_dRmdR9empbAJbG23dvds40j",
-                    3: "https://book.stripe.com/test_4gM14n2DHawF9xUg0hds40k",
-                    4: "https://book.stripe.com/test_28E00j92534dfWi8xPds40l",
-                    5: "https://book.stripe.com/test_7sY9ATempawF6lI8xPds40m",
-                    6: "https://book.stripe.com/test_eVqfZh5PT34deSe5lDds40n",
+                    1: "https://book.stripe.com/test_28E00jceheMVcK63dvds40G",
+                    2: "https://book.stripe.com/test_28E3cv0vz34dfWi5lDds40H",
+                    3: "https://book.stripe.com/test_fZucN57Y134d7pMcO5ds40I",
+                    4: "https://book.stripe.com/test_fZuaEXfqt48hbG2g0hds40J",
+                    5: "https://book.stripe.com/test_bJedR99252096lI4hzds40K",
+                    6: "https://book.stripe.com/test_dRm4gzfqtbAJdOadS9ds40L",
                 },
                 "full": {
                     1: "https://book.stripe.com/test_cNicN5a695cl5hE01jds40u",
