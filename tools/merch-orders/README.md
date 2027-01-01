@@ -7,7 +7,7 @@ Takes the shop's orders. `Code.gs` runs in Google Apps Script, in Contour's own 
 
 Without a Printful key, the email has everything needed to enter the order by hand. If something doesn't add up, or Printful refuses the order, the email says so and nothing is sent on. The customer's receipt comes from Stripe.
 
-The copy in Google was brought up to date on 2026-12-31 (version 4 of the deployment, still in test mode).
+The copy in Google was brought up to date on 2026-12-31 (version 6 of the deployment, with the clothing colors and discount codes, still in test mode). Zane allowed it to read the codes Sheet the same day, and carts with an at-cost code came out right to the cent.
 
 Built 2026-12-30. Installed 2026-12-30 in **test mode** (Stripe sandbox key, no Printful key) as "Merchandise orders", script ID `1Gdv94WbE16VgN7s1oQNLxYmVouvz35uY3wM0KZy0_YdpWbSOQ89Poomv`, web app address:
 
