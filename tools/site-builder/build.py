@@ -34,7 +34,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 172
+VER = 173
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1879,6 +1879,9 @@ def build_gallery():
 
 # Web address of the order script (tools/merch-orders), which opens the Stripe payment page. Empty: the payment button only shows a note.
 SHOP_ORDERS = os.environ.get("CONTOUR_SHOP_ORDERS", "")
+# True: the shop still looks closed, and only someone who opens /merchandise#code=<their code> can order (for Zane's first orders). The order script checks the code itself.
+SHOP_PRIVATE = bool(os.environ.get("CONTOUR_SHOP_PRIVATE", ""))
+SHOP_PUBLIC = bool(SHOP_ORDERS) and not SHOP_PRIVATE
 
 
 def build_shop():
@@ -1892,6 +1895,7 @@ def build_shop():
         items = json.load(f)
     items.pop("about")
     items["orders"] = SHOP_ORDERS
+    items["private"] = SHOP_PRIVATE
     with open(os.path.join(out, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.SHOP = " + json.dumps(items, ensure_ascii=False) + ";\n")
     body = '''    <section class="hero hero-small sh-hero">
@@ -1902,7 +1906,7 @@ def build_shop():
       </div>
     </section>
     <section class="sh-choice" aria-labelledby="sh-ch"><div class="container">
-      <h2 id="sh-ch">Which Kind Would You Like?</h2>''' + ('' if SHOP_ORDERS else '<p class="sh-soon">Our shop is new. Have a look around and see what you like. You can\'t order online yet, and prices may still change.</p>') + '''
+      <h2 id="sh-ch">Which Kind Would You Like?</h2>''' + ('' if SHOP_PUBLIC else '<p class="sh-soon">Our shop is new. Have a look around and see what you like. You can\'t order online yet, and prices may still change.</p>') + '''
       <div class="sh-two">
         <a href="#trip-merch"><img src="assets/shop/hoodie-hex-men-via-alpina.jpg" alt="Back of a black hoodie with the Swiss Via Alpina map on it" width="1200" height="1200"><span><b>Trip Merch</b><span>Merch customized with the topography of your trip. Pick from any of the trips we offer and the type of merch you're looking for.</span><span class="btn">Pick a Trip</span></span></a>
         <a href="#contour-merch"><img src="assets/shop/fivepanel-khaki.jpg" alt="Khaki five-panel hat with our stitched logo" width="1200" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
@@ -1913,10 +1917,11 @@ def build_shop():
     <section class="container sh-returns" id="returns"><h2>Returns</h2><p>Each item is made after you order it, so we can't take returns or exchanges for the wrong size or a change of mind. If your item arrives damaged, misprinted or isn't what you ordered, <a href="contact.html">contact us</a> within 30 days of delivery with your order number and a photo. We'll replace it or refund you.</p></section>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
-      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub"><span>Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p class="sh-rl">Items are made to order. <a href="#returns" id="sh-rl">See our return rules</a></p><p id="sh-note" role="status" hidden></p></div></dialog>'''
+      <form id="sh-code" hidden><label for="sh-ci">Discount code</label><div><input id="sh-ci" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"><button class="btn" type="submit">Apply</button></div><p id="sh-cn" role="status" hidden></p></form>
+      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub sh-off" id="sh-offrow" hidden><span>Discount <button id="sh-cx" type="button">Remove</button></span><span id="sh-off"></span></div><div class="sh-sub"><span id="sh-sl">Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p class="sh-rl">Items are made to order. <a href="#returns" id="sh-rl">See our return rules</a></p><p id="sh-note" role="status" hidden></p></div></dialog>'''
     page("merchandise.html", "Contour Merchandise", "Hoodies, T-shirts, hats, mugs, bottles and stickers from Contour Expeditions, with the contour map of your trip or with our logo.", "about", body,
          head_extra=f'\n  <link rel="stylesheet" href="assets/shop/shop.css?v={VER}">',
-         scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=bool(SHOP_ORDERS))
+         scripts_extra=f'  <script src="assets/shop/data.js?v={VER}"></script>\n  <script src="assets/shop/shop.js?v={VER}"></script>', index=SHOP_PUBLIC)
 
 
 def build_merchandise():

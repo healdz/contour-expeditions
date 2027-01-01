@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Oswald:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="assets/shop/shop.css?v=172">
-  <link rel="stylesheet" href="assets/css/styles.css?v=172">
+  <link rel="stylesheet" href="assets/shop/shop.css?v=173">
+  <link rel="stylesheet" href="assets/css/styles.css?v=173">
 </head>
 <body data-root="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +88,8 @@
     <section class="container sh-returns" id="returns"><h2>Returns</h2><p>Each item is made after you order it, so we can't take returns or exchanges for the wrong size or a change of mind. If your item arrives damaged, misprinted or isn't what you ordered, <a href="contact">contact us</a> within 30 days of delivery with your order number and a photo. We'll replace it or refund you.</p></section>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>
     <dialog id="sh-basket" aria-labelledby="sh-bh"><div class="sh-panel"><header><h2 id="sh-bh">Your Cart</h2><button id="sh-close" type="button" aria-label="Close">×</button></header><ul id="sh-lines"></ul>
-      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub"><span>Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p class="sh-rl">Items are made to order. <a href="#returns" id="sh-rl">See our return rules</a></p><p id="sh-note" role="status" hidden></p></div></dialog>
+      <form id="sh-code" hidden><label for="sh-ci">Discount code</label><div><input id="sh-ci" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"><button class="btn" type="submit">Apply</button></div><p id="sh-cn" role="status" hidden></p></form>
+      <div class="sh-sub"><span>Items</span><span id="sh-items">$0</span></div><div class="sh-sub sh-off" id="sh-offrow" hidden><span>Discount <button id="sh-cx" type="button">Remove</button></span><span id="sh-off"></span></div><div class="sh-sub"><span id="sh-sl">Shipping in the US</span><span id="sh-ship">$0</span></div><p id="sh-free" hidden></p><div class="sh-tot"><span>Total</span><span id="sh-total">$0</span></div><button id="sh-pay" class="btn" type="button">Go to Payment</button><p class="sh-rl">Items are made to order. <a href="#returns" id="sh-rl">See our return rules</a></p><p id="sh-note" role="status" hidden></p></div></dialog>
     <section class="section cta-band" aria-label="What to do next">
       <div class="container">
         <h2>Planning Your Next Trip?</h2>
@@ -143,8 +144,8 @@
       </div>
     </div>
   </footer>
-  <script src="assets/shop/data.js?v=172"></script>
-  <script src="assets/shop/shop.js?v=172"></script>
-  <script src="assets/js/main.js?v=172"></script>
+  <script src="assets/shop/data.js?v=173"></script>
+  <script src="assets/shop/shop.js?v=173"></script>
+  <script src="assets/js/main.js?v=173"></script>
 </body>
 </html>
