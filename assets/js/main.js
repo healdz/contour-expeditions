@@ -195,9 +195,9 @@
     var when = startDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var ref = tripSel.value + "_" + start + "_g" + group;
     var email = (form.querySelector('[name="email"]') || {}).value || "";
-    // A discount code comes off the balance, never the deposit (owner, 2026-12-31). Stripe checks it on the payment page
-    var typed = ((form.querySelector("#f-code") || {}).value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
-    var code = kind === "deposit" ? typed : "";
+    // A discount code comes off the whole trip price. With a deposit, all of it comes off the balance, never the deposit (owner, 2026-12-31).
+    // Stripe checks the code on the payment page
+    var code = ((form.querySelector("#f-code") || {}).value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
     var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "") +
       (code ? "&prefilled_promo_code=" + encodeURIComponent(code) : "");
     var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
@@ -223,12 +223,12 @@
     }
     return {
       kind: "full",
-      unusedCode: typed,
+      code: code,
       options: options,
       ref: ref,
       url: url,
-      amount: money(trip.price * group) + " in full",
-      button: "Pay " + money(trip.price * group) + " →",
+      amount: money(trip.price * group) + " in full" + (code ? ", before discount code " + code : ""),
+      button: code ? "Continue to Payment →" : "Pay " + money(trip.price * group) + " →",
       summary: trip.name + " for " + who + ", starting " + when + ". " + (early ? "The full " : "Your trip starts within " + trip.balance_days +
         " days, so the full ") + money(trip.price) + " per person (" + money(trip.price * group) + ") is " + (early ? "paid today, with no balance to pay later." : "due now."),
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
@@ -344,8 +344,8 @@
       var options = pay && pay.options;
       choiceBox.hidden = !options;
       var codeBox = bookingForm.querySelector(".discount-field");
-      codeBox.hidden = !pay || (pay.kind === "full" && !options); // codes need a balance to come off, on trips paid online
-      codeBox.querySelector("input").disabled = !pay || pay.kind === "full";
+      codeBox.hidden = !pay; // codes only work on trips paid online
+      codeBox.querySelector("input").disabled = !pay;
       choiceBox.querySelectorAll("input").forEach(function (r) {
         r.disabled = !options; // kept out of the booking email when there is nothing to choose
         if (!options) return;
@@ -386,9 +386,9 @@
         row(dl, pay ? "Due today" : "Deposit to book", money((pay && pay.kind === "full" ? per : depositEach) * g.n), "due");
         if (pay && pay.code) {
           row(dl, "Discount code", pay.code);
-          note.textContent = "The discount comes off your balance, not your deposit. We check the code on the payment page, and your booking email shows the new balance.";
-        } else if (pay && pay.unusedCode) {
-          note.textContent = "Discount codes come off the balance, so your code can't be used when you pay the full price today.";
+          note.textContent = pay.kind === "deposit"
+            ? "The amounts above are before your discount. It comes off your balance, not your deposit. We check the code on the payment page, and your booking email shows the new balance."
+            : "The amounts above are before your discount. The payment page shows the price with your code.";
         }
       }
       if (!t.confirmed && !note.textContent) note.textContent = "Sample price. We confirm the final price before you pay.";

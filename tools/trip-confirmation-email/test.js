@@ -223,9 +223,9 @@ const tests = {
     assert.equal(cell('Discount', undefined, 2), '10%'); assert.equal(sheet.cells.length, 3);
     for (const v of ['10%', '10', 10, 0.1]) {
       reset(); confirmReady({ Discount: v }); cell('Email', 'Send to guest'); run();
-      for (const x of ['$1,170, charged May 28, 2027', '10% off your balance, already taken off the amount above']) assert(mails[0].text.includes(x), x + ' for ' + v);
+      for (const x of ['$1,130, charged May 28, 2027', '10% off the trip price, already taken off the balance above']) assert(mails[0].text.includes(x), x + ' for ' + v);
     }
-    reset(); confirmReady({ Discount: 0.1, Paid: 'In full' }); cell('Email', 'Send to guest'); run(); assert(!mails[0].text.includes('Discount'));
+    reset(); confirmReady({ Discount: 0.1, Paid: 'In full' }); cell('Email', 'Send to guest'); run(); assert(mails[0].text.includes('Discount: 10% off the trip price\n'));
     for (const v of ['ten', '80%', '$100', 1.5]) { reset(); confirmReady({ Discount: v }); cell('Email', 'Send to guest'); run(); assert.equal(mails.length, 0); assert(cell('What happened').includes('Discount must be'), v); }
   },
   'website bookings that are odd, old or not trips are left out; test payments are marked'() {

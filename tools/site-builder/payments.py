@@ -10,11 +10,13 @@ How it works (set up 2026-12-18):
 - The reserve page passes trip, start date and group to Stripe as client_reference_id,
   e.g. "swiss-via-alpina_2027-07-12_g2". The balance job reads the start date from it.
 
-Discount codes (built 2026-12-31): a code comes off the balance, never the deposit (owner). Each "deposit" link has a second line,
-"Trip balance (not due today)", at $0, and allow_promotion_codes on. Codes are Stripe promotion codes on a percentage coupon limited (applies_to)
-to that one product, so Stripe checks and counts the code, the deposit stays whole, and the code never works on merchandise or "full" links.
-stripe_balances.py takes the percentage off the balance. How to make one: tools/trip-codes.md.
-- A new trip's "deposit" links need the same $0 line (sandbox product prod_VujQRdqI62TFBh, price_1UstxeFGdtFHYF74Poc85nZh). The coupon stays the same.
+Discount codes (built 2026-12-31): a percentage off the whole trip price. With a deposit, all of it comes off the balance, never the deposit
+(owner). Each "deposit" link has a second line, "Trip balance (not due today)", at $0. Codes are Stripe promotion codes on a percentage coupon
+limited (applies_to) to that product and the trips' "full" products: on a deposit Stripe checks and counts the code but takes nothing off,
+and stripe_balances.py takes the discount off the balance. Paying in full, Stripe takes it off. Never add a "deposit" product to the coupon.
+How to make a code: tools/trip-codes.md.
+- A new trip's "deposit" links need the same $0 line (sandbox product prod_VujQRdqI62TFBh, price_1UstxeFGdtFHYF74Poc85nZh), and its
+  "full" product must be on the coupon, which means a new coupon: Stripe can't change applies_to later.
 
 MODE:
 - "off":  no payment step on the site.
