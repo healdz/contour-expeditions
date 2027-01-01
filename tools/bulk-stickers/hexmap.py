@@ -23,7 +23,8 @@ def land(name, stops):
 ALPS = [(0, "#a9c08a"), (.3, "#c6d3a0"), (.52, "#e6dfb9"), (.72, "#e3cdb0"), (.88, "#dcd6cf"), (1, "#f4f2ee")]   # meadow, pasture, scree, rock, snow
 
 COAST = [(0, "#efe3bd"), (.1, "#e3dfb0"), (.3, "#c9d5a0"), (.6, "#a9c08a"), (1, "#8fac78")]   # sand, fields, wooded hills
-STOPS = {"vajolet": ALPS, "via-alpina": ALPS, "fishermens": COAST}
+VOLCANO = [(0, "#b3c088"), (.18, "#d3cf98"), (.34, "#dfc8a0"), (.48, "#d2b9a0"), (.58, "#d9d5d0"), (.7, "#eef3f5"), (1, "#ffffff")]   # grassland, dry slopes, rock, then ice from approx. 5,100 m
+STOPS = {"chimborazo": VOLCANO, "vajolet": ALPS, "via-alpina": ALPS, "fishermens": COAST}
 
 NAME = open(os.path.join(HERE, "name-block.svg")).read().split(">", 1)[1].rsplit("</svg>", 1)[0]   # CONTOUR, a bar, EXPEDITIONS: Oswald Bold, outlined, 1000 x 441
 

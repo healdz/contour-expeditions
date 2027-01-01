@@ -38,7 +38,8 @@ S = {"1 Logo, name to the right": logo_name(), "2 Black rectangle": shop("st-wor
      "5 Vajolet hexagon, white, map only": hexagon("vajolet", False, False), "5 Vajolet hexagon, white, with route": hexagon("vajolet", True, False),
      "6 Fishermen's hexagon, color": hexagon("fishermens"), "6 Fishermen's hexagon, white": hexagon("fishermens", color=False),
      "7 Via Alpina hexagon, color, map only": hexagon("via-alpina", False), "7 Via Alpina hexagon, color, with route": hexagon("via-alpina"),
-     "7 Via Alpina hexagon, white, map only": hexagon("via-alpina", False, False), "7 Via Alpina hexagon, white, with route": hexagon("via-alpina", True, False)}   # 4 in high
+     "7 Via Alpina hexagon, white, map only": hexagon("via-alpina", False, False), "7 Via Alpina hexagon, white, with route": hexagon("via-alpina", True, False),
+     "8 Chimborazo hexagon, color, map only": hexagon("chimborazo", False)}   # 4 in high
 
 if __name__ == "__main__":
     out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True); n = [0]
@@ -57,11 +58,12 @@ if __name__ == "__main__":
     px = 170; hexes = font + f'''<body style="width:1500px;height:1860px;color:{INK};background:#d5d9da"><div style="{row};padding-top:70px">{fig(k[8], "C: WHITE, MAP ONLY")}{fig(k[9], "D: WHITE, WITH THE TREK'S ROUTE")}</div><div style="{row};padding-top:90px">{fig(k[6], "A: COLOR, MAP ONLY")}{fig(k[7], "B: COLOR, WITH THE TREK'S ROUTE")}</div></body>'''
     fish = font + f'''<body style="width:1500px;height:930px;color:{INK};background:#d5d9da"><div style="{row};padding-top:70px">{fig(k[10], "FISHERMEN'S TRAIL, COLOR")}{fig(k[11], "FISHERMEN'S TRAIL, WHITE")}</div></body>'''
     alps = font + f'''<body style="width:1500px;height:1760px;color:{INK};background:#d5d9da"><div style="{row};padding-top:60px">{fig(k[12], "A: COLOR, MAP ONLY")}{fig(k[13], "B: COLOR, WITH THE ROUTE")}</div><div style="{row};padding-top:70px">{fig(k[14], "C: BLACK AND WHITE, MAP ONLY")}{fig(k[15], "D: BLACK AND WHITE, WITH THE ROUTE")}</div></body>'''
+    chim = font + f'''<body style="width:1000px;height:930px;color:{INK};background:#d5d9da"><div style="{row};padding-top:70px">{fig(k[16], "CHIMBORAZO, COLOR")}</div></body>'''
     only = sys.argv[2] if len(sys.argv) > 2 else ""; jobs = [j for j in jobs if j["n"].startswith(only)]   # stickers.py OUT 6: print files for number 6 only
-    json.dump(dict(jobs=jobs, board=html, hexes=hexes, fish=fish, alps=alps), open("/tmp/bulk.json", "w"))
+    json.dump(dict(jobs=jobs, board=html, hexes=hexes, fish=fish, alps=alps, chim=chim), open("/tmp/bulk.json", "w"))
     open("/tmp/bulk.js", "w").write("""const {chromium}=require('playwright'),fs=require('fs');(async()=>{const o=process.argv[2],D=JSON.parse(fs.readFileSync('/tmp/bulk.json'));const b=await chromium.launch();
 const go=async(p,h)=>{await p.setContent(h,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);if(!await p.evaluate(()=>document.fonts.check('500 20px Oswald')&&[...document.fonts].some(f=>f.family.includes('Oswald')&&f.status=='loaded'))&&h.includes('<text'))throw 'Oswald did not load'};
 for(const j of D.jobs){const p=await b.newPage({viewport:{width:Math.ceil(j.w*96),height:Math.ceil(j.h*96)},deviceScaleFactor:6.25});await go(p,j.html);
 await p.screenshot({path:`${o}/${j.n}.png`,omitBackground:true,clip:{x:0,y:0,width:j.w*96,height:j.h*96}});await p.pdf({path:`${o}/${j.n}.pdf`,width:j.w+'in',height:j.h+'in',printBackground:true,pageRanges:'1'});await p.close()}
-const p=await b.newPage({viewport:{width:1500,height:1620},deviceScaleFactor:2});await go(p,D.board);await p.screenshot({path:o+'/Bulk stickers, all four.png'});await p.setViewportSize({width:1500,height:1860});await go(p,D.hexes);await p.screenshot({path:o+'/Vajolet hexagon sticker.png'});await p.setViewportSize({width:1500,height:930});await go(p,D.fish);await p.screenshot({path:o+"/Fishermen's Trail hexagon sticker.png"});await p.setViewportSize({width:1500,height:1760});await go(p,D.alps);await p.screenshot({path:o+'/Via Alpina hexagon sticker.png'});await b.close()})()""")
+const p=await b.newPage({viewport:{width:1500,height:1620},deviceScaleFactor:2});await go(p,D.board);await p.screenshot({path:o+'/Bulk stickers, all four.png'});await p.setViewportSize({width:1500,height:1860});await go(p,D.hexes);await p.screenshot({path:o+'/Vajolet hexagon sticker.png'});await p.setViewportSize({width:1500,height:930});await go(p,D.fish);await p.screenshot({path:o+"/Fishermen's Trail hexagon sticker.png"});await p.setViewportSize({width:1500,height:1760});await go(p,D.alps);await p.screenshot({path:o+'/Via Alpina hexagon sticker.png'});await p.setViewportSize({width:1000,height:930});await go(p,D.chim);await p.screenshot({path:o+'/Chimborazo hexagon sticker.png'});await b.close()})()""")
     subprocess.run(["node", "/tmp/bulk.js", out], check=True)
