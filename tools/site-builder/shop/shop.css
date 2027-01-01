@@ -2,7 +2,7 @@
 #shop :is(h1, h2, h3, p, .sh-lab) { background: #fff; box-shadow: 0 0 14px 12px #fff; }
 #shop :is(.sh-banner, .sh-chosen) :is(h2, h3, p) { background: none; box-shadow: none; }
 .sh-sec { padding: 2.8rem 0 2.5rem; scroll-margin-top: var(--header-h); } .sh-sec h2 { margin: 0; width: fit-content; } .sh-lead { margin: .5rem 0 0; font-size: 1.1rem; max-width: 46rem; width: fit-content; } .sh-logo .container { border-top: 1px solid var(--rule); padding-top: 2.8rem; } .sh-logo { padding-top: 0; }
-body.sh-viewing :is(.sh-hero, .sh-choice), body.sh-bottle .sh-freeline { display: none; } .sh-first { padding-top: 1rem; }
+body.sh-viewing :is(.sh-hero, .sh-choice) { display: none; } .sh-first { padding-top: 1rem; }
 .sh-hexes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; }
 .sh-big { grid-template-columns: repeat(6, 1fr); gap: .8rem; margin-top: 1.4rem; }
 .sh-hexes button { background: #fff; border: 2px solid transparent; border-radius: 8px; padding: .5rem .25rem .45rem; cursor: pointer; font: 500 .8rem/1.25 var(--font-body); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
@@ -39,7 +39,6 @@ body.sh-viewing :is(.sh-hero, .sh-choice), body.sh-bottle .sh-freeline { display
 #sh-lines { list-style: none; margin: 1rem 0; padding: 0; flex: 1; overflow: auto; } #sh-lines li { display: flex; gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--rule); } #sh-lines img { width: 72px; height: 90px; object-fit: cover; border-radius: 4px; } #sh-lines div { flex: 1; } #sh-lines div > span:not(.sh-qty) { display: block; color: var(--slate); font-size: .9rem; margin-bottom: .4rem; }
 .sh-tot { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.15rem; border-top: 2px solid var(--ink); padding-top: .8rem; } #sh-pay { width: 100%; justify-content: center; margin-top: .8rem; } #sh-pay:disabled { opacity: .45; } #sh-note { margin: .8rem 0 0; }
 #sh-open[hidden] { display: none; } .sh-one { grid-template-columns: 1fr; } .sh-one .sh-main { grid-column: 1; }
-.sh-shipping { margin: 1.4rem auto 1.5rem; text-align: center; }
 .sh-sub { display: flex; justify-content: space-between; padding-top: .5rem; } #sh-free { margin: .4rem 0 0; color: var(--accent); font-weight: 600; }
 .sh-choice { padding: 2.4rem 0 0; } .sh-choice h2 { text-align: center; margin: 0 auto 1.3rem; width: fit-content; background: #fff; box-shadow: 0 0 14px 12px #fff; }
 .sh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; } .sh-two > a { display: grid; grid-template-columns: 40% 1fr; background: #fff; border: 2px solid var(--rule); border-radius: 6px; overflow: hidden; text-decoration: none; color: var(--ink); }
