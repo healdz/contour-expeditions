@@ -20,6 +20,7 @@ Send the code, or a link that fills it in: `https://contour-expeditions.com/rese
 1. In Stripe, open **Product catalog**, then **Coupons**. For another 10% code, open **10% off your trip**. For another percentage, click **New**, choose **Percentage discount**, turn on **Apply to specific products** and pick **Trip balance (not due today)** and each trip's full-price product, never a deposit product.
 2. Next to **Promotion codes**, click **+** and type the code. Letters, numbers and dashes only.
 3. Limit how many times it can be used, and add an expiry date if you want one.
+4. Add the code to `CODES` in `tools/site-builder/payments.py` and rebuild (Claude can do this). Then "Your Trip" on the booking page shows the discount and the total after it. Only a scrambled form of the code goes in the file. Without this the code still works, but the page says the discount is checked on the payment page.
 
 To cancel a code, open the coupon, click the three dots beside the code, then **Archive promotion code**. If a guest cancels, their use of the code still counts.
 
