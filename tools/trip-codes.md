@@ -1,39 +1,39 @@
 # Trip discount codes
 
-**The first guests' offer (Zane, 2026-12-31):** 10% off for the first 12 bookings. One code per person, used once, within 60 days. It replaced the $100 founding guest offer.
+A code takes a percentage off the **balance**, for everyone on that booking. The deposit never changes (Zane, 2026-12-31).
 
-A code takes a percentage off the whole trip price, for everyone on that booking.
+**The first guests' offer (Zane, 2026-12-31):** `CONTOUR10`, 10% off the balance, for the first 12 bookings. It replaced the $100 founding guest offer. Everyone uses the same code, and Stripe stops it after 12 bookings.
 
 | 2 people, Via Alpina, 10% off | Without a code | With a code |
 | --- | --- | --- |
-| Deposit today | $400 | $360 |
+| Deposit today | $400 | $400 |
 | Balance, 45 days before | $1,300 | $1,170 |
-| Total | $1,700 | $1,530 |
+| Total | $1,700 | $1,570 |
 
-Paying in full takes the percentage off the full price. A refund is based on what the guest paid.
+Codes need a balance to come off, so they can't be used when a guest pays in full, or books within 45 days of the start.
 
-## Make a code for someone
+## Give someone the code
 
-1. In Stripe, open **Product catalog**, then **Coupons**, and click **10% off your trip**.
-2. Next to **Promotion codes**, click **+**.
-3. Type the code, such as `FIRST-ANNA`. Letters, numbers and dashes only.
-4. Limit it to 1 use, and set it to expire 60 days from today.
-5. Send the guest the code, or a link that fills it in: `https://contour-expeditions.com/reserve?trip=swiss-via-alpina&code=FIRST-ANNA` (or `trip=dolomites-hut-to-hut-vajolet`).
+Send the code, or a link that fills it in: `https://contour-expeditions.com/reserve?trip=swiss-via-alpina&code=CONTOUR10` (or `trip=dolomites-hut-to-hut-vajolet`). On the payment page it shows as `CONTOUR10, 10% off, $0.00`, because the discount comes off later. The booking email shows the lower balance.
 
-To cancel a code, open the coupon, click the three dots beside the code, then **Archive promotion code**. The coupon's own limit caps the whole offer, however many codes exist. If a guest cancels, their code stays used: make a new one if you want to give it back.
+## Make another code, such as friends and family
+
+1. In Stripe, open **Product catalog**, then **Coupons**. For another 10% code, open **10% off your trip balance**. For another percentage, click **New**, choose **Percentage discount**, turn on **Apply to specific products** and pick only **Trip balance (not due today)**.
+2. Next to **Promotion codes**, click **+** and type the code. Letters, numbers and dashes only.
+3. Limit how many times it can be used, and add an expiry date if you want one.
+
+To cancel a code, open the coupon, click the three dots beside the code, then **Archive promotion code**. If a guest cancels, their use of the code still counts.
 
 ## Rules
 
-- **Percentages only**, whole numbers up to 50%. With a dollar amount the balance can't be worked out, so nothing is charged automatically and Zane is told.
-- **Every coupon must be limited to the trip products** (`applies_to`: each trip's deposit and full-price product). Stripe can't change this later, so a new bookable trip needs a new coupon.
-- Another discount, such as friends and family at 20%, is another coupon with the same limits.
-- Merchandise codes are separate and must never be Stripe promotion codes without a product limit: they would work on trips too.
+- **Percentages only**, whole numbers up to 50%. With a dollar amount nothing is charged automatically and Zane is told.
+- **Every trip coupon covers only the product "Trip balance (not due today)".** It is a $0 line on every deposit payment link. That is how Stripe checks and counts a code without changing the deposit, and why trip codes don't work on merchandise.
+- Merchandise codes are separate (see `tools/merch-orders/README.md`) and must never be Stripe promotion codes without a product limit: they would take money off the deposit.
 - Trips booked by request (guided trips and groups of 7 or more) don't take codes online. Zane takes the discount off the payment link by hand.
-- Never write a guest's code or name in this repo. It's public.
+- Never write a guest's name or a personal code in this repo. It's public.
 
 ## Before live mode
 
-- Make the coupon in the live account, limited to the live deposit and full-price products, with a limit of 12 uses in total. (The sandbox coupon allows 25, so that tests don't use up the offer. Stripe can't change that limit later.)
-- Turn on `allow_promotion_codes` on every live payment link, with the same text as the sandbox links.
-- `STRIPE_SECRET_KEY` for the balances also needs to read Coupons and Promotion Codes. The key for the emails needs nothing extra.
-- The updated `Code.gs` of both guest emails must be in Google first. The old ones treat a discounted payment as a wrong amount and tell Zane instead of emailing the guest.
+- In the live account, make the product "Trip balance (not due today)" with a $0 price, and add it as the second line (quantity 1) on every live deposit link, with `allow_promotion_codes` on and the same text as the sandbox links. Leave codes off on the "full" links.
+- Make the coupon (10%, only that product) and the code `CONTOUR10` with a limit of **12 uses**. The sandbox code has no limit, so tests don't use up the offer.
+- Three keys need **Coupons** and **Promotion Codes** set to **Read**, next to what they already have: `STRIPE_SECRET_KEY` for the balances, and `STRIPE_KEY` in both Google email scripts. Without it Zane is told about each booking with a code, and the guest isn't emailed.

@@ -5,8 +5,8 @@ For every completed Stripe Checkout deposit (Payment Link metadata kind=deposit)
   - read trip, start date and group from client_reference_id ("<trip>_<YYYY-MM-DD>_g<N>"),
   - once today >= start date - balance_days (45), create an invoice for balance x group,
     charged straight away to the card or bank account saved at checkout.
-A discount code used on the deposit takes the same percentage off the balance (discount_percent). Only percentage codes
-limited to the trip products work; a booking with any other code is reported and not charged.
+A discount code entered with the deposit takes its percentage off the balance, not the deposit (discount_percent). Only percentage
+codes for trip balances work; a booking with any other code is reported and not charged.
 Bank payments (ACH) take up to 4 business days: a deposit still clearing is waited for, a failed one is reported.
 Skips a booking when its deposit was fully refunded (cancelled) or a balance invoice already exists.
 Set the customer's metadata "start_date" (YYYY-MM-DD) in the Stripe Dashboard to fix or add a start date,
@@ -114,27 +114,24 @@ def still_clearing(inv):
 
 
 def discount_percent(session):
-    """The percentage a discount code took off the deposit, so the balance gets the same. 0 without a code.
-    Raises ValueError for a code that isn't a trip discount, so nobody is charged a wrong amount."""
-    off = (session.get("total_details") or {}).get("amount_discount") or 0
-    if not off:
+    """The percentage this booking's discount code takes off the balance. 0 without a code.
+    The code never changes the deposit: its coupon only covers a $0 "Trip balance" line on the payment page.
+    Raises ValueError for a code that isn't a percentage for trip balances, so nobody is charged a wrong amount."""
+    full = call("GET", f"checkout/sessions/{session['id']}", version=DISCOUNT_VERSION)
+    if not full.get("discounts"):
         return 0
     full = call("GET", f"checkout/sessions/{session['id']}",
-                {"expand": ["discounts.promotion_code"]}, version=DISCOUNT_VERSION)
-    code = ((full.get("discounts") or [{}])[0]).get("promotion_code") or {}
-    coupon_id = (code.get("promotion") or {}).get("coupon")
-    if not coupon_id:
-        raise ValueError("the discount code couldn't be read")
-    coupon = call("GET", f"coupons/{coupon_id}", {"expand": ["applies_to"]}, version=DISCOUNT_VERSION)
+                {"expand": ["discounts.promotion_code.promotion.coupon"]}, version=DISCOUNT_VERSION)
+    code = full["discounts"][0].get("promotion_code") or {}
+    coupon = (code.get("promotion") or {}).get("coupon") or {}
     percent, name = coupon.get("percent_off"), code.get("code") or "unknown"
     if not percent:
         raise ValueError(f"the discount code {name} isn't a percentage")
-    if percent != int(percent) or percent > MAX_DISCOUNT:
+    if percent != int(percent) or not 1 <= percent <= MAX_DISCOUNT:
         raise ValueError(f"the discount code {name} is {percent:g}%, not a whole percentage up to {MAX_DISCOUNT}%")
-    if not (coupon.get("applies_to") or {}).get("products"):
-        raise ValueError(f"the discount code {name} isn't limited to trips")
-    if off != round(session["amount_subtotal"] * percent / 100):
-        raise ValueError(f"the discount code {name} took off {money(off)}, which isn't {percent:g}%")
+    off = (full.get("total_details") or {}).get("amount_discount") or 0
+    if off:
+        raise ValueError(f"the discount code {name} already took {money(off)} off the deposit")
     return int(percent)
 
 

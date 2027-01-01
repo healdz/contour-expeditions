@@ -42,7 +42,7 @@ If `Confirmation.gs` was already added to the **Booking emails** project, undo t
 6. Open the traveler form's link in a private browser window. If it asks you to sign in, open the form in Google Forms and set the **Responders** (next to **Publish**) to **Anyone with the link**. Do the same for the other two forms.
 7. In the sheet, set the sample row's **Email** to **Send test to Zane**, and once that has arrived, to **Make a Gmail draft**.
 
-**Optional: add paid website bookings to the sheet by themselves.** Make a second Stripe key like the one for the booking email (custom permissions, **Checkout Sessions** set to **Read**, everything else **None**), add it under **Project Settings > Script Properties** as `STRIPE_KEY`, and run `setUpConfirmations` again. Use a test key until launch. Don't paste the key anywhere else, including chat.
+**Optional: add paid website bookings to the sheet by themselves.** Make a second Stripe key like the one for the booking email (custom permissions, **Checkout Sessions**, **Coupons** and **Promotion Codes** set to **Read**, everything else **None**), add it under **Project Settings > Script Properties** as `STRIPE_KEY`, and run `setUpConfirmations` again. Use a test key until launch. Don't paste the key anywhere else, including chat.
 
 **Going live:** until you run `confirmationsLive`, "Send to guest" and drafts are only addressed to zane@. Run it once the waiver has been approved. If the text of the waiver changes, Claude updates `Code.gs` in Google and the form follows within 5 minutes, with the same link and answers (`updateWaiver`; zane@ gets an email). If a question or a waiver heading changes, run `remakeForms` too, which makes new forms. **To stop:** run `confirmationsOff`.
 

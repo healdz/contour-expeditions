@@ -26,6 +26,7 @@ var LINKEDIN = 'https://www.linkedin.com/company/contourexpeditions/';
 var LOOK_BACK_DAYS = 21;    // long enough for a slow bank payment to clear
 var SLOW_BANK_DAYS = 8;     // tell OWNER when a bank payment is still not paid after this many days
 var BALANCE_DAYS = 45;
+var STRIPE_VERSION = '2026-09-30.endive'; // older versions leave the discount code out of the checkout
 var MAX_DISCOUNT = 50;      // percent; a bigger discount on a trip is a mistake, so OWNER is told
 var FULL_REFUND_DAYS = 90;
 
@@ -149,24 +150,30 @@ function readBooking(s, today) {
   var group = Number(meta.group);
   if (ref[1] !== meta.trip || Number(ref[3]) !== group) return { problem: 'The trip or group size paid for doesn\'t match the booking form.' };
   if (ref[2] <= today) return { problem: 'The start date (' + ref[2] + ') isn\'t in the future.' };
-  var before = group * (meta.kind === 'full' ? trip.price : trip.deposit), off = readDiscount(s);
-  if (s.currency !== 'usd' || s.amount_subtotal !== before * 100) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
-  if (off == null) return { problem: 'The discount on this booking isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the balance can\'t be worked out.' };
+  var before = group * (meta.kind === 'full' ? trip.price : trip.deposit), paid = before * 100;
+  if (s.currency !== 'usd' || s.amount_subtotal !== paid || s.amount_total !== paid) return { problem: 'The amount paid isn\'t the amount expected ($' + before + ').' };
+  var off = readDiscount(s);
+  if (off == null) return { problem: 'The discount code on this booking couldn\'t be read, or isn\'t a whole percentage up to ' + MAX_DISCOUNT + '%, so the balance can\'t be worked out.' };
   return {
     trip: trip, kind: meta.kind, cleared: s.payment_status === 'paid', group: group, start: ref[2],
-    amount: s.amount_total / 100, discount: off, first: firstName(guest.name), email: guest.email
+    amount: before, discount: off, first: firstName(guest.name), email: guest.email
   };
 }
 
 /**
- * The discount code's percentage on this checkout: 0 without a code, null when it isn't a whole percentage we give.
- * A trip code takes the same percentage off the deposit (Stripe does that) and off the balance (tools/stripe_balances.py). The same in both email scripts.
+ * The percentage this booking's discount code takes off the balance: 0 without a code, null when it isn't a whole percentage we give, or can't be read.
+ * A code never changes the deposit. tools/stripe_balances.py takes the same percentage off the balance. The same in both email scripts.
+ * With a code, the Stripe key also needs to read Coupons and Promotion Codes.
  */
 function readDiscount(s) {
-  var off = (s.total_details || {}).amount_discount || 0, percent = Math.round(off * 100 / s.amount_subtotal);
-  if (s.amount_total !== s.amount_subtotal - off) return null;
-  if (!off) return 0;
-  return percent >= 1 && percent <= MAX_DISCOUNT && Math.round(s.amount_subtotal * percent / 100) === off ? percent : null;
+  if (!(s.discounts || []).length) return 0;
+  var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions/' + s.id + '?expand%5B%5D=discounts.promotion_code.promotion.coupon',
+    { headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'), 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
+  var status = res.getResponseCode();
+  if (status === 429 || status >= 500) throw new Error('Stripe: ' + status); // tried again at the next check
+  if (status !== 200) return null;
+  var code = JSON.parse(res.getContentText()).discounts[0].promotion_code, coupon = ((code || {}).promotion || {}).coupon || {}, percent = coupon.percent_off;
+  return percent >= 1 && percent <= MAX_DISCOUNT && percent % 1 === 0 ? percent : null;
 }
 
 /** What is still to pay after the deposit, in dollars, with any discount taken off. */
@@ -242,7 +249,7 @@ function buildEmail(b, today) {
     [full ? 'Paid in full' : 'Deposit', money(b.amount) + (b.cleared ? (full ? '' : ' paid') : ', clearing from your bank')]
   ];
   if (!full) rows.push(['Balance', money(balance) + ', charged ' + longDate(chargeDay)]);
-  if (b.discount) rows.push(['Discount', b.discount + '% off the trip price, already taken off ' + (full ? 'the amount above' : 'both amounts above')]);
+  if (b.discount) rows.push(['Discount', b.discount + '% off your balance, already taken off the amount above']);
 
   if (!b.cleared) {
     return layout({
@@ -386,7 +393,7 @@ function stripeSessions(key, since) {
   var out = [], after = '', page;
   do {
     var res = UrlFetchApp.fetch('https://api.stripe.com/v1/checkout/sessions?status=complete&limit=100&created%5Bgte%5D=' + Math.floor(since) + after,
-      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+      { headers: { Authorization: 'Bearer ' + key, 'Stripe-Version': STRIPE_VERSION }, muteHttpExceptions: true });
     page = JSON.parse(res.getContentText());
     if (res.getResponseCode() !== 200) throw new Error('Stripe: ' + ((page.error || {}).message || res.getResponseCode()));
     out = out.concat(page.data);
