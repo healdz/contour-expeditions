@@ -7,7 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import art
 from art import INK
 from art import logo_print
-from art_png import A, words   # the shop's stickers
+from art_png import A   # the shop's stickers
+from hexmap import hexagon
 NAME = re.search(r"<svg[^>]*>(.*)</svg>", open(os.path.join(HERE, "..", "..", "assets", "img", "logo-name.svg")).read(), re.S)[1]
 
 def logo_name():
@@ -32,7 +33,8 @@ def shop(name, w, h, inches, dy=0):
 
 S = {"1 Logo, name to the right": logo_name(), "2 Black rectangle": shop("st-words", 1220, 500, 4), "3 Logo, name below": logo_over_name(),
      "4 Vajolet Towers, white map": shop("sticker-vajolet", 956, 1472, 5.5, 25),   # 5.5 in high as in the shop, so the words can be read
-     "4 Vajolet Towers, black map": shop("stickerdark-vajolet", 956, 1472, 5.5, 25), "4 Vajolet Towers, rectangle": shop("stickername-vajolet", 1220, 600, 4)}
+     "4 Vajolet Towers, black map": shop("stickerdark-vajolet", 956, 1472, 5.5, 25), "4 Vajolet Towers, rectangle": shop("stickername-vajolet", 1220, 600, 4),
+     "5 Vajolet hexagon, map only": hexagon(False), "5 Vajolet hexagon, with route": hexagon(True)}   # 4 in high
 
 if __name__ == "__main__":
     out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True); n = [0]
@@ -48,10 +50,11 @@ if __name__ == "__main__":
     k = list(S); row = "display:flex;justify-content:space-evenly;align-items:flex-end;padding:0 30px"
     html = font + f'''<body style="width:1500px;height:1620px;color:{INK};background:#d5d9da"><div style="height:600px;{row};padding-bottom:60px">{fig(k[0], "1: LOGO, NAME TO THE RIGHT")}{fig(k[1], "2: BLACK, AS IN THE SHOP")}{fig(k[2], "3: LOGO, NAME BELOW")}</div>
 <div style="height:1020px;background:#e4e6e4;padding-top:50px"><p style="font:500 30px Oswald;letter-spacing:1px;text-align:center">4: VAJOLET TOWERS, THREE VERSIONS FROM THE SHOP</p><div style="{row};padding-top:40px">{fig(k[3], "A: WHITE MAP")}{fig(k[4], "B: BLACK MAP")}{fig(k[5], "C: RECTANGLE")}</div></div></body>'''
-    json.dump(dict(jobs=jobs, board=html), open("/tmp/bulk.json", "w"))
+    px = 170; hexes = font + f'''<body style="width:1500px;height:960px;color:{INK};background:#d5d9da"><div style="{row};padding-top:70px">{fig(k[6], "A: MAP ONLY")}{fig(k[7], "B: WITH THE TREK'S ROUTE")}</div></body>'''
+    json.dump(dict(jobs=jobs, board=html, hexes=hexes), open("/tmp/bulk.json", "w"))
     open("/tmp/bulk.js", "w").write("""const {chromium}=require('playwright'),fs=require('fs');(async()=>{const o=process.argv[2],D=JSON.parse(fs.readFileSync('/tmp/bulk.json'));const b=await chromium.launch();
 const go=async(p,h)=>{await p.setContent(h,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);if(!await p.evaluate(()=>document.fonts.check('500 20px Oswald')&&[...document.fonts].some(f=>f.family.includes('Oswald')&&f.status=='loaded'))&&h.includes('<text'))throw 'Oswald did not load'};
 for(const j of D.jobs){const p=await b.newPage({viewport:{width:Math.ceil(j.w*96),height:Math.ceil(j.h*96)},deviceScaleFactor:6.25});await go(p,j.html);
 await p.screenshot({path:`${o}/${j.n}.png`,omitBackground:true,clip:{x:0,y:0,width:j.w*96,height:j.h*96}});await p.pdf({path:`${o}/${j.n}.pdf`,width:j.w+'in',height:j.h+'in',printBackground:true,pageRanges:'1'});await p.close()}
-const p=await b.newPage({viewport:{width:1500,height:1620},deviceScaleFactor:2});await go(p,D.board);await p.screenshot({path:o+'/Bulk stickers, all four.png'});await b.close()})()""")
+const p=await b.newPage({viewport:{width:1500,height:1620},deviceScaleFactor:2});await go(p,D.board);await p.screenshot({path:o+'/Bulk stickers, all four.png'});await p.setViewportSize({width:1500,height:960});await go(p,D.hexes);await p.screenshot({path:o+'/Vajolet hexagon sticker.png'});await b.close()})()""")
     subprocess.run(["node", "/tmp/bulk.js", out], check=True)
