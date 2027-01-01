@@ -169,6 +169,23 @@
     }
   }
 
+  // What a discount code takes off, for the amounts shown on the page. Stripe has the last word on the payment page.
+  // undefined: not worked out yet, 0: a code we don't know
+  var codePercents = {};
+  function codePercent(code) {
+    if (!code || !payConfig) return 0;
+    if (!(code in codePercents)) {
+      codePercents[code] = undefined;
+      if (!window.crypto || !crypto.subtle) codePercents[code] = 0;
+      else crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        codePercents[code] = (payConfig.codes || {})[hex] || 0;
+        document.dispatchEvent(new Event("ce-code-ready"));
+      });
+    }
+    return codePercents[code] || 0;
+  }
+
   function payFor(form) {
     if (!payConfig || form.id !== "booking-form-el") return null;
     var tripSel = form.querySelector("#trip-interest");
@@ -190,7 +207,7 @@
     var kind = !early || (choice && picked && picked.getAttribute("data-kind") === "full") ? "full" : "deposit";
     var base = trip.links[kind][String(group)];
     if (!base) return null;
-    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var money = function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
     var who = group + (group === 1 ? " person" : " people");
     var when = startDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var ref = tripSel.value + "_" + start + "_g" + group;
@@ -198,25 +215,30 @@
     // A discount code comes off the whole trip price. With a deposit, all of it comes off the balance, never the deposit (owner, 2026-12-31).
     // Stripe checks the code on the payment page
     var code = ((form.querySelector("#f-code") || {}).value || "").toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    var percent = codePercent(code);
+    var off = Math.round(trip.price * group * percent) / 100; // whole trip price, everyone in the group
+    var balance = trip.balance * group - off, total = trip.price * group - off;
     var url = base + "?client_reference_id=" + encodeURIComponent(ref) + (email ? "&prefilled_email=" + encodeURIComponent(email) : "") +
       (code ? "&prefilled_promo_code=" + encodeURIComponent(code) : "");
     var due = new Date(startDate); due.setDate(due.getDate() - trip.balance_days);
     var options = choice ? {
-      deposit: { amount: money(trip.deposit * group), text: "The balance of " + money(trip.balance * group) + " is charged to the same card or bank account on " +
+      deposit: { amount: money(trip.deposit * group), text: "The balance of " + money(balance) + " is charged to the same card or bank account on " +
         due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + "." },
-      full: { amount: money(trip.price * group), text: "The full price of your trip, with no balance to pay later." }
+      full: { amount: money(total), text: "The full price of your trip, with no balance to pay later." }
     } : null;
     if (kind === "deposit") {
       return {
         kind: "deposit",
         code: code,
+        percent: percent,
+        off: off,
         options: options,
         ref: ref,
         url: url,
         amount: money(trip.deposit * group) + " deposit" + (code ? ", discount code " + code + " for the balance" : ""),
         button: "Pay " + money(trip.deposit * group) + " Deposit →",
         summary: trip.name + " for " + who + ", starting " + when + ". Pay a " + money(trip.deposit) + " per person deposit now (" +
-          money(trip.deposit * group) + ") to hold your dates. The balance of " + money(trip.balance * group) +
+          money(trip.deposit * group) + ") to hold your dates. The balance of " + money(balance) +
           " is charged to the same card or bank account on " + due.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".",
         note: "Secure checkout by Stripe. Your deposit is refunded in full if we can't confirm all of the huts for your dates."
       };
@@ -224,13 +246,15 @@
     return {
       kind: "full",
       code: code,
+      percent: percent,
+      off: off,
       options: options,
       ref: ref,
       url: url,
       amount: money(trip.price * group) + " in full" + (code ? ", before discount code " + code : ""),
-      button: code ? "Continue to Payment →" : "Pay " + money(trip.price * group) + " →",
+      button: code && !percent ? "Continue to Payment →" : "Pay " + money(total) + " →",
       summary: trip.name + " for " + who + ", starting " + when + ". " + (early ? "The full " : "Your trip starts within " + trip.balance_days +
-        " days, so the full ") + money(trip.price) + " per person (" + money(trip.price * group) + ") is " + (early ? "paid today, with no balance to pay later." : "due now."),
+        " days, so the full ") + money(trip.price) + " per person (" + money(trip.price * group) + (off ? ", or " + money(total) + " after your discount" : "") + ") is " + (early ? "paid today, with no balance to pay later." : "due now."),
       note: "Secure checkout by Stripe. Your payment is refunded in full if we can't confirm all of the huts for your dates."
     };
   }
@@ -262,7 +286,7 @@
     var summary = document.querySelector(".checkout-summary");
     var submitBtn = bookingForm.querySelector(".checkout-submit");
     var current = 1;
-    var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+    var money = function (n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
     var dfmt = function (d, o) { return d.toLocaleDateString("en-GB", o || { day: "numeric", month: "short", year: "numeric" }); };
 
     var chosenTrip = function () { return catalog[tripField.value] || null; };
@@ -383,12 +407,20 @@
         row(dl, "Total", "We'll confirm", "total");
       } else {
         row(dl, "Total", money(per * g.n), "total");
-        row(dl, pay ? "Due today" : "Deposit to book", money((pay && pay.kind === "full" ? per : depositEach) * g.n), "due");
-        if (pay && pay.code) {
-          row(dl, "Discount code", pay.code);
-          note.textContent = pay.kind === "deposit"
-            ? "The amounts above are before your discount. It comes off your balance, not your deposit. We check the code on the payment page, and your booking email shows the new balance."
-            : "The amounts above are before your discount. The payment page shows the price with your code.";
+        // Owner's order (2026-12-31): total, discount, total after discount, then what's due today
+        var off = pay ? pay.off : 0;
+        if (off) {
+          row(dl, "Discount (" + pay.code + ", " + pay.percent + "%)", "−" + money(off));
+          row(dl, "Total after discount", money(per * g.n - off), "total");
+        }
+        row(dl, !pay ? "Deposit to book" : pay.kind === "full" ? "Due today" : "Deposit due today",
+          money(pay && pay.kind === "full" ? per * g.n - off : depositEach * g.n), "due");
+        if (off) {
+          note.textContent = (pay.kind === "deposit" ? "Your discount comes off the balance, not the deposit. " : "") +
+            "The payment page checks your code. Make sure it shows " + pay.code + " before you pay.";
+        } else if (pay && pay.code) {
+          note.textContent = "The amounts above are without a discount. We check your code on the payment page" +
+            (pay.kind === "deposit" ? ", and any discount comes off your balance, not your deposit." : ".");
         }
       }
       if (!t.confirmed && !note.textContent) note.textContent = "Sample price. We confirm the final price before you pay.";
@@ -428,6 +460,7 @@
       });
     };
 
+    document.addEventListener("ce-code-ready", function () { syncSummary(); });
     var sync = function () { syncNoCal(); syncTransfers(); syncOthers(); syncSummary(); syncNotReady(); };
     bookingForm.addEventListener("change", sync);
     bookingForm.addEventListener("input", sync);

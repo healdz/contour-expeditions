@@ -27,6 +27,14 @@ Payment Links are public URLs, so they are safe in this (public) repo. Never put
 
 MODE = "test"
 
+# Discount codes the booking page can work out by itself, so "Your Trip" shows the discount and the total after it (owner, 2026-12-31).
+# {SHA-256 of the code in capitals: percent off}. Stripe still decides whether a code is valid: this only shows the amounts.
+# A code that isn't listed still works, and the summary says the discount is worked out on the payment page.
+# Get the line for a code: python3 -c "import hashlib; print(hashlib.sha256(b'THE-CODE').hexdigest())"
+CODES = {
+    "70aac7f52cc31bc059862ba85712477b77f146446d795d85874ae2f6ea1ee594": 10,  # the first guests' offer
+}
+
 PAYMENTS = {
     "swiss-via-alpina": {
         "name": "Swiss Via Alpina",
@@ -100,4 +108,4 @@ def site_config():
             continue
         trips[slug] = {k: p[k] for k in ("name", "price", "deposit", "balance", "balance_days")}
         trips[slug]["links"] = {kind: {str(n): u for n, u in urls.items()} for kind, urls in links.items()}
-    return {"mode": MODE, "trips": trips}
+    return {"mode": MODE, "trips": trips, "codes": CODES}
