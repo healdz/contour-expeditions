@@ -34,7 +34,7 @@ WHATSAPP_TEL = "19704569659"  # owner's original number, WhatsApp link only (own
 # FormSubmit (formsubmit.co) delivers all three site forms to this inbox. After activation, swap the
 # address for the random string FormSubmit emails you, so the address isn't exposed to bots.
 FORM_KEY = "501e7757-ae7f-4cae-9336-b7fbf7a89f18"  # Web3Forms access key for info@ (public by design)
-VER = 176
+VER = 177
 ICON_VER = 2  # raise when the favicons change, so browsers and bookmarks fetch the new ones
 SITE_URL = "https://contour-expeditions.com/"
 DEFAULT_OG = "assets/img/photos/home-hero.jpg"
@@ -1912,7 +1912,7 @@ def build_shop():
         <a href="#contour-merch"><img src="assets/shop/fivepanel-khaki.jpg" alt="Khaki five-panel hat with our stitched logo" width="1200" height="1200"><span><b>Contour Merch</b><span>Not looking for one trip in particular? Pick up a hat, sweatshirt, bottle or sticker with our logo on it and take a bit of Contour along on any adventure.</span><span class="btn">See Contour Merch</span></span></a>
       </div>
     </div></section>
-    <p class="container sh-shipping">Shipping in the US is $''' + str(items["shipping"]["items"]) + ''' per order, or $''' + str(items["shipping"]["stickersOnly"]) + ''' if you only order stickers. Orders of $''' + str(items["shipping"]["freeFrom"]) + ''' or more ship free. The ''' + " and the ".join(p["name"] for p in items["products"] if p.get("notForFree")) + ''' don't count toward the $''' + str(items["shipping"]["freeFrom"]) + '''.</p>
+    <p class="container sh-shipping">Shipping in the US is $''' + str(items["shipping"]["items"]) + ''' per order, or $''' + str(items["shipping"]["stickersOnly"]) + ''' if you only order stickers.<span class="sh-freeline"> Orders of $''' + str(items["shipping"]["freeFrom"]) + ''' or more ship free. The ''' + " and the ".join(p["name"] for p in items["products"] if p.get("notForFree")) + ''' don't count toward the $''' + str(items["shipping"]["freeFrom"]) + '''.</span></p>
     <div id="shop"><noscript><div class="container"><p>The shop needs JavaScript. Please turn it on, or contact us and we'll help you order.</p></div></noscript></div>
     <section class="container sh-returns" id="returns"><h2>Returns</h2><p>Each item is made after you order it, so we can't take returns or exchanges for the wrong size or a change of mind. If your item arrives damaged, misprinted or isn't what you ordered, <a href="contact.html">contact us</a> within 30 days of delivery with your order number and a photo. We'll replace it or refund you.</p></section>
     <button id="sh-open" class="btn" type="button" hidden>Cart (<span id="sh-count">0</span>)</button>

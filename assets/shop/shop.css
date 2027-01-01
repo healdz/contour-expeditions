@@ -2,7 +2,7 @@
 #shop :is(h1, h2, h3, p, .sh-lab) { background: #fff; box-shadow: 0 0 14px 12px #fff; }
 #shop :is(.sh-banner, .sh-chosen) :is(h2, h3, p) { background: none; box-shadow: none; }
 .sh-sec { padding: 2.8rem 0 2.5rem; scroll-margin-top: var(--header-h); } .sh-sec h2 { margin: 0; width: fit-content; } .sh-lead { margin: .5rem 0 0; font-size: 1.1rem; max-width: 46rem; width: fit-content; } .sh-logo .container { border-top: 1px solid var(--rule); padding-top: 2.8rem; } .sh-logo { padding-top: 0; }
-body.sh-viewing :is(.sh-hero, .sh-choice) { display: none; } .sh-first { padding-top: 1rem; }
+body.sh-viewing :is(.sh-hero, .sh-choice), body.sh-bottle .sh-freeline { display: none; } .sh-first { padding-top: 1rem; }
 .sh-hexes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; }
 .sh-big { grid-template-columns: repeat(6, 1fr); gap: .8rem; margin-top: 1.4rem; }
 .sh-hexes button { background: #fff; border: 2px solid transparent; border-radius: 8px; padding: .5rem .25rem .45rem; cursor: pointer; font: 500 .8rem/1.25 var(--font-body); color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }

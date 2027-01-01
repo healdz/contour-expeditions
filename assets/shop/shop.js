@@ -76,7 +76,7 @@
   function draw(top) {
     var f = document.activeElement, sel = null;
     if (f && root.contains(f)) ["trip", "fit", "size", "color", "amount", "img", "q"].forEach(function (k) { if (f.hasAttribute("data-" + k)) sel = "button[data-" + k + '="' + f.getAttribute("data-" + k) + '"]'; });
-    root.innerHTML = st.view ? item() : shop(); document.body.classList.toggle("sh-viewing", !!st.view);
+    root.innerHTML = st.view ? item() : shop(); document.body.classList.toggle("sh-viewing", !!st.view); document.body.classList.toggle("sh-bottle", /^bottle/.test(st.view || ""));
     if (top) { window.scrollTo(0, 0); var h = $(".sh-buy h2"); if (h) h.focus({ preventScroll: true }); }
     else if (sel) { var again = root.querySelector(sel); if (again) again.focus({ preventScroll: true }); }
   }
