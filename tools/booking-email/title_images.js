@@ -1,9 +1,9 @@
-// Draws the email titles in the logo's font (Oswald), because mail apps don't load it. Used by both guest emails.
+// Draws the email titles in the logo's font (Oswald), because mail apps don't load it. Used by both guest emails and the shop's emails (tools/merch-orders/Emails.gs).
 // Run: node tools/booking-email/title_images.js <Oswald SemiBold .ttf>   (npm package @expo-google-fonts/oswald)
 // Prints the TITLES table (width and height as shown in the email) to paste into both Code.gs files.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
-const BIG = ['Let the Adventures Begin', 'Your Payment Is on Its Way', 'Your Trip Is Confirmed'];
-const SMALL = ['Reservation Details', 'What Happens Next', 'What We Need From You', 'Your Trip Sheet', 'Your Trip in the Contour App'];
+const BIG = ['Let the Adventures Begin', 'Your Payment Is on Its Way', 'Your Trip Is Confirmed', 'Thank You for Your Order', 'Your Order Is on Its Way'];
+const SMALL = ['Reservation Details', 'What Happens Next', 'What We Need From You', 'Your Trip Sheet', 'Your Trip in the Contour App', 'What You Ordered', 'In This Package'];
 const out = path.join(__dirname, '../../assets/img/email');
 (async () => {
   fs.mkdirSync(out, { recursive: true });
