@@ -57,6 +57,11 @@
       '<section class="sh-sec sh-logo" id="contour-merch"><div class="container"><h2>Contour Merch</h2><p class="sh-lead">For the trips you\'ve done, the ones you\'re planning, and every day in between. These have our logo or our ridgelines on them.</p>' + groups("logo") + "</div></section>";
   }
 
+  function shipFact(p) {   // the bottles' pages say nothing about free shipping (owner, 2026-12-31)
+    var s = S.shipping;
+    return "Shipping in the US is $" + s.items + " per order" + (p.sticker ? ", or $" + s.stickersOnly + " if you only order stickers" : "") + (/^bottle/.test(p.id) ? "" : ". Orders of $" + s.freeFrom + " or more ship free");
+  }
+
   function item() {
     var p = prod(st.view), t = trip(st.trip), h = '<section class="sh-sec sh-first"><div class="container"><a class="sh-back" href="#trip-merch" data-back>← Back to the shop</a><div class="sh-item"><div class="sh-shots' + (p.imgs.length > 1 ? "" : " sh-one") + '">';
     var shot = function (i) { return (p.shots || [])[i] || "Photo"; };
@@ -69,14 +74,14 @@
     if (p.sizes) h += '<div class="sh-f"><div class="sh-lab">Size</div><div class="sh-sizes" role="group" aria-label="Size">' + sizes(p).map(function (z) { return '<button type="button" data-size="' + z + '" aria-pressed="' + (z === st.size) + '">' + z + "</button>"; }).join("") + '</div><p class="sh-err" role="alert" hidden>Pick a size first.</p></div>';
     if (p.amounts) h += '<div class="sh-f"><div class="sh-lab">Amount</div><div class="sh-sizes" role="group" aria-label="Amount">' + p.amounts.map(function (a) { return '<button type="button" data-amount="' + a + '" aria-pressed="' + (a === st.amount) + '">$' + a + "</button>"; }).join("") + "</div></div>";
     h += '<div class="sh-add"><div class="sh-qty"><button type="button" data-q="-1" aria-label="One fewer">−</button><output aria-label="Quantity">' + st.qty + '</output><button type="button" data-q="1" aria-label="One more">+</button></div><button class="btn" type="submit">Add to Cart</button></div>';
-    h += '<ul class="checklist">' + p.facts.concat(p.amounts ? [] : ["Made after you order it, then shipped to you", "The pictures are previews of our design on the real product, so yours may look a little different"]).map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></form></div></div></section>";
+    h += '<ul class="checklist">' + p.facts.concat(p.amounts ? [] : [shipFact(p), "Made after you order it, then shipped to you", "The pictures are previews of our design on the real product, so yours may look a little different"]).map(function (f) { return "<li>" + f + "</li>"; }).join("") + "</ul></form></div></div></section>";
     return h;
   }
 
   function draw(top) {
     var f = document.activeElement, sel = null;
     if (f && root.contains(f)) ["trip", "fit", "size", "color", "amount", "img", "q"].forEach(function (k) { if (f.hasAttribute("data-" + k)) sel = "button[data-" + k + '="' + f.getAttribute("data-" + k) + '"]'; });
-    root.innerHTML = st.view ? item() : shop(); document.body.classList.toggle("sh-viewing", !!st.view); document.body.classList.toggle("sh-bottle", /^bottle/.test(st.view || ""));
+    root.innerHTML = st.view ? item() : shop(); document.body.classList.toggle("sh-viewing", !!st.view);
     if (top) { window.scrollTo(0, 0); var h = $(".sh-buy h2"); if (h) h.focus({ preventScroll: true }); }
     else if (sel) { var again = root.querySelector(sel); if (again) again.focus({ preventScroll: true }); }
   }
