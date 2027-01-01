@@ -30,7 +30,9 @@ These terms apply to every trip booked with Contour Expeditions LLC ("Contour", 
 | Guided trips | As shown on the trip page | 60 days before the start date | Payment link sent by email |
 
 - Bookings made after the balance date are paid in full at booking.
-- By paying a deposit online, you authorize us to charge the saved card or bank account for the balance on the balance date. We email a reminder about 7 days before.
+- By paying a deposit online, you authorize us to charge the saved card or bank account for the balance, minus any discount, on the balance date. We email a reminder about 7 days before.
+- **Discount codes:** a trip discount code takes a percentage off the trip price for everyone on the booking. If you pay a deposit, the deposit stays the same and the whole discount comes off your balance. If you pay in full, it comes off that payment. You can use one code per booking. A code may have an end date or a limit on how many bookings can use it. Trip codes don't work on merchandise.
+- If you use a discount code, the discounted price is your trip price under these terms and our Cancellation and Refund Policy.
 - You can change the card or bank account on file by contacting us before the balance date.
 - Payments from a US bank account can take up to 4 business days to clear. We book your huts once your payment clears.
 - If a balance payment fails, we email a secure payment link. If the balance is still unpaid 7 days after that email, we may cancel the booking, and our Cancellation and Refund Policy applies.

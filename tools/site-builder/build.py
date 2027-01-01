@@ -41,9 +41,9 @@ DEFAULT_OG = "assets/img/photos/home-hero.jpg"
 SITEMAP = []
 PRIVACY_NOTE = '<p class="field-hint form-privacy">We use your details only to reply and plan your trip. See our <a class="text-link" href="privacy.html">Privacy Policy</a>.</p>\n            '
 LEGAL_UPDATED = {  # "Last updated" on each policy page; change a page's date when its wording changes
-    "terms": "December 30, 2026",
+    "terms": "January 1, 2027",
     "cancellation-policy": "December 30, 2026",
-    "privacy": "December 29, 2026",
+    "privacy": "January 1, 2027",
 }
 
 
@@ -647,6 +647,7 @@ def pay_facts(t, price, deposit, root):
     due = 60 if t["type"] == "guided" else 45
     rows = [("To book", f"{deposit} deposit per person."),
             ("Balance", f"The rest is due {due} days before your start date."),
+            ("Discount code", "If you have one, it comes off your balance, not your deposit. If you pay in full, it comes off that payment."),
             ("If you cancel", f'Full refund 90 or more days before you start. After that, see our <a href="{root}cancellation-policy.html">cancellation policy</a>.'),
             ("Change of dates", "If something comes up, we'll work with you to move your dates as availability allows, or push your trip to a future year.")]
     items = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
