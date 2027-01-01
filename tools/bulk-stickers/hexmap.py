@@ -11,7 +11,8 @@ from art import INK, RED, T as MAPS, topo
 # maps only these stickers use. Via Alpina: zoomed out and moved north, so the route sits below our name (owner, 2026-12-31). lakes: their heights in m
 T.AREAS["via-alpina-wide"] = dict(route="route.json", c=(46.682, 7.771), half=27.4, z=12, step=200, sigma=2.2)
 T.AREAS["chimborazo-real"] = T.AREAS["chimborazo"]
-REAL = {"chimborazo-real"}   # lines straight from the elevation data, not smoothed (owner, 2026-12-31). The other maps blur the data by approx. 75 m so the lines flow
+T.AREAS["vajolet-real"] = T.AREAS["vajolet"]
+REAL = {"chimborazo-real", "vajolet-real"}   # lines straight from the elevation data, not smoothed (owner, 2026-12-31). The other maps blur the data by approx. 75 m so the lines flow
 LAKES = {"via-alpina-wide": (557, 560)}   # Lake Thun, Lake Brienz
 
 def heights(name, done={}):
@@ -43,12 +44,13 @@ ALPS = [(0, "#a9c08a"), (.3, "#c6d3a0"), (.52, "#e6dfb9"), (.72, "#e3cdb0"), (.8
 
 COAST = [(0, "#efe3bd"), (.1, "#e3dfb0"), (.3, "#c9d5a0"), (.6, "#a9c08a"), (1, "#8fac78")]   # sand, fields, wooded hills
 VOLCANO = [(0, "#b3c088"), (.18, "#d3cf98"), (.34, "#dfc8a0"), (.48, "#d2b9a0"), (.58, "#d9d5d0"), (.7, "#eef3f5"), (1, "#ffffff")]   # grassland, dry slopes, rock, then ice from approx. 5,100 m
-STOPS = {"chimborazo": VOLCANO, "chimborazo-real": VOLCANO, "vajolet": ALPS, "via-alpina-wide": ALPS, "fishermens": COAST}
+STOPS = {"vajolet-real": ALPS, "chimborazo": VOLCANO, "chimborazo-real": VOLCANO, "vajolet": ALPS, "via-alpina-wide": ALPS, "fishermens": COAST}
 
 NAME = open(os.path.join(HERE, "name-block.svg")).read().split(">", 1)[1].rsplit("</svg>", 1)[0]   # CONTOUR, a bar, EXPEDITIONS: Oswald Bold, outlined, 1000 x 441
 
-def hexagon(area="vajolet", route=True, color=True, h=1087, name_w=.84):
+def hexagon(area="vajolet", route=True, color=True, bar=None, h=1087, name_w=.84):
     """color: True, False (grey lines on white) or "black" (light lines on black, white name and edge).
+    bar: color of the bar between the words, if not the same as the words.
     h: height of the map in 1/300 in; the black edge and the white cut edge are outside it."""
     black = color == "black"; color = color is True; paper, ink = (INK, "#fff") if black else ("#fff", INK); heights(area); k = h / 1000; n = 866 * name_w / 1000; hx = "0,-500 433,-250 433,250 0,500 -433,250 -433,-250"
     m = topo(area, 1000, fill="none", line="#6d6250" if color else "#a3abaf" if black else "#8a9196", thin=1.5, bold=3.2, route=route, route_w=8 if area in LAKES else 10, accent=RED).replace("#17181a", "#f6f1e4" if color else paper)   # a light edge beside the route
@@ -58,4 +60,4 @@ def hexagon(area="vajolet", route=True, color=True, h=1087, name_w=.84):
     return round(966 * k), round(1104 * k), (f'<g transform="scale({k:.4f})"><polygon points="{hx}" fill="{paper}" stroke="{paper}" stroke-width="86" stroke-linejoin="round"/>'
         f'<clipPath id="hx"><polygon points="{hx}"/></clipPath><g clip-path="url(#hx)">{back}{m}</g>'
         f'<polygon points="{hx}" fill="none" stroke="{ink}" stroke-width="30" stroke-linejoin="round"/>'
-        f'<g fill="{ink}" transform="translate({-500 * n:.1f} {-220.5 * n:.1f}) scale({n:.4f})">{NAME}</g></g>')
+        f'<g fill="{ink}" transform="translate({-500 * n:.1f} {-220.5 * n:.1f}) scale({n:.4f})">{NAME.replace('<rect ', f'<rect fill="{bar or ink}" ')}</g></g>')
